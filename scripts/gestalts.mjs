@@ -1,6 +1,6 @@
 // The shared record formats vendored from theadoc-core (vendor/thia-gestalts,
-// refreshed by scripts/vendor-gestalts.sh), for tests that check what theadoc
-// writes to Olymp against them.
+// refreshed by scripts/vendor-gestalts.sh), for tests that check the
+// learning events theadoc records against them.
 import { createHash } from 'node:crypto';
 import { readdir, readFile } from 'node:fs/promises';
 import Ajv2020 from 'ajv/dist/2020.js';

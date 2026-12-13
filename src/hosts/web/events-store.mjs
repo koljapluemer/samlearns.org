@@ -1,5 +1,4 @@
-// A guest's learning events, kept in this browser's IndexedDB by id. They
-// never sync. See storage.mjs.
+// Learning events, kept in this browser's IndexedDB by id. See storage.mjs.
 let opening;
 function open() {
   opening ??= new Promise((resolve, reject) => {

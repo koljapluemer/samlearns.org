@@ -1,4 +1,4 @@
-// FSRS reviews shared by spaced-repetition views and the cards page, imported
+// FSRS reviews shared by spaced-repetition views, imported
 // as `theadoc/srs`. They replay learning events through `review` on every load,
 // so a change here changes every learner's schedule everywhere.
 // scripts/replay.test.mjs pins the results on fixed histories.

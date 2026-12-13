@@ -11,7 +11,6 @@ import { history, learn, state } from 'theadoc';
 - learn({ score, data }) records what the learner did, about the activity's tags. Call it on the learner's actions, never on load. Without score it records exploring a visual. When an answer is checked, give score 1 if right and -1 if wrong, or -2, -1, 1, 2 for again, hard, good, easy when the activity tells more. Scores are always one of these integers.
 - data is an optional small JSON object of details the activity reads back later; history() returns the activity's earlier events, oldest first, each with at, score and data.
 - state.get(key) and state.set(key, value) keep preferences such as a chosen difficulty.
-- suggestNote(text) offers the learner a prefilled note about the view; the learner confirms before it is saved.
 The activity must work when these do nothing.
 
 Manifest: give 3 to 6 short lowercase tags, from broad to specific, such as ["mathematics", "trigonometry", "sine waves"]. In learns, say when the script calls learn and how it scores, such as "an answer is checked; score 1 if right, else -1". Leave learns empty only when the script never calls learn.

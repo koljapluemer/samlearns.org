@@ -164,18 +164,6 @@ addEventListener('message', ({ source, data }) => {
 
 post({ type: 'hello' });
 
-/**
- * Offers the learner a note about this view, prefilled with `text`. The host
- * asks the learner to confirm, so nothing is stored without them. Returns false
- * when there is no host to ask.
- * @param {string} [text]
- */
-export function suggestNote(text = '') {
-  if (!embedded) return false;
-  post({ type: 'note', text: String(text).slice(0, 4000) });
-  return true;
-}
-
 let signalRequest = 0;
 
 /**

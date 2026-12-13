@@ -13,16 +13,9 @@ from this folder.
 
 ## The interface
 
-- `storage.mjs`: the learner's records and session: `session`, `login`,
-  `logout`, `listNotes`, `addNote`, `deleteNote`, `skipQueue`, `listCards`,
-  `saveCard`, `deleteCard`, `readEvents`, `saveEvent`, `readOpened`,
-  `markOpened`, `clearOpened`, `listDevices`, `signOutDevice`, `removeAccount`.
-  The web host keeps them in the Olymp replica (IndexedDB) when signed in and
-  in guest stores otherwise.
-- `service.mjs`: where the host reaches Olymp (`origin` for sessions and the
-  relay, `http` for the SDK's HTTP calls), `prepare()`, which runs before sync
-  starts (desktop imports its earlier SQLite store once), and `mirror`, the
-  plain-file copy where the host has local files.
+- `storage.mjs`: the learner's data, kept in the browser's IndexedDB:
+  `readEvents` and `saveEvent` for learning events, `readOpened` and
+  `markOpened` for which views they opened lately.
 - `capabilities.mjs`: `host` (the target's name) and `capabilities`, the
   optional powers a page may use: `localLLM` (a local model) and `fs` (local
   files). A page shows a flow that needs one only when it is `true`.

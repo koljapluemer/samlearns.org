@@ -2,7 +2,7 @@ import { learningEvent, matches, normalizeRef, NAMESPACE, report } from './signa
 // The site's host for every view. A view does all of its own learning logic and
 // works without any host; this one listens, stores what the view reports,
 // returns the learner's history, and keeps the view's preferences.
-import { addNote, markOpened, readEvents, saveEvent, session } from './storage.mjs';
+import { markOpened, readEvents, saveEvent } from './storage.mjs';
 
 const mount = document.querySelector('#activity');
 const slug = mount.dataset.entry;
@@ -11,8 +11,8 @@ const eventSource = `theadoc/${slug}`;
 const frame = document.querySelector('#activity-template').content.firstElementChild.cloneNode();
 const retry = document.querySelector('#retry');
 const status = document.querySelector('#save-status');
-const profile = JSON.stringify(session ? [session.origin, session.account.id] : ['guest']);
-const stateKey = `vizint-view-state/${profile}/${slug}`;
+// The key's `["guest"]` dates from when there were accounts; it keeps saved preferences.
+const stateKey = `vizint-view-state/["guest"]/${slug}`;
 const pending = [];
 let saving = false;
 
@@ -121,55 +121,13 @@ new ResizeObserver(() => {
 
 const saveToast = document.querySelector('#save-toast');
 const saveLine = document.querySelector('#save-line');
-const savedText = session ? 'Progress syncs to your account.' : saveLine.textContent;
-saveLine.textContent = savedText;
+const savedText = saveLine.textContent;
 // Problems show as a toast over the view, and in the drawer's save line.
 function notify(text) {
   status.textContent = text;
   saveToast.hidden = !text;
   saveLine.textContent = text || savedText;
 }
-
-// Notes: the learner writes one from the drawer, or a view offers a draft with
-// { type: 'note', text }. Only the learner's save stores it, linked to this view.
-const noteDialog = document.querySelector('#note-dialog');
-const noteForm = document.querySelector('#note-form');
-const noteToast = document.querySelector('#note-toast');
-let noteToastTimer;
-function openNote(draft = '') {
-  if (noteDialog.open) return;
-  menu.close();
-  if (draft) noteForm.elements.text.value = draft;
-  noteDialog.showModal();
-}
-document.querySelector('#note-open').addEventListener('click', () => openNote());
-
-async function viewPreview() {
-  if (!mount.dataset.preview) return undefined;
-  try {
-    const response = await fetch(mount.dataset.preview);
-    if (!response.ok) return undefined;
-    return { bytes: new Uint8Array(await response.arrayBuffer()), mediaType: 'image/png' };
-  } catch {
-    return undefined;
-  }
-}
-
-noteDialog.addEventListener('close', async () => {
-  const text = noteForm.elements.text.value.trim();
-  if (noteDialog.returnValue !== 'save' || !text) return;
-  try {
-    const view = { title: mount.dataset.title, url: new URL(`../${slug}/`, location.href).href, preview: await viewPreview() };
-    await addNote({ text, view });
-    noteForm.elements.text.value = '';
-    noteToast.hidden = false;
-    clearTimeout(noteToastTimer);
-    noteToastTimer = setTimeout(() => { noteToast.hidden = true; }, 4000);
-  } catch {
-    // Keep the text so the learner can try again.
-    notify('Could not save your note.');
-  }
-});
 
 async function persist() {
   if (saving) return;
@@ -227,9 +185,6 @@ window.addEventListener('message', ({ source, origin, data }) => {
       () => send({ type: 'signal-results', request, events: [] }),
     );
   }
-  if (data.type === 'note') {
-    openNote(typeof data.text === 'string' ? data.text.slice(0, 4000) : '');
-  }
   if (data.type === 'state' && typeof data.key === 'string' && data.key.length <= 200) {
     remember(data.key, data.value);
   }
@@ -244,9 +199,8 @@ frame.addEventListener('load', () => {
 }, { once: true });
 mount.append(frame);
 
-// The front page's recent row. Reloads within a few minutes count as one open,
-// so they don't add sync traffic.
-const openedKey = `theadoc-opened-at/${profile}/${slug}`;
+// The front page's recent row. Reloads within a few minutes count as one open.
+const openedKey = `theadoc-opened-at/["guest"]/${slug}`;
 const openedAt = Date.now();
 let lastOpened = 0;
 try {

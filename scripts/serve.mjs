@@ -1,13 +1,9 @@
-import { createServer, request } from 'node:http';
-import { connect } from 'node:net';
-import { connect as secureConnect } from 'node:tls';
-import { request as secureRequest } from 'node:https';
+import { createServer } from 'node:http';
 import { open, readFile } from 'node:fs/promises';
 import { extname, resolve, sep } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { outputFor, target } from '../src/targets.mjs';
 
-const upstream = new URL(process.env.OLYMP_ORIGIN || 'http://127.0.0.1:8787');
 const root = fileURLToPath(new URL(`../${outputFor(target)}`, import.meta.url));
 const mime = { '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript',
   '.mjs': 'text/javascript', '.wasm': 'application/wasm', '.json': 'application/json', '.webmanifest': 'application/manifest+json', '.png': 'image/png',
@@ -25,14 +21,6 @@ function datasetHeaders(res) {
 }
 export const server = createServer(async (req, res) => {
   const path = new URL(req.url, 'http://localhost').pathname;
-  if (path.startsWith('/v1/')) {
-    const forward = (upstream.protocol === 'https:' ? secureRequest : request)(upstream, {
-      path: req.url, method: req.method, headers: { ...req.headers, host: upstream.host },
-    }, reply => { res.writeHead(reply.statusCode, reply.headers); reply.pipe(res); });
-    forward.on('error', () => { res.writeHead(502); res.end(); });
-    req.pipe(forward);
-    return;
-  }
   const dataset = path.startsWith('/datasets/');
   if (dataset) datasetHeaders(res);
   if (dataset && req.method === 'OPTIONS') {
@@ -66,24 +54,6 @@ export const server = createServer(async (req, res) => {
       await handle.close();
     }
   } catch { res.writeHead(404); res.end(); }
-});
-// The Olymp relay is a WebSocket: pass the upgrade through as raw bytes.
-server.on('upgrade', (req, socket, head) => {
-  if (!req.url.startsWith('/v1/')) return socket.destroy();
-  const secure = upstream.protocol === 'https:';
-  const port = Number(upstream.port) || (secure ? 443 : 80);
-  const target = secure
-    ? secureConnect({ host: upstream.hostname, port, servername: upstream.hostname })
-    : connect({ host: upstream.hostname, port });
-  target.once(secure ? 'secureConnect' : 'connect', () => {
-    const headers = { ...req.headers, host: upstream.host };
-    target.write(`${req.method} ${req.url} HTTP/1.1\r\n` +
-      Object.entries(headers).map(([k, v]) => `${k}: ${v}`).join('\r\n') + '\r\n\r\n');
-    target.write(head);
-    target.pipe(socket).pipe(target);
-  });
-  target.on('error', () => socket.destroy());
-  socket.on('error', () => target.destroy());
 });
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   server.listen(Number(process.env.PORT ?? 8000), '127.0.0.1', () => {

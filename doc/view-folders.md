@@ -30,7 +30,7 @@ libraries: [d3, theadoc/srs]
 - A library that rebuilds learner state from history, like `theadoc/srs`, changes every learner's schedule when it changes. Pin its behaviour with tests on fixed histories, as `scripts/replay.test.mjs` does.
 
 - `theadoc/globe`: `distanceKm`, `angle` and `EARTH_KM` for great circles; `createBaseMap` loads a `physical-map` dataset's layers as the zoom needs them and draws them on an orthographic globe in a canvas.
-- `theadoc/srs`: `review` updates FSRS cards from learning event scores (-2, -1, 1, 2 as Again, Hard, Good, Easy), `isDue` and `retrievability` read them. `theadoc/srs/cards` schedules theadoc-core cards from their events, for the cards page.
+- `theadoc/srs`: `review` updates FSRS cards from learning event scores (-2, -1, 1, 2 as Again, Hard, Good, Easy), `isDue` and `retrievability` read them.
 - `theadoc/daily`: a daily challenge, one short round per calendar day that is the same for everyone, so friends can compare. `today()` gives the day's number and key, `seeded(key)` a deterministic random to build the round from (never from the learner's history), `shareButton(shareText(...))` shares the result with a link that opens the daily (`#daily`, plus the datasets it depends on). Per-item learning events stay as usual with `daily: number` added to their `data`, so a daily counts as practice. A finished daily records one event with `data: { daily: { number, score, max, seconds, cells } }`, which `playedDaily` finds to allow one attempt per day.
 
 ## Learning events
@@ -41,9 +41,7 @@ libraries: [d3, theadoc/srs]
 
 Local view generation gives models a short version of these rules in `scripts/view-generation-contract.md`. Update it when the runtime or the manifest changes.
 
-`suggestNote(text)` opens the host's note dialog prefilled with `text`, for example after a wrong answer. The learner can also add a note from the menu at any time. The host saves a note only when the learner confirms; it links the note to the view through an artifact named `theadoc: <title>`. Standalone views have no notes, and `suggestNote` returns false.
-
-`state.get(key)` and `state.set(key, value)` keep preferences. The host scopes history and preferences to the current view and profile. Guest learning events start in a fresh IndexedDB store.
+`state.get(key)` and `state.set(key, value)` keep preferences. The host scopes history and preferences to the current view.
 
 ## Manifest
 

@@ -6,7 +6,6 @@ cd "$(dirname "$0")/.."
 APP_PORT="${PORT:-8000}"
 ADMIN_PORT="${ADMIN_PORT:-8765}"
 OLLAMA_URL="${VIZINT_OLLAMA_URL:-http://localhost:11434}"
-export OLYMP_ORIGIN="${OLYMP_ORIGIN:-https://olymp.theadoc.de}"
 
 [ -d node_modules ] && [ node_modules -nt package-lock.json ] || npm ci
 npm run build
@@ -28,7 +27,7 @@ mcp="http://127.0.0.1:$ADMIN_PORT/mcp"
 if up "$OLLAMA_URL/api/tags"; then ollama="running at $OLLAMA_URL"; else ollama="NOT reachable at $OLLAMA_URL (start it: ollama serve)"; fi
 cat <<EOF
 
-  theadoc          http://127.0.0.1:$APP_PORT   (sync via $OLYMP_ORIGIN)
+  theadoc          http://127.0.0.1:$APP_PORT
   Eval dashboard  http://127.0.0.1:$ADMIN_PORT
   MCP endpoint    $mcp
   Ollama          $ollama

@@ -1,6 +1,6 @@
 // Learning signals: what a learner did with which things, as theadoc-core
 // learning events, read by other views as hints. Pure functions, shared by the
-// view runtime, the site host, storage, the learner page and the build scripts.
+// view runtime, the site host, storage and the build scripts.
 //
 // A ref names a thing as `namespace:value`, e.g. `topic:bezier curves`,
 // `vie-word:xin chào` or `wikidata:Q64`. Namespaces are not registered

@@ -1,4 +1,4 @@
-// When a guest last opened each view, kept in this browser's IndexedDB.
+// When the learner last opened each view, kept in this browser's IndexedDB.
 // Records are { view, at }, keyed by view. See storage.mjs.
 let opening;
 function open() {
@@ -37,5 +37,3 @@ export function markOpened(view, at, keep) {
     };
   }, 'readwrite');
 }
-
-export const clearOpened = () => run(store => store.clear(), 'readwrite');

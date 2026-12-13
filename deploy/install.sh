@@ -14,7 +14,6 @@ host=${2:?$usage}
 ln -sfn "releases/$release" /srv/theadoc/current.new
 mv -T /srv/theadoc/current.new /srv/theadoc/current
 
-# Sign-in and sync go to Olymp on this host through the site's own origin.
 # Views run with an opaque origin and read dataset packs in byte ranges, so
 # packs allow any origin. Their names carry a content hash, so they never change.
 cat >/etc/caddy/sites/theadoc.caddy <<CADDY
@@ -24,10 +23,6 @@ www.$host {
 
 $host {
     encode zstd gzip
-
-    handle /v1/* {
-        reverse_proxy 127.0.0.1:8787
-    }
 
     handle {
         root * /srv/theadoc/current

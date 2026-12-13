@@ -17,7 +17,7 @@ These are the things left out of the MVP described in [history-maps.md](history-
 ## Explore
 
 - **Perspectives for contested shapes and numbers.** Stops can now set attributed positions side by side in text (`debate`). Still missing: several attributed versions of a shape or number on the map, with a toggle.
-- **User annotations.** Points, lines and polygons with labels drawn by the learner and synced through Olymp. They stay out of practice at first.
+- **User annotations.** Points, lines and polygons with labels drawn by the learner. They stay out of practice at first.
 - **More reference layers.** Modern borders (Natural Earth admin-0, coloured by attribute for topics such as suffrage), modern rivers with labels, and a scale bar.
 - **Span bars on the timeline**, and a non-linear time axis for lessons that span deep time.
 - **Quick checks** at the end of a chapter of stops.

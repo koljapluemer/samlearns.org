@@ -1,6 +1,6 @@
 # Deployment
 
-theadoc is served at `https://theadoc.de` from the VPS that theadoc-infra prepares, next to Olymp and schule.theadoc. To publish the current checkout, run:
+theadoc is served at `https://theadoc.de` from the VPS that theadoc-infra prepares, next to schule.theadoc. To publish the current checkout, run:
 
 ```sh
 bash deploy/deploy.sh root@theadoc.de theadoc.de
@@ -11,7 +11,6 @@ The script runs `npm ci` and builds with `VIZINT_PUBLIC_ORIGIN=https://theadoc.d
 The Caddy site:
 
 - redirects `www.theadoc.de` to `theadoc.de`,
-- forwards `/v1/*`, including the WebSocket relay, to Olymp on `127.0.0.1:8787` (see [olymp.md](olymp.md)),
 - serves `/datasets/` with the headers [datasets.md](../datasets.md) asks for: any origin, `Range` requests, answered preflights, and permanent caching because pack names carry their hash,
 - compresses HTML, scripts and styles with zstd or gzip. Packs are not compressed, so byte ranges stay valid.
 

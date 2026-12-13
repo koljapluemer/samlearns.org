@@ -1,5 +1,3 @@
-import { fileURLToPath } from 'node:url';
-import { build as esbuild } from 'esbuild';
 import { activityFrame } from './activity-frame.mjs';
 import { bundleActivity, libraryStyles } from './activity-libraries.mjs';
 import { datasetStore } from './datasets.mjs';
@@ -10,13 +8,11 @@ import { entries } from '../src/catalog.mjs';
 import { validateInteractionMarkup } from '../src/view-interactions.mjs';
 import { readActivityScript } from './activity-script.mjs';
 import { escapeHTML, writeLearningPages } from './learning-pages.mjs';
-import { buildGraph } from './signals-graph.mjs';
 import { loadHomeRows } from './home-rows.mjs';
 import { cardHTML } from '../src/shared/card.mjs';
 import { tagSlug, tagTitle } from '../src/shared/tags.mjs';
 import { relatedTags, relatedViews, tagIndex } from './tags.mjs';
 import { writePwa } from './pwa.mjs';
-import { writeApp } from './app-build.mjs';
 import { outputFor, target } from '../src/targets.mjs';
 
 const root = new URL('../', import.meta.url);
@@ -74,53 +70,6 @@ function icon(name) {
   return svg.replace('<svg', '<svg aria-hidden="true" focusable="false"').trimEnd();
 }
 
-function accountDialog() {
-  return `<dialog id="account-dialog" class="modal" aria-labelledby="account-title">
-    <div class="modal-box max-w-sm rounded-xl">
-      <form method="dialog">
-        <button class="btn btn-ghost btn-sm btn-square absolute top-3 right-3" aria-label="Close account dialog">
-          ${icon('x')}
-        </button>
-      </form>
-      <h2 id="account-title" class="pr-9 text-xl font-semibold">Sign in</h2>
-      <form id="olymp-account" method="post" class="mt-4">
-        <fieldset id="account-controls" class="min-w-0">
-          <div id="account-guest" class="space-y-4">
-            <div class="grid gap-3">
-              <label class="grid gap-1.5 text-sm font-medium">
-                Login name
-                <input class="input w-full" name="name" required autocomplete="username" autofocus>
-              </label>
-              <label class="grid gap-1.5 text-sm font-medium">
-                Password
-                <input class="input w-full" name="password" type="password" required autocomplete="current-password">
-              </label>
-            </div>
-            <button id="account-submit" class="btn btn-primary w-full" type="submit">Sign in</button>
-            <button id="account-mode" class="btn btn-link btn-sm w-full" type="button">Create an account</button>
-            <p class="text-sm text-base-content/75">Signed-out practice stays on this device.</p>
-          </div>
-          <div id="account-member" hidden>
-            <p id="account-name" class="wrap-anywhere font-medium"></p>
-            <p id="olymp-status" class="mt-1 text-sm text-base-content/75" role="status"></p>
-            <h3 class="mt-4 text-sm font-semibold">Devices</h3>
-            <ul id="account-devices" class="mt-2 grid gap-2 text-sm"></ul>
-            <p class="mt-3 text-xs text-base-content/75">Your devices sync with each other while they are online at the same time. Olymp keeps no copy of your data.</p>
-            <div class="mt-4 flex flex-wrap gap-2">
-              <button class="btn btn-outline" type="submit">${icon('log-out')} Sign out</button>
-              <button id="account-delete" class="btn btn-ghost text-error" type="button">Delete account</button>
-            </div>
-          </div>
-        </fieldset>
-      </form>
-      <p id="olymp-error" class="rounded-field text-sm text-base-content not-empty:mt-4 not-empty:bg-error/10 not-empty:p-3" role="alert"></p>
-    </div>
-    <form method="dialog" class="modal-backdrop">
-      <button type="submit" tabindex="-1" aria-hidden="true">Close</button>
-    </form>
-  </dialog>`;
-}
-
 function pageHead(title, prefix, script = '', meta = {}) {
   return `<!doctype html>
 <html lang="en" data-theme="corporate">
@@ -133,7 +82,6 @@ function pageHead(title, prefix, script = '', meta = {}) {
   <link rel="manifest" href="${prefix}manifest.webmanifest">
   <meta name="theme-color" content="#ffffff">
   <link rel="stylesheet" href="${prefix}site.css">
-  <script type="module" src="${prefix}account.mjs"></script>
   <script type="module" src="${prefix}pwa.mjs"></script>
   ${script}
 </head>`;
@@ -167,21 +115,11 @@ function page(title, prefix, body, script = '', meta = {}, width = 'max-w-4xl', 
         <span class="max-sm:hidden">${brand('theadoc.svg')}</span><span class="brand-tile sm:hidden">${brand('favicon.svg')}</span>
       </a>
       <div class="flex min-w-0 flex-1 justify-center">${search ? headerSearch(prefix) : ''}</div>
-      <div class="flex shrink-0 items-center gap-1 sm:gap-2">
-        <a class="btn btn-ghost btn-sm btn-square" href="${prefix}app/#/notes" aria-label="Your notes" title="Your notes">${icon('notebook')}</a>
-        <a class="btn btn-ghost btn-sm btn-square" href="${prefix}queue/" aria-label="Queue: notes to revisit" title="Queue: notes to revisit">${icon('shuffle')}</a>
-        <a class="btn btn-ghost btn-sm btn-square" href="${prefix}app/#/cards" aria-label="Your cards" title="Your cards">${icon('layers')}</a>
-        <a class="btn btn-ghost btn-sm btn-square" href="${prefix}me/" aria-label="Your recent learning" title="Your recent learning">${icon('activity')}</a>
-        <button id="account-open" class="btn btn-outline btn-sm max-sm:btn-square" type="button" aria-haspopup="dialog" aria-controls="account-dialog" disabled>
-          ${icon('user-round')} <span id="account-label" class="max-sm:sr-only">Sign in</span>
-        </button>
-      </div>
     </nav>
   </header>
   <main class="mx-auto ${width} px-4 py-8 sm:px-8 sm:py-12">${body}</main>
-  ${accountDialog()}${search ? `
-  <script type="module" src="${prefix}header-search.mjs"></script>` : ''}
-</body>
+${search ? `  <script type="module" src="${prefix}header-search.mjs"></script>
+` : ''}</body>
 </html>
 `;
 }
@@ -211,7 +149,7 @@ function viewPage({ slug, title, description, source, tags, preview, og }) {
 <body class="h-dvh overflow-hidden bg-base-100 text-base-content antialiased">
   <h1 class="sr-only">${escapeHTML(title)}</h1>
   <template id="activity-template"><iframe title="${escapeHTML(title)}" allow="clipboard-write; web-share" sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox"></iframe></template>
-  <main id="activity" data-entry="${slug}" data-title="${escapeHTML(title)}"${preview ? ' data-preview="preview.png"' : ''}>
+  <main id="activity" data-entry="${slug}">
     <div class="view-loading" aria-hidden="true">${brand('theadoc-stacked.svg')}</div>
     <noscript><p class="alert alert-info m-4">Enable JavaScript to use this activity.</p></noscript>
   </main>
@@ -233,17 +171,7 @@ function viewPage({ slug, title, description, source, tags, preview, og }) {
       ${source ? section('Credits', `<p class="text-sm leading-relaxed text-base-content/75">${escapeHTML(source)}</p>`) : ''}
       <div class="mt-auto grid gap-3 border-t border-base-300 pt-4">
         <ul class="menu -mx-3 w-auto p-0">
-          <li><button id="note-open" class="min-h-11" type="button" aria-haspopup="dialog" aria-controls="note-dialog">
-            ${icon('notebook-pen')} Add a note
-          </button></li>
-          <li><a class="min-h-11" href="../app/#/notes">${icon('notebook')} Your notes</a></li>
-          <li><a class="min-h-11" href="../queue/">${icon('shuffle')} Queue</a></li>
-          <li><a class="min-h-11" href="../app/#/cards">${icon('layers')} Your cards</a></li>
           <li><a class="min-h-11" href="../learn/">${icon('search')} Find learning material</a></li>
-          <li><a class="min-h-11" href="../me/">${icon('activity')} Your recent learning</a></li>
-          <li><button id="account-open" class="min-h-11" type="button" aria-haspopup="dialog" aria-controls="account-dialog" disabled>
-            ${icon('user-round')} <span id="account-label">Sign in</span>
-          </button></li>
           <li id="fullscreen-item" hidden><button id="fullscreen-toggle" class="min-h-11" type="button">
             <span class="fullscreen-enter">${icon('maximize')} Browser fullscreen</span>
             <span class="fullscreen-exit">${icon('minimize')} Exit fullscreen</span>
@@ -258,29 +186,11 @@ function viewPage({ slug, title, description, source, tags, preview, og }) {
       <p class="text-sm">${escapeHTML(source)}</p>
       <button class="btn btn-ghost btn-square btn-sm" type="button" id="credit-dismiss" aria-label="Dismiss credit">${icon('x')}</button>
     </div>` : ''}
-    <div id="note-toast" class="view-toast" hidden>
-      <p class="text-sm" role="status">Note saved. <a class="link" href="../app/#/notes">Your notes</a></p>
-    </div>
     <div id="save-toast" class="view-toast view-toast-error" hidden>
       <p id="save-status" class="text-sm" role="status"></p>
       <button class="btn btn-ghost btn-sm" type="button" id="retry" hidden>${icon('rotate-ccw')} Retry</button>
     </div>
   </div>
-  <dialog id="note-dialog" class="modal" aria-labelledby="note-title">
-    <div class="modal-box max-w-md rounded-xl">
-      <h2 id="note-title" class="text-xl font-semibold">Add a note</h2>
-      <p class="mt-1 text-sm text-base-content/75">It links back to this activity. Find it later under Your notes.</p>
-      <form id="note-form" method="dialog" class="mt-4 grid gap-3">
-        <textarea class="textarea w-full" name="text" rows="5" maxlength="20000" required aria-label="Note"
-          placeholder="Something to look up later?"></textarea>
-        <div class="flex justify-end gap-2">
-          <button class="btn btn-ghost" value="cancel" formnovalidate>Cancel</button>
-          <button class="btn btn-primary" value="save">Save note</button>
-        </div>
-      </form>
-    </div>
-  </dialog>
-  ${accountDialog()}
 </body>
 </html>
 `;
@@ -288,24 +198,15 @@ function viewPage({ slug, title, description, source, tags, preview, og }) {
 
 await rm(output, { recursive: true, force: true });
 await mkdir(output);
-await import('./olymp.mjs');
 await cp(new URL('src/shared/', root), output, { recursive: true });
 // The host: the web host's modules, then the target's own over them. Pages
 // import them by name (storage.mjs, capabilities.mjs); see src/hosts/README.md.
 await cp(new URL('src/hosts/web/', root), output, { recursive: true });
 if (target !== 'web') await cp(new URL(`src/hosts/${target}/`, root), output, { recursive: true });
-// The app's record calls (src/app/entities/records), for the host's storage.mjs.
-await esbuild({
-  entryPoints: [fileURLToPath(new URL('src/app/entities/records/replica.mjs', root))],
-  outfile: fileURLToPath(new URL('records-calls.mjs', output)),
-  bundle: true, format: 'esm', minify: true, legalComments: 'none', logLevel: 'warning',
-});
 await cp(new URL('LICENSE', lucide), new URL('lucide-license.txt', output));
 for (const file of brandFiles) await cp(new URL(`vendor/theadoc-brand/${file}`, root), new URL(file, output));
 if (hasSiteCard()) await cp(new URL(siteCard.source, root), new URL(siteCard.file, output));
 await writeLearningPages({ output, page, entries, siteImage });
-// The signal graph, for the learner page's namespace descriptions.
-await writeFile(new URL('signals.json', output), JSON.stringify((await buildGraph()).graph));
 
 // Every pack is published once under its hash. Small ones also travel inside
 // the views that use them, up to a per-view budget.
@@ -447,8 +348,8 @@ await writeFile(new URL('index.html', output), page('theadoc', '', `
   }),
 }, 'max-w-7xl'));
 
-// Crawlers: everything may be crawled; frames and the learner's own page
-// carry noindex themselves. The sitemap needs absolute URLs.
+// Crawlers: everything may be crawled; frames carry noindex
+// themselves. The sitemap needs absolute URLs.
 const sitemapPaths = ['', 'learn/', ...entries.map(({ slug }) => `${slug}/`), ...[...tags.values()].map(({ slug }) => `tags/${slug}/`)];
 await writeFile(new URL('robots.txt', output), `User-agent: *\nAllow: /\n${publicOrigin ? `\nSitemap: ${new URL('sitemap.xml', publicOrigin).href}\n` : ''}`);
 if (publicOrigin) {
@@ -459,7 +360,6 @@ ${sitemapPaths.map(path => `  <url><loc>${escapeHTML(new URL(path, publicOrigin)
 `);
 }
 
-await writeApp(output);
 await writePwa(output);
 
 console.log(`Built ${target}: ${entries.length} views and ${tags.size} tag pages.`);

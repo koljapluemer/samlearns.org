@@ -10,11 +10,11 @@ add a new one only for a new kind of thing. See [signals.md](signals.md).
 |---|---|---|---|---|---|
 | `apc-word` | Levantine Arabic words | Levantine Arabic lemma without diacritics, alef and ta marbuta unified, as in the photo-apc dataset | photo-reading | photo-reading | photo-apc |
 | `arz-word` | Egyptian Arabic words | Egyptian Arabic flemma (a lemma, part of speech ignored), as in the tatoeba-arz dataset | tatoeba-reading | tatoeba-reading | tatoeba-arz |
-| `deu-word` | German words | German lemma, case-folded with Unicode full case folding, as in the photo-deu dataset | photo-reading | photo-reading | photo-deu |
+| `deu-word` | German words | German lemma, case-folded with Unicode full case folding, as in the photo-deu dataset | photo-reading, dont-translate | photo-reading | photo-deu, picture-words-deu |
 | `ita-word` | Italian words | Italian flemma (a lemma, part of speech ignored), as in the tatoeba-ita dataset | tatoeba-reading, photo-reading | tatoeba-reading, photo-reading | photo-ita, tatoeba-ita |
 | `letter` | Letters | A base letter of a non-Latin script, lower case, without accents or points, positional forms merged (ς as σ, ך as כ) | minimal-pairs-practice, script-reading | — | script-words-grc |
-| `topic` | Topics | A view's manifest tag, reported through the runtime's `topics` | world-map, history-map, region-sketch, brain-atlas, city-map, minimal-pairs-practice, tatoeba-reading, photo-reading, rounding, matrix-multiplication, flags-practice, script-reading, tprboard, typing-practice, wave-reading | — | — |
-| `vie-word` | Vietnamese words | Vietnamese flemma (a lemma, part of speech ignored), as in the tatoeba-vie dataset | tatoeba-reading, photo-reading, typing-practice | tatoeba-reading, photo-reading, typing-practice | photo-vie, tatoeba-vie |
+| `topic` | Topics | A view's manifest tag, reported through the runtime's `topics` | world-map, history-map, region-sketch, brain-atlas, city-map, minimal-pairs-practice, tatoeba-reading, photo-reading, rounding, matrix-multiplication, dont-translate, flags-practice, script-reading, tprboard, typing-practice, wave-reading | — | — |
+| `vie-word` | Vietnamese words | Vietnamese flemma (a lemma, part of speech ignored), as in the tatoeba-vie dataset | tatoeba-reading, photo-reading, dont-translate, typing-practice | tatoeba-reading, photo-reading, typing-practice | photo-vie, picture-words-vie, tatoeba-vie |
 | `wikidata` | Places | Wikidata item ID of a place (country, city or capital), e.g. Q36 for Poland | world-map, city-map, flags-practice | history-map | world-capitals, world-cities, world-countries, world-flags |
 
 ## `apc-word`
@@ -38,8 +38,11 @@ Values: Egyptian Arabic flemma (a lemma, part of speech ignored), as in the tato
 Values: German lemma, case-folded with Unicode full case folding, as in the photo-deu dataset
 
 - Emitted by **photo-reading**: every word of a graded sentence; score -2, -1, 1 or 2 for missed, partly, got it or easy
+- Emitted by **dont-translate**: a one-word card is memorized, without a score, or rated; score -2, -1, 1 or 2 for again, hard, good or easy
 - Read by **photo-reading**: prefer photos whose sentences have words other views saw the learner struggle with
 - Dataset **photo-deu** holds 278 values (`sentences.json` `[].words[]`), e.g. `der`, `holzhütte`, `stehen`, `auf`, `ein`
+- Dataset **picture-words-deu** holds 53 values (`words.json` `[].words[]`), e.g. `akkordeon`, `heftpflaster`, `wecker`, `avocado`, `biber`
+- photo-deu and picture-words-deu share 1 values
 
 ## `ita-word`
 
@@ -76,6 +79,7 @@ Values: A view's manifest tag, reported through the runtime's `topics`
 - Emitted by **photo-reading**: a sentence is graded; score -2, -1, 1 or 2 for missed, partly, got it or easy
 - Emitted by **rounding**: an answer is chosen; score 1 if correct, else -1
 - Emitted by **matrix-multiplication**: a result matrix is complete; score 1 with no wrong entry, -1 with wrong entries in up to a quarter of the fields, else -2
+- Emitted by **dont-translate**: a card is memorized, without a score, or rated; score -2, -1, 1 or 2 for again, hard, good or easy
 - Emitted by **flags-practice**: the first answer to a flag; score 1 if correct, else -1
 - Emitted by **script-reading**: a word is rated; score -2, -1, 1 or 2 for again, hard, good or easy
 - Emitted by **tprboard**: a task is completed; score 1 unless a wrong item was touched, else -1
@@ -89,13 +93,17 @@ Values: Vietnamese flemma (a lemma, part of speech ignored), as in the tatoeba-v
 
 - Emitted by **tatoeba-reading**: every word of a graded sentence; score -1 if this word likely made the difference, else 1, or 2 when the sentence was easy
 - Emitted by **photo-reading**: every word of a graded sentence; score -2, -1, 1 or 2 for missed, partly, got it or easy
+- Emitted by **dont-translate**: a one-word card is memorized, without a score, or rated; score -2, -1, 1 or 2 for again, hard, good or easy
 - Emitted by **typing-practice**: each prompt of a typed line; score 1 for a clean line, -1 for nine in ten characters right, else -2
 - Read by **tatoeba-reading**: nudge up sentences with words other views saw the learner struggle with
 - Read by **photo-reading**: prefer photos whose sentences have words other views saw the learner struggle with
 - Read by **typing-practice**: start lines with words other views saw the learner struggle with
 - Dataset **photo-vie** holds 316 values (`sentences.json` `[].words[]`), e.g. `có`, `căn`, `nhà`, `gỗ`, `trên`
+- Dataset **picture-words-vie** holds 21 values (`words.json` `[].words[]`), e.g. `chuông`, `hoa`, `sách`, `vali`, `cà rốt`
 - Dataset **tatoeba-vie** holds 7040 values (`flemmas.json` `[][0]`), e.g. `! ai`, `! bạn`, `! chỉ`, `! con`, `! cô`
+- photo-vie and picture-words-vie share 5 values
 - photo-vie and tatoeba-vie share 276 values
+- picture-words-vie and tatoeba-vie share 21 values
 
 ## `wikidata`
 
@@ -120,18 +128,18 @@ Values: Wikidata item ID of a place (country, city or capital), e.g. Q36 for Pol
 
 Views report their manifest `tags` as `topic:` refs. Topics shared by several views:
 
-- `topic:languages`: region-sketch, minimal-pairs-practice, tatoeba-reading, photo-reading, script-reading, tprboard, typing-practice
+- `topic:languages`: region-sketch, minimal-pairs-practice, tatoeba-reading, photo-reading, dont-translate, script-reading, tprboard, typing-practice
 - `topic:geography`: world-map, history-map, region-sketch, city-map, flags-practice
+- `topic:vocabulary`: tatoeba-reading, photo-reading, dont-translate, tprboard, typing-practice
 - `topic:maps`: world-map, history-map, region-sketch, city-map
-- `topic:vocabulary`: tatoeba-reading, photo-reading, tprboard, typing-practice
 - `topic:mathematics`: rounding, matrix-multiplication, wave-reading
 - `topic:reading`: tatoeba-reading, photo-reading, script-reading
 - `topic:countries`: world-map, flags-practice
 
 Topics that appear together in more than one view:
 
+- `topic:languages` with `topic:vocabulary`: 5 views
 - `topic:geography` with `topic:maps`: 4 views
-- `topic:languages` with `topic:vocabulary`: 4 views
 - `topic:languages` with `topic:reading`: 3 views
 - `topic:countries` with `topic:geography`: 2 views
 - `topic:reading` with `topic:vocabulary`: 2 views

@@ -1,0 +1,37 @@
+<main>
+  <button type="button" data-vizint-open-setup aria-controls="theadoc-setup">Change language</button>
+  <h1 id="prompt" tabindex="-1"></h1>
+  <p id="status" role="status"></p>
+  <button type="button" id="again" hidden>Check again</button>
+  <section id="practice" aria-labelledby="prompt" hidden>
+    <div id="card">
+      <img id="picture" width="72" height="72" alt="">
+      <p id="word"></p>
+    </div>
+    <progress id="countdown" aria-label="Time left to memorize"></progress>
+    <button type="button" id="reveal">Reveal <kbd aria-hidden="true">Space</kbd></button>
+    <button type="button" id="done">Done <kbd aria-hidden="true">Space</kbd></button>
+    <div id="ratings" role="group" aria-label="How well did you remember it?">
+      <button type="button" data-score="-2">Again <kbd aria-hidden="true">1</kbd></button>
+      <button type="button" data-score="-1">Hard <kbd aria-hidden="true">2</kbd></button>
+      <button type="button" data-score="1">Good <kbd aria-hidden="true">3</kbd></button>
+      <button type="button" data-score="2">Easy <kbd aria-hidden="true">4</kbd></button>
+    </div>
+  </section>
+</main>
+
+<dialog id="theadoc-setup" data-vizint-setup aria-labelledby="theadoc-setup-title">
+  <h2 id="theadoc-setup-title">Choose a language</h2>
+  <p>Link each word to its picture, without translating. A new card shows both for a few seconds; then recall the hidden side.</p>
+  <div class="theadoc-setup-actions">
+    <button type="button" data-vizint-resume hidden>Resume</button>
+    <button type="button" data-vizint-change hidden>Change</button>
+  </div>
+  <form>
+    <fieldset data-vizint-choices><legend>Language you’re learning</legend></fieldset>
+    <div class="theadoc-setup-actions">
+      <button type="submit">Start</button>
+    </div>
+  </form>
+  <button type="button" data-vizint-close hidden>Cancel</button>
+</dialog>

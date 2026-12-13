@@ -40,6 +40,11 @@ const languageDrawings = {
     { path: 'M9 35 Q24 32 39 35', color: '#007a3d' },
     { path: 'M7 8 L19 24 L7 40', color: '#ce1126' },
   ],
+  spa: [
+    { path: 'M9 12 Q24 9 39 12', color: '#aa151b' },
+    { path: 'M8 21 Q25 18 40 21 M9 28 Q24 25 39 28', color: '#cf9300' },
+    { path: 'M9 37 Q24 34 39 37', color: '#aa151b' },
+  ],
   fra: [
     { path: 'M12 12 Q15 23 12 36', color: '#244c98' },
     { path: 'M24 11 Q24 24 23 37', color: 'var(--theadoc-white-stroke)' },

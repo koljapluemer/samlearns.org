@@ -1,0 +1,12 @@
+title: German picture words
+kind: picture-words
+source: Emoji labels from omarkamali/emoji-map
+sourceUrl: https://huggingface.co/datasets/omarkamali/emoji-map
+license: CC BY-NC-SA 4.0
+licenseUrl: https://creativecommons.org/licenses/by-nc-sa/4.0/
+notice: Labels from the omarkamali/emoji-map dataset; the Unicode License v3 may also apply to the original emoji names.
+meta: { language: deu, name: German, lang: de, dir: ltr }
+refs:
+  - ns: deu-word
+    file: words.json
+    path: "[].words[]"

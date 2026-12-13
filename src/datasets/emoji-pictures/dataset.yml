@@ -1,0 +1,7 @@
+title: Emoji pictures
+kind: picture-set
+source: Noto Emoji pictures from subinium/emojiimage-dataset
+sourceUrl: https://www.kaggle.com/datasets/subinium/emojiimage-dataset
+license: CC BY-NC-SA 4.0 (dataset), SIL Open Font License 1.1 (Noto Emoji)
+licenseUrl: https://creativecommons.org/licenses/by-nc-sa/4.0/
+notice: Pictures are from Noto Emoji, converted to lossless WebP.

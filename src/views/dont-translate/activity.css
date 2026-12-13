@@ -1,0 +1,39 @@
+[hidden] { display: none !important; }
+main { width: min(100%, 34rem); margin-inline: auto; display: grid; gap: 1rem; text-align: center; }
+h1, p { margin: 0; }
+h1 { font-size: 1.1rem; }
+h1:empty, #status:empty { display: none; }
+main button {
+  padding: .6rem .8rem;
+  border: 1px solid #a3b4d4;
+  border-radius: .5rem;
+  background: #f2f5ff;
+  color: #17253c;
+}
+main button:hover:not(:disabled) { background: #e1e8ff; }
+main > button, #practice > button { justify-self: center; }
+main > [data-vizint-open-setup] { justify-self: end; font-size: .875rem; padding: .35rem .6rem; }
+/* Room for the tallest controls, so the centred card stays put between phases. */
+#practice { display: grid; align-content: start; gap: 1rem; min-height: 19.5rem; }
+#card {
+  min-height: 15rem;
+  padding: 1rem;
+  display: grid;
+  grid-template-rows: 7rem minmax(5rem, auto);
+  place-items: center;
+  gap: .5rem;
+  border: 1px solid #d5def0;
+  border-radius: .75rem;
+  background: #f5f7fc;
+}
+#picture { grid-row: 1; width: 6rem; height: 6rem; object-fit: contain; }
+#word { grid-row: 2; max-width: 100%; font-size: clamp(1.5rem, 6vw, 2.2rem); line-height: 1.4; overflow-wrap: anywhere; }
+#countdown { width: 100%; accent-color: #254c86; }
+#ratings { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .5rem; }
+#status { color: #44536a; font-size: .9rem; }
+kbd { border: 1px solid #a3b4d4; border-radius: .2rem; padding: .1rem .25rem; font-size: .75rem; }
+@media (max-width: 420px) {
+  #practice { min-height: 23rem; }
+  #ratings { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (pointer: coarse) { kbd { display: none; } }

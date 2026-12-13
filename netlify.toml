@@ -12,6 +12,11 @@
     Access-Control-Expose-Headers = "Content-Range, Content-Length"
     Cache-Control = "public, max-age=31536000, immutable"
 
+[[headers]]
+  for = "/manifest.webmanifest"
+  [headers.values]
+    Content-Type = "application/manifest+json"
+
 # Addresses of the sam-learns app that had this domain before. What has no
 # counterpart here opens there; drop a redirect once its view exists.
 [[redirects]]

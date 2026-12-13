@@ -1,0 +1,22 @@
+title: Script reading
+description: Read words in an unfamiliar script aloud, then check yourself against the audio.
+tags: [languages, reading, alphabet]
+previewReady: "#reveal:enabled"
+media: true
+images: true
+libraries: [theadoc/srs]
+datasets:
+  words:
+    kind: script-words
+    label: Script
+    options: [script-words-grc]
+setup: none
+settings: none
+signals:
+  emits:
+    - ns: letter
+      title: Letters
+      values: A base letter of a non-Latin script, lower case, without accents or points, positional forms merged (ς as σ, ך as כ)
+      when: a word is rated; score 1 for each letter of a word read well without its picture, -1 for each letter the learner marked as a stumble
+    - ns: topic
+      when: a word is rated; score -2, -1, 1 or 2 for again, hard, good or easy

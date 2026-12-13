@@ -1,0 +1,35 @@
+[hidden] { display: none !important; }
+main { width: min(100%, 34rem); margin-inline: auto; display: grid; gap: 1rem; text-align: center; }
+h1, p, figure { margin: 0; }
+h1 { font-size: 1.1rem; }
+button {
+  padding: .6rem .8rem;
+  border: 1px solid #a3b4d4;
+  border-radius: .5rem;
+  background: #f2f5ff;
+  color: #17253c;
+}
+button:hover:not(:disabled) { background: #e1e8ff; }
+main > button, #practice > button, #replay { justify-self: center; }
+#practice, #answer { display: grid; gap: 1rem; }
+.word { font-size: clamp(2rem, 11vw, 4rem); line-height: 1.5; overflow-wrap: anywhere; }
+#letters { display: flex; flex-wrap: wrap; justify-content: center; }
+#letters button {
+  min-width: 1.5rem;
+  padding: 0 .04em;
+  font: inherit;
+  border: 0;
+  border-bottom: 3px solid #a3b4d4;
+  border-radius: .15em .15em 0 0;
+  background: transparent;
+}
+#letters button:hover { background: #e1e8ff; }
+#letters button[aria-pressed="true"] { background: #fff2ee; border-color: #aa4d43; }
+#picture img { display: block; max-width: 100%; max-height: 14rem; margin-inline: auto; border-radius: .75rem; object-fit: contain; }
+figcaption { margin-top: .35rem; font-size: .75rem; color: #44536a; }
+#ratings { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .5rem; }
+#status, #audio-status, #letters-label { color: #44536a; font-size: .9rem; }
+#status:empty, #audio-status:empty, figcaption:empty { display: none; }
+kbd { border: 1px solid #a3b4d4; border-radius: .2rem; padding: .1rem .25rem; font-size: .75rem; }
+@media (max-width: 420px) { #ratings { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (pointer: coarse) { kbd { display: none; } }

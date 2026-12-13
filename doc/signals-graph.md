@@ -12,7 +12,8 @@ add a new one only for a new kind of thing. See [signals.md](signals.md).
 | `arz-word` | Egyptian Arabic words | Egyptian Arabic flemma (a lemma, part of speech ignored), as in the tatoeba-arz dataset | tatoeba-reading | tatoeba-reading | tatoeba-arz |
 | `deu-word` | German words | German lemma, case-folded with Unicode full case folding, as in the photo-deu dataset | photo-reading | photo-reading | photo-deu |
 | `ita-word` | Italian words | Italian flemma (a lemma, part of speech ignored), as in the tatoeba-ita dataset | tatoeba-reading, photo-reading | tatoeba-reading, photo-reading | photo-ita, tatoeba-ita |
-| `topic` | Topics | A view's manifest tag, reported through the runtime's `topics` | world-map, history-map, region-sketch, brain-atlas, city-map, minimal-pairs-practice, tatoeba-reading, photo-reading, rounding, matrix-multiplication, flags-practice, tprboard, typing-practice, wave-reading | — | — |
+| `letter` | Letters | A base letter of a non-Latin script, lower case, without accents or points, positional forms merged (ς as σ, ך as כ) | script-reading | — | script-words-grc |
+| `topic` | Topics | A view's manifest tag, reported through the runtime's `topics` | world-map, history-map, region-sketch, brain-atlas, city-map, minimal-pairs-practice, tatoeba-reading, photo-reading, rounding, matrix-multiplication, flags-practice, script-reading, tprboard, typing-practice, wave-reading | — | — |
 | `vie-word` | Vietnamese words | Vietnamese flemma (a lemma, part of speech ignored), as in the tatoeba-vie dataset | tatoeba-reading, photo-reading, typing-practice | tatoeba-reading, photo-reading, typing-practice | photo-vie, tatoeba-vie |
 | `wikidata` | Places | Wikidata item ID of a place (country, city or capital), e.g. Q36 for Poland | world-map, city-map, flags-practice | history-map | world-capitals, world-cities, world-countries, world-flags |
 
@@ -52,6 +53,14 @@ Values: Italian flemma (a lemma, part of speech ignored), as in the tatoeba-ita 
 - Dataset **tatoeba-ita** holds 10738 values (`flemmas.json` `[][0]`), e.g. `!a`, `$`, `-binario`, `-chi`, `-comunista`
 - photo-ita and tatoeba-ita share 264 values
 
+## `letter`
+
+Values: A base letter of a non-Latin script, lower case, without accents or points, positional forms merged (ς as σ, ך as כ)
+
+- Emitted by **script-reading**: a word is rated; score 1 for each letter of a word read well without its picture, -1 for each letter the learner marked as a stumble
+- No view reads it yet.
+- Dataset **script-words-grc** holds 24 values (`words.json` `[].letters[]`), e.g. `δ`, `ε`, `ι`, `ν`, `ο`
+
 ## `topic`
 
 Values: A view's manifest tag, reported through the runtime's `topics`
@@ -67,6 +76,7 @@ Values: A view's manifest tag, reported through the runtime's `topics`
 - Emitted by **rounding**: an answer is chosen; score 1 if correct, else -1
 - Emitted by **matrix-multiplication**: a result matrix is complete; score 1 with no wrong entry, -1 with wrong entries in up to a quarter of the fields, else -2
 - Emitted by **flags-practice**: the first answer to a flag; score 1 if correct, else -1
+- Emitted by **script-reading**: a word is rated; score -2, -1, 1 or 2 for again, hard, good or easy
 - Emitted by **tprboard**: a task is completed; score 1 unless a wrong item was touched, else -1
 - Emitted by **typing-practice**: a line is typed; score 1 for a clean line, -1 for nine in ten characters right, else -2
 - Emitted by **wave-reading**: a question is answered; score 1 on the first try, else -1
@@ -109,18 +119,18 @@ Values: Wikidata item ID of a place (country, city or capital), e.g. Q36 for Pol
 
 Views report their manifest `tags` as `topic:` refs. Topics shared by several views:
 
-- `topic:languages`: region-sketch, minimal-pairs-practice, tatoeba-reading, photo-reading, tprboard, typing-practice
+- `topic:languages`: region-sketch, minimal-pairs-practice, tatoeba-reading, photo-reading, script-reading, tprboard, typing-practice
 - `topic:geography`: world-map, history-map, region-sketch, city-map, flags-practice
 - `topic:maps`: world-map, history-map, region-sketch, city-map
 - `topic:vocabulary`: tatoeba-reading, photo-reading, tprboard, typing-practice
 - `topic:mathematics`: rounding, matrix-multiplication, wave-reading
+- `topic:reading`: tatoeba-reading, photo-reading, script-reading
 - `topic:countries`: world-map, flags-practice
-- `topic:reading`: tatoeba-reading, photo-reading
 
 Topics that appear together in more than one view:
 
 - `topic:geography` with `topic:maps`: 4 views
 - `topic:languages` with `topic:vocabulary`: 4 views
+- `topic:languages` with `topic:reading`: 3 views
 - `topic:countries` with `topic:geography`: 2 views
-- `topic:languages` with `topic:reading`: 2 views
 - `topic:reading` with `topic:vocabulary`: 2 views

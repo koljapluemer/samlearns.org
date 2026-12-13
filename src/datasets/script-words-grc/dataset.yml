@@ -1,0 +1,14 @@
+title: Ancient Greek words
+kind: script-words
+source: Word list compiled for theadoc; audio made with espeak-ng; pictures from Unsplash
+sourceUrl: https://unsplash.com/
+license: Unsplash License (pictures), CC0 1.0 (word list and audio)
+licenseUrl: https://unsplash.com/license
+notice: Audio is synthetic, spoken by espeak-ng's Ancient Greek voice. Pictures are
+  from Unsplash, resized to WebP. Built by scripts/script-words/build.py.
+meta: { language: grc, name: Ancient Greek, lang: grc, dir: ltr }
+drawing: "M9 39 L20 39 C13 34 10 28 10 22 C10 13 16 8 24 8 C32 8 38 13 38 22 C38 28 35 34 28 39 L39 39"
+refs:
+  - ns: letter
+    file: words.json
+    path: "[].letters[]"

@@ -1,5 +1,5 @@
 title: Mandarin
-kind: tone-speech
+kind: speech-clips
 source: AISHELL-1
 sourceUrl: https://huggingface.co/datasets/AISHELL/AISHELL-1
 license: Apache License 2.0

@@ -1,5 +1,5 @@
 import { datasetSetup } from 'theadoc';
-import { datasetPicker, datasetSession, history, learn, loadProblem, slot } from 'theadoc';
+import { datasetPicker, datasetSession, history, learn, loadProblem, slot, topics } from 'theadoc';
 import { buildCatalog, languages } from './languages.mjs';
 import { selectRound } from './scheduler.mjs';
 
@@ -134,6 +134,7 @@ function answerButton(label, choice, index) {
   const spelling = document.createElement('span');
   spelling.className = 'spelling';
   spelling.lang = languages[code].lang;
+  spelling.dir = languages[code].dir;
   const characters = [...label];
   const mark = document.createElement('mark');
   mark.textContent = characters[index];
@@ -183,7 +184,11 @@ function choose(choice) {
   if (current.firstAnswer) {
     current.firstAnswer = false;
     const { candidate } = current;
-    learn({ score: correct ? 1 : -1, data: { language: code, correct: candidate.correct, distractor: candidate.distractor } });
+    learn({
+      about: languages[code].letters ? [{ ref: `letter:${candidate.correct}` }, ...topics] : topics,
+      score: correct ? 1 : -1,
+      data: { language: code, correct: candidate.correct, distractor: candidate.distractor },
+    });
   }
   if (correct) {
     current.complete = true;

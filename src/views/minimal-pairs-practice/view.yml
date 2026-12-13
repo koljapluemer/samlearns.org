@@ -1,19 +1,22 @@
 order: 20
 tags: [languages, phonetics, pronunciation]
 title: Minimal pairs practice
-description: Listen to Vietnamese or Mandarin speech and choose the spelling with the
-  tone you heard.
+description: Listen to Vietnamese, Mandarin or Hebrew speech and choose the spelling you heard.
 media: true
 datasets:
   speech:
-    kind: tone-speech
+    kind: speech-clips
     label: Language
-    options: [vie-fpt-speech, cmn-aishell-speech]
+    options: [vie-fpt-speech, cmn-aishell-speech, heb-saspeech]
 previewReady: "#answers button:not(:disabled)"
 previewHash: "#speech=vie-fpt-speech"
 setup: screen
 settings: none
 signals:
   emits:
+    - ns: letter
+      title: Letters
+      values: A base letter of a non-Latin script, lower case, without accents or points, positional forms merged (ς as σ, ך as כ)
+      when: the first answer of a Hebrew round, about the letter that was heard; score 1 if correct, else -1
     - ns: topic
       when: the first answer of a round; score 1 if correct, else -1

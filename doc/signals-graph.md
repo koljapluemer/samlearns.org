@@ -12,7 +12,7 @@ add a new one only for a new kind of thing. See [signals.md](signals.md).
 | `arz-word` | Egyptian Arabic words | Egyptian Arabic flemma (a lemma, part of speech ignored), as in the tatoeba-arz dataset | tatoeba-reading | tatoeba-reading | tatoeba-arz |
 | `deu-word` | German words | German lemma, case-folded with Unicode full case folding, as in the photo-deu dataset | photo-reading | photo-reading | photo-deu |
 | `ita-word` | Italian words | Italian flemma (a lemma, part of speech ignored), as in the tatoeba-ita dataset | tatoeba-reading, photo-reading | tatoeba-reading, photo-reading | photo-ita, tatoeba-ita |
-| `letter` | Letters | A base letter of a non-Latin script, lower case, without accents or points, positional forms merged (ς as σ, ך as כ) | script-reading | — | script-words-grc |
+| `letter` | Letters | A base letter of a non-Latin script, lower case, without accents or points, positional forms merged (ς as σ, ך as כ) | minimal-pairs-practice, script-reading | — | script-words-grc |
 | `topic` | Topics | A view's manifest tag, reported through the runtime's `topics` | world-map, history-map, region-sketch, brain-atlas, city-map, minimal-pairs-practice, tatoeba-reading, photo-reading, rounding, matrix-multiplication, flags-practice, script-reading, tprboard, typing-practice, wave-reading | — | — |
 | `vie-word` | Vietnamese words | Vietnamese flemma (a lemma, part of speech ignored), as in the tatoeba-vie dataset | tatoeba-reading, photo-reading, typing-practice | tatoeba-reading, photo-reading, typing-practice | photo-vie, tatoeba-vie |
 | `wikidata` | Places | Wikidata item ID of a place (country, city or capital), e.g. Q36 for Poland | world-map, city-map, flags-practice | history-map | world-capitals, world-cities, world-countries, world-flags |
@@ -57,6 +57,7 @@ Values: Italian flemma (a lemma, part of speech ignored), as in the tatoeba-ita 
 
 Values: A base letter of a non-Latin script, lower case, without accents or points, positional forms merged (ς as σ, ך as כ)
 
+- Emitted by **minimal-pairs-practice**: the first answer of a Hebrew round, about the letter that was heard; score 1 if correct, else -1
 - Emitted by **script-reading**: a word is rated; score 1 for each letter of a word read well without its picture, -1 for each letter the learner marked as a stumble
 - No view reads it yet.
 - Dataset **script-words-grc** holds 24 values (`words.json` `[].letters[]`), e.g. `δ`, `ε`, `ι`, `ν`, `ο`

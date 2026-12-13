@@ -1,0 +1,12 @@
+title: Hebrew
+kind: speech-clips
+source: SASPEECH, gold-standard subset
+sourceUrl: https://www.openslr.org/134/
+license: Robo Shaul terms, non-commercial use only
+# The terms' own address (kanstatic.azureedge.net) is gone; this is its archived copy.
+licenseUrl: https://web.archive.org/web/20240518232758/https://kanstatic.azureedge.net/download/files/%D7%AA%D7%A7%D7%A0%D7%95%D7%9F%20%D7%A8%D7%95%D7%91%D7%95%20%D7%A9%D7%90%D7%95%D7%9C.pdf
+notice: Recordings of Shaul Amsterdamski, © Israeli Public Broadcasting Corporation (IPBC), prepared by Orian
+  Sharoni and Roee Shenberg of Up·AI. Non-commercial use only; not for political, advertising or broadcast use.
+  The IPBC does not endorse this activity. This is a subset; clips were re-encoded and vowel points removed.
+meta:
+  language: heb

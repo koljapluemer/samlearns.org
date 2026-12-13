@@ -20,7 +20,7 @@ const read = (path) => readFile(new URL(path, root), 'utf8');
 const output = new URL(outputFor(target), root);
 const lucide = import.meta.resolve('lucide-static/package.json');
 
-const brand = (file) => readFileSync(new URL(`vendor/theadoc-brand/${file}`, root), 'utf8').trim();
+const brand = (file) => readFileSync(new URL(`brand/out/${file}`, root), 'utf8').trim();
 const brandFiles = ['favicon.svg', 'favicon-180.png', 'favicon-192.png', 'favicon-512.png'];
 // The site's public address. Production builds set it; link cards, canonical
 // URLs and the sitemap need absolute URLs, so local builds leave them out.
@@ -43,7 +43,7 @@ function pageMeta(title, { description = '', path, image, imageSize = [1200, 630
   if (!publicOrigin || path === undefined) return meta;
   const url = new URL(path, publicOrigin).href;
   meta += `\n  <link rel="canonical" href="${escapeHTML(url)}">`;
-  meta += tag('property', 'og:type', 'website') + tag('property', 'og:site_name', 'theadoc')
+  meta += tag('property', 'og:type', 'website') + tag('property', 'og:site_name', 'samlearns.org')
     + tag('property', 'og:title', title) + tag('property', 'og:url', url);
   if (description) meta += tag('property', 'og:description', description);
   if (image) {
@@ -62,7 +62,7 @@ function pageMeta(title, { description = '', path, image, imageSize = [1200, 630
 // Made by npm run previews; a first capture runs before it exists.
 const hasSiteCard = () => statSync(new URL(siteCard.source, root), { throwIfNoEntry: false })?.isFile() ?? false;
 const siteImage = () => hasSiteCard()
-  ? { image: cardImage(siteCard.file, siteCard.source), imageAlt: 'theadoc: interactive learning activities' }
+  ? { image: cardImage(siteCard.file, siteCard.source), imageAlt: 'samlearns.org: interactive learning activities' }
   : {};
 
 function icon(name) {
@@ -111,8 +111,8 @@ function page(title, prefix, body, script = '', meta = {}, width = 'max-w-4xl', 
 <body class="min-h-screen bg-base-200/55 text-base-content antialiased">
   <header class="border-b border-base-300 bg-base-100">
     <nav class="navbar relative mx-auto min-h-16 ${width} gap-2 px-3 sm:gap-6 sm:px-8" aria-label="Main">
-      <a class="brand-mark shrink-0 rounded-md text-primary" href="${prefix || './'}" aria-label="theadoc home">
-        <span class="max-sm:hidden">${brand('theadoc.svg')}</span><span class="brand-tile sm:hidden">${brand('favicon.svg')}</span>
+      <a class="brand-mark shrink-0 rounded-md text-primary" href="${prefix || './'}" aria-label="samlearns.org home">
+        <span class="max-sm:hidden">${brand('wordmark.svg')}</span><span class="brand-tile sm:hidden">${brand('favicon.svg')}</span>
       </a>
       <div class="flex min-w-0 flex-1 justify-center">${search ? headerSearch(prefix) : ''}</div>
     </nav>
@@ -142,15 +142,15 @@ function viewPage({ slug, title, description, source, tags, preview, og }) {
       ...(tags?.length ? { keywords: tags.join(', ') } : {}),
       learningResourceType: 'interactive simulation', interactivityType: 'active',
       isAccessibleForFree: true, inLanguage: 'en',
-      isPartOf: { '@type': 'WebSite', name: 'theadoc', url: new URL('/', publicOrigin).href },
+      isPartOf: { '@type': 'WebSite', name: 'samlearns.org', url: new URL('/', publicOrigin).href },
     }),
   };
-  return `${pageHead(`${title} | theadoc`, '../', '<script type="module" src="../host.mjs"></script>', meta)}
+  return `${pageHead(`${title} | samlearns.org`, '../', '<script type="module" src="../host.mjs"></script>', meta)}
 <body class="h-dvh overflow-hidden bg-base-100 text-base-content antialiased">
   <h1 class="sr-only">${escapeHTML(title)}</h1>
   <template id="activity-template"><iframe title="${escapeHTML(title)}" allow="clipboard-write; web-share" sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox"></iframe></template>
   <main id="activity" data-entry="${slug}">
-    <div class="view-loading" aria-hidden="true">${brand('theadoc-stacked.svg')}</div>
+    <div class="view-loading" aria-hidden="true">${brand('wordmark-stacked.svg')}</div>
     <noscript><p class="alert alert-info m-4">Enable JavaScript to use this activity.</p></noscript>
   </main>
   <button id="menu-open" class="view-fab btn btn-circle" type="button" aria-label="Menu" title="Menu"
@@ -204,7 +204,7 @@ await cp(new URL('src/shared/', root), output, { recursive: true });
 await cp(new URL('src/hosts/web/', root), output, { recursive: true });
 if (target !== 'web') await cp(new URL(`src/hosts/${target}/`, root), output, { recursive: true });
 await cp(new URL('LICENSE', lucide), new URL('lucide-license.txt', output));
-for (const file of brandFiles) await cp(new URL(`vendor/theadoc-brand/${file}`, root), new URL(file, output));
+for (const file of brandFiles) await cp(new URL(`brand/out/${file}`, root), new URL(file, output));
 if (hasSiteCard()) await cp(new URL(siteCard.source, root), new URL(siteCard.file, output));
 await writeLearningPages({ output, page, entries, siteImage });
 
@@ -316,7 +316,7 @@ for (const tag of tags.values()) {
   const description = `Interactive visualizations and practice on ${tag.name}: ${tag.views.map(view => view.title).join(', ')}.`;
   const folder = new URL(`tags/${tag.slug}/`, output);
   await mkdir(folder);
-  await writeFile(new URL('index.html', folder), page(`${tagTitle(tag.name)} | theadoc`, '../../', `
+  await writeFile(new URL('index.html', folder), page(`${tagTitle(tag.name)} | samlearns.org`, '../../', `
     <p class="text-sm"><a class="link link-hover" href="../../">All activities</a></p>
     <h1 class="mt-2 text-3xl font-semibold tracking-tight sm:text-5xl">${escapeHTML(tagTitle(tag.name))}</h1>
     <p class="mt-2 text-base-content/75">${count}</p>
@@ -333,13 +333,13 @@ for (const tag of tags.values()) {
     </section>` : ''}`, '', { description, path: `tags/${tag.slug}/`, ...siteImage() }, 'max-w-7xl'));
 }
 
-await writeFile(new URL('index.html', output), page('theadoc', '', `
-  <h1 class="sr-only">theadoc: interactive visualizations and practice</h1>
+await writeFile(new URL('index.html', output), page('samlearns.org', '', `
+  <h1 class="sr-only">samlearns.org: interactive visualizations and practice</h1>
   <div class="grid gap-10">${homeRows.map(homeRow).join('')}</div>`,
   '<script type="module" src="./home.mjs"></script>', {
   description: siteDescription, path: '', ...siteImage(),
   jsonLD: url => ({
-    '@type': 'WebSite', name: 'theadoc', url, description: siteDescription,
+    '@type': 'WebSite', name: 'samlearns.org', url, description: siteDescription,
     potentialAction: {
       '@type': 'SearchAction',
       target: { '@type': 'EntryPoint', urlTemplate: `${new URL('learn/', url).href}?q={search_term_string}` },

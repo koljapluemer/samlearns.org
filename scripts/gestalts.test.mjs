@@ -7,7 +7,7 @@ import { isLearningEvent, learningEvent, report } from '../src/shared/signals.mj
 
 const { check, kinds } = await gestalts();
 
-test('the vendored tree matches its pin; refresh it with scripts/vendor-gestalts.sh', async () => {
+test('the vendored tree matches its pin', async () => {
   assert.equal(await treeDigest(), (await pin()).treeSha256);
 });
 

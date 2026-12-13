@@ -13,7 +13,7 @@ export async function writeLearningPages({ output, page, entries, siteImage }) {
   }));
   const searchPath = new URL('learn/', output);
   await mkdir(searchPath);
-  await writeFile(new URL('index.html', searchPath), page('Find learning material | theadoc', '../', `
+  await writeFile(new URL('index.html', searchPath), page('Find learning material | samlearns.org', '../', `
     <h1 class="text-3xl font-semibold tracking-tight sm:text-5xl">Find learning material</h1>
     <form id="learning-search" role="search" class="mt-6 flex flex-wrap items-end gap-3">
       <label class="grid min-w-0 flex-1 gap-1 font-medium">

@@ -1,21 +1,16 @@
 # Deployment
 
-theadoc is served at `https://theadoc.de` from the VPS that theadoc-infra prepares, next to schule.theadoc. To publish the current checkout, run:
+The site is served at `https://www.samlearns.org` by Netlify (project `samlearns`, free plan); `samlearns.org` redirects there. To publish the current checkout:
 
 ```sh
-bash deploy/deploy.sh root@theadoc.de theadoc.de
+mise run deploy              # refuses uncommitted changes
+bash deploy/deploy.sh        # a draft on its own address, to try first
 ```
 
-The script runs `npm ci` and builds with `VIZINT_PUBLIC_ORIGIN=https://theadoc.de`, so copied views can still fetch their dataset packs. It uploads `dist/` with rsync into `/srv/theadoc/releases/<time>/`. Files unchanged since the live release become hard links, so only changed files travel. `deploy/install.sh` then points `/srv/theadoc/current` at the new release, writes the Caddy site `/etc/caddy/sites/theadoc.caddy` and keeps the last three releases.
+The build runs here, not on Netlify, with `VIZINT_PUBLIC_ORIGIN=https://www.samlearns.org`, so copied views can still fetch their dataset packs. Only changed files are uploaded. [netlify.toml](../../netlify.toml) sets the headers [datasets.md](../datasets.md) asks for and redirects addresses of the earlier sam-learns app, which lives on at `https://samlearns-old.netlify.app`.
 
-The Caddy site:
+To roll back, publish an earlier deploy in Netlify under Deploys.
 
-- redirects `www.theadoc.de` to `theadoc.de`,
-- serves `/datasets/` with the headers [datasets.md](../datasets.md) asks for: any origin, `Range` requests, answered preflights, and permanent caching because pack names carry their hash,
-- compresses HTML, scripts and styles with zstd or gzip. Packs are not compressed, so byte ranges stay valid.
+The free plan allows 100 GB of traffic a month for all projects of the account together. Beyond that the sites pause; nothing is charged as long as the account has no payment method.
 
-To roll back, point the link at an earlier release on the VPS:
-
-```sh
-ln -sfn releases/<time> /srv/theadoc/current.new && mv -T /srv/theadoc/current.new /srv/theadoc/current
-```
+DNS is at Namecheap: `www` is a CNAME to `samlearns.netlify.app`, the apex an A record to Netlify. Email forwarding also depends on Namecheap's nameservers.

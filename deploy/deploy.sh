@@ -1,24 +1,10 @@
 #!/usr/bin/env bash
-# Build the static site and publish it as a new release on a VPS prepared by theadoc-infra.
-# Run from anywhere with Node.js (see mise.toml), rsync and SSH.
+# Build the static site and upload it to Netlify. Without --prod it becomes a
+# draft on its own address, and www.samlearns.org stays as it is.
+# Needs Node.js (see mise.toml) and a login: npx netlify-cli login
 set -euo pipefail
-
-usage="Usage: bash deploy/deploy.sh SSH_TARGET HOST"
-target=${1:?$usage}
-host=${2:?$usage}
 cd "$(dirname "$0")/.."
 
 npm ci
-VIZINT_PUBLIC_ORIGIN=https://$host npm run build
-
-# Each release is a full copy; unchanged files are hard links to the live
-# release, so only changed files travel.
-release=$(date -u +%Y%m%dT%H%M%SZ)
-ssh "$target" install -d -m 0755 /srv/theadoc/releases
-rsync -a --no-owner --no-group --chmod=D755,F644 --info=stats1 \
-    --link-dest=/srv/theadoc/current/ \
-    dist/ "$target:/srv/theadoc/releases/$release/"
-
-remote=$(ssh "$target" mktemp -d)
-scp -q deploy/install.sh "$target:$remote/"
-ssh "$target" "bash $remote/install.sh $release $host && rm -rf $remote"
+VIZINT_PUBLIC_ORIGIN=https://www.samlearns.org npm run build
+npx -y netlify-cli@27 deploy --no-build --dir dist --site "${NETLIFY_SITE:-samlearns}" "$@"

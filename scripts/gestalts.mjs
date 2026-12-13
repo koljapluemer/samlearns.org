@@ -1,5 +1,5 @@
 // The shared record formats vendored from theadoc-core (vendor/thia-gestalts,
-// refreshed by scripts/vendor-gestalts.sh), for tests that check the
+// now final, theadoc-core being archived), for tests that check the
 // learning events theadoc records against them.
 import { createHash } from 'node:crypto';
 import { readdir, readFile } from 'node:fs/promises';
@@ -44,7 +44,7 @@ export async function gestalts() {
   return { ajv, check, kinds: [...newest.keys()].sort() };
 }
 
-/** The digest scripts/vendor-gestalts.sh records: sha256 over `sha256sum` lines in path order. */
+/** The digest the pin records: sha256 over `sha256sum` lines in path order. */
 export async function treeDigest() {
   const paths = [];
   async function walk(dir, prefix) {

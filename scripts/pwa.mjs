@@ -9,8 +9,8 @@ const shellPages = ['./', 'learn/'];
 /** @param {URL} output */
 export async function writePwa(output) {
   await writeFile(new URL('manifest.webmanifest', output), JSON.stringify({
-    name: 'theadoc',
-    short_name: 'theadoc',
+    name: 'samlearns.org',
+    short_name: 'samlearns',
     description: 'Interactive visualizations and practice.',
     start_url: './',
     scope: './',

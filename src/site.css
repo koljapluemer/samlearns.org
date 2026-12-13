@@ -9,9 +9,9 @@
 @plugin "daisyui" {
   themes: corporate --default;
 }
-@import "../vendor/theadoc-brand/colors.daisyui.css";
+@import "../brand/out/colors.daisyui.css";
 
-/* The wordmark from theadoc-core/brand, inlined and stroked in currentColor. */
+/* The wordmark from brand/, inlined and stroked in currentColor. */
 .brand-mark svg { display: block; height: 1.6rem; width: auto; }
 /* On small screens the header shows the square mark instead of the wordmark. */
 .brand-mark .brand-tile svg { height: 2rem; }

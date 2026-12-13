@@ -1,7 +1,7 @@
 // Build targets and what their hosts can do. The app is one source; each
 // target is a host that runs it (see src/hosts/README.md):
-//   web      the website and installable app, deployed to theadoc.de
-//   desktop  theadoc-desktop, which adds native capabilities
+//   web      the website and installable app, deployed to www.samlearns.org
+//   desktop  theadoc-desktop (archived), which adds native capabilities
 //   dev      the web host with every view and stubbed capabilities, for working on any view locally
 // A view or page lists the targets it runs on (`platforms`, default: all) and
 // the capabilities it cannot work without (`requires`); a target builds it only

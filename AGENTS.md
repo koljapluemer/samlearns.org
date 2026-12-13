@@ -1,8 +1,10 @@
-# theadoc
+# samlearns.org
 
 ## Core Idea
 
-The theadoc app: interactive visualizations and learning exercises across a wide, wide range of fields. Everything a learner does stays in their browser. The website (an installable PWA, also the phone app) is one build target; theadoc-desktop is a host that runs the same app with native capabilities. theadoc-mobile is archived.
+The app at www.samlearns.org: interactive visualizations and learning exercises across a wide, wide range of fields. Everything a learner does stays in their browser. It is a static website and an installable PWA.
+
+Until 2026-12-13 this was theadoc/theadoc. The theadoc name now belongs to the exercise workshop for German teachers (koljapluemer/theadoc). Names inside the code stay `theadoc` on purpose: the runtime module, CSS classes, IndexedDB names and event sources such as `theadoc/world-map` identify code and stored learning history. Everything a visitor sees says samlearns.org.
 
 ## Structure
 
@@ -11,7 +13,8 @@ The theadoc app: interactive visualizations and learning exercises across a wide
 
 ## Access
 
-- Other theadoc repos are checked out as sibling projects. Feel free to read them, ask for access if lacking. Do not guess at their contents.
+- The earlier sibling repos (theadoc-core, theadoc-desktop, viz.theadoc, olymp.theadoc, theadoc-mobile) are archived under koljapluemer. Read them for reference only.
+- See doc/internal/deployment.md for deploying to Netlify.
 
 ## Misc
 
@@ -19,4 +22,4 @@ The theadoc app: interactive visualizations and learning exercises across a wide
 
 ## Shared formats
 
-- `vendor/thia-gestalts` holds theadoc-core's record schemas. Refresh it with `scripts/vendor-gestalts.sh [commit]` and never edit it by hand. Learning events must conform to it; the tests check this.
+- `vendor/thia-gestalts` holds theadoc-core's record schemas. theadoc-core is archived, so this copy is final: never edit it by hand. Learning events must conform to it; the tests check this.

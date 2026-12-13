@@ -1,0 +1,100 @@
+# Uploaded by deploy/deploy.sh; Netlify builds nothing. See doc/internal/deployment.md.
+[build]
+  publish = "dist"
+
+# Views run with an opaque origin and read dataset packs in byte ranges. Pack
+# names carry a content hash, so they never change.
+[[headers]]
+  for = "/datasets/*"
+  [headers.values]
+    Access-Control-Allow-Origin = "*"
+    Access-Control-Allow-Headers = "Range"
+    Access-Control-Expose-Headers = "Content-Range, Content-Length"
+    Cache-Control = "public, max-age=31536000, immutable"
+
+# Addresses of the sam-learns app that had this domain before. What has no
+# counterpart here opens there; drop a redirect once its view exists.
+[[redirects]]
+  from = "/learn-flags/*"
+  to = "/flags-practice/"
+  status = 302
+
+[[redirects]]
+  from = "/typingpractice/*"
+  to = "/typing-practice/"
+  status = 302
+
+[[redirects]]
+  from = "/20-words/*"
+  to = "https://samlearns-old.netlify.app/20-words/:splat"
+  status = 302
+
+[[redirects]]
+  from = "/al-kutshina/*"
+  to = "https://samlearns-old.netlify.app/al-kutshina/:splat"
+  status = 302
+
+[[redirects]]
+  from = "/ancient-greek-alphabet/*"
+  to = "https://samlearns-old.netlify.app/ancient-greek-alphabet/:splat"
+  status = 302
+
+[[redirects]]
+  from = "/arabicnumbers/*"
+  to = "https://samlearns-old.netlify.app/arabicnumbers/:splat"
+  status = 302
+
+[[redirects]]
+  from = "/currency-conversion-practice/*"
+  to = "https://samlearns-old.netlify.app/currency-conversion-practice/:splat"
+  status = 302
+
+[[redirects]]
+  from = "/egyptiansentences/*"
+  to = "https://samlearns-old.netlify.app/egyptiansentences/:splat"
+  status = 302
+
+[[redirects]]
+  from = "/hebrewscript/*"
+  to = "https://samlearns-old.netlify.app/hebrewscript/:splat"
+  status = 302
+
+[[redirects]]
+  from = "/infinitesentences/*"
+  to = "https://samlearns-old.netlify.app/infinitesentences/:splat"
+  status = 302
+
+[[redirects]]
+  from = "/just-flashcards/*"
+  to = "https://samlearns-old.netlify.app/just-flashcards/:splat"
+  status = 302
+
+[[redirects]]
+  from = "/quotes/*"
+  to = "https://samlearns-old.netlify.app/quotes/:splat"
+  status = 302
+
+[[redirects]]
+  from = "/saetze/*"
+  to = "https://samlearns-old.netlify.app/saetze/:splat"
+  status = 302
+
+[[redirects]]
+  from = "/simplify-expressions/*"
+  to = "https://samlearns-old.netlify.app/simplify-expressions/:splat"
+  status = 302
+
+[[redirects]]
+  from = "/top-vocab/*"
+  to = "https://samlearns-old.netlify.app/top-vocab/:splat"
+  status = 302
+
+[[redirects]]
+  from = "/triangle-congruence/*"
+  to = "https://samlearns-old.netlify.app/triangle-congruence/:splat"
+  status = 302
+
+[[redirects]]
+  from = "/with-videos/*"
+  to = "https://samlearns-old.netlify.app/with-videos/:splat"
+  status = 302

@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { geoContains, geoOrthographic } from 'd3';
-import { countryVisibility, fitCamera } from '../src/views/world-map/projection.ts';
+import { countryVisibility, fitCamera, pickMarker } from '../src/views/world-map/projection.ts';
 
 const island = (lon, lat, size) => ({
   type: 'Polygon',
@@ -22,6 +22,14 @@ test('widely spaced islands get a marker on land', () => {
 test('a substantial visible island needs no marker', () => {
   assert.deepEqual(countryVisibility(projection(), [island(0, 0, 10)]),
     { visible: true, marker: undefined });
+});
+
+test('a click picks the circled country first, else the nearest small one', () => {
+  const marker = (code, x, active = false) => ({ code, point: /** @type {[number, number]} */ ([x, 0]), active });
+  assert.equal(pickMarker([marker('a', 0), marker('b', 12)], [4, 0]), 'a');
+  assert.equal(pickMarker([marker('a', 0), marker('b', 12)], [8, 0]), 'b');
+  assert.equal(pickMarker([marker('a', 0, true), marker('b', 12)], [11, 0]), 'a');
+  assert.equal(pickMarker([marker('a', 0, true)], [16, 0]), undefined);
 });
 
 test('islands across the antimeridian fit together', () => {

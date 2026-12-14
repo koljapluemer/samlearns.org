@@ -107,6 +107,26 @@ button:disabled { opacity: .5; }
   #daily, #daily-label { grid-column: 1 / -1; }
   #cities { grid-template-columns: 1fr 1fr; }
   #cities li { padding: .3rem .4rem; font-size: .85rem; }
-  .took b { font-size: 2.6rem; }
+  /* The whole result fits without scrolling: time and button in one row, cities in two columns. */
+  #result { display: grid; grid-template-columns: 1fr auto; gap: .4rem .6rem; align-items: center; }
+  #result > * { grid-column: 1 / -1; }
+  #result > .took, #result > #total { grid-column: 1; justify-content: start; text-align: start; }
+  #result > #again { grid-column: 2; grid-row: 1 / span 2; }
+  #result > #result-label:not([hidden]) ~ #again { grid-row: 2 / span 2; }
+  .took b { font-size: 1.7rem; }
+  #total { font-size: .85rem; line-height: 1.2; }
+  #show button { padding: .25rem .3rem; }
+  #bars { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .15rem .7rem; }
+  #bars li { grid-template-columns: minmax(0, 1fr) auto; gap: .1rem .4rem; line-height: 1.25; }
+  #bars .track { grid-row: 2; grid-column: 1 / -1; height: .3rem; }
+  /* Where it still scrolls, a shadow at the edge shows there is more; the panel-coloured covers hide it at either end. */
+  #side {
+    background:
+      linear-gradient(var(--panel) 40%, transparent) top / 100% 2rem no-repeat local,
+      linear-gradient(transparent, var(--panel) 60%) bottom / 100% 2rem no-repeat local,
+      linear-gradient(#23201b33, transparent) top / 100% .7rem no-repeat scroll,
+      linear-gradient(transparent, #23201b33) bottom / 100% .7rem no-repeat scroll,
+      var(--panel);
+  }
   #credits { display: none; }
 }

@@ -29,3 +29,9 @@ button:disabled { opacity: .65; }
 .daily-share-note:empty { display: none; }
 .daily-share textarea { width: 18rem; max-width: 100%; font: .8rem/1.3 system-ui, sans-serif; border: 1px solid var(--border); border-radius: .4rem; padding: .3rem; }
 .daily-share textarea[hidden] { display: none; }
+/* Points to a country outside the view. */
+.cue circle { fill: currentColor; stroke: white; stroke-width: 2; }
+.cue path { fill: none; stroke: white; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.cue > g { animation: nudge .9s ease-in-out infinite alternate; }
+@keyframes nudge { from { transform: translateX(-9px); } to { transform: translateX(7px); } }
+@media (prefers-reduced-motion: reduce) { .cue > g { animation: none; } }

@@ -1,9 +1,9 @@
 import { datasetSetup } from 'theadoc';
-import { easeCubicInOut, geoDistance, geoInterpolate, geoOrthographic, geoPath, pointers,
+import { easeCubicInOut, geoDistance, geoInterpolate, geoOrthographic, geoPath, pointer, pointers,
   select, timer, zoom, zoomIdentity } from 'd3';
 import { datasetPicker, datasetSession, history, learn, loadProblem, slot, topics } from 'theadoc';
 import { dailyRequested, formatSeconds, playedDaily, seeded, shareButton, shareText, today } from 'theadoc/daily';
-import { countryAnchor, countryParts, countryVisibility, fitCamera } from './projection.ts';
+import { countryAnchor, countryParts, countryVisibility, fitCamera, MARKER_RADIUS, pickMarker } from './projection.ts';
 import { activityFor, dailyRound, nextExercise, replay } from './scheduler.mjs';
 
 /**
@@ -29,10 +29,11 @@ const answers = node('answers');
 const svg = select(map).append('svg').attr('aria-label', 'Interactive world map');
 const land = svg.append('g');
 const ocean = svg.insert('circle', 'g').attr('fill', '#dcefff');
-const markers = svg.append('g');
-const cue = svg.append('path').attr('fill', 'none').attr('stroke-width', 3)
-  .attr('stroke-linecap', 'round').attr('stroke-linejoin', 'round').attr('pointer-events', 'none')
-  .attr('display', 'none').attr('d', 'M-6,-6 L1,0 L-6,6');
+const ring = svg.append('circle').attr('r', MARKER_RADIUS).attr('fill', 'none').attr('stroke-width', 2)
+  .attr('pointer-events', 'none').attr('display', 'none');
+const cue = svg.append('g').attr('class', 'cue').attr('pointer-events', 'none').attr('display', 'none');
+cue.append('g').html('<circle r="17"></circle><path d="M-8 0H8M1.5-6.5 8 0 1.5 6.5"></path>');
+const zoomButtons = /** @type {HTMLElement} */ (document.querySelector('.zoom'));
 const controls = {
   in: /** @type {HTMLButtonElement} */ (node('zoom-in')),
   out: /** @type {HTMLButtonElement} */ (node('zoom-out')),
@@ -92,6 +93,8 @@ let parts = new Map();
 let anchors = new Map();
 let revealed = false;
 let locked = false;
+/** The small countries as last drawn, for the mouse cursor. @type {import('./projection.ts').Marker[]} */
+let hoverable = [];
 /** @type {Map<string, HTMLButtonElement>} */
 let answerButtons = new Map();
 /** @type {import('theadoc').ScopedState | undefined} */
@@ -107,36 +110,37 @@ const countryName = code => features.get(code)?.properties.name ?? code;
 const focalLength = () => Math.min(drawnWidth, drawnHeight) * 0.46;
 const path = geoPath(projection);
 
-function drawMarkers() {
-  const target = question?.country;
-  const showTarget = Boolean(question?.options || revealed || feedback === 'correct');
-  const pickable = Boolean(question && !question.options && !locked && !gesturing && !flight);
-  cue.attr('display', 'none');
-  const color = feedback === 'correct' && !question?.options ? success : highlight;
-  /** @type {{code: string, point: [number, number], active: boolean}[]} */
-  const visible = [];
-  if (showTarget && target) {
-    const status = countryVisibility(projection, parts.get(target) ?? []);
-    const anchor = anchors.get(target);
-    if (!status.visible && anchor) drawCue(anchor, color);
-    if (status.marker) visible.push({ code: target, point: status.marker, active: true });
+/** Whether the question's country is marked on the map. */
+const targetShown = () => Boolean(question?.options || revealed || feedback === 'correct');
+
+/** The countries too small to hit on their own, with the question's one marked active once it is shown. */
+function smallCountries() {
+  /** @type {import('./projection.ts').Marker[]} */
+  const found = [];
+  for (const [code, polygons] of parts) {
+    const { marker } = countryVisibility(projection, polygons);
+    if (marker) found.push({ code, point: marker, active: targetShown() && code === question?.country });
   }
-  if (pickable) {
-    for (const [code, polygons] of parts) {
-      if (showTarget && code === target) continue;
-      const { marker } = countryVisibility(projection, polygons);
-      if (marker) visible.push({ code, point: marker, active: false });
-    }
-  }
-  markers.selectAll('circle').data(visible, datum => /** @type {{code: string}} */ (datum).code)
-    .join('circle').attr('cx', d => d.point[0]).attr('cy', d => d.point[1])
-    .attr('r', 15).attr('fill', 'transparent')
-    .attr('stroke', d => d.active ? color : 'none').attr('stroke-width', d => d.active ? 2 : null)
-    .attr('pointer-events', pickable ? 'all' : 'none').attr('data-pickable', pickable ? '' : null)
-    .on('click', (_, d) => { if (pickable) choose(d.code); });
+  return found;
 }
 
-/** @param {[number, number]} anchor @param {string} color */
+function drawMarkers() {
+  const target = question?.country;
+  const color = feedback === 'correct' && !question?.options ? success : highlight;
+  const status = target && targetShown() ? countryVisibility(projection, parts.get(target) ?? []) : undefined;
+  const anchor = target && anchors.get(target);
+  if (status && !status.visible && anchor) drawCue(anchor, color);
+  else cue.attr('display', 'none');
+  ring.attr('display', status?.marker ? null : 'none').attr('stroke', color);
+  if (status?.marker) ring.attr('cx', status.marker[0]).attr('cy', status.marker[1]);
+  hoverable = question && !question.options && !locked && !gesturing && !flight ? smallCountries() : [];
+}
+
+/**
+ * Points from the middle of the view to a country outside it, the way to pan.
+ * Stays clear of the prompt, the answers and the zoom buttons, which lie over the map.
+ * @param {[number, number]} anchor @param {string} color
+ */
 function drawCue(anchor, color) {
   const point = projection(anchor);
   if (!point) return;
@@ -147,9 +151,12 @@ function drawCue(anchor, color) {
   const bearing = Math.hypot(dx, dy) < 1e-6 ? 0 : Math.atan2(dy, dx);
   const u = Math.cos(bearing);
   const v = Math.sin(bearing);
-  const reach = Math.max(0, Math.min(projection.scale() - 9,
-    (x - 10) / Math.abs(u), (y - 10) / Math.abs(v)));
-  cue.attr('display', null).attr('stroke', color)
+  const margin = 28;
+  const right = zoomButtons.offsetWidth ? zoomButtons.offsetLeft : drawnWidth;
+  const across = (u > 0 ? right - x : x) - margin;
+  const along = (v > 0 ? answers.offsetTop - y : y - prompt.offsetTop - prompt.offsetHeight) - margin;
+  const reach = Math.max(0, Math.min(projection.scale() - margin, across / Math.abs(u), along / Math.abs(v)));
+  cue.attr('display', null).attr('color', color)
     .attr('transform', `translate(${x + reach * u},${y + reach * v}) rotate(${bearing * 180 / Math.PI})`);
 }
 
@@ -223,6 +230,21 @@ const zoomBehavior = zoom().clickDistance(6).scaleExtent([1, maxScale])
   });
 svg.call(/** @type {any} */ (zoomBehavior)).on('dblclick.zoom', null);
 
+/** @param {MouseEvent} event @returns {[number, number]} */
+const position = event => pointer(event, svg.node());
+
+// Picked by position, not by an element of its own for each small country: a press starts
+// a zoom gesture, which redraws the map before the click arrives.
+svg.on('click', event => {
+  if (!question || question.options || gesturing) return;
+  const code = pickMarker(smallCountries(), position(event))
+    ?? /** @type {any} */ (select(/** @type {Element} */ (event.target)).datum())?.properties?.code;
+  if (code) choose(code);
+});
+svg.on('pointermove', event => {
+  svg.style('cursor', () => pickMarker(hoverable, position(event)) ? 'pointer' : null);
+});
+
 /** @param {Camera} view */
 function setCamera(view) {
   camera = view;
@@ -284,8 +306,7 @@ function draw() {
   drawnHeight = height;
   svg.attr('width', width).attr('height', height);
   land.selectAll('path').data(geometry.features, /** @param {any} feature */ feature => feature.properties.code)
-    .join('path').attr('stroke', '#787878').attr('stroke-width', 0.65)
-    .on('click', (_, feature) => { if (!question?.options && !gesturing) choose(feature.properties.code); });
+    .join('path').attr('stroke', '#787878').attr('stroke-width', 0.65);
   initial = initialCamera();
   syncProjection();
   fills();

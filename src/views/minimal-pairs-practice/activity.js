@@ -21,7 +21,6 @@ const hide = /** @type {HTMLButtonElement} */ (element('#hide-clip'));
 const audioStatus = element('#audio-status');
 const status = element('#status');
 const native = element('#native');
-const feedback = element('#feedback');
 const license = /** @type {HTMLDialogElement} */ (element('#license'));
 const openLicense = element('#open-license');
 const notice = element('#notice');
@@ -161,7 +160,6 @@ function nextRound() {
   round = { clip, candidate, correct, firstAnswer: true, complete: false };
   practice.hidden = false;
   status.textContent = '';
-  feedback.textContent = '';
   clearAudio();
   audioStatus.textContent = 'Loading audio…';
   hide.disabled = false;
@@ -195,11 +193,9 @@ function choose(choice) {
     hide.disabled = true;
     for (const other of answerButtons()) other.disabled = true;
     audio.pause();
-    feedback.textContent = 'Correct.';
     setTimeout(() => { if (round === current) nextRound(); }, 700);
-  } else {
-    feedback.textContent = 'Incorrect.';
-    if (focusAnswers) answerButtons()[1 - choice]?.focus({ preventScroll: true });
+  } else if (focusAnswers) {
+    answerButtons()[1 - choice]?.focus({ preventScroll: true });
   }
 }
 

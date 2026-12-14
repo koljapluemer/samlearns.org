@@ -4,6 +4,26 @@ import type { Feature, Polygon } from 'geojson'
 
 type Point = [number, number]
 export type Camera = { center: Point, k: number }
+export type Marker = { code: string, point: Point, active: boolean }
+
+/** How far from its marker a small country can still be picked, in pixels. */
+export const MARKER_RADIUS = 15
+
+/** The small country picked at a point: the circled one anywhere in its circle, else the nearest. */
+export function pickMarker(markers: Marker[], [x, y]: Point): string | undefined {
+  let best: string | undefined
+  let nearest = MARKER_RADIUS
+  for (const { code, point, active } of markers) {
+    const distance = Math.hypot(point[0] - x, point[1] - y)
+    if (distance > MARKER_RADIUS) continue
+    if (active) return code
+    if (distance <= nearest) {
+      nearest = distance
+      best = code
+    }
+  }
+  return best
+}
 
 /** Keep islands separate so ocean between them never counts toward marker size. */
 export function countryParts(feature: Feature): Polygon[] {

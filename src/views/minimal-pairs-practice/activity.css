@@ -13,8 +13,8 @@ button:hover:not(:disabled) { background: #e1e8ff; }
 #dataset { display: flex; flex-wrap: wrap; gap: .5rem .75rem; align-items: center; }
 #open-license { order: 1; padding: 0; color: #44536a; font-size: .8125rem; border: 0; background: transparent; text-decoration: underline; }
 #open-license:hover:not(:disabled) { background: transparent; }
-#status:empty, #audio-status:empty, #feedback:empty { display: none; }
-#status, #audio-status, #feedback { color: #44536a; font-size: .875rem; }
+#status:empty { display: none; }
+#status, #audio-status { color: #44536a; font-size: .875rem; }
 .player {
   padding: clamp(.75rem, 3vw, 1.15rem);
   display: grid;
@@ -36,7 +36,8 @@ mark { background: #ffdc91; color: inherit; border-radius: .15em; }
 kbd { border: 1px solid #a3b4d4; border-radius: .2rem; padding: .1rem .25rem; font-size: .75rem; }
 #answers .wrong { background: #fff2ee; border-color: #aa4d43; }
 #answers .correct { background: #e7f5ed; border-color: #3f8664; }
-#feedback { margin-top: .75rem; }
+/* Keeps its line when empty, so the answers stay in place between rounds. */
+#audio-status { min-height: 1.5em; line-height: 1.5; }
 #license-link { color: #344dc9; }
 dialog { color: inherit; width: min(28rem, calc(100% - 2rem)); max-height: calc(100% - 2rem); border: 1px solid #a3b4d4; border-radius: .75rem; padding: 1rem; }
 dialog::backdrop { background: #17253c66; }

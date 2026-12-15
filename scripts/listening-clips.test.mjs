@@ -6,7 +6,7 @@ import {
 } from '../src/views/listening-clips/scheduler.mjs';
 
 const DAY = 86400;
-const ranks = JSON.parse(readFileSync(new URL('../src/datasets/listening-clips-ita-drafts/files/ranks.json', import.meta.url), 'utf8'));
+const ranks = JSON.parse(readFileSync(new URL('../src/datasets/listening-clips-ita/files/ranks.json', import.meta.url), 'utf8'));
 const now = Date.UTC(2026, 11, 15);
 
 /** @param {string} id @param {string} group @param {string} visual */
@@ -103,7 +103,7 @@ test('reviews come from gist events, completed by the check that follows', () =>
 });
 
 test('every clip of the dataset has a cut, words and its target among them', () => {
-  const clips = JSON.parse(readFileSync(new URL('../src/datasets/listening-clips-ita-drafts/files/clips.json', import.meta.url), 'utf8'));
+  const clips = JSON.parse(readFileSync(new URL('../src/datasets/listening-clips-ita/files/clips.json', import.meta.url), 'utf8'));
   assert.equal(new Set(clips.map((/** @type {{ id: string }} */ item) => item.id)).size, clips.length);
   for (const item of clips) {
     assert.ok(item.end > item.start && item.match >= item.start - 1 && item.match <= item.end, item.id);

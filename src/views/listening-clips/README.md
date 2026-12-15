@@ -18,4 +18,4 @@ Each gist rating reports the view's topics, scored -2, -1 or 1, with `{ kind: 'g
 
 ## Data
 
-`listening-clips-ita-drafts` holds `clips.json` (`[{ id, video, start, end, match, title, channel, text, lemma, form, words, group, setting, visual, evidence, draft? }]`) and `ranks.json`, imported by `scripts/listening-clips.mjs` from the prototype. `listening-clips-ita` derives the reviewed clips.
+`listening-clips-ita` holds `clips.json` (`[{ id, video, start, end, match, title, channel, text, lemma, form, words, group, setting, visual, evidence }]`) and `ranks.json`, imported by `scripts/listening-clips.mjs` from the prototype.

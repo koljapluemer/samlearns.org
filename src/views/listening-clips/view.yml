@@ -7,7 +7,7 @@ datasets:
   clips:
     kind: video-clips
     label: Clips
-    options: [listening-clips-ita, listening-clips-ita-drafts]
+    options: [listening-clips-ita]
 sizing: viewport
 previewReady: "#panel:not([hidden])"
 previewHash: "#clips=listening-clips-ita"

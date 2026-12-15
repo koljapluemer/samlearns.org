@@ -1,20 +1,18 @@
 // Imports the Italian listening clips of the HTC One X+ prototype
 // (slop-on-hardware/htc-one-x-plus-comprehensible-input) as the
-// listening-clips-ita-drafts dataset. listening-clips-ita derives the reviewed
-// clips from it.
+// listening-clips-ita dataset.
 //
 //   node scripts/listening-clips.mjs ~/GITHUB/slop-on-hardware/htc-one-x-plus-comprehensible-input/content
 //
 // The clips play from YouTube, so only the source video, the reviewed cut and
-// what is said are kept. Clips the clip finder drafted and nobody reviewed
-// yet (files named finder-*) are marked `draft`.
+// what is said are kept. Every clip is included, the clip finder's too.
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 
 const content = process.argv[2];
 if (!content) throw new Error('Usage: node scripts/listening-clips.mjs <content directory of the prototype>');
 const json = async path => JSON.parse(await readFile(path, 'utf8'));
-const out = new URL('../src/datasets/listening-clips-ita-drafts/files/', import.meta.url);
+const out = new URL('../src/datasets/listening-clips-ita/files/', import.meta.url);
 
 const manifest = await json(join(content, 'pilot-review/starter-clips.json'));
 const words = await json(join(content, 'clip-flemmas.json'));
@@ -44,7 +42,6 @@ const clips = manifest.map(clip => {
     setting: clip.setting ?? null,
     visual: clip.visual_support,
     evidence: clip.visual_evidence,
-    ...(clip.file.startsWith('finder-') ? { draft: true } : {}),
   };
 });
 const used = [...new Set(clips.flatMap(clip => clip.words))].sort();
@@ -53,4 +50,4 @@ const clipRanks = Object.fromEntries(used.filter(key => ranks.has(key)).map(key 
 await mkdir(out, { recursive: true });
 await writeFile(new URL('clips.json', out), JSON.stringify(clips, null, 1) + '\n');
 await writeFile(new URL('ranks.json', out), JSON.stringify(clipRanks) + '\n');
-console.log(`${clips.length} clips (${clips.filter(clip => clip.draft).length} drafts), ${used.length} words, ${Object.keys(clipRanks).length} ranked`);
+console.log(`${clips.length} clips, ${used.length} words, ${Object.keys(clipRanks).length} ranked`);

@@ -118,27 +118,6 @@ facts:
       locator: Abstract
     check:
       by: codex
-  - id: 2a6ebcee-a93e-44ce-ae89-f2c3114912dc
-    region: third-ventricle
-    statement: After third-ventricle cyst surgery, poor memory goes with damage to the fornix on both sides.
-    tier: single-study
-    reviewed: false
-    year: 2000
-    doi: 10.1093/brain/123.4.800
-    attributedTo:
-      - id: 945bfdc8-5cd4-4239-99ab-eb9fefa45de9
-        name: J. P. Aggleton
-    artifact:
-      name: Differential cognitive effects of colloid cysts in the third ventricle that spare or compromise the fornix
-      primaryUrl: https://doi.org/10.1093/brain/123.4.800
-      urls:
-        europepmc: https://europepmc.org/article/MED/10734011
-    annotation:
-      id: ca85a8bc-eac7-498c-bc5a-8a732e785116
-      text: The only consistent predictor of poor memory performance that could be detected from MRIs was the presence of bilateral interruption of the fornix, which occurred in three of the subjects.
-      locator: Abstract
-    check:
-      by: codex
   - id: 4c10c0a1-a1eb-4d3a-8cfd-adfd597ead33
     region: third-ventricle
     statement: In cats, prostaglandins injected into the third ventricle raise body temperature within a minute.
@@ -1309,28 +1288,1105 @@ facts:
       locator: Abstract
     check:
       by: codex
-  - id: b1b3e0ff-acd4-43f6-8a71-415e36580992
-    region: opercular-part-of-inferior-frontal-gyrus
-    statement: Magnetic disruption of the left inferior frontal gyrus removes people's optimism bias.
+  - id: f93d6096-7a30-40a5-99d3-f5b171776172
+    region: insula-subcentral-gyrus-and-ant-and-post-sulci
+    statement: The insula appears to be a critical brain substrate for addiction to smoking.
+    tier: single-study
+    reviewed: false
+    year: 2007
+    doi: 10.1126/science.1135926
+    attributedTo:
+      - id: c36dd223-86bd-4c37-a4e1-0d2d66a0e4ee
+        name: Nasir H. Naqvi
+      - id: 00bc5302-9266-4056-bf91-399d8e62564f
+        name: David Rudrauf
+      - id: b9cb9e20-2edc-4323-9115-975e2bad1c5a
+        name: Hanna Damasio
+    artifact:
+      name: Damage to the Insula Disrupts Addiction to Cigarette Smoking
+      primaryUrl: https://doi.org/10.1126/science.1135926
+      urls:
+        europepmc: https://europepmc.org/article/MED/17255515
+    annotation:
+      id: efe99e57-24ee-4865-b6a7-5d03fd0554eb
+      text: This result suggests that the insula is a critical neural substrate in the addiction to smoking.
+      locator: Abstract
+    check:
+      by: codex
+  - id: 8bc8d200-f6d9-4d55-beb2-4ec5694ddc0c
+    region: superior-temporal-gyrus-lateral-part
+    statement: Single sites in the human STG respond selectively to distinct phonetic features of speech.
+    tier: single-study
+    reviewed: false
+    year: 2014
+    doi: 10.1126/science.1245994
+    attributedTo:
+      - id: ca284287-a991-4954-826d-5719d3a5f324
+        name: Nima Mesgarani
+      - id: 1c695df1-8d8f-4055-acaf-70c2c3342095
+        name: Connie Cheung
+      - id: a092cfe6-fea5-452b-8cf9-059784119177
+        name: Keith Johnson
+    artifact:
+      name: Phonetic Feature Encoding in Human Superior Temporal Gyrus
+      primaryUrl: https://doi.org/10.1126/science.1245994
+      urls:
+        europepmc: https://europepmc.org/article/MED/24482117
+    annotation:
+      id: dd825be6-6691-42ac-abfa-06fcc32c42eb
+      text: At single electrodes, we found response selectivity to distinct phonetic features.
+      locator: Abstract
+    check:
+      by: codex
+  - id: d75f5be0-bc1d-46ec-b039-4bb3d6824d11
+    region: transverse-temporal-gyri
+    statement: A larger left Heschl's gyrus went with more left auditory cortex responding to sound timing.
+    tier: single-study
+    reviewed: false
+    year: 2009
+    doi: 10.1523/jneurosci.3489-08.2009
+    attributedTo:
+      - id: fd587c4b-c01f-487f-898f-74f891ef736e
+        name: Catherine Warrier
+      - id: caf1c27f-de21-4eb1-8a49-4b2fe33947eb
+        name: Patrick Wong
+      - id: e985ee09-c2da-462f-b3f9-3bf7ebb1fd14
+        name: Virginia Penhune
+    artifact:
+      name: "Relating Structure to Function: Heschl's Gyrus and Acoustic Processing"
+      primaryUrl: https://doi.org/10.1523/jneurosci.3489-08.2009
+      urls:
+        europepmc: https://europepmc.org/article/MED/19129385
+    annotation:
+      id: bd48e81f-1fea-4590-baa1-6afeef4ac1b0
+      text: Specifically, larger volumes of left HG were associated with larger extents of rate-related cortex on the left, and larger volumes of right HG related to larger extents of spectral-related cortex on the right.
+      locator: Abstract
+    check:
+      by: codex
+  - id: 2299ce05-d4ee-4d23-923d-78d553d48fda
+    region: middle-temporal-gyrus
+    statement: The middle temporal gyrus is a vulnerable brain region in early Alzheimer's disease.
+    tier: established
+    reviewed: false
+    year: 2022
+    doi: 10.1186/s40478-022-01494-6
+    attributedTo:
+      - id: 87ab18ed-7f37-42d0-ad2e-8f19c63a8648
+        name: Shuo Chen
+      - id: 9d1d0272-370a-4dcb-b094-17a2c1096170
+        name: Yuzhou Chang
+      - id: be8d6031-81ef-4210-b2e1-7aa7851e88fa
+        name: Liangping Li
+    artifact:
+      name: Spatially resolved transcriptomics reveals genes associated with the vulnerability of middle temporal gyrus in Alzheimer’s disease
+      primaryUrl: https://doi.org/10.1186/s40478-022-01494-6
+      urls:
+        europepmc: https://europepmc.org/article/MED/36544231
+    annotation:
+      id: 3466580c-8610-45f3-a323-37245b4e5729
+      text: Human middle temporal gyrus (MTG) is a vulnerable brain region in early Alzheimer's disease (AD), but little is known about the molecular mechanisms underlying this regional vulnerability.
+      locator: Abstract
+    check:
+      by: codex
+  - id: 6981253e-b2c0-4551-9487-04ba285b3691
+    region: temporal-pole
+    statement: Damage to the left temporal pole impairs naming of famous people and landmarks.
+    tier: single-study
+    reviewed: false
+    year: 2009
+    doi: 10.1080/02687030802586498
+    attributedTo:
+      - id: de405198-5f5b-404b-a6d8-5eab3ecd312a
+        name: Daniel Tranel
+    artifact:
+      name: The left temporal pole is important for retrieving words for unique concrete entities
+      primaryUrl: https://doi.org/10.1080/02687030802586498
+      urls:
+        europepmc: https://europepmc.org/article/MED/20161625
+    annotation:
+      id: 539189e1-818b-4eda-8846-cace9ca0bdd2
+      text: In lesion-deficit studies, we found that damage to the left temporal polar (TP) region leads to reliable and specific impairments in naming famous persons (e.g., "George Clooney") and famous landmarks (e.g., "Golden Gate Bridge").
+      locator: Abstract
+    check:
+      by: codex
+  - id: 244ef59d-0760-4016-b76d-2193e27bcb14
+    region: angular-gyrus
+    statement: The right angular gyrus is linked to awareness of being the author of one's own actions.
+    tier: single-study
+    reviewed: false
+    year: 2008
+    doi: 10.1093/cercor/bhm050
+    attributedTo:
+      - id: 71ce0194-62bb-47f3-be07-ebf043b251e9
+        name: Chlöé Farrer
+      - id: 284aae0a-d68e-4c81-bf9c-d7fa34442abd
+        name: Scott H. Frey
+      - id: 43b64ac1-a1e1-4c13-8f97-4a1257a4a4c4
+        name: John D. Van Horn
+    artifact:
+      name: The Angular Gyrus Computes Action Awareness Representations
+      primaryUrl: https://doi.org/10.1093/cercor/bhm050
+      urls:
+        europepmc: https://europepmc.org/article/MED/17490989
+    annotation:
+      id: c5696bcc-3c0f-4649-aa0b-7c8f116e730f
+      text: We showed that right Ag is associated with both awareness of discrepancy between intended and movement consequences and awareness of action authorship.
+      locator: Abstract
+    check:
+      by: codex
+  - id: 7bf24d36-7843-4de8-b9e0-79e368fee688
+    region: superior-parietal-lobule
+    statement: A left superior parietal stroke can impair writing and visually guided reaching.
+    tier: single-study
+    reviewed: false
+    year: 1981
+    doi: 10.1136/jnnp.44.5.430
+    attributedTo:
+      - id: dd795beb-ce61-4144-876c-365a89c77856
+        name: S H Auerbach
+      - id: f84d109a-0b53-43a5-bd6d-d4c54e8b482c
+        name: M P Alexander
+    artifact:
+      name: Pure agraphia and unilateral optic ataxia associated with a left superior parietal lobule lesion
+      primaryUrl: https://doi.org/10.1136/jnnp.44.5.430
+      urls:
+        europepmc: https://europepmc.org/article/MED/7264690
+    annotation:
+      id: 2f7a07ef-2992-4531-bc87-d92399003b6e
+      text: Impairment in visually guided reaching and pure agraphia are described in a patient with a left superior parietal embolic infarction.
+      locator: Abstract
+    check:
+      by: codex
+  - id: 2e321215-3aa8-4d18-8d4c-e6e53f39bc03
+    region: calcarine-sulcus
+    statement: Thomas Huxley named the calcarine sulcus while defending Darwin's theory of evolution.
+    tier: single-study
+    reviewed: false
+    year: 1997
+    doi: 10.1007/bf02629684
+    attributedTo:
+      - id: 882c3aba-f535-48bf-b3db-06c3e747bf50
+        name: Ronald S. Fishman
+    artifact:
+      name: The origin of species, man’s place in nature and the naming of the calcarine sulcus
+      primaryUrl: https://doi.org/10.1007/bf02629684
+      urls:
+        europepmc: https://europepmc.org/article/MED/9657294
+    annotation:
+      id: 64675da6-1c2e-4ff0-9d96-11a9a788c7c3
+      text: Darwin's great defender, Thomas Huxley, demonstrated that this structure also existed in monkeys and apes, and that it was simply a manifestation of a 'particular sulcus' in the posterior cerebral cortex, which he named as the 'calcarine' sulcus.
+      locator: Abstract
+    check:
+      by: codex
+  - id: 4bd815f9-e258-472c-aded-6622dda572e1
+    region: lingual-gyrus
+    statement: Damage to both lingual gyri alone may not be enough to impair complex visual processing.
+    tier: single-study
+    reviewed: false
+    year: 1987
+    doi: 10.1136/jnnp.50.5.607
+    attributedTo:
+      - id: 3ec09ccf-1324-49fd-986a-49762fc30183
+        name: J Bogousslavsky
+      - id: 54bcb0d6-db7b-47f3-8a03-1ffdaf2c9288
+        name: J Miklossy
+      - id: 97399628-39cb-410e-a71a-707f18747366
+        name: J P Deruaz
+    artifact:
+      name: "Lingual and fusiform gyri in visual processing: a clinico-pathologic study of superior altitudinal hemianopia."
+      primaryUrl: https://doi.org/10.1136/jnnp.50.5.607
+      urls:
+        europepmc: https://europepmc.org/article/MED/3585386
+    annotation:
+      id: d95e42db-ecab-4440-9e04-5711aaf4c22e
+      text: It is suggested that bilateral destruction of the lingual gyrus alone is not sufficient to affect complex visual processing.
+      locator: Abstract
+    check:
+      by: codex
+  - id: bb4875f2-b3b7-4307-81ed-9920432b54dc
+    region: occipital-pole
+    statement: Magnetic stimulation over the occipital pole can cause brief blind spots and flashes of light.
+    tier: single-study
+    reviewed: false
+    year: 1998
+    doi: 10.1007/s002210050251
+    attributedTo:
+      - id: 033a3ba0-63a1-438e-81f9-7dde56d9fb72
+        name: S. Kastner
+      - id: 789b4ded-68e7-425d-a8ed-abc427b28247
+        name: Iris Demmer
+      - id: b02a0591-091d-4350-827e-199ad390d402
+        name: U. Ziemann
+    artifact:
+      name: Transient visual field defects induced by transcranial magnetic stimulation over human occipital pole
+      primaryUrl: https://doi.org/10.1007/s002210050251
+      urls:
+        europepmc: https://europepmc.org/article/MED/9547074
+    annotation:
+      id: a9af613a-4624-49df-bc28-4dca14b54aef
+      text: Transient visual field defects (VFDs) and phosphenes were induced in normal volunteers by means of transcranial magnetic stimulation (TMS) using a circular magnetic coil of 12.5 cm diameter placed with its lower rim 2-4 cm above the inion in the midline.
+      locator: Abstract
+    check:
+      by: codex
+  - id: 240a87e9-f2f5-4494-b05f-d31250e039e4
+    region: occipital-pole
+    statement: In one patient, distorted vision came with a temporary blood flow rise in the left occipital pole.
+    tier: single-study
+    reviewed: false
+    year: 1997
+    doi: null
+    attributedTo:
+      - id: 64c7e4e5-776c-4a58-9379-6c5ca9493230
+        name: Satoh M
+      - id: 14ad45e5-9e3c-484e-bc67-bcf0d772ad18
+        name: Suzuki K
+      - id: d9a982b8-49f9-42df-8b1e-8b1cc249af0c
+        name: Miyamura M
+    artifact:
+      name: "[Metamorphopsia and transient increase in the cerebral blood flow of the left occipital pole on 123I-IMP SPECT: a case report]."
+      primaryUrl: https://europepmc.org/article/MED/9396362
+      urls:
+        europepmc: https://europepmc.org/article/MED/9396362
+    annotation:
+      id: bdbce26b-a063-46d1-8239-a0f1bab0456a
+      text: 123I-IMP SPECT demonstrated a marked increase in CBF of the left occipital pole while the patient realized the visual symptoms, and a marked decrease in CBF after the symptoms disappeared.
+      locator: Abstract
+    check:
+      by: codex
+  - id: 5c11d0ff-f23a-46b5-b7ba-6d26da54f477
+    region: parieto-occipital-sulcus
+    statement: A stroke at the parieto-occipital sulcus can make self-motion and surroundings seem slowed.
+    tier: single-study
+    reviewed: false
+    year: 2020
+    doi: 10.7759/cureus.9443
+    attributedTo:
+      - id: 87a45628-31ea-4e48-877d-627847ae2bfe
+        name: Hassan Kesserwani
+    artifact:
+      name: "The Zeitraffer Phenomenon: A Strategic Ischemic Infarct of the Banks of the Parieto-Occipital Sulcus - A Unique Case Report and a Side Note on the Neuroanatomy of Visual Perception"
+      primaryUrl: https://doi.org/10.7759/cureus.9443
+      urls:
+        europepmc: https://europepmc.org/article/MED/32864267
+    annotation:
+      id: 61c4d997-f7e7-4b99-8952-4234b14569d2
+      text: our patient developed a specific entity; an optic flow motion deficit characterized by slow self-motion of the left half of his body (egomotion) and slow motion of the surroundings (allocentric motion) together constituting the Zeitraffer phenomenon.
+      locator: Abstract
+    check:
+      by: codex
+  - id: a4476345-0196-4e6c-b396-ff1195abe241
+    region: parieto-occipital-sulcus
+    statement: A wider parieto-occipital sulcus helps tell posterior cortical atrophy from typical Alzheimer's.
+    tier: single-study
+    reviewed: false
+    year: 2020
+    doi: 10.1016/j.nicl.2020.102453
+    attributedTo:
+      - id: 89d8e31f-cf6c-40f7-8b88-373077ec7780
+        name: Giorgio G. Fumagalli
+      - id: 20f3191a-3dec-4abe-b679-2e15469e4f0e
+        name: Paola Basilico
+      - id: 2058c725-7c18-4035-b3ff-4f5a640a352f
+        name: Andrea Arighi
+    artifact:
+      name: Parieto-occipital sulcus widening differentiates posterior cortical atrophy from typical Alzheimer disease
+      primaryUrl: https://doi.org/10.1016/j.nicl.2020.102453
+      urls:
+        europepmc: https://europepmc.org/article/MED/33045537
+    annotation:
+      id: 594a7b44-6046-4c66-a8cb-bcef69563e85
+      text: Patients with PCA, compared to typical AD, showed higher widening of the parieto-occipital sulcus, assessed both with visual rating scales and Brainvisa.
+      locator: Abstract
+    check:
+      by: codex
+  - id: 214bc194-3fbb-446e-a5a7-63bffe9020f3
+    region: red-nucleus
+    statement: The red nucleus appears dark on T2-weighted MRI in normal brains.
+    tier: single-study
+    reviewed: false
+    year: 1986
+    doi: 10.2214/ajr.147.1.103
+    attributedTo:
+      - id: 7beec345-aeef-4074-9009-0197126049d6
+        name: B Drayer
+      - id: 86fb7c97-3bc6-4237-8267-0cd8d062e24b
+        name: P Burger
+      - id: 97135e0b-19fa-406a-a0ac-da7079916d5d
+        name: R Darwin
+    artifact:
+      name: MRI of brain iron
+      primaryUrl: https://doi.org/10.2214/ajr.147.1.103
+      urls:
+        europepmc: https://europepmc.org/article/MED/3487201
+    annotation:
+      id: 0dd83f83-b73d-46aa-b975-90b5a2dce88a
+      text: A prominently decreased signal intensity in the globus pallidum, reticular substantia nigra, red nucleus, and dentate nucleus was routinely noted in 150 consecutive individuals on T2-weighted images (SE 2000/100) using a high field strength (1.5 T)MR system.
+      locator: Abstract
+    check:
+      by: codex
+  - id: 6c2c75f0-2d55-4f35-8603-973b668f0b1c
+    region: subthalamic-nucleus
+    statement: Subthalamic stimulation may ease severe OCD symptoms but carries serious risks.
+    tier: single-study
+    reviewed: false
+    year: 2008
+    doi: 10.1056/nejmoa0708514
+    attributedTo:
+      - id: 2da2eb8d-9600-4b9d-b39b-f7fa91427536
+        name: Luc Mallet
+      - id: 55e38a75-1ea4-4884-9531-759efc7fa909
+        name: Mircea Polosan
+      - id: eb8de35d-bb9e-4393-b51d-6ef0d06d26f1
+        name: Nematollah Jaafari
+    artifact:
+      name: Subthalamic Nucleus Stimulation in Severe Obsessive–Compulsive Disorder
+      primaryUrl: https://doi.org/10.1056/nejmoa0708514
+      urls:
+        europepmc: https://europepmc.org/article/MED/19005196
+    annotation:
+      id: 3aa99418-72ec-456c-bfa8-7fc083436d26
+      text: These preliminary findings suggest that stimulation of the subthalamic nucleus may reduce the symptoms of severe forms of OCD but is associated with a substantial risk of serious adverse events.
+      locator: Abstract
+    check:
+      by: codex
+  - id: f490b8d3-c3e4-40d0-8733-63758ecf7be3
+    region: superior-colliculus
+    statement: In cats, removing the opposite superior colliculus can restore vision lost after cortical damage.
+    tier: single-study
+    reviewed: false
+    year: 1966
+    doi: 10.1126/science.153.3743.1544
+    attributedTo:
+      - id: e133dbfa-c0fc-4c79-93b0-baabdc913133
+        name: James M. Sprague
+    artifact:
+      name: Interaction of Cortex and Superior Colliculus in Mediation of Visually Guided Behavior in the Cat
+      primaryUrl: https://doi.org/10.1126/science.153.3743.1544
+      urls:
+        europepmc: https://europepmc.org/article/MED/5917786
+    annotation:
+      id: ac8a8874-9631-4ff0-a84b-783c5cc8f496
+      text: Return of vision to the hemianopic field after subsequent removal of the superior colliculus contralateral to the cortical lesion demonstrates that neither assumption is correct.
+      locator: Abstract
+    check:
+      by: codex
+  - id: c0e39c58-237b-444b-b523-09b09b1f6cc2
+    region: superior-colliculus
+    statement: In monkeys, blocking GABA inhibition in the superior colliculus triggers unwanted saccades.
+    tier: single-study
+    reviewed: false
+    year: 1985
+    doi: 10.1152/jn.1985.53.1.266
+    attributedTo:
+      - id: a93ca382-2276-4885-b390-b77a356ccab5
+        name: O. Hikosaka
+      - id: 7d967601-739c-430e-aaaa-99c82c934094
+        name: R. H. Wurtz
+    artifact:
+      name: Modification of saccadic eye movements by GABA-related substances. I. Effect of muscimol and bicuculline in monkey superior colliculus
+      primaryUrl: https://doi.org/10.1152/jn.1985.53.1.266
+      urls:
+        europepmc: https://europepmc.org/article/MED/2983037
+    annotation:
+      id: 4652ae51-132a-4d99-9aa8-794cd1923f06
+      text: In contrast to muscimol, injection of bicuculline facilitated the initiation of saccades. Injection was followed almost immediately by stereotyped and apparently irrepressible saccades made toward the center of the movement field of the SC cells at the injection site.
+      locator: Abstract
+    check:
+      by: codex
+  - id: a2c79db7-fd5c-4818-a99a-a493ba715ff3
+    region: pineal-gland
+    statement: The human pineal gland often calcifies, which can reduce its melatonin production.
+    tier: established
+    reviewed: false
+    year: 2018
+    doi: 10.3390/molecules23020301
+    attributedTo:
+      - id: 8e60b3e1-01c6-4665-8a00-726ff9603029
+        name: Dun Tan
+      - id: e0404774-336c-4b9f-85a1-acbd23921511
+        name: Bing Xu
+      - id: fdfacb50-5a68-4fc5-8c49-a95d261a7754
+        name: Xinjia Zhou
+    artifact:
+      name: Pineal Calcification, Melatonin Production, Aging, Associated Health Consequences and Rejuvenation of the Pineal Gland
+      primaryUrl: https://doi.org/10.3390/molecules23020301
+      urls:
+        europepmc: https://europepmc.org/article/MED/29385085
+    annotation:
+      id: 4cf326ea-5753-40b4-9215-7fd6ce5de0d3
+      text: Unfortunately, this gland has the highest calcification rate among all organs and tissues of the human body. Pineal calcification jeopardizes melatonin's synthetic capacity and is associated with a variety of neuronal diseases.
+      locator: Abstract
+    check:
+      by: codex
+  - id: 96dd777e-ec01-4b8c-a955-97da4995d306
+    region: optic-chiasm
+    statement: In mouse embryos, crossed and uncrossed retinal axons part ways at the chiasm midline.
+    tier: single-study
+    reviewed: false
+    year: 1990
+    doi: 10.1016/0896-6273(90)90307-2
+    attributedTo:
+      - id: 2c99beb2-3099-4229-a8fa-7f7efea943ff
+        name: Pierre Godement
+      - id: f4a854f2-2223-40bc-9858-a8bc15d3ec39
+        name: Josselyne Salaün
+      - id: e096eb6a-a9d5-4778-bfe9-8390ae8d3e56
+        name: Carol A. Mason
+    artifact:
+      name: "Retinal axon pathfinding in the optic chiasm: Divergence of crossed and uncrossed fibers"
+      primaryUrl: https://doi.org/10.1016/0896-6273(90)90307-2
+      urls:
+        europepmc: https://europepmc.org/article/MED/2383400
+    annotation:
+      id: 0a23e83f-205e-4530-a7dd-c97004695044
+      text: Evidence from labeling growing retinal axons with the carbocyanine dye Dil in mouse embryos indicates that the two subpopulations diverge at a zone along the midline of the optic chiasm.
+      locator: Abstract
+    check:
+      by: codex
+  - id: 03d2bc6b-518c-4dd8-be5d-6e6ba486e59b
+    region: optic-tract
+    statement: Optic tract size varies two- to threefold between people, in step with V1 and LGN size.
+    tier: single-study
+    reviewed: false
+    year: 1997
+    doi: 10.1523/jneurosci.17-08-02859.1997
+    attributedTo:
+      - id: e53d5223-2c8f-4981-91d2-052611228d74
+        name: Timothy J. Andrews
+      - id: a81dbaae-6cc1-4f93-a9b4-ce8b9095c516
+        name: Scott D. Halpern
+      - id: 17f42dba-2e10-49d4-b861-f502b21b4fc3
+        name: Dale Purves
+    artifact:
+      name: Correlated Size Variations in Human Visual Cortex, Lateral Geniculate Nucleus, and Optic Tract
+      primaryUrl: https://doi.org/10.1523/jneurosci.17-08-02859.1997
+      urls:
+        europepmc: https://europepmc.org/article/MED/9092607
+    annotation:
+      id: afbdb000-134b-4c20-af4e-ef03db177855
+      text: Consistent with previous observations, there was a two- to threefold variation in the size of each of these visual components among the individuals studied. Importantly, this variation was coordinated within the visual system of any one individual.
+      locator: Abstract
+    check:
+      by: codex
+  - id: 6cb71979-78af-4011-a660-ba94ce2f7548
+    region: optic-tract
+    statement: Optic tract damage can cause incongruous hemianopia, afferent pupil defect and optic disc atrophy.
+    tier: single-study
+    reviewed: false
+    year: 1978
+    doi: 10.1001/archopht.1978.03910050352011
+    attributedTo:
+      - id: d224d1f6-94a9-4079-a881-11b7d2476644
+        name: Peter J. Savino
+    artifact:
+      name: Optic Tract Syndrome
+      primaryUrl: https://doi.org/10.1001/archopht.1978.03910050352011
+      urls:
+        europepmc: https://europepmc.org/article/MED/646693
+    annotation:
+      id: 51c4bd2a-8983-4b70-90ee-1469823a3fc5
+      text: The involvement of the optic tract may be diagnosed in the presence of highly incongruous hemianopia, an afferent pupillary defect, and characteristic atrophy of the optic discs.
+      locator: Abstract
+    check:
+      by: codex
+  - id: 3bb47374-ac07-4ac6-9f2b-41bdbc57e23b
+    region: lateral-geniculate-body
+    statement: In monkeys with V1 lesions, inactivating the LGN abolished residual visual detection.
+    tier: single-study
+    reviewed: false
+    year: 2010
+    doi: 10.1038/nature09179
+    attributedTo:
+      - id: 3b8e8002-bc46-402f-b328-80994c21f3c0
+        name: Michael C. Schmid
+      - id: 18536c78-9ed2-436e-8cc2-baf57faf755e
+        name: Sylwia W. Mrowka
+      - id: 2f9ce573-77ae-4575-95f9-44be80ff6d6f
+        name: Janita Turchi
+    artifact:
+      name: Blindsight depends on the lateral geniculate nucleus
+      primaryUrl: https://doi.org/10.1038/nature09179
+      urls:
+        europepmc: https://europepmc.org/article/MED/20574422
+    annotation:
+      id: 932cead0-9935-48ac-8bda-ea8b53382b88
+      text: However, following reversible inactivation of the LGN in the V1-lesioned hemisphere, fMRI responses and behavioural detection were abolished.
+      locator: Abstract
+    check:
+      by: codex
+  - id: f03df52b-d58c-41e3-8d78-f0468b9cb8a6
+    region: lateral-geniculate-body
+    statement: The ventral LGN and intergeniculate leaflet receive direct input from the retina.
+    tier: established
+    reviewed: false
+    year: 1997
+    doi: 10.1016/s0149-7634(96)00019-x
+    attributedTo:
+      - id: 1182c9ab-da27-4430-bff7-ecf142b5a4ed
+        name: MARY E HARRINGTON
+    artifact:
+      name: "The Ventral Lateral Geniculate Nucleus and the Intergeniculate Leaflet: Interrelated Structures in the Visual and Circadian Systems"
+      primaryUrl: https://doi.org/10.1016/s0149-7634(96)00019-x
+      urls:
+        europepmc: https://europepmc.org/article/MED/9353800
+    annotation:
+      id: 3d673a0c-7436-4df8-ac44-68bd7f9f8164
+      text: The ventral lateral geniculate nucleus (vLGN) and the intergeniculate leaflet (IGL) are retinorecipient subcortical nuclei.
+      locator: Abstract
+    check:
+      by: codex
+  - id: a203ee73-95ad-480e-a4ef-aa664398b146
+    region: medial-geniculate-body
+    statement: In guinea pigs, fear conditioning retunes medial MGB neurons toward the conditioned tone frequency.
+    tier: single-study
+    reviewed: false
+    year: 1992
+    doi: 10.1037//0735-7044.106.1.81
+    attributedTo:
+      - id: f5ec003f-293b-45c7-98ff-034cf9552230
+        name: Jean-Marc Edeline
+      - id: 3627bb21-4b7f-4084-be8a-f162757854b3
+        name: Norman M. Weinberger
+    artifact:
+      name: "Associative retuning in the thalamic source of input to the amygdala and auditory cortex: Receptive field plasticity in the medial division of the medial geniculate body."
+      primaryUrl: https://doi.org/10.1037//0735-7044.106.1.81
+      urls:
+        europepmc: https://europepmc.org/article/MED/1554440
+    annotation:
+      id: bd9f8bcd-f81a-430f-9f56-9022070d4fee
+      text: "Classical conditioning (tone-footshock), as indexed by rapid development of conditioned bradycardia, produced conditioned stimulus (CS)-frequency specific RF plasticity: increased response at the CS frequency with decreased responses at other frequencies, both immediately and after a 1-hr retention period."
+      locator: Abstract
+    check:
+      by: codex
+  - id: c0ca5ffc-63ef-42ac-9d97-c6edff666989
+    region: medial-geniculate-body
+    statement: In rats, MGB stimulus-specific adaptation persists when auditory cortex is deactivated.
+    tier: single-study
+    reviewed: false
+    year: 2011
+    doi: 10.1523/jneurosci.1915-11.2011
+    attributedTo:
+      - id: d807d948-3221-495a-b470-40c72fdd85ae
+        name: Flora M. Antunes
+      - id: 440e8cf1-064d-4ae6-b55b-cc3db95ecee3
+        name: Manuel S. Malmierca
+    artifact:
+      name: Effect of Auditory Cortex Deactivation on Stimulus-Specific Adaptation in the Medial Geniculate Body
+      primaryUrl: https://doi.org/10.1523/jneurosci.1915-11.2011
+      urls:
+        europepmc: https://europepmc.org/article/MED/22114297
+    annotation:
+      id: e8b46511-b0de-4509-9d6a-79326f985391
+      text: Here we report that SSA in the auditory thalamus of the rat remains intact when the AC is deactivated by cooling, thus demonstrating that the AC is not necessary for the generation of SSA in the thalamus.
+      locator: Abstract
+    check:
+      by: codex
+  - id: 5ac511f4-dd00-4a34-ae3c-4e02525b1fee
+    region: arcuate-fasciculus
+    statement: Literacy is linked to changes in the temporo-parietal part of the left arcuate fasciculus.
     tier: single-study
     reviewed: false
     year: 2012
-    doi: 10.1073/pnas.1205828109
+    doi: 10.1093/cercor/bhs383
     attributedTo:
-      - id: 8f2a4fb8-4ead-44be-bc22-e1ee97c3b7c8
-        name: Tali Sharot
-      - id: ffecef61-82b2-46e1-8931-74b9ebd390f1
-        name: Ryota Kanai
-      - id: 4c04349f-b445-47f1-92c8-b5dc8dc1b6dd
-        name: David Marston
+      - id: 8c3dae6d-f183-457e-b506-dc05dedfaa3e
+        name: M. Thiebaut de Schotten
+      - id: 0a8dfc6a-8aa7-4bc2-98b4-a8a1d66a6820
+        name: L. Cohen
+      - id: da7e5fbe-f800-44a9-a2c0-5b8f5f943fc6
+        name: E. Amemiya
     artifact:
-      name: Selectively altering belief formation in the human brain
-      primaryUrl: https://doi.org/10.1073/pnas.1205828109
+      name: Learning to Read Improves the Structure of the Arcuate Fasciculus
+      primaryUrl: https://doi.org/10.1093/cercor/bhs383
       urls:
-        europepmc: https://europepmc.org/article/MED/23011798
+        europepmc: https://europepmc.org/article/MED/23236205
     annotation:
-      id: 710e4757-b153-475d-8072-fd45a9d60640
-      text: Here, we selectively improved people's tendency to incorporate bad news into their beliefs by disrupting the function of the left (but not right) inferior frontal gyrus using transcranial magnetic stimulation, thereby eliminating the engrained "good news/bad news effect."
+      id: 8d426b24-8e4d-41c0-a571-0d7370c7360a
+      text: Literacy related to an increase in fractional anisotropy and a decrease in perpendicular diffusivity in the temporo-parietal portion of the left arcuate fasciculus.
+      locator: Abstract
+    check:
+      by: codex
+  - id: 37a98f37-6f77-46e2-8cd2-a966a8bf3c15
+    region: optic-radiation
+    statement: Anterior temporal lobe surgery can cause loss of the upper visual field on the opposite side.
+    tier: established
+    reviewed: false
+    year: 2012
+    doi: 10.1002/ana.22619
+    attributedTo:
+      - id: e26efcad-c978-4f31-8ccb-9215e193740b
+        name: Gavin P. Winston
+      - id: 45b3df3b-decf-4974-a753-67f57da4a8c4
+        name: Pankaj Daga
+      - id: 2c98cbd1-3542-4db1-9405-2065c03641b6
+        name: Jason Stretton
+    artifact:
+      name: Optic radiation tractography and vision in anterior temporal lobe resection
+      primaryUrl: https://doi.org/10.1002/ana.22619
+      urls:
+        europepmc: https://europepmc.org/article/MED/22451201
+    annotation:
+      id: 15d57b57-8285-41fa-95be-82c42b63d738
+      text: Anterior temporal lobe resection (ATLR) is an effective treatment for refractory temporal lobe epilepsy but may result in a contralateral superior visual field deficit (VFD) that precludes driving in the seizure-free patient.
+      locator: Abstract
+    check:
+      by: codex
+  - id: 4a2aa477-2aad-4991-98c0-09c8fd7206e6
+    region: uncinate-fasciculus
+    statement: Damage to the right uncinate fasciculus after stroke is linked to impaired emotional empathy.
+    tier: single-study
+    reviewed: false
+    year: 2014
+    doi: 10.1002/ana.24300
+    attributedTo:
+      - id: 1c51a412-1644-488a-9e8d-0db53ccbd3aa
+        name: Kenichi Oishi
+      - id: 06bc8339-f56b-4ee1-b100-ca786c22d50d
+        name: Andreia V. Faria
+      - id: f40506b8-773b-470e-8fdd-8b4fd4488da7
+        name: John Hsu
+    artifact:
+      name: Critical role of the right uncinate fasciculus in emotional empathy
+      primaryUrl: https://doi.org/10.1002/ana.24300
+      urls:
+        europepmc: https://europepmc.org/article/MED/25377694
+    annotation:
+      id: c47e8fb9-2d46-4ebe-9426-808e3008036b
+      text: Participants with right uncinate fasciculus lesions were significantly more impaired than right hemisphere stroke patients without uncinate fasciculus lesions in the emotional empathy task.
+      locator: Abstract
+    check:
+      by: codex
+  - id: 88946ccf-7f61-4d30-b843-f5ae7447b461
+    region: anterior-commissure
+    statement: In some people born without a corpus callosum, an enlarged anterior commissure may make up for it.
+    tier: single-study
+    reviewed: false
+    year: 2002
+    doi: 10.1037/0894-4105.16.4.459
+    attributedTo:
+      - id: 382e83b9-9c24-4693-9336-8f042d83c5f9
+        name: Melodie S. Barr
+      - id: 31c294cc-65d0-49e5-b331-0f5d2b1b5716
+        name: Michael C. Corballis
+    artifact:
+      name: The role of the anterior commissure in callosal agenesis.
+      primaryUrl: https://doi.org/10.1037/0894-4105.16.4.459
+      urls:
+        europepmc: https://europepmc.org/article/MED/12382985
+    annotation:
+      id: f720cf66-4797-4554-abb0-cb6f9328c1f8
+      text: This suggests that in some cases of callosal agenesis, probably a minority, an enlarged anterior commissure may compensate for the lack of the corpus callosum.
+      locator: Abstract
+    check:
+      by: codex
+  - id: 6a74becd-4966-4e7e-88b6-1a5c57703a0d
+    region: posterior-quadrangular-lobule
+    statement: The cerebellum contains more neurons and synapses than any other brain structure.
+    tier: established
+    reviewed: false
+    year: 2015
+    doi: 10.3389/fnins.2015.00420
+    attributedTo:
+      - id: a0915542-4e41-4f40-8d9e-606e11326e64
+        name: David R. Hampson
+      - id: f391b6c7-33bf-4320-9978-9a2db30c16f0
+        name: Gene J. Blatt
+    artifact:
+      name: Autism spectrum disorders and neuropathology of the cerebellum
+      primaryUrl: https://doi.org/10.3389/fnins.2015.00420
+      urls:
+        europepmc: https://europepmc.org/article/MED/26594141
+    annotation:
+      id: 94648230-4b71-46ad-b390-e36141b6f3a2
+      text: The cerebellum contains the largest number of neurons and synapses of any structure in the central nervous system.
+      locator: Abstract
+    check:
+      by: codex
+  - id: 704f7b12-77dc-482f-a029-3afd63031d36
+    region: superior-cerebellar-peduncle
+    statement: In progressive supranuclear palsy, the superior cerebellar peduncle often shrinks.
+    tier: single-study
+    reviewed: false
+    year: 2003
+    doi: 10.1212/01.wnl.0000068011.21396.f4
+    attributedTo:
+      - id: cf4348d6-1eb6-485e-827e-ac725b8d5997
+        name: Y. Tsuboi
+      - id: be4a7cfd-81a5-4bb6-8052-b02a714a4168
+        name: J. Slowinski
+      - id: 851bb430-3d19-4056-9570-6834cb79c2a1
+        name: K. A. Josephs
+    artifact:
+      name: Atrophy of superior cerebellar peduncle in progressive supranuclear palsy
+      primaryUrl: https://doi.org/10.1212/01.wnl.0000068011.21396.f4
+      urls:
+        europepmc: https://europepmc.org/article/MED/12796528
+    annotation:
+      id: d432fecb-28f6-4f1c-959e-39392816230d
+      text: SCP atrophy is common in PSP and correlates with disease duration.
+      locator: Abstract
+    check:
+      by: codex
+  - id: 689a0c98-6818-4321-80f7-c15fa6b7da6f
+    region: superior-cerebellar-peduncle
+    statement: The superior cerebellar peduncle runs right beside the lateral wall of the fourth ventricle.
+    tier: single-study
+    reviewed: false
+    year: 2013
+    doi: 10.1007/s00381-013-2205-6
+    attributedTo:
+      - id: b363aef7-2b56-42b1-aeef-c15f24fd653b
+        name: Jeffrey G. Ojemann
+      - id: 447b6eeb-8486-4523-8045-83285b4cddba
+        name: Savannah C. Partridge
+      - id: a54b3daa-3bb5-497e-961c-577e2fe6b288
+        name: Andrew V. Poliakov
+    artifact:
+      name: Diffusion tensor imaging of the superior cerebellar peduncle identifies patients with posterior fossa syndrome
+      primaryUrl: https://doi.org/10.1007/s00381-013-2205-6
+      urls:
+        europepmc: https://europepmc.org/article/MED/23817992
+    annotation:
+      id: 9a4fc54f-8a79-4e78-9080-1ea4234cd577
+      text: The SCP travels immediately adjacent to the lateral wall of the fourth ventricle and just medial to the middle cerebellar peduncle.
+      locator: Abstract
+    check:
+      by: codex
+  - id: 8748cfcd-a108-4083-b6f5-f410afb6785b
+    region: flocculus
+    statement: Flocculus output may guide learning in a reflex that keeps vision steady during head turns.
+    tier: single-study
+    reviewed: false
+    year: 1988
+    doi: 10.1126/science.3055293
+    attributedTo:
+      - id: 4ca03a17-ac60-4fdc-8949-bef4795b6746
+        name: Stephen G. Lisberger
+    artifact:
+      name: The Neural Basis for Learning of Simple Motor Skills
+      primaryUrl: https://doi.org/10.1126/science.3055293
+      urls:
+        europepmc: https://europepmc.org/article/MED/3055293
+    annotation:
+      id: 1ba92770-5f1b-43b6-b1ef-c9341b61264c
+      text: A hypothesis is proposed in which the output from the cerebellar cortex of the flocculus guides learning; the locus of learning is in the brain stem, in VOR pathways that are under inhibitory control from the flocculus.
+      locator: Abstract
+    check:
+      by: codex
+  - id: 62016cc0-0b30-444b-bb0e-50e98b490aee
+    region: tuber-of-vermis
+    statement: In rhombencephalosynapsis, the vermis is absent or underdeveloped from birth.
+    tier: single-study
+    reviewed: false
+    year: 2002
+    doi: 10.1055/s-2002-34498
+    attributedTo:
+      - id: db0e2393-1296-464e-b17a-641b5a15a2db
+        name: S. P. Toelle
+      - id: 5f08a581-9d8b-4350-93f4-68341bad58fb
+        name: C. Yalcinkaya
+      - id: 8784e0c8-e799-4143-8fc9-582824d41000
+        name: N. Kocer
+    artifact:
+      name: "Rhombencephalosynapsis: Clinical Findings and Neuroimaging in 9 Children"
+      primaryUrl: https://doi.org/10.1055/s-2002-34498
+      urls:
+        europepmc: https://europepmc.org/article/MED/12368992
+    annotation:
+      id: 490b525e-41c5-42a0-8bf4-bec4f338f2ff
+      text: Rhombencephalosynapsis is a rare congenital abnormality characterised by dorsal fusion of the cerebellar hemispheres, agenesis or hypogenesis of the vermis, fusion of dentate nuclei and superior cerebellar peduncles.
+      locator: Abstract
+    check:
+      by: codex
+  - id: d6ea1e57-1826-4659-962d-2ac39a785033
+    region: peduncle-of-flocculus
+    statement: In rabbits, some single Purkinje cells in the flocculus send branches to two different nuclei.
+    tier: single-study
+    reviewed: false
+    year: 1994
+    doi: 10.1002/cne.903490308
+    attributedTo:
+      - id: dd252b67-52b5-4233-b759-4f207421c3e4
+        name: C. I. De Zeeuw
+      - id: f0d22d40-babd-466c-91dd-900fc8228e68
+        name: D. R. Wylie
+      - id: 526a90fc-9b88-4dd6-b010-d798bfe26440
+        name: P. L. Digiorgi
+    artifact:
+      name: Projections of individual purkinje cells of identified zones in the flocculus to the vestibular and cerebellar nuclei in the rabbit
+      primaryUrl: https://doi.org/10.1002/cne.903490308
+      urls:
+        europepmc: https://europepmc.org/article/MED/7852634
+    annotation:
+      id: ef987d96-d214-433d-aa3e-c7738acc4099
+      text: Some of the labeled Purkinje cell axons branched and innervated two nuclei.
+      locator: Abstract
+    check:
+      by: codex
+  - id: cc4503e9-1b42-4c71-af0a-a8fdf3350ae1
+    region: nodule-of-vermis
+    statement: Dandy-Walker malformation includes an incomplete cerebellar vermis, hydrocephalus and a cyst.
+    tier: established
+    reviewed: false
+    year: 1985
+    doi: 10.1111/j.1399-0004.1985.tb00401.x
+    attributedTo:
+      - id: b770e6a3-68fb-4deb-b2a3-e21ea0940a3b
+        name: Jeffrey C. Murray
+      - id: 84b525f4-ea8e-49f9-a254-9f92662a0aa0
+        name: Jennifer A. Johnson
+      - id: 51fe0e7e-2052-49dd-a409-094fdab49ff2
+        name: Thomas D. Bird
+    artifact:
+      name: "Dandy‐Walker malformation: etiologic heterogeneity and empiric recurrence risks"
+      primaryUrl: https://doi.org/10.1111/j.1399-0004.1985.tb00401.x
+      urls:
+        europepmc: https://europepmc.org/article/MED/4064366
+    annotation:
+      id: d1816591-e74e-4d68-829e-08e79769c433
+      text: The Dandy-Walker malformation (DWM) includes hydrocephalus, incomplete cerebellar vermis and a posterior fossa cyst.
+      locator: Abstract
+    check:
+      by: codex
+  - id: 28282762-5601-42f7-8ec7-1c464198a321
+    region: superior-occipital-gyri
+    statement: How two key grooves connect helps define the pattern of gyri on the outer occipital lobe.
+    tier: single-study
+    reviewed: false
+    year: 2012
+    doi: 10.3171/2012.1.jns11978
+    attributedTo:
+      - id: 4c96c582-2620-4314-808e-24ea6a234629
+        name: Raphael V. Alves
+      - id: ca6e3b46-2923-4486-85a5-2e5246dba5ad
+        name: Guilherme C. Ribas
+      - id: 2c590e5c-5308-4e88-aab5-1506ae31110d
+        name: Richard G. Párraga
+    artifact:
+      name: The occipital lobe convexity sulci and gyri
+      primaryUrl: https://doi.org/10.3171/2012.1.jns11978
+      urls:
+        europepmc: https://europepmc.org/article/MED/22339163
+    annotation:
+      id: c2ab13ba-d0ab-48f0-b573-05a46ba7452c
+      text: The morphology of the transverse occipital sulcus and the intraoccipital sulcus connection was identified as the most important aspect to define the gyral pattern of the occipital lobe convexity.
+      locator: Abstract
+    check:
+      by: codex
+  - id: 8eb7ae72-fb10-4e58-a5ac-d796313ae023
+    region: temporal-plane
+    statement: Seizures triggered by music can start in Heschl's gyrus and the superior temporal plane.
+    tier: single-study
+    reviewed: false
+    year: 2018
+    doi: 10.3171/2017.3.jns162559
+    attributedTo:
+      - id: f4d317fe-771e-41c6-83af-ab5574e48b26
+        name: Yasunori Nagahama
+      - id: 92d7384c-abbb-472c-843f-60fcfe1ff7db
+        name: Christopher K. Kovach
+      - id: 71d190f3-f5d7-4f0d-81d0-9326a815aca2
+        name: Michael Ciliberto
+    artifact:
+      name: "Localization of musicogenic epilepsy to Heschl’s gyrus and superior temporal plane: case report"
+      primaryUrl: https://doi.org/10.3171/2017.3.jns162559
+      urls:
+        europepmc: https://europepmc.org/article/MED/28946181
+    annotation:
+      id: 72a7782b-e041-4270-9e93-8e3b0898ade6
+      text: Five seizures occurred during the monitoring period, and a seizure onset zone was localized to HG and the STP.
+      locator: Abstract
+    check:
+      by: codex
+  - id: 03e2ad7b-1717-48de-ba5f-317114e7fd47
+    region: inferior-longitudinal-fasciculus
+    statement: One patient who gradually lost face recognition had a markedly reduced right ILF.
+    tier: single-study
+    reviewed: false
+    year: 2014
+    doi: 10.1016/j.cortex.2012.09.010
+    attributedTo:
+      - id: 48ed78bd-d9b1-49b4-8a06-93240bfc065f
+        name: Dario Grossi
+      - id: 950d1b99-a508-4b2c-b409-74942be35bcb
+        name: Andrea Soricelli
+      - id: 916e96f0-0b5d-4b11-82e1-f318d380295d
+        name: Marta Ponari
+    artifact:
+      name: "Structural connectivity in a single case of progressive prosopagnosia: The role of the right inferior longitudinal fasciculus"
+      primaryUrl: https://doi.org/10.1016/j.cortex.2012.09.010
+      urls:
+        europepmc: https://europepmc.org/article/MED/23099263
+    annotation:
+      id: 000aaa5f-ce09-4d5d-b90b-efdd14fdd44b
+      text: Right ILF was markedly reduced in G.S., while left ILF and IFOFs were apparently preserved.
+      locator: Abstract
+    check:
+      by: codex
+  - id: 2d57b837-9224-4e70-a056-e551e81b19c1
+    region: superior-longitudinal-fasciculus-ii
+    statement: SLF II changes after ankle-tracking practice predicted gains in middle-aged and older adults.
+    tier: single-study
+    reviewed: false
+    year: 2022
+    doi: 10.1186/s12984-022-01042-2
+    attributedTo:
+      - id: eab53302-3181-45ad-a679-5927f736d838
+        name: Chishan Shiao
+      - id: d3a3eeec-2730-4f7f-861d-5b2198102f64
+        name: Pei-Fang Tang
+      - id: 3dc5ec2b-39b2-4e67-9304-1fc8c9849505
+        name: Yu-Chen Wei
+    artifact:
+      name: "Brain white matter correlates of learning ankle tracking using a wearable device: importance of the superior longitudinal fasciculus II"
+      primaryUrl: https://doi.org/10.1186/s12984-022-01042-2
+      urls:
+        europepmc: https://europepmc.org/article/MED/35761285
+    annotation:
+      id: 74e8b13b-6069-40d3-a94c-ec8ec81cb20e
+      text: Therefore, the SLF II, which is known to perform these brain functions, showed corresponding neural plasticity after such learning, and its plasticity also predicted the behavioral gains.
+      locator: Abstract
+    check:
+      by: codex
+  - id: 0493205f-48e7-4192-91e1-612b997c55c8
+    region: corticopontine-tract-parietal
+    statement: Türck's bundle carries fibres from the parietal, temporal and occipital lobes to the pons.
+    tier: established
+    reviewed: false
+    year: 2013
+    doi: 10.1080/0964704x.2012.761076
+    attributedTo:
+      - id: 8b8d3245-8476-490f-92a6-be147c1860ed
+        name: Eliasz Engelhardt
+    artifact:
+      name: Cerebrocerebellar System and Türck's Bundle
+      primaryUrl: https://doi.org/10.1080/0964704x.2012.761076
+      urls:
+        europepmc: https://europepmc.org/article/MED/23789971
+    annotation:
+      id: ea9e2596-9b84-4d92-921f-c6ebfe7ba915
+      text: Two bundles relate the cerebral cortex to the cerebellum-an anterior (frontopontine) projection (Arnold's bundle) and a posterior (temporo-occipito-parietal-pontine) projection (Türck's bundle).
+      locator: Abstract
+    check:
+      by: codex
+  - id: 8b710e81-a86e-472b-96f6-6a6b20e8e889
+    region: reticulospinal-tract
+    statement: In monkeys, the brainstem's reticular formation can influence arm muscles on both sides of the body.
+    tier: single-study
+    reviewed: false
+    year: 2006
+    doi: 10.1007/s00221-006-0374-1
+    attributedTo:
+      - id: 86f302d5-a4bd-42fa-8211-8d9429afad3d
+        name: Adam G. Davidson
+      - id: d191b740-f94c-4ccb-9a19-3ca1e886212b
+        name: John A. Buford
+    artifact:
+      name: "Bilateral actions of the reticulospinal tract on arm and shoulder muscles in the monkey: stimulus triggered averaging"
+      primaryUrl: https://doi.org/10.1007/s00221-006-0374-1
+      urls:
+        europepmc: https://europepmc.org/article/MED/16506008
+    annotation:
+      id: eb82f35c-30ea-4058-85ab-920d1765678e
+      text: Ipsilateral and contralateral PStEs were equally prevalent; bilateral responses were typical.
+      locator: Abstract
+    check:
+      by: codex
+  - id: 8ae5b4df-ba89-4b92-929d-71046727faee
+    region: medial-lemniscus
+    statement: Damage in the medial part of the medial lemniscus can tilt a person's sense of vertical.
+    tier: single-study
+    reviewed: false
+    year: 2008
+    doi: 10.1093/brain/awn201
+    attributedTo:
+      - id: ffec77e4-4e98-4f6b-bcc7-dd42d10904d8
+        name: A. Zwergal
+      - id: a0d2e8d7-39a3-4620-b0d3-fa5d7243d707
+        name: J. Buttner-Ennever
+      - id: 871e88d2-71c5-4fa2-8fba-1431c50df905
+        name: T. Brandt
+    artifact:
+      name: An ipsilateral vestibulothalamic tract adjacent to the medial lemniscus in humans
+      primaryUrl: https://doi.org/10.1093/brain/awn201
+      urls:
+        europepmc: https://europepmc.org/article/MED/18772222
+    annotation:
+      id: feed520b-7533-4df0-8c35-c728dba2de84
+      text: "In all cases, an isolated ipsilateral deviation of the subjective visual vertical (mean: 4.1, range: 2.7- 6.6) was found without any further signs of vestibular or eye movement disorders like ocular torsion or skew deviation. Distinct lesions in thin-slice brainstem MRI showed an overlap zone in the medial portion of the medial lemniscus."
+      locator: Abstract
+    check:
+      by: codex
+  - id: 5dc9b79f-6599-4b1c-ac91-60d695474498
+    region: medial-lemniscus
+    statement: Some pyramidal tract fibers normally travel through the medial lemniscus in the human brainstem.
+    tier: single-study
+    reviewed: false
+    year: 2001
+    doi: 10.1159/000052099
+    attributedTo:
+      - id: 8b702f89-a617-41f0-86ff-b498c376ccdd
+        name: Mariko Yamashita
+      - id: 2dda19a8-39c3-4840-80eb-4d3db847eeba
+        name: Toru Yamamoto
+    artifact:
+      name: Aberrant Pyramidal Tract in the Medial Lemniscus of the Human Brainstem:Normal Distribution and PathologicalChanges
+      primaryUrl: https://doi.org/10.1159/000052099
+      urls:
+        europepmc: https://europepmc.org/article/MED/11244269
+    annotation:
+      id: 89a15ead-e151-4819-b93a-3fb04a2c1b79
+      text: We were able to identify the APT in all brains except for one with holoprosencephaly. The APT left the pyramidal tract within the crus cerebri and passed in the medial lemniscus of the pons through the upper medulla oblongata.
+      locator: Abstract
+    check:
+      by: codex
+  - id: cf820980-eeb8-4a70-b069-6057669ba183
+    region: corticopontine-tract-occipital
+    statement: The corticopontine tract can degenerate in sporadic olivopontocerebellar atrophy.
+    tier: single-study
+    reviewed: false
+    year: 1991
+    doi: 10.1007/bf01600284
+    attributedTo:
+      - id: bdf7a318-cd98-4731-80b1-822bf1999711
+        name: S. Yagishita
+      - id: 47847eac-a7da-41f2-be7d-0ca3a0e12b93
+        name: S. Yokoi
+      - id: 815fd0cc-104a-48c4-bb7b-8e29677beea8
+        name: K. Iwabuchi
+    artifact:
+      name: Degeneration of the corticopontine tract in olivopontocerebellar atrophy
+      primaryUrl: https://doi.org/10.1007/bf01600284
+      urls:
+        europepmc: https://europepmc.org/article/MED/1899961
+    annotation:
+      id: 307846f9-9cec-4b9e-bfcc-3cd8e9b0a379
+      text: Five of nine cases showed degeneration of the myelinated nerve fibres in this tract.
+      locator: Abstract
+    check:
+      by: codex
+  - id: bd0f89f7-3fdf-4fdf-8227-050ec9dc7033
+    region: middle-longitudinal-fasciculus
+    statement: The human middle longitudinal fasciculus runs medial to the arcuate fasciculus.
+    tier: single-study
+    reviewed: false
+    year: 2013
+    doi: 10.1111/joa.12055
+    attributedTo:
+      - id: ce7d2aa0-8182-4007-9d5b-c452280f5424
+        name: Igor Lima Maldonado
+      - id: ad264b78-579d-45ad-bdb1-72d26be0c1a6
+        name: Nicolas Menjot de Champfleur
+      - id: 26c81246-2de1-48a4-8607-416ac1ecdef1
+        name: Stéphane Velut
+    artifact:
+      name: Evidence of a m iddle l ongitudinal f asciculus in the human brain from fiber dissection
+      primaryUrl: https://doi.org/10.1111/joa.12055
+      urls:
+        europepmc: https://europepmc.org/article/MED/23621438
+    annotation:
+      id: 5167077e-dacc-4125-b96e-5c692e4b3a7d
+      text: On the basis of our findings, fiber dissection provides evidence for a long horizontal bundle medial to the arcuate fasciculus and extending to the superior temporal gyrus.
       locator: Abstract
     check:
       by: codex

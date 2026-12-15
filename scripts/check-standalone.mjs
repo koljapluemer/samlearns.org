@@ -29,6 +29,12 @@ const origin = `http://127.0.0.1:${server.address().port}/`;
 const scratch = await mkdtemp(join(tmpdir(), 'theadoc-standalone-'));
 let failures = 0;
 
+/** Opens a page afresh, as a learner coming back later does: without the fragment a reload would keep. */
+async function revisit(page, url) {
+  await page.goto('about:blank');
+  await page.goto(url);
+}
+
 async function check(name, run, { expectedErrors } = {}) {
   const context = await browser.newContext({ viewport: { width: 900, height: 700 }, reducedMotion: 'reduce' });
   const page = await context.newPage();
@@ -295,7 +301,13 @@ try {
     await target('tatoeba-vie').click();
     await setup.getByRole('button', { name: 'Cancel' }).click();
     assert.equal(await page.locator('#sentence').textContent(), sentence);
+    // The choice is in the link, so a reload continues; the bare page offers Resume.
+    const linked = new URLSearchParams(new URL(page.url()).hash.slice(1));
+    assert.deepEqual([linked.get('target'), linked.get('gloss')], ['tatoeba-arz', 'tatoeba-gloss-eng']);
     await page.reload();
+    await page.locator('#sentence[lang="arz"]:not(:empty)').waitFor();
+    assert.equal(await setup.getAttribute('open'), null);
+    await revisit(page, `${origin}tatoeba-reading/view.html`);
     await setup.getByRole('button', { name: 'Resume Egyptian Arabic', exact: true }).click();
     await page.locator('#sentence[lang="arz"]:not(:empty)').waitFor();
   });
@@ -497,7 +509,7 @@ try {
     await page.locator('#game[data-ready]').waitFor();
     await page.locator('#replay:enabled').waitFor();
     assert.equal(await page.locator('#prompt').getAttribute('lang'), 'fr');
-    await page.reload();
+    await revisit(page, `${origin}tprboard/view.html`);
     const resume = page.getByRole('button', { name: 'Resume French', exact: true });
     const change = page.getByRole('button', { name: 'Change', exact: true });
     await resume.waitFor();
@@ -523,7 +535,9 @@ try {
     await frame.locator('#setup label:has(input[value="tprboard-vie"])').click();
     await frame.locator('#start').click();
     await frame.locator('#game[data-ready] #prompt[lang="vi"]').waitFor();
-    await page.reload();
+    // The host's address now links to the choice.
+    assert.equal(new URL(page.url()).hash, '#language=tprboard-vie');
+    await revisit(page, `${origin}tprboard/`);
     await frame.getByRole('button', { name: 'Change', exact: true }).click();
     assert.equal(await setup.locator('input:checked').inputValue(), 'tprboard-vie');
     await frame.locator('#start').click();

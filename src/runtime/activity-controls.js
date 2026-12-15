@@ -55,7 +55,6 @@ export async function datasetSetup(name, start, update, dependencies) {
       }
       for (const entry of requested.slice(1)) entry.slot.select(entry.id);
       target.select(id);
-      state.set('setup-selection', id);
       status.textContent = '';
       if (dialog.open) dialog.close();
       start(mode);
@@ -117,7 +116,8 @@ export async function datasetSetup(name, start, update, dependencies) {
     return embedded && params.has('_vizintSaved') ? null : params.get(name);
   };
   const linked = linkSelection();
-  const saved = state.get('setup-selection') ?? state.get('slot:' + name);
+  // `setup-selection` is where setup kept the choice until 2026-12; read it when nothing newer is saved.
+  const saved = state.get('slot:' + name) ?? state.get('setup-selection');
   const valid = (/** @type {unknown} */ id) => target.options.some(option => option.id === id);
   picker.value = valid(linked) ? String(linked) : valid(saved) ? String(saved) : target.current;
   const linkCompatible = update?.(picker.value, Boolean(linked), true) !== false;

@@ -60,11 +60,13 @@ export class DatasetSlot {
   /** @param {string} id */
   select(id) {
     this.option(id);
-    // Also when unchanged, as when the learner resumes their saved choice.
-    linkSelection(this.name, id);
+    // Also when unchanged, as when the learner picks the default or resumes:
+    // the choice is remembered and goes into the link either way.
+    state.set(`slot:${this.name}`, id);
+    // A slot with a single option needs no mention in a link.
+    if (this.options.length > 1) linkSelection(this.name, id);
     if (id === this.current) return;
     this.current = id;
-    state.set(`slot:${this.name}`, id);
     this.#setStatus({ state: 'idle' });
     for (const listener of this.#changes) listener(this);
   }

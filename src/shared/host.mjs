@@ -3,6 +3,7 @@ import { learningEvent, matches, normalizeRef, NAMESPACE, report } from './signa
 // works without any host; this one listens, stores what the view reports,
 // returns the learner's history, and keeps the view's preferences.
 import { markOpened, readEvents, saveEvent } from './storage.mjs';
+import { LINK_KEY, withSelection } from './link.mjs';
 
 const mount = document.querySelector('#activity');
 const slug = mount.dataset.entry;
@@ -189,6 +190,18 @@ window.addEventListener('message', ({ source, origin, data }) => {
   if (data.type === 'state' && typeof data.key === 'string' && data.key.length <= 200) {
     remember(data.key, data.value);
   }
+  // A dataset the learner chose goes into the address bar, so the page's link
+  // opens the view with it. Replacing the entry keeps Back leaving the view.
+  if (data.type === 'selection' && LINK_KEY.test(data.name) && LINK_KEY.test(data.id)) {
+    const hash = withSelection(location.hash, data.name, data.id);
+    if (hash !== location.hash) history.replaceState(history.state, '', hash);
+  }
+});
+
+// A link to this page followed from here, or a fragment typed into the address
+// bar, changes only the fragment: the view hears it as its own hash change.
+addEventListener('hashchange', () => {
+  frame.contentWindow?.location.replace(new URL(location.hash || '#', frame.contentWindow.location.href).href);
 });
 
 retry.addEventListener('click', persist);

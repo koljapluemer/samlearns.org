@@ -71,7 +71,7 @@ datasets:
     options: [world-countries, africa-countries]
 ```
 
-The first option is the default. A URL fragment such as `view.html#map=africa-countries` selects a dataset directly, and the learner's last choice is remembered. `datasetPicker('map')` returns the standard selector, which also shows the dataset's source and license.
+The first option is the default. A URL fragment such as `view.html#map=africa-countries`, or `world-map/#map=africa-countries` on the site, selects a dataset directly, and the learner's last choice is remembered. Whenever the learner chooses a dataset, `slot.select` writes it into the address bar (the host's address bar, for a hosted view), so the page's link opens the view with that choice. `datasetPicker('map')` returns the standard selector, which also shows the dataset's source and license.
 
 A view loads its datasets through one session:
 

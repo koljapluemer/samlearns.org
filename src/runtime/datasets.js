@@ -5,7 +5,7 @@
 import { DatasetError, Pack, blobSource, bytesSource, httpSource, openPack } from './pack.js';
 import { illustratedChoice } from './illustrated-choice.js';
 import { datasetChoice } from './choice-drawings.js';
-import { context, state } from './view.js';
+import { context, linkSelection, state } from './view.js';
 
 /**
  * @typedef {import('./view.js').DatasetOption} DatasetOption
@@ -60,6 +60,8 @@ export class DatasetSlot {
   /** @param {string} id */
   select(id) {
     this.option(id);
+    // Also when unchanged, as when the learner resumes their saved choice.
+    linkSelection(this.name, id);
     if (id === this.current) return;
     this.current = id;
     state.set(`slot:${this.name}`, id);

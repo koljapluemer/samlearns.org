@@ -11,6 +11,7 @@
  */
 
 import { learningEvent, report, summarize } from '../shared/signals.mjs';
+import { withSelection } from '../shared/link.mjs';
 
 const element = document.getElementById('theadoc-view');
 
@@ -78,6 +79,24 @@ export const state = {
     post({ type: 'state', key, value });
   },
 };
+
+/**
+ * Puts a dataset the learner chose into the address bar, as in
+ * `#lesson=hanse`, so a copied link opens the view with it. A hosted view asks
+ * the host, whose address the learner sees; a standalone view sets its own.
+ * @param {string} name @param {string} id
+ */
+export function linkSelection(name, id) {
+  if (embedded) {
+    post({ type: 'selection', name, id });
+    return;
+  }
+  try {
+    window.history.replaceState(window.history.state, '', withSelection(location.hash, name, id));
+  } catch {
+    // Some file:// pages refuse; the view works the same without the link.
+  }
+}
 
 // Learning events: everything the learner does, as theadoc-core learning
 // events. The host stores them and hands the view its own on load; other

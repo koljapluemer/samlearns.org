@@ -10,7 +10,7 @@ const mime = { '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript
   '.xml': 'application/xml', '.txt': 'text/plain',
   '.vzpk': 'application/octet-stream' };
 
-// Views have an opaque origin and read packs in byte ranges, so dataset
+// Copied views read packs from other origins, in byte ranges, so dataset
 // files allow any origin and answer Range requests.
 function datasetHeaders(res) {
   res.setHeader('Access-Control-Allow-Origin', '*');

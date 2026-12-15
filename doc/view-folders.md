@@ -6,6 +6,8 @@ Add each activity under `src/views/<slug>/` with `activity.html`, `activity.css`
 
 A view is one self-contained HTML file. The build publishes it as `<slug>/view.html`, and the site embeds exactly that file. A view does all of its own learning logic: it generates questions, grades answers, schedules practice and shows feedback. It must work when opened on its own, in any iframe, or as a copied file. A host can listen to it, but a view never waits for one.
 
+The site embeds views with `allow-same-origin`, so a view runs on the site's origin. Players such as YouTube's refuse to work in a frame without a real origin. Views are therefore trusted code: the sandbox no longer keeps one view away from another's history or from the host page. Keep that boundary by convention. Use the runtime for history and preferences, never `localStorage`, IndexedDB or service workers directly, and never `window.parent` beyond what the runtime does. Show third-party text (Tatoeba sentences, captions, titles) with `textContent`, never `innerHTML`. Each view's Content-Security-Policy still lists what it may load and contact. Generated drafts stay in a strict sandbox (`scripts/view-draft-check.mjs`).
+
 `activity.js` may import:
 
 - the `theadoc` runtime,

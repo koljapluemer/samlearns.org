@@ -158,8 +158,9 @@ async function sendHistory() {
 }
 
 window.addEventListener('message', ({ source, origin, data }) => {
-  // allow-scripts without allow-same-origin gives the view an opaque origin.
-  if (source !== frame.contentWindow || origin !== 'null' || !data) return;
+  // Views are served from this origin and keep it (allow-same-origin), which
+  // embedded players such as YouTube's need.
+  if (source !== frame.contentWindow || origin !== location.origin || !data) return;
   if (data.type === 'hello') {
     sendClearance();
     void sendHistory();

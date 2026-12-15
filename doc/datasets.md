@@ -66,7 +66,7 @@ Set `VIZINT_PUBLIC_ORIGIN` for production builds. Without it, a copied `view.htm
 
 ## Serving
 
-Views run with an opaque origin and read packs in ranges. The pack host must therefore:
+Views read packs in ranges, and a copied view reads them from another origin. The pack host must therefore:
 
 - send `Access-Control-Allow-Origin: *`,
 - allow and answer `Range` requests with `206` and `Content-Range`,

@@ -2,7 +2,7 @@
 [build]
   publish = "dist"
 
-# Views run with an opaque origin and read dataset packs in byte ranges. Pack
+# Copied views read dataset packs from other origins, in byte ranges. Pack
 # names carry a content hash, so they never change.
 [[headers]]
   for = "/datasets/*"

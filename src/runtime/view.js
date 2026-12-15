@@ -39,14 +39,16 @@ function uuid() {
   return `${hex.slice(0, 8)}-${hex.slice(8, 12)}-${hex.slice(12, 16)}-${hex.slice(16, 20)}-${hex.slice(20)}`;
 }
 
-// State: small per-view preferences, kept in localStorage where the view may
-// use it, in memory otherwise, and mirrored to a host that stores them.
+// State: small per-view preferences. A standalone view keeps them in
+// localStorage where it may use it, in memory otherwise; an embedded view keeps
+// them in memory and mirrors them to the host, which stores them. Hosted views
+// share the host's origin, so they leave its storage to the host.
 
 /** @type {Storage | undefined} */
 let storage;
 try {
-  storage = window.localStorage;
-  void storage.length;
+  storage = embedded ? undefined : window.localStorage;
+  void storage?.length;
 } catch {
   storage = undefined;
 }

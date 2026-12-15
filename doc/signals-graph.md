@@ -11,9 +11,9 @@ add a new one only for a new kind of thing. See [signals.md](signals.md).
 | `apc-word` | Levantine Arabic words | Levantine Arabic lemma without diacritics, alef and ta marbuta unified, as in the photo-apc dataset | photo-reading | photo-reading | photo-apc |
 | `arz-word` | Egyptian Arabic words | Egyptian Arabic flemma (a lemma, part of speech ignored), as in the tatoeba-arz dataset | tatoeba-reading | tatoeba-reading | tatoeba-arz |
 | `deu-word` | German words | German lemma, case-folded with Unicode full case folding, as in the photo-deu dataset | photo-reading, dont-translate | photo-reading | photo-deu, picture-words-deu |
-| `ita-word` | Italian words | Italian flemma (a lemma, part of speech ignored), as in the tatoeba-ita dataset | tatoeba-reading, photo-reading | tatoeba-reading, photo-reading | photo-ita, tatoeba-ita |
+| `ita-word` | Italian words | Italian flemma (a lemma, part of speech ignored), as in the tatoeba-ita dataset | tatoeba-reading, photo-reading, listening-clips | tatoeba-reading, photo-reading, listening-clips | listening-clips-ita-drafts, photo-ita, tatoeba-ita |
 | `letter` | Letters | A base letter of a non-Latin script, lower case, without accents or points, positional forms merged (ς as σ, ך as כ) | minimal-pairs-practice, script-reading | — | script-words-grc |
-| `topic` | Topics | A view's manifest tag, reported through the runtime's `topics` | world-map, history-map, region-sketch, brain-atlas, city-map, minimal-pairs-practice, tatoeba-reading, photo-reading, rounding, matrix-multiplication, dont-translate, flags-practice, script-reading, tprboard, typing-practice, wave-reading | — | — |
+| `topic` | Topics | A view's manifest tag, reported through the runtime's `topics` | world-map, history-map, region-sketch, brain-atlas, city-map, minimal-pairs-practice, tatoeba-reading, photo-reading, listening-clips, rounding, matrix-multiplication, dont-translate, flags-practice, script-reading, tprboard, typing-practice, wave-reading | — | — |
 | `vie-word` | Vietnamese words | Vietnamese flemma (a lemma, part of speech ignored), as in the tatoeba-vie dataset | tatoeba-reading, photo-reading, dont-translate, typing-practice | tatoeba-reading, photo-reading, typing-practice | photo-vie, picture-words-vie, tatoeba-vie |
 | `wikidata` | Places | Wikidata item ID of a place (country, city or capital), e.g. Q36 for Poland | world-map, city-map, flags-practice | history-map | world-capitals, world-cities, world-countries, world-flags |
 
@@ -50,10 +50,15 @@ Values: Italian flemma (a lemma, part of speech ignored), as in the tatoeba-ita 
 
 - Emitted by **tatoeba-reading**: every word of a graded sentence; score -1 if this word likely made the difference, else 1, or 2 when the sentence was easy
 - Emitted by **photo-reading**: every word of a graded sentence; score -2, -1, 1 or 2 for missed, partly, got it or easy
+- Emitted by **listening-clips**: every word of a clip understood at first play without the caption, score 1; and the target word when the learner says whether they heard it, score 1 or -1
 - Read by **tatoeba-reading**: nudge up sentences with words other views saw the learner struggle with
 - Read by **photo-reading**: prefer photos whose sentences have words other views saw the learner struggle with
+- Read by **listening-clips**: move the guess of which words the learner knows towards how they went in other views, to pick clips they can mostly follow
+- Dataset **listening-clips-ita-drafts** holds 109 values (`clips.json` `[].words[]`), e.g. `piegare`, `il`, `foglio`, `a`, `metà`
 - Dataset **photo-ita** holds 290 values (`sentences.json` `[].words[]`), e.g. `il`, `baita`, `di`, `legno`, `essere`
 - Dataset **tatoeba-ita** holds 10738 values (`flemmas.json` `[][0]`), e.g. `!a`, `$`, `-binario`, `-chi`, `-comunista`
+- listening-clips-ita-drafts and photo-ita share 28 values
+- listening-clips-ita-drafts and tatoeba-ita share 94 values
 - photo-ita and tatoeba-ita share 264 values
 
 ## `letter`
@@ -77,6 +82,7 @@ Values: A view's manifest tag, reported through the runtime's `topics`
 - Emitted by **minimal-pairs-practice**: the first answer of a round; score 1 if correct, else -1
 - Emitted by **tatoeba-reading**: a sentence is graded; score -2, -1, 1 or 2 for missed, partly, got it or easy
 - Emitted by **photo-reading**: a sentence is graded; score -2, -1, 1 or 2 for missed, partly, got it or easy
+- Emitted by **listening-clips**: a clip's gist is rated; score -2, -1 or 1 for missed it, caught part of it or understood
 - Emitted by **rounding**: an answer is chosen; score 1 if correct, else -1
 - Emitted by **matrix-multiplication**: a result matrix is complete; score 1 with no wrong entry, -1 with wrong entries in up to a quarter of the fields, else -2
 - Emitted by **dont-translate**: a card is memorized, without a score, or rated; score -2, -1, 1 or 2 for again, hard, good or easy
@@ -128,18 +134,21 @@ Values: Wikidata item ID of a place (country, city or capital), e.g. Q36 for Pol
 
 Views report their manifest `tags` as `topic:` refs. Topics shared by several views:
 
-- `topic:languages`: region-sketch, minimal-pairs-practice, tatoeba-reading, photo-reading, dont-translate, script-reading, tprboard, typing-practice
+- `topic:languages`: region-sketch, minimal-pairs-practice, tatoeba-reading, photo-reading, listening-clips, dont-translate, script-reading, tprboard, typing-practice
+- `topic:vocabulary`: tatoeba-reading, photo-reading, listening-clips, dont-translate, tprboard, typing-practice
 - `topic:geography`: world-map, history-map, region-sketch, city-map, flags-practice
-- `topic:vocabulary`: tatoeba-reading, photo-reading, dont-translate, tprboard, typing-practice
 - `topic:maps`: world-map, history-map, region-sketch, city-map
 - `topic:mathematics`: rounding, matrix-multiplication, wave-reading
 - `topic:reading`: tatoeba-reading, photo-reading, script-reading
 - `topic:countries`: world-map, flags-practice
+- `topic:listening`: listening-clips, tprboard
 
 Topics that appear together in more than one view:
 
-- `topic:languages` with `topic:vocabulary`: 5 views
+- `topic:languages` with `topic:vocabulary`: 6 views
 - `topic:geography` with `topic:maps`: 4 views
 - `topic:languages` with `topic:reading`: 3 views
 - `topic:countries` with `topic:geography`: 2 views
+- `topic:languages` with `topic:listening`: 2 views
+- `topic:listening` with `topic:vocabulary`: 2 views
 - `topic:reading` with `topic:vocabulary`: 2 views

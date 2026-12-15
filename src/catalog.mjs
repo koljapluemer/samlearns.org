@@ -1,12 +1,13 @@
 import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { parse } from 'yaml';
 import { validateInteractions } from './view-interactions.mjs';
+import { embedOrigins } from '../scripts/activity-frame.mjs';
 import { validateLibraries, viewLibraries } from '../scripts/activity-libraries.mjs';
 import { datasets } from '../scripts/datasets.mjs';
 import { validateSignals } from '../scripts/signal-manifest.mjs';
 import { buildsOn, target, validatePlatforms } from './targets.mjs';
 
-const fields = 'order title description tags sizing source libraries previewReady previewHash media modelTextures images datasets setup settings signals platforms requires'.split(' ');
+const fields = 'order title description tags sizing source libraries previewReady previewHash media modelTextures images embeds datasets setup settings signals platforms requires'.split(' ');
 const segment = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 
 function exactFields(value, allowed, what) {
@@ -66,6 +67,10 @@ export async function loadCatalog(root = new URL('views/', import.meta.url)) {
       for (const file of ['activity.html', 'activity.css', 'activity.js']) requirePath(file);
       for (const field of ['media', 'modelTextures', 'images']) {
         if (field in data && typeof data[field] !== 'boolean') throw new Error(`Expected a boolean ${field}`);
+      }
+      if ('embeds' in data && (!Array.isArray(data.embeds) || !data.embeds.length || new Set(data.embeds).size !== data.embeds.length
+        || data.embeds.some(name => !Object.hasOwn(embedOrigins, name)))) {
+        throw new Error(`Expected embeds from ${Object.keys(embedOrigins).join(', ')}`);
       }
       if ('libraries' in data) validateLibraries(data.libraries, viewLibraries);
       const slots = 'datasets' in data ? datasetSlots(data.datasets) : {};

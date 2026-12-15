@@ -1,5 +1,8 @@
 import { escapeHTML } from './learning-pages.mjs';
 
+/** Players a view may embed, by the name its manifest's `embeds` gives them. */
+export const embedOrigins = { youtube: 'https://www.youtube-nocookie.com' };
+
 // JSON inside <script> must not close the element.
 const scriptJSON = value => JSON.stringify(value).replace(/</g, '\\u003c');
 
@@ -8,13 +11,14 @@ const scriptJSON = value => JSON.stringify(value).replace(/</g, '\\u003c');
  * apart from dataset packs it may fetch from `connect` origins.
  */
 export function activityFrame({
-  title, common, libraryStyles = '', styles, markup, code, sizing, media, modelTextures, images, context, packs = [], connect = [],
+  title, common, libraryStyles = '', styles, markup, code, sizing, media, modelTextures, images, embeds = [], context, packs = [], connect = [],
 }) {
   const imageSources = images || modelTextures ? ['blob:'] : [];
   const policy = [
     "default-src 'none'", "script-src 'unsafe-inline'", "style-src 'unsafe-inline'",
     ...(libraryStyles ? ['font-src data:'] : []),
     ...(media ? ['media-src blob:'] : []),
+    ...(embeds.length ? [`frame-src ${embeds.map(name => embedOrigins[name]).join(' ')}`] : []),
     ...(imageSources.length ? [`img-src ${imageSources.join(' ')}`] : []),
     ...(connect.length || modelTextures
       ? [`connect-src ${[...connect, ...(modelTextures ? ['blob:'] : [])].join(' ')}`]

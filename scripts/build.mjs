@@ -278,6 +278,7 @@ for (const entry of entries) {
   await writeFile(new URL('view.html', path), activityFrame({
     title, common, sizing, libraryStyles: await libraryStyles(entry.libraries), styles, markup, code, media: entry.media,
     context, packs: data.packs, connect, images: entry.images === true, modelTextures: entry.modelTextures === true,
+    embeds: entry.embeds ?? [],
   }));
   if (entry.preview) await cp(new URL(`src/views/${slug}/preview.png`, root), new URL('preview.png', path));
   if (entry.og) await cp(new URL(`src/views/${slug}/og.png`, root), new URL('og.png', path));

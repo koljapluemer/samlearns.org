@@ -1,0 +1,61 @@
+<section id="listening" tabindex="-1" aria-label="Listening clips">
+  <header id="toolbar">
+    <p id="progress" aria-live="polite"></p>
+    <button type="button" data-vizint-open-setup aria-controls="theadoc-setup">Change clips</button>
+  </header>
+
+  <div id="stage">
+    <div id="screen">
+      <div id="player"></div>
+      <div id="cover">
+        <button type="button" id="start" hidden>Play</button>
+        <p id="notice" role="status" hidden></p>
+      </div>
+    </div>
+  </div>
+
+  <div id="panel" hidden>
+    <p id="credit"></p>
+    <div id="tools">
+      <button type="button" id="replay" disabled title="Play again (R)">Replay</button>
+      <button type="button" id="reveal" disabled title="Show what is said (C)">Show caption</button>
+      <button type="button" id="skip" hidden>Next clip</button>
+    </div>
+    <p id="caption" lang="it" hidden></p>
+    <div id="rate" role="group" aria-labelledby="rate-question" hidden>
+      <p id="rate-question">How much did you understand?</p>
+      <div class="choices">
+        <button type="button" data-grade="2">Understood</button>
+        <button type="button" data-grade="1">Caught part of it</button>
+        <button type="button" data-grade="0">Missed it</button>
+      </div>
+    </div>
+    <div id="check" role="group" aria-labelledby="check-question" hidden>
+      <p id="check-question"></p>
+      <div class="choices">
+        <button type="button" data-heard="yes">Yes</button>
+        <button type="button" data-heard="no">No</button>
+        <button type="button" data-heard="skip">Not sure</button>
+      </div>
+    </div>
+  </div>
+
+  <p id="status" role="status" tabindex="-1">Loading…</p>
+</section>
+
+<dialog id="theadoc-setup" data-vizint-setup aria-labelledby="theadoc-setup-title">
+  <h2 id="theadoc-setup-title">Listen to short clips</h2>
+  <p>Each clip is a few seconds of someone saying what they are doing. Watch, listen, replay if you like, then rate how much you understood. The caption is there when you want it. Now and then you are asked whether you heard a word.</p>
+  <p>The clips play from YouTube, which then sees that you watch them.</p>
+  <div class="theadoc-setup-actions">
+    <button type="button" data-vizint-resume hidden>Resume</button>
+    <button type="button" data-vizint-change hidden>Change</button>
+  </div>
+  <form>
+    <fieldset data-vizint-choices><legend>Clips</legend></fieldset>
+    <div class="theadoc-setup-actions">
+      <button type="submit">Start</button>
+    </div>
+  </form>
+  <button type="button" data-vizint-close hidden>Cancel</button>
+</dialog>

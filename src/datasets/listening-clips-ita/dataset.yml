@@ -1,0 +1,9 @@
+title: "Italian clips"
+kind: "video-clips"
+source: "Short excerpts of Italian YouTube videos, played in YouTube's player. Cuts, transcripts and visual notes reviewed for the HTC One X+ listening prototype"
+sourceUrl: "https://www.youtube.com/"
+license: "Videos © their creators; clip list CC0 1.0; frequency ranks CC BY-SA 4.0"
+licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/"
+notice: "Each clip credits its video and channel in the view. The reviewed clips of listening-clips-ita-drafts. Word keys and frequency ranks (ranks.json) are those of tatoeba-ita; the ranks derive from wordfreq by Robyn Speer et al., CC BY-SA 4.0."
+meta: {"language": "ita", "name": "Italian", "dir": "ltr", "from": "listening-clips-ita-drafts"}
+derive: derive.mjs

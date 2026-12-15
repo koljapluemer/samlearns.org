@@ -1,0 +1,25 @@
+order: 32
+tags: [languages, listening, vocabulary]
+title: Listening clips
+description: Watch a few seconds of an Italian video, someone folding, pouring or cutting, and rate how much you understood by ear.
+embeds: [youtube]
+datasets:
+  clips:
+    kind: video-clips
+    label: Clips
+    options: [listening-clips-ita, listening-clips-ita-drafts]
+sizing: viewport
+previewReady: "#panel:not([hidden])"
+previewHash: "#clips=listening-clips-ita"
+source: Clips play from YouTube in its player; each is credited to its video and channel.
+setup: screen
+settings: none
+signals:
+  emits:
+    - ns: topic
+      when: a clip's gist is rated; score -2, -1 or 1 for missed it, caught part of it or understood
+    - ns: ita-word
+      when: every word of a clip understood at first play without the caption, score 1; and the target word when the learner says whether they heard it, score 1 or -1
+  reads:
+    - ns: ita-word
+      use: move the guess of which words the learner knows towards how they went in other views, to pick clips they can mostly follow

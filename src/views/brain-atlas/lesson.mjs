@@ -62,7 +62,7 @@ export function buildLesson({ curriculum, glosses, facts, core, regions }) {
     }
   }
 
-  /** @type {Record<string, { term: string, language: string, meaning: string, source: { name: string, url: string }, reviewed: boolean }>} */
+  /** @type {Record<string, { term: string, language: string, meaning: string, source: { name: string, url: string } }>} */
   const glossOut = {};
   for (const gloss of glosses?.glosses ?? []) {
     const region = text(gloss.region, 'gloss.region');
@@ -72,7 +72,6 @@ export function buildLesson({ curriculum, glosses, facts, core, regions }) {
       language: text(gloss.language, `${region} gloss language`),
       meaning: text(gloss.meaning, `${region} gloss meaning`),
       source: { name: text(gloss.source?.name, `${region} gloss source`), url: url(gloss.source?.url, `${region} gloss url`) },
-      reviewed: gloss.reviewed === true,
     };
   }
 
@@ -96,7 +95,6 @@ export function buildLesson({ curriculum, glosses, facts, core, regions }) {
       id,
       statement,
       tier: fact.tier,
-      reviewed: fact.reviewed === true,
       attribution: (fact.attributedTo ?? []).map((/** @type {any} */ entity) => text(entity.name, `${id} author`)),
       quote,
       locator: text(fact.annotation?.locator, `${id}.annotation.locator`),
@@ -106,7 +104,7 @@ export function buildLesson({ curriculum, glosses, facts, core, regions }) {
   }
 
   // Core lines complete "the region that …": lower-case start, no final period.
-  /** @type {Record<string, { text: string, reviewed: boolean }>} */
+  /** @type {Record<string, { text: string }>} */
   const coreOut = {};
   for (const entry of core?.core ?? []) {
     const region = text(entry.region, 'core.region');
@@ -116,7 +114,7 @@ export function buildLesson({ curriculum, glosses, facts, core, regions }) {
     if (line.length > CORE_MAX || !/^[a-z]/.test(line) || /[.!]$/.test(line)) {
       throw new Error(`${region} core must start lower-case, end without a period and stay within ${CORE_MAX} characters`);
     }
-    coreOut[region] = { text: line, reviewed: entry.reviewed === true };
+    coreOut[region] = { text: line };
   }
   return {
     title: text(curriculum.title, 'title'), topic: text(curriculum.topic, 'topic'), groups, core: coreOut, glosses: glossOut, facts: factOut,

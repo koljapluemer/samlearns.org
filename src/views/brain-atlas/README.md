@@ -105,18 +105,19 @@ The build's stages are:
   - Explicit groups build out from the anchors.
   - Then `select` groups take the remaining regions of a category, largest first (with an optional `exclude` regex on ids), and a final `rest` group takes the rest.
   - `lesson.mjs` checks that every region lands in exactly one group and that composites come before their parts.
-- **`core.yml`:** one hand-written line per region: what it does, or for sulci and cavities what it marks. Each line completes "the region that …", so it starts lower-case, has no final period and stays within 80 characters. Keep it textbook-level; single studies belong in `facts.yml`. The first six curriculum groups have core lines, except the insula entry, whose label in the model needs checking first. Lines are drafts until a person sets `reviewed: true`.
+- **`core.yml`:** one hand-written line per region: what it does, or for sulci and cavities what it marks. Each line completes "the region that …", so it starts lower-case, has no final period and stays within 80 characters. Keep it textbook-level; single studies belong in `facts.yml`. The first six curriculum groups have core lines, except the insula entry, whose label in the model needs checking first.
 - **`facts.yml`:** one sourced entry per lesson fact:
-  - a claim `id` (UUIDv4), `region`, `statement`, `tier` (`established` or `single-study`), `reviewed`;
+  - a claim `id` (UUIDv4), `region`, `statement`, `tier` (`established` or `single-study`);
   - `attributedTo` (entities with UUIDs);
   - `artifact` (paper title, DOI URL, Europe PMC URL);
   - `annotation` (the verbatim quote, with locator `Abstract`);
   - the `check` verdict.
-- **`glosses.yml`:** `region`, `term`, `language`, `meaning` (verbatim from a Wiktionary definition), `source` and `reviewed`.
+- **`rejected.yml`:** sources removed from `facts.yml` after feedback or a clean-up: `region` (left out for every region), `doi` (or `pmid`) and `reason`. The script never uses them there again.
+- **`glosses.yml`:** `region`, `term`, `language`, `meaning` (verbatim from a Wiktionary definition), and `source`.
 
 ### Sourcing more facts
 
-`scripts/brain-facts.mjs` drafts facts and word origins with the CLIs of flat-rate subscriptions, with no API costs:
+`scripts/brain-facts.mjs` sources facts and word origins with Claude Code (`claude -p` on the subscription, no API costs):
 
 ```sh
 node scripts/brain-facts.mjs all --limit 25                    # the first 25 regions of the curriculum
@@ -124,9 +125,13 @@ node scripts/brain-facts.mjs facts --regions putamen,pons      # chosen regions
 node scripts/brain-facts.mjs glosses --regions substantia-nigra
 ```
 
-Requirements: `claude` (logged in), `codex` (logged in) and, optionally, Ollama with `qwen3.5:9b` (`OLLAMA_MODEL` and `OLLAMA_URL` override it). Network access to Wikipedia, Europe PMC, Crossref and Wiktionary.
+Requirements: `claude` (logged in), with access to the haiku, sonnet and opus models. Network access to Wikipedia, Europe PMC, Crossref and Wiktionary.
 
-Retrieval and every check run in code; the models only choose and phrase.
+No person checks the output before learners see it. Feedback from people who use the atlas arrives over time instead, so the pipeline is built not to need a human backstop:
+
+- Papers, DOIs, titles and authors only ever come from Wikipedia, Europe PMC and Crossref, never from a model.
+- Models only choose and phrase. Code verifies whatever it can: quotes, numbers, DOIs and titles.
+- What code can't verify (does the abstract support the statement for this region?) is judged by a stronger model, opus, in a separate session from the one that wrote the fact. It rejects whenever in doubt.
 
 **Fact stages:**
 
@@ -134,32 +139,36 @@ Retrieval and every check run in code; the models only choose and phrase.
    - DOIs cited by the region's Wikipedia article, resolved through Europe PMC.
    - The most cited Europe PMC papers with the region (or its word stem) in the title, plus the most cited about patients, lesions or stimulation.
    - Only papers with an abstract are kept, ranked by citations, at most 30.
-2. **Triage (Ollama).** At most 14 papers about a concrete finding in this region. If Ollama is missing, the 14 most cited are used.
-3. **Pick (`claude -p --tools "" --json-schema …`).** Up to 3 striking, varied findings stated in their abstracts.
-4. **Draft (`claude -p`).**
+   - Papers listed for the region in `rejected.yml`, and papers already behind a kept fact, are left out (one source, one region; the curriculum order decides who gets a shared paper within a run). A re-run therefore neither brings deleted facts back nor puts one paper on several regions, and the region can get a different paper instead.
+2. **Triage (`claude -p --model haiku`).** At most 14 papers about a concrete finding in this region itself. If triage fails, the 14 most cited are used.
+3. **Pick (`claude -p --model sonnet --tools "" --json-schema …`).** Up to 3 striking, varied findings stated in their abstracts.
+4. **Draft (sonnet).**
    - A statement of at most 100 characters, true as worded, stating the finding directly without authors or years ("London taxi drivers have a larger rear hippocampus"); the source dialog names the study. The lesson build rejects longer statements.
    - A verbatim quote from the abstract.
    - A tier.
-5. **Verify (code).** The quote must occur in the abstract (ignoring case, spacing, quote and dash styles), or the fact is dropped.
-6. **Check (`codex exec --sandbox read-only --output-schema …`).** Is the claim supported, within scope (species, population, correlation), and not contested? Anything else is dropped.
-7. **Write.** Crossref supplies authors, title and year. Entries are written with `reviewed: false`. UUIDs are kept on re-runs (keyed by region and DOI), and reviewed entries are never changed.
+5. **Verify (code).** The quote must occur in the abstract (ignoring case, spacing, quote and dash styles), and every number in the statement must occur in the quote. Otherwise the fact is dropped.
+6. **Check (opus, a separate session).** Judged from the abstract alone. All of these must hold, or the fact is dropped:
+   - The abstract supports the statement as worded.
+   - It stays within scope (species, population, sample, correlation, a hypothesis or single case stated as fact).
+   - It is about this region, not a neighbour, a structure that contains it or a whole system.
+   - It is not contested.
+7. **Confirm and write (code).** The DOI must exist in Crossref, with a title that matches the Europe PMC record. Crossref supplies authors, title and year. A re-run of a region replaces its facts, and UUIDs are kept (keyed by region and DOI). The tier is `single-study` unless both the drafting and the checking model call the finding established.
 
 **Gloss stages:**
 
-1. `claude -p` names the Latin or Greek key word of each region, in one batch.
+1. `claude -p` (sonnet) names the Latin or Greek key word of each region, in one batch.
 2. The Wiktionary definitions API supplies its senses.
-3. `claude -p` picks a meaning copied verbatim from a sense.
+3. `claude -p` (sonnet) picks a meaning copied verbatim from a sense.
 4. Code checks that the meaning really appears in that sense.
 
-**Running and reviewing:**
+**Running and corrections:**
 
 - The CLIs run from a temporary folder, so project settings and hooks don't apply. `claude` runs without `--bare`, because bare mode skips the subscription login.
 - Stage results are cached in `.cache/brain-facts/<stage>/` by input hash. A stopped run resumes, and changing a prompt means bumping its `v` in the cache key.
-- After a run:
-  1. Read each new entry against its source (the DOI link and the quote).
-  2. Fix the wording if needed, or delete the entry.
-  3. Set `reviewed: true`.
-  4. Run the tests and `npm run build`.
+- After a run, run the tests and `npm run build`. The tests fail if a fact uses a rejected source, or if one source backs two regions.
+- When feedback reports a wrong fact:
+  1. Delete it, and add its region and DOI to `rejected.yml` with the reason. Otherwise the next run of that region may draft it again.
+  2. If the mistake is of a kind the gates should have caught, tighten the gate (a code check, or the check prompt with its `v` bumped) and re-run the affected regions.
 
 ## Files
 

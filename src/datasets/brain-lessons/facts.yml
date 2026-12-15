@@ -1,11 +1,10 @@
-# Sourced facts per region, written by scripts/brain-facts.mjs. Entries stay
-# reviewed: false until a person has checked them against the source.
+# Sourced facts per region, written by scripts/brain-facts.mjs. Remove a wrong one
+# and list its source in rejected.yml, so a re-run does not bring it back.
 facts:
   - id: 8ae0a90a-5d22-4530-8ab2-db30ad7c23b4
     region: lateral-ventricle
     statement: Glioblastomas that touch the lateral ventricle come with shorter survival.
     tier: single-study
-    reviewed: false
     year: 2016
     doi: 10.1007/s11060-016-2278-7
     attributedTo:
@@ -30,7 +29,6 @@ facts:
     region: lateral-ventricle
     statement: In schizophrenia, a risk variant of the NRG1 gene goes with larger lateral ventricles.
     tier: single-study
-    reviewed: false
     year: 2009
     doi: 10.1016/j.biopsych.2008.10.020
     attributedTo:
@@ -55,7 +53,6 @@ facts:
     region: corpus-callosum
     statement: The corpus callosum may have let each hemisphere specialize while keeping older functions.
     tier: single-study
-    reviewed: false
     year: 2000
     doi: 10.1093/brain/123.7.1293
     attributedTo:
@@ -76,7 +73,6 @@ facts:
     region: corpus-callosum
     statement: The corpus callosum is about 11% larger in left-handed and ambidextrous people.
     tier: single-study
-    reviewed: false
     year: 1985
     doi: 10.1126/science.4023705
     attributedTo:
@@ -97,7 +93,6 @@ facts:
     region: corpus-callosum
     statement: Musicians who started training before age 7 have a larger front corpus callosum.
     tier: single-study
-    reviewed: false
     year: 1995
     doi: 10.1016/0028-3932(95)00045-5
     attributedTo:
@@ -122,7 +117,6 @@ facts:
     region: third-ventricle
     statement: In cats, prostaglandins injected into the third ventricle raise body temperature within a minute.
     tier: single-study
-    reviewed: false
     year: 1971
     doi: 10.1113/jphysiol.1971.sp009620
     attributedTo:
@@ -145,7 +139,6 @@ facts:
     region: third-ventricle
     statement: In rats, tissue around the front of the third ventricle is needed for angiotensin-driven thirst.
     tier: single-study
-    reviewed: false
     year: 1978
     doi: 10.1016/0006-8993(78)90592-9
     attributedTo:
@@ -168,7 +161,6 @@ facts:
     region: pons
     statement: Stimulating the pedunculopontine nucleus nearly doubled REM sleep in Parkinson's patients.
     tier: single-study
-    reviewed: false
     year: 2009
     doi: 10.1002/ana.21631
     attributedTo:
@@ -193,7 +185,6 @@ facts:
     region: pons
     statement: Strokes confined to the pons are most often caused by disease of basilar artery branches.
     tier: single-study
-    reviewed: false
     year: 1996
     doi: 10.1212/wnl.46.1.165
     attributedTo:
@@ -218,7 +209,6 @@ facts:
     region: pons
     statement: The ventral pons does not shrink with age, and it is larger in men.
     tier: single-study
-    reviewed: false
     year: 2001
     doi: null
     attributedTo:
@@ -243,7 +233,6 @@ facts:
     region: midbrain
     statement: Parkinson's disease destroys up to 98% of dopamine neurons in one pocket of the substantia nigra.
     tier: single-study
-    reviewed: false
     year: 1999
     doi: 10.1093/brain/122.8.1437
     attributedTo:
@@ -268,7 +257,6 @@ facts:
     region: midbrain
     statement: In monkeys, midbrain dopamine neurons respond far more to rewards than to unpleasant stimuli.
     tier: single-study
-    reviewed: false
     year: 1996
     doi: 10.1038/379449a0
     attributedTo:
@@ -291,7 +279,6 @@ facts:
     region: medulla-oblongata
     statement: Infants who died of SIDS show weaker serotonin receptor binding in the medulla.
     tier: single-study
-    reviewed: false
     year: 2000
     doi: 10.1093/jnen/59.5.377
     attributedTo:
@@ -316,7 +303,6 @@ facts:
     region: fourth-ventricle
     statement: Bleeding that distends the fourth ventricle is a sign of impending brain death.
     tier: single-study
-    reviewed: false
     year: 1994
     doi: 10.3171/jns.1994.80.5.0805
     attributedTo:
@@ -341,7 +327,6 @@ facts:
     region: fourth-ventricle
     statement: Surgeons stimulate the floor of the fourth ventricle to locate cranial nerve nuclei.
     tier: single-study
-    reviewed: false
     year: 1995
     doi: 10.1227/00006123-199511000-00011
     attributedTo:
@@ -366,7 +351,6 @@ facts:
     region: fourth-ventricle
     statement: In hydrocephalus, an enlarged fourth ventricle can need a shunt of its own.
     tier: single-study
-    reviewed: false
     year: 1978
     doi: 10.3171/jns.1978.49.6.0910
     attributedTo:
@@ -391,7 +375,6 @@ facts:
     region: thalamus
     statement: Stimulating the thalamus's VIM nucleus ends or greatly eases tremor in about 9 of 10 cases.
     tier: single-study
-    reviewed: false
     year: 1991
     doi: 10.1016/0140-6736(91)91175-t
     attributedTo:
@@ -416,7 +399,6 @@ facts:
     region: thalamus
     statement: Thalamic stimulation made a patient more responsive after 6 years in a minimally conscious state.
     tier: single-study
-    reviewed: false
     year: 2007
     doi: 10.1038/nature06041
     attributedTo:
@@ -441,7 +423,6 @@ facts:
     region: thalamus
     statement: Disturbed thalamus–cortex rhythms are linked to tinnitus, chronic pain, Parkinson's and depression.
     tier: single-study
-    reviewed: false
     year: 1999
     doi: 10.1073/pnas.96.26.15222
     attributedTo:
@@ -466,7 +447,6 @@ facts:
     region: caudate-nucleus
     statement: Caudate damage rarely affects movement but often causes apathy and other behaviour changes.
     tier: single-study
-    reviewed: false
     year: 1994
     doi: 10.1093/brain/117.4.859
     attributedTo:
@@ -489,7 +469,6 @@ facts:
     region: caudate-nucleus
     statement: Grafting adrenal tissue into the caudate was an early experimental treatment for Parkinson's.
     tier: single-study
-    reviewed: false
     year: 1987
     doi: 10.1056/nejm198704023161402
     attributedTo:
@@ -514,7 +493,6 @@ facts:
     region: putamen
     statement: Huntington's disease cuts NMDA receptor binding in the putamen by over 90%.
     tier: single-study
-    reviewed: false
     year: 1988
     doi: 10.1126/science.2841762
     attributedTo:
@@ -539,7 +517,6 @@ facts:
     region: putamen
     statement: "Putamen damage is associated with spatial neglect: ignoring one side of space."
     tier: single-study
-    reviewed: false
     year: 2002
     doi: 10.1093/brain/awf032
     attributedTo:
@@ -564,7 +541,6 @@ facts:
     region: globus-pallidus
     statement: Repeated gadolinium contrast MRI scans can make the globus pallidus look brighter on later scans.
     tier: single-study
-    reviewed: false
     year: 2014
     doi: 10.1148/radiol.13131669
     attributedTo:
@@ -589,7 +565,6 @@ facts:
     region: globus-pallidus
     statement: In parkinsonian monkeys, many globus pallidus neurons start firing in oscillations.
     tier: single-study
-    reviewed: false
     year: 1995
     doi: 10.1152/jn.1995.74.4.1800
     attributedTo:
@@ -614,7 +589,6 @@ facts:
     region: nucleus-accumbens
     statement: The nucleus accumbens activates more as an expected money reward grows, but not for losses.
     tier: single-study
-    reviewed: false
     year: 2001
     doi: 10.1523/jneurosci.21-16-j0002.2001
     attributedTo:
@@ -639,7 +613,6 @@ facts:
     region: nucleus-accumbens
     statement: In depression, the nucleus accumbens responds less to rewards.
     tier: single-study
-    reviewed: false
     year: 2009
     doi: 10.1176/appi.ajp.2008.08081201
     attributedTo:
@@ -664,7 +637,6 @@ facts:
     region: nucleus-accumbens
     statement: Deep brain stimulation of the nucleus accumbens nearly halved symptoms of severe OCD.
     tier: single-study
-    reviewed: false
     year: 2010
     doi: 10.1001/archgenpsychiatry.2010.122
     attributedTo:
@@ -689,7 +661,6 @@ facts:
     region: hippocampus
     statement: The adult human hippocampus keeps making new neurons in its dentate gyrus.
     tier: single-study
-    reviewed: false
     year: 1998
     doi: 10.1038/3305
     attributedTo:
@@ -714,7 +685,6 @@ facts:
     region: hippocampus
     statement: In mice, reactivating hippocampal cells of a fear memory with light makes them freeze.
     tier: single-study
-    reviewed: false
     year: 2012
     doi: 10.1038/nature11028
     attributedTo:
@@ -739,7 +709,6 @@ facts:
     region: amygdala
     statement: A patient lacking both amygdalae read fear in faces normally once told to look at the eyes.
     tier: single-study
-    reviewed: false
     year: 2005
     doi: 10.1038/nature03086
     attributedTo:
@@ -764,7 +733,6 @@ facts:
     region: fornix
     statement: Stimulation near the fornix evoked vivid autobiographical memories in one patient.
     tier: single-study
-    reviewed: false
     year: 2008
     doi: 10.1002/ana.21295
     attributedTo:
@@ -789,7 +757,6 @@ facts:
     region: fornix
     statement: Damage to the fornix on both sides predicts poor memory.
     tier: single-study
-    reviewed: false
     year: 2000
     doi: 10.1093/brain/123.4.800
     attributedTo:
@@ -810,7 +777,6 @@ facts:
     region: fornix
     statement: The fornix is the main output of the hippocampus, an area hit early in Alzheimer's.
     tier: established
-    reviewed: false
     year: 2012
     doi: 10.1016/j.jalz.2011.05.2416
     attributedTo:
@@ -835,7 +801,6 @@ facts:
     region: hypothalamus
     statement: In rats, destroying the suprachiasmatic nuclei permanently abolishes daily rhythms.
     tier: single-study
-    reviewed: false
     year: 1972
     doi: 10.1073/pnas.69.6.1583
     attributedTo:
@@ -858,7 +823,6 @@ facts:
     region: hypothalamus
     statement: A hypothalamic switch turns off arousal for sleep; when it fails, narcolepsy results.
     tier: single-study
-    reviewed: false
     year: 2005
     doi: 10.1038/nature04284
     attributedTo:
@@ -883,7 +847,6 @@ facts:
     region: mamillary-body
     statement: In monkeys, mamillary body damage impairs learning new scenes as much as cutting the fornix.
     tier: single-study
-    reviewed: false
     year: 1997
     doi: 10.1162/jocn.1997.9.4.512
     attributedTo:
@@ -906,7 +869,6 @@ facts:
     region: mamillary-body
     statement: Human mamillary bodies are as large as expected for a primate of our brain size.
     tier: single-study
-    reviewed: false
     year: 1986
     doi: 10.1016/0006-8993(86)90471-3
     attributedTo:
@@ -927,7 +889,6 @@ facts:
     region: septum-pellucidum
     statement: A cavum septum pellucidum is far more common in retired American football players.
     tier: single-study
-    reviewed: false
     year: 2016
     doi: 10.1089/neu.2014.3805
     attributedTo:
@@ -952,7 +913,6 @@ facts:
     region: septum-pellucidum
     statement: A cavum septum pellucidum is more common in people with schizophrenia.
     tier: single-study
-    reviewed: false
     year: 1992
     doi: 10.1016/0925-4927(92)90009-s
     attributedTo:
@@ -977,7 +937,6 @@ facts:
     region: precentral-gyrus
     statement: The hand's motor area sits in a knob of the precentral gyrus shaped like an omega.
     tier: single-study
-    reviewed: false
     year: 1997
     doi: 10.1093/brain/120.1.141
     attributedTo:
@@ -998,7 +957,6 @@ facts:
     region: precentral-gyrus
     statement: A small stroke in the left precentral gyrus can cause foreign accent syndrome.
     tier: single-study
-    reviewed: false
     year: 1993
     doi: 10.1212/wnl.43.7.1361
     attributedTo:
@@ -1023,7 +981,6 @@ facts:
     region: postcentral-gyrus
     statement: The fingers are mapped in order on the postcentral gyrus, thumb lowest and most lateral.
     tier: single-study
-    reviewed: false
     year: 2008
     doi: 10.1093/cercor/bhm257
     attributedTo:
@@ -1046,7 +1003,6 @@ facts:
     region: postcentral-gyrus
     statement: Losing position sense after a postcentral gyrus stroke can wreck hand control.
     tier: single-study
-    reviewed: false
     year: 2015
     doi: 10.2340/16501977-1900
     attributedTo:
@@ -1069,7 +1025,6 @@ facts:
     region: central-sulcus
     statement: Musicians have a more pronounced hand knob (the omega sign) by the central sulcus.
     tier: single-study
-    reviewed: false
     year: 2006
     doi: 10.1111/j.1460-9568.2006.05031.x
     attributedTo:
@@ -1092,7 +1047,6 @@ facts:
     region: central-sulcus
     statement: Motor and sensory hand areas overlap rather than being split cleanly by the central sulcus.
     tier: single-study
-    reviewed: false
     year: 1996
     doi: 10.1212/wnl.46.2.360
     attributedTo:
@@ -1117,7 +1071,6 @@ facts:
     region: central-sulcus
     statement: A motor area that coordinates both sides of the body lies deep in the central sulcus.
     tier: single-study
-    reviewed: false
     year: 2023
     doi: 10.1038/s41593-023-01346-z
     attributedTo:
@@ -1142,7 +1095,6 @@ facts:
     region: superior-frontal-gyrus
     statement: Left superior frontal gyrus damage impairs working memory, more so on harder tasks.
     tier: single-study
-    reviewed: false
     year: 2006
     doi: 10.1093/brain/awl244
     attributedTo:
@@ -1167,7 +1119,6 @@ facts:
     region: superior-frontal-gyrus
     statement: The superior frontal gyrus is linked to finding jokes funny, not just getting them.
     tier: single-study
-    reviewed: false
     year: 2015
     doi: 10.1016/j.neuropsychologia.2015.10.013
     attributedTo:
@@ -1192,7 +1143,6 @@ facts:
     region: middle-frontal-gyrus
     statement: The middle frontal gyrus can hold a spatial memory active for up to 24 seconds.
     tier: single-study
-    reviewed: false
     year: 2002
     doi: 10.1162/08989290260045882
     attributedTo:
@@ -1217,7 +1167,6 @@ facts:
     region: middle-frontal-gyrus
     statement: Removing tissue from the left middle frontal gyrus can cause pure apraxia of speech.
     tier: single-study
-    reviewed: false
     year: 2020
     doi: 10.1093/neuros/nyaa002
     attributedTo:
@@ -1242,7 +1191,6 @@ facts:
     region: triangular-part-of-inferior-frontal-gyrus
     statement: Disrupting the left inferior frontal gyrus makes people update their beliefs on bad news.
     tier: single-study
-    reviewed: false
     year: 2012
     doi: 10.1073/pnas.1205828109
     attributedTo:
@@ -1267,7 +1215,6 @@ facts:
     region: opercular-part-of-inferior-frontal-gyrus
     statement: Stimulating the back of the left inferior frontal gyrus briefly disrupts speech.
     tier: single-study
-    reviewed: false
     year: 2014
     doi: 10.1016/j.clinph.2014.01.023
     attributedTo:
@@ -1292,7 +1239,6 @@ facts:
     region: insula-subcentral-gyrus-and-ant-and-post-sulci
     statement: The insula appears to be a critical brain substrate for addiction to smoking.
     tier: single-study
-    reviewed: false
     year: 2007
     doi: 10.1126/science.1135926
     attributedTo:
@@ -1317,7 +1263,6 @@ facts:
     region: superior-temporal-gyrus-lateral-part
     statement: Single sites in the human STG respond selectively to distinct phonetic features of speech.
     tier: single-study
-    reviewed: false
     year: 2014
     doi: 10.1126/science.1245994
     attributedTo:
@@ -1342,7 +1287,6 @@ facts:
     region: transverse-temporal-gyri
     statement: A larger left Heschl's gyrus went with more left auditory cortex responding to sound timing.
     tier: single-study
-    reviewed: false
     year: 2009
     doi: 10.1523/jneurosci.3489-08.2009
     attributedTo:
@@ -1367,7 +1311,6 @@ facts:
     region: middle-temporal-gyrus
     statement: The middle temporal gyrus is a vulnerable brain region in early Alzheimer's disease.
     tier: established
-    reviewed: false
     year: 2022
     doi: 10.1186/s40478-022-01494-6
     attributedTo:
@@ -1392,7 +1335,6 @@ facts:
     region: temporal-pole
     statement: Damage to the left temporal pole impairs naming of famous people and landmarks.
     tier: single-study
-    reviewed: false
     year: 2009
     doi: 10.1080/02687030802586498
     attributedTo:
@@ -1413,7 +1355,6 @@ facts:
     region: angular-gyrus
     statement: The right angular gyrus is linked to awareness of being the author of one's own actions.
     tier: single-study
-    reviewed: false
     year: 2008
     doi: 10.1093/cercor/bhm050
     attributedTo:
@@ -1438,7 +1379,6 @@ facts:
     region: superior-parietal-lobule
     statement: A left superior parietal stroke can impair writing and visually guided reaching.
     tier: single-study
-    reviewed: false
     year: 1981
     doi: 10.1136/jnnp.44.5.430
     attributedTo:
@@ -1461,7 +1401,6 @@ facts:
     region: calcarine-sulcus
     statement: Thomas Huxley named the calcarine sulcus while defending Darwin's theory of evolution.
     tier: single-study
-    reviewed: false
     year: 1997
     doi: 10.1007/bf02629684
     attributedTo:
@@ -1482,7 +1421,6 @@ facts:
     region: lingual-gyrus
     statement: Damage to both lingual gyri alone may not be enough to impair complex visual processing.
     tier: single-study
-    reviewed: false
     year: 1987
     doi: 10.1136/jnnp.50.5.607
     attributedTo:
@@ -1507,7 +1445,6 @@ facts:
     region: occipital-pole
     statement: Magnetic stimulation over the occipital pole can cause brief blind spots and flashes of light.
     tier: single-study
-    reviewed: false
     year: 1998
     doi: 10.1007/s002210050251
     attributedTo:
@@ -1532,7 +1469,6 @@ facts:
     region: occipital-pole
     statement: In one patient, distorted vision came with a temporary blood flow rise in the left occipital pole.
     tier: single-study
-    reviewed: false
     year: 1997
     doi: null
     attributedTo:
@@ -1557,7 +1493,6 @@ facts:
     region: parieto-occipital-sulcus
     statement: A stroke at the parieto-occipital sulcus can make self-motion and surroundings seem slowed.
     tier: single-study
-    reviewed: false
     year: 2020
     doi: 10.7759/cureus.9443
     attributedTo:
@@ -1578,7 +1513,6 @@ facts:
     region: parieto-occipital-sulcus
     statement: A wider parieto-occipital sulcus helps tell posterior cortical atrophy from typical Alzheimer's.
     tier: single-study
-    reviewed: false
     year: 2020
     doi: 10.1016/j.nicl.2020.102453
     attributedTo:
@@ -1603,7 +1537,6 @@ facts:
     region: red-nucleus
     statement: The red nucleus appears dark on T2-weighted MRI in normal brains.
     tier: single-study
-    reviewed: false
     year: 1986
     doi: 10.2214/ajr.147.1.103
     attributedTo:
@@ -1628,7 +1561,6 @@ facts:
     region: subthalamic-nucleus
     statement: Subthalamic stimulation may ease severe OCD symptoms but carries serious risks.
     tier: single-study
-    reviewed: false
     year: 2008
     doi: 10.1056/nejmoa0708514
     attributedTo:
@@ -1653,7 +1585,6 @@ facts:
     region: superior-colliculus
     statement: In cats, removing the opposite superior colliculus can restore vision lost after cortical damage.
     tier: single-study
-    reviewed: false
     year: 1966
     doi: 10.1126/science.153.3743.1544
     attributedTo:
@@ -1674,7 +1605,6 @@ facts:
     region: superior-colliculus
     statement: In monkeys, blocking GABA inhibition in the superior colliculus triggers unwanted saccades.
     tier: single-study
-    reviewed: false
     year: 1985
     doi: 10.1152/jn.1985.53.1.266
     attributedTo:
@@ -1697,7 +1627,6 @@ facts:
     region: pineal-gland
     statement: The human pineal gland often calcifies, which can reduce its melatonin production.
     tier: established
-    reviewed: false
     year: 2018
     doi: 10.3390/molecules23020301
     attributedTo:
@@ -1722,7 +1651,6 @@ facts:
     region: optic-chiasm
     statement: In mouse embryos, crossed and uncrossed retinal axons part ways at the chiasm midline.
     tier: single-study
-    reviewed: false
     year: 1990
     doi: 10.1016/0896-6273(90)90307-2
     attributedTo:
@@ -1747,7 +1675,6 @@ facts:
     region: optic-tract
     statement: Optic tract size varies two- to threefold between people, in step with V1 and LGN size.
     tier: single-study
-    reviewed: false
     year: 1997
     doi: 10.1523/jneurosci.17-08-02859.1997
     attributedTo:
@@ -1772,7 +1699,6 @@ facts:
     region: optic-tract
     statement: Optic tract damage can cause incongruous hemianopia, afferent pupil defect and optic disc atrophy.
     tier: single-study
-    reviewed: false
     year: 1978
     doi: 10.1001/archopht.1978.03910050352011
     attributedTo:
@@ -1793,7 +1719,6 @@ facts:
     region: lateral-geniculate-body
     statement: In monkeys with V1 lesions, inactivating the LGN abolished residual visual detection.
     tier: single-study
-    reviewed: false
     year: 2010
     doi: 10.1038/nature09179
     attributedTo:
@@ -1818,7 +1743,6 @@ facts:
     region: lateral-geniculate-body
     statement: The ventral LGN and intergeniculate leaflet receive direct input from the retina.
     tier: established
-    reviewed: false
     year: 1997
     doi: 10.1016/s0149-7634(96)00019-x
     attributedTo:
@@ -1839,7 +1763,6 @@ facts:
     region: medial-geniculate-body
     statement: In guinea pigs, fear conditioning retunes medial MGB neurons toward the conditioned tone frequency.
     tier: single-study
-    reviewed: false
     year: 1992
     doi: 10.1037//0735-7044.106.1.81
     attributedTo:
@@ -1862,7 +1785,6 @@ facts:
     region: medial-geniculate-body
     statement: In rats, MGB stimulus-specific adaptation persists when auditory cortex is deactivated.
     tier: single-study
-    reviewed: false
     year: 2011
     doi: 10.1523/jneurosci.1915-11.2011
     attributedTo:
@@ -1885,7 +1807,6 @@ facts:
     region: arcuate-fasciculus
     statement: Literacy is linked to changes in the temporo-parietal part of the left arcuate fasciculus.
     tier: single-study
-    reviewed: false
     year: 2012
     doi: 10.1093/cercor/bhs383
     attributedTo:
@@ -1910,7 +1831,6 @@ facts:
     region: optic-radiation
     statement: Anterior temporal lobe surgery can cause loss of the upper visual field on the opposite side.
     tier: established
-    reviewed: false
     year: 2012
     doi: 10.1002/ana.22619
     attributedTo:
@@ -1935,7 +1855,6 @@ facts:
     region: uncinate-fasciculus
     statement: Damage to the right uncinate fasciculus after stroke is linked to impaired emotional empathy.
     tier: single-study
-    reviewed: false
     year: 2014
     doi: 10.1002/ana.24300
     attributedTo:
@@ -1960,7 +1879,6 @@ facts:
     region: anterior-commissure
     statement: In some people born without a corpus callosum, an enlarged anterior commissure may make up for it.
     tier: single-study
-    reviewed: false
     year: 2002
     doi: 10.1037/0894-4105.16.4.459
     attributedTo:
@@ -1983,7 +1901,6 @@ facts:
     region: posterior-quadrangular-lobule
     statement: The cerebellum contains more neurons and synapses than any other brain structure.
     tier: established
-    reviewed: false
     year: 2015
     doi: 10.3389/fnins.2015.00420
     attributedTo:
@@ -2006,7 +1923,6 @@ facts:
     region: superior-cerebellar-peduncle
     statement: In progressive supranuclear palsy, the superior cerebellar peduncle often shrinks.
     tier: single-study
-    reviewed: false
     year: 2003
     doi: 10.1212/01.wnl.0000068011.21396.f4
     attributedTo:
@@ -2031,7 +1947,6 @@ facts:
     region: superior-cerebellar-peduncle
     statement: The superior cerebellar peduncle runs right beside the lateral wall of the fourth ventricle.
     tier: single-study
-    reviewed: false
     year: 2013
     doi: 10.1007/s00381-013-2205-6
     attributedTo:
@@ -2056,7 +1971,6 @@ facts:
     region: flocculus
     statement: Flocculus output may guide learning in a reflex that keeps vision steady during head turns.
     tier: single-study
-    reviewed: false
     year: 1988
     doi: 10.1126/science.3055293
     attributedTo:
@@ -2077,7 +1991,6 @@ facts:
     region: tuber-of-vermis
     statement: In rhombencephalosynapsis, the vermis is absent or underdeveloped from birth.
     tier: single-study
-    reviewed: false
     year: 2002
     doi: 10.1055/s-2002-34498
     attributedTo:
@@ -2102,7 +2015,6 @@ facts:
     region: peduncle-of-flocculus
     statement: In rabbits, some single Purkinje cells in the flocculus send branches to two different nuclei.
     tier: single-study
-    reviewed: false
     year: 1994
     doi: 10.1002/cne.903490308
     attributedTo:
@@ -2127,7 +2039,6 @@ facts:
     region: nodule-of-vermis
     statement: Dandy-Walker malformation includes an incomplete cerebellar vermis, hydrocephalus and a cyst.
     tier: established
-    reviewed: false
     year: 1985
     doi: 10.1111/j.1399-0004.1985.tb00401.x
     attributedTo:
@@ -2152,7 +2063,6 @@ facts:
     region: superior-occipital-gyri
     statement: How two key grooves connect helps define the pattern of gyri on the outer occipital lobe.
     tier: single-study
-    reviewed: false
     year: 2012
     doi: 10.3171/2012.1.jns11978
     attributedTo:
@@ -2177,7 +2087,6 @@ facts:
     region: temporal-plane
     statement: Seizures triggered by music can start in Heschl's gyrus and the superior temporal plane.
     tier: single-study
-    reviewed: false
     year: 2018
     doi: 10.3171/2017.3.jns162559
     attributedTo:
@@ -2202,7 +2111,6 @@ facts:
     region: inferior-longitudinal-fasciculus
     statement: One patient who gradually lost face recognition had a markedly reduced right ILF.
     tier: single-study
-    reviewed: false
     year: 2014
     doi: 10.1016/j.cortex.2012.09.010
     attributedTo:
@@ -2227,7 +2135,6 @@ facts:
     region: superior-longitudinal-fasciculus-ii
     statement: SLF II changes after ankle-tracking practice predicted gains in middle-aged and older adults.
     tier: single-study
-    reviewed: false
     year: 2022
     doi: 10.1186/s12984-022-01042-2
     attributedTo:
@@ -2252,7 +2159,6 @@ facts:
     region: corticopontine-tract-parietal
     statement: Türck's bundle carries fibres from the parietal, temporal and occipital lobes to the pons.
     tier: established
-    reviewed: false
     year: 2013
     doi: 10.1080/0964704x.2012.761076
     attributedTo:
@@ -2273,7 +2179,6 @@ facts:
     region: reticulospinal-tract
     statement: In monkeys, the brainstem's reticular formation can influence arm muscles on both sides of the body.
     tier: single-study
-    reviewed: false
     year: 2006
     doi: 10.1007/s00221-006-0374-1
     attributedTo:
@@ -2296,7 +2201,6 @@ facts:
     region: medial-lemniscus
     statement: Damage in the medial part of the medial lemniscus can tilt a person's sense of vertical.
     tier: single-study
-    reviewed: false
     year: 2008
     doi: 10.1093/brain/awn201
     attributedTo:
@@ -2321,7 +2225,6 @@ facts:
     region: medial-lemniscus
     statement: Some pyramidal tract fibers normally travel through the medial lemniscus in the human brainstem.
     tier: single-study
-    reviewed: false
     year: 2001
     doi: 10.1159/000052099
     attributedTo:
@@ -2344,7 +2247,6 @@ facts:
     region: corticopontine-tract-occipital
     statement: The corticopontine tract can degenerate in sporadic olivopontocerebellar atrophy.
     tier: single-study
-    reviewed: false
     year: 1991
     doi: 10.1007/bf01600284
     attributedTo:
@@ -2369,7 +2271,6 @@ facts:
     region: middle-longitudinal-fasciculus
     statement: The human middle longitudinal fasciculus runs medial to the arcuate fasciculus.
     tier: single-study
-    reviewed: false
     year: 2013
     doi: 10.1111/joa.12055
     attributedTo:

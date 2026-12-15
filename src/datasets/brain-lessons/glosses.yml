@@ -7,7 +7,6 @@ glosses:
     source:
       name: "Wiktionary: ventriculus"
       url: https://en.wiktionary.org/wiki/ventriculus#Latin
-    reviewed: false
   - region: corpus-callosum
     term: callosus
     language: Latin
@@ -15,7 +14,6 @@ glosses:
     source:
       name: "Wiktionary: callosus"
       url: https://en.wiktionary.org/wiki/callosus#Latin
-    reviewed: false
   - region: third-ventricle
     term: ventriculus
     language: Latin
@@ -23,7 +21,6 @@ glosses:
     source:
       name: "Wiktionary: ventriculus"
       url: https://en.wiktionary.org/wiki/ventriculus#Latin
-    reviewed: false
   - region: pons
     term: pons
     language: Latin
@@ -31,7 +28,6 @@ glosses:
     source:
       name: "Wiktionary: pons"
       url: https://en.wiktionary.org/wiki/pons#Latin
-    reviewed: false
   - region: medulla-oblongata
     term: medulla
     language: Latin
@@ -39,7 +35,6 @@ glosses:
     source:
       name: "Wiktionary: medulla"
       url: https://en.wiktionary.org/wiki/medulla#Latin
-    reviewed: false
   - region: fourth-ventricle
     term: ventriculus
     language: Latin
@@ -47,7 +42,6 @@ glosses:
     source:
       name: "Wiktionary: ventriculus"
       url: https://en.wiktionary.org/wiki/ventriculus#Latin
-    reviewed: false
   - region: thalamus
     term: thalamus
     language: Latin
@@ -55,7 +49,6 @@ glosses:
     source:
       name: "Wiktionary: thalamus"
       url: https://en.wiktionary.org/wiki/thalamus#Latin
-    reviewed: false
   - region: caudate-nucleus
     term: caudatus
     language: Latin
@@ -63,7 +56,6 @@ glosses:
     source:
       name: "Wiktionary: caudatus"
       url: https://en.wiktionary.org/wiki/caudatus#Latin
-    reviewed: false
   - region: putamen
     term: putamen
     language: Latin
@@ -71,7 +63,6 @@ glosses:
     source:
       name: "Wiktionary: putamen"
       url: https://en.wiktionary.org/wiki/putamen#Latin
-    reviewed: false
   - region: globus-pallidus
     term: pallidus
     language: Latin
@@ -79,7 +70,6 @@ glosses:
     source:
       name: "Wiktionary: pallidus"
       url: https://en.wiktionary.org/wiki/pallidus#Latin
-    reviewed: false
   - region: nucleus-accumbens
     term: accumbo
     language: Latin
@@ -87,7 +77,6 @@ glosses:
     source:
       name: "Wiktionary: accumbo"
       url: https://en.wiktionary.org/wiki/accumbo#Latin
-    reviewed: false
   - region: hippocampus
     term: hippocampus
     language: Latin
@@ -95,7 +84,6 @@ glosses:
     source:
       name: "Wiktionary: hippocampus"
       url: https://en.wiktionary.org/wiki/hippocampus#Latin
-    reviewed: false
   - region: amygdala
     term: amygdala
     language: Latin
@@ -103,7 +91,6 @@ glosses:
     source:
       name: "Wiktionary: amygdala"
       url: https://en.wiktionary.org/wiki/amygdala#Latin
-    reviewed: false
   - region: fornix
     term: fornix
     language: Latin
@@ -111,7 +98,6 @@ glosses:
     source:
       name: "Wiktionary: fornix"
       url: https://en.wiktionary.org/wiki/fornix#Latin
-    reviewed: false
   - region: hypothalamus
     term: thalamus
     language: Latin
@@ -119,7 +105,6 @@ glosses:
     source:
       name: "Wiktionary: thalamus"
       url: https://en.wiktionary.org/wiki/thalamus#Latin
-    reviewed: false
   - region: mamillary-body
     term: mamilla
     language: Latin
@@ -127,7 +112,6 @@ glosses:
     source:
       name: "Wiktionary: mamilla"
       url: https://en.wiktionary.org/wiki/mamilla#Latin
-    reviewed: false
   - region: septum-pellucidum
     term: pellucidus
     language: Latin
@@ -135,7 +119,6 @@ glosses:
     source:
       name: "Wiktionary: pellucidus"
       url: https://en.wiktionary.org/wiki/pellucidus#Latin
-    reviewed: false
   - region: precentral-gyrus
     term: gyrus
     language: Latin
@@ -143,7 +126,6 @@ glosses:
     source:
       name: "Wiktionary: gyrus"
       url: https://en.wiktionary.org/wiki/gyrus#Latin
-    reviewed: false
   - region: postcentral-gyrus
     term: gyrus
     language: Latin
@@ -151,7 +133,6 @@ glosses:
     source:
       name: "Wiktionary: gyrus"
       url: https://en.wiktionary.org/wiki/gyrus#Latin
-    reviewed: false
   - region: central-sulcus
     term: sulcus
     language: Latin
@@ -159,7 +140,6 @@ glosses:
     source:
       name: "Wiktionary: sulcus"
       url: https://en.wiktionary.org/wiki/sulcus#Latin
-    reviewed: false
   - region: superior-frontal-gyrus
     term: gyrus
     language: Latin
@@ -167,7 +147,6 @@ glosses:
     source:
       name: "Wiktionary: gyrus"
       url: https://en.wiktionary.org/wiki/gyrus#Latin
-    reviewed: false
   - region: middle-frontal-gyrus
     term: gyrus
     language: Latin
@@ -175,7 +154,6 @@ glosses:
     source:
       name: "Wiktionary: gyrus"
       url: https://en.wiktionary.org/wiki/gyrus#Latin
-    reviewed: false
   - region: triangular-part-of-inferior-frontal-gyrus
     term: gyrus
     language: Latin
@@ -183,7 +161,6 @@ glosses:
     source:
       name: "Wiktionary: gyrus"
       url: https://en.wiktionary.org/wiki/gyrus#Latin
-    reviewed: false
   - region: opercular-part-of-inferior-frontal-gyrus
     term: operculum
     language: Latin
@@ -191,4 +168,3 @@ glosses:
     source:
       name: "Wiktionary: operculum"
       url: https://en.wiktionary.org/wiki/operculum#Latin
-    reviewed: false

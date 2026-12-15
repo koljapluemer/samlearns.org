@@ -1,0 +1,44 @@
+# Sources removed from facts.yml, after feedback or a clean-up. scripts/brain-facts.mjs never
+# uses them again for the region given (or for any region when `region` is left out), so a
+# re-run does not bring the deleted facts back. Name the source by `doi`, or by `pmid` when it has no DOI.
+# A paper that already backs a fact on one region is left out for the others automatically.
+rejected:
+  - region: posterior-quadrangular-lobule
+    doi: 10.1055/s-2002-34498
+    reason: About the vermis, not the cerebellar hemisphere; kept on tuber-of-vermis.
+  - region: uvula-of-vermis
+    doi: 10.1055/s-2002-34498
+    reason: Same paper as tuber-of-vermis.
+  - region: folium-of-vermis
+    doi: 10.1055/s-2002-34498
+    reason: Same paper as tuber-of-vermis.
+  - region: lingula-of-cerebellum
+    doi: 10.1055/s-2002-34498
+    reason: Same paper as tuber-of-vermis.
+  - region: nodule-of-vermis
+    doi: 10.1055/s-2002-34498
+    reason: Same paper as tuber-of-vermis.
+  - region: tuber-of-vermis
+    doi: 10.1111/j.1399-0004.1985.tb00401.x
+    reason: Same paper as nodule-of-vermis.
+  - region: uvula-of-vermis
+    doi: 10.1111/j.1399-0004.1985.tb00401.x
+    reason: Same paper as nodule-of-vermis.
+  - region: peduncle-of-flocculus
+    doi: 10.1126/science.3055293
+    reason: Same paper as flocculus.
+  - region: corticopontine-tract-parietal
+    doi: 10.1007/bf01600284
+    reason: Same paper as corticopontine-tract-occipital.
+  - region: third-ventricle
+    doi: 10.1093/brain/123.4.800
+    reason: The finding is about the fornix; kept there.
+  - region: opercular-part-of-inferior-frontal-gyrus
+    doi: 10.1073/pnas.1205828109
+    reason: Same paper as triangular-part-of-inferior-frontal-gyrus.
+  - region: dentatorubrothalamic-tract
+    doi: 10.1016/0006-3223(96)82516-9
+    reason: About cerebellar circuits in general, not this tract.
+  - region: declive
+    doi: 10.1152/jn.00339.2011
+    reason: The upright body map lies in lobule VIII, not the declive (lobule VI).

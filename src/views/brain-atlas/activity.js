@@ -10,11 +10,11 @@ import { COLORS, createViewer, hasWebGL } from './viewer.mjs';
  * @typedef {import('./questions.mjs').Region & { mesh?: import('./atlas.mjs').PartRange[] }} Region
  * @typedef {import('./viewer.mjs').Tracked} Tracked
  * @typedef {{ left: number, top: number, right: number, bottom: number }} Rect
- * @typedef {{ id: string, statement: string, tier: string, reviewed: boolean, attribution: string[], quote: string,
+ * @typedef {{ id: string, statement: string, tier: string, attribution: string[], quote: string,
  *   locator: string, source: { name: string, url: string }, year?: number }} Fact
  * @typedef {{ title: string, topic: string, groups: { id: string, title: string, regions: string[] }[],
- *   core: Record<string, { text: string, reviewed: boolean }>,
- *   glosses: Record<string, { term: string, language: string, meaning: string, source: { name: string, url: string }, reviewed: boolean }>,
+ *   core: Record<string, { text: string }>,
+ *   glosses: Record<string, { term: string, language: string, meaning: string, source: { name: string, url: string } }>,
  *   facts: Record<string, Fact[]> }} Lesson
  */
 

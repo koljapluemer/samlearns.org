@@ -1,16 +1,18 @@
-// Sources facts and word origins for brain regions, using subscription CLIs.
+// Sources facts and word origins for brain regions with Claude Code (`claude -p`, subscription).
 //
 //   node scripts/brain-facts.mjs <facts|glosses|all> [--regions a,b,c] [--limit 25]
 //
-// Retrieval and checks run in code; models only choose and phrase:
-//   facts:   Wikipedia references + Europe PMC (code) → triage (Ollama) → pick (claude -p)
-//            → Crossref metadata (code) → draft with verbatim quotes (claude -p)
-//            → quote must occur in the abstract (code) → support/scope check (codex exec)
-//            → src/datasets/brain-lessons/facts.yml (reviewed: false)
-//   glosses: key term (claude -p) → Wiktionary definitions (code) → verbatim meaning (claude -p)
-//            → src/datasets/brain-lessons/glosses.yml
+// No person checks the output before it ships, so every model step is gated by code or by a
+// second, stronger model, and the papers themselves only ever come from bibliographic APIs:
+//   facts:   Wikipedia references + Europe PMC (code) → minus rejected.yml and papers used elsewhere (code)
+//            → triage (haiku) → pick (sonnet) → draft with verbatim quotes (sonnet)
+//            → quote occurs in the abstract, numbers occur in the quote (code)
+//            → support, scope, region and tier check (opus, a separate session)
+//            → Crossref confirms the DOI and the title (code) → src/datasets/brain-lessons/facts.yml
+//   glosses: key term (sonnet) → Wiktionary definitions (code) → verbatim meaning (sonnet)
+//            → the meaning occurs in a definition (code) → src/datasets/brain-lessons/glosses.yml
 // Every stage caches its result in .cache/brain-facts/<stage>/, so a stopped run resumes.
-// Reviewed entries are never touched. See doc/brain-atlas.md.
+// See src/views/brain-atlas/README.md.
 import { spawn } from 'node:child_process';
 import { createHash, randomUUID } from 'node:crypto';
 import { mkdir, mkdtemp, readFile, writeFile } from 'node:fs/promises';
@@ -23,8 +25,6 @@ const root = new URL('../', import.meta.url);
 const lessonDir = new URL('src/datasets/brain-lessons/', root);
 const cacheDir = new URL('.cache/brain-facts/', root);
 const AGENT = 'theadoc-brain-facts (educational atlas)';
-const OLLAMA = process.env.OLLAMA_URL ?? 'http://127.0.0.1:11434';
-const OLLAMA_MODEL = process.env.OLLAMA_MODEL ?? 'qwen3.5:9b';
 /** A neutral working folder, so the CLIs pick up no project settings or hooks. */
 let neutralDir;
 const neutral = async () => (neutralDir ??= await mkdtemp(join(tmpdir(), 'brain-facts-')));
@@ -79,32 +79,13 @@ async function run(command, args, input) {
   });
 }
 
-/** claude -p with no tools and a JSON schema; returns the structured output. */
-async function claude(prompt, schema) {
-  const out = await run('claude', ['-p', '--tools', '', '--no-session-persistence', '--output-format', 'json',
+/** claude -p with no tools and a JSON schema, in a fresh session; returns the structured output. */
+async function claude(prompt, schema, model = 'sonnet') {
+  const out = await run('claude', ['-p', '--model', model, '--tools', '', '--no-session-persistence', '--output-format', 'json',
     '--json-schema', JSON.stringify(schema)], prompt);
   const result = JSON.parse(out);
   if (result.is_error || !result.structured_output) throw new Error(`claude: ${result.result ?? 'no structured output'}`);
   return result.structured_output;
-}
-
-/** codex exec in a read-only sandbox with an output schema; returns the parsed final message. */
-async function codex(prompt, schema) {
-  const dir = await mkdtemp(join(await neutral(), 'codex-'));
-  const schemaFile = join(dir, 'schema.json');
-  const outFile = join(dir, 'out.json');
-  await writeFile(schemaFile, JSON.stringify(schema));
-  await run('codex', ['exec', '--sandbox', 'read-only', '--skip-git-repo-check', '--output-schema', schemaFile, '-o', outFile, '-'], prompt);
-  return JSON.parse(await readFile(outFile, 'utf8'));
-}
-
-async function ollama(prompt) {
-  const response = await fetch(`${OLLAMA}/api/generate`, {
-    method: 'POST',
-    body: JSON.stringify({ model: OLLAMA_MODEL, prompt, stream: false, format: 'json', think: false, options: { temperature: 0 } }),
-  });
-  if (!response.ok) throw new Error(`ollama ${response.status}`);
-  return JSON.parse((await response.json()).response);
 }
 
 const stripTags = text => String(text ?? '').replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
@@ -163,13 +144,13 @@ const SHORTLIST = 14;
 
 async function triage(region, list) {
   if (list.length <= SHORTLIST) return list;
-  return cached('triage', { v: 2, label: region.label, ids: list.map(c => c.doi ?? c.pmid) }, async () => {
+  return cached('triage', { v: 3, label: region.label, ids: list.map(c => c.doi ?? c.pmid) }, async () => {
     const numbered = list.map((c, i) => `${i}. ${c.title} (${c.year}) — ${c.abstract.slice(0, 280)}`).join('\n');
     try {
-      const answer = await ollama(`You select papers for a neuroanatomy course. Region: "${region.label}".\n`
+      const answer = await claude(`You select papers for a neuroanatomy course. Region: "${region.label}".\n`
         + `Keep at most ${SHORTLIST} papers whose abstract reports a concrete, memorable finding about this region in humans `
-        + '(function, a classic case, a disease, a surprising result). Drop purely methodological papers.\n'
-        + `Answer as JSON {"keep": [indices]}.\n\n${numbered}`);
+        + '(function, a classic case, a disease, a surprising result). Drop purely methodological papers '
+        + 'and papers mainly about a neighbouring or larger structure. Answer with the indices to keep.\n\n' + numbered, TRIAGE, 'haiku');
       const keep = [...new Set(answer.keep ?? [])].filter(i => Number.isInteger(i) && list[i]).slice(0, SHORTLIST);
       return keep.length >= 5 ? keep.map(i => list[i]) : list.slice(0, SHORTLIST);
     } catch (error) {
@@ -179,6 +160,10 @@ async function triage(region, list) {
   });
 }
 
+const TRIAGE = {
+  type: 'object', additionalProperties: false, required: ['keep'],
+  properties: { keep: { type: 'array', items: { type: 'integer' } } },
+};
 const PICK = {
   type: 'object', additionalProperties: false, required: ['picks'],
   properties: { picks: { type: 'array', maxItems: 3, items: { type: 'object', additionalProperties: false, required: ['index', 'reason'],
@@ -193,10 +178,17 @@ const DRAFT = {
 const CHECK = {
   type: 'object', additionalProperties: false, required: ['verdicts'],
   properties: { verdicts: { type: 'array', items: { type: 'object', additionalProperties: false,
-    required: ['index', 'supported', 'scope_ok', 'tier', 'problem'],
-    properties: { index: { type: 'integer' }, supported: { type: 'boolean' }, scope_ok: { type: 'boolean' },
+    required: ['index', 'supported', 'scope_ok', 'region_fit', 'tier', 'problem'],
+    properties: { index: { type: 'integer' }, supported: { type: 'boolean' }, scope_ok: { type: 'boolean' }, region_fit: { type: 'boolean' },
       tier: { enum: ['established', 'single-study', 'contested'] }, problem: { type: 'string' } } } } },
 };
+
+/** Share of the shorter title's words (4+ letters) that the other title also has. */
+export function titleOverlap(a, b) {
+  const words = t => new Set(normalize(t).replace(/[^a-z0-9 ]/g, ' ').split(' ').filter(w => w.length > 3));
+  const A = words(a), B = words(b);
+  return [...A].filter(w => B.has(w)).length / Math.max(1, Math.min(A.size, B.size));
+}
 
 const paper = (c, i) => `[${i}] ${c.title} — ${c.authors} (${c.journal}, ${c.year}; cited ${c.cited} times)\nAbstract: ${c.abstract}`;
 
@@ -214,8 +206,26 @@ async function crossref(doi) {
   });
 }
 
-async function factsFor(region) {
-  const { list } = await candidates(region);
+/** A source's key: its DOI, or its PubMed id for papers without one. */
+export const sourceKey = ({ doi, pmid, artifact }) => {
+  const id = doi ?? pmid ?? artifact?.urls?.europepmc?.match(/MED\/(\w+)$/)?.[1];
+  return id ? String(id).toLowerCase() : null;
+};
+
+/**
+ * Whether a candidate may back a new fact on a region: not rejected there by a person,
+ * and not already the source of a kept fact (one source, one region).
+ */
+export function sourceFilter({ region, used, rejected }) {
+  const blocked = new Set([
+    ...used.map(sourceKey),
+    ...rejected.filter(r => !r.region || r.region === region).map(sourceKey),
+  ].filter(Boolean));
+  return candidate => !blocked.has(sourceKey(candidate));
+}
+
+async function factsFor(region, allowed = () => true) {
+  const list = (await candidates(region)).list.filter(allowed);
   if (!list.length) return [];
   const shortlist = await triage(region, list);
   const ids = shortlist.map(c => c.doi ?? c.pmid);
@@ -241,30 +251,46 @@ async function factsFor(region) {
     const source = chosen[claim.index];
     const ok = source && normalize(claim.quote).length > 40 && normalize(source.abstract).includes(normalize(claim.quote));
     if (!ok) log(`  dropped: quote not found verbatim (${region.id} #${claim.index})`);
-    return ok;
+    // A number in the statement must come from the quote, never from the model.
+    const invented = (claim.statement.match(/\d+(?:[.,]\d+)?/g) ?? []).filter(n => !normalize(claim.quote).includes(n));
+    if (ok && invented.length) log(`  dropped: numbers not in the quote (${region.id} #${claim.index}: ${invented.join(', ')})`);
+    return ok && !invented.length;
   });
   if (!verified.length) return [];
-  const check = await cached('check', { v: 2, label: region.label, claims: verified }, () => codex(
-    'You are a careful scientific fact checker for a neuroanatomy course. For each numbered claim, decide from the abstract '
-    + '(author names and year may come from the listed metadata):\n'
-    + '- supported: does the abstract support the statement exactly as worded?\n'
-    + '- scope_ok: does the statement avoid overgeneralising (species, population, correlation vs causation, single study stated as fact)?\n'
-    + '- tier: established, single-study, or contested (if the abstract itself signals controversy).\n'
+  const check = await cached('check', { v: 3, label: region.label, claims: verified }, () => claude(
+    'You are a strict scientific fact checker for a neuroanatomy course. Your verdict is final: no person reads these facts '
+    + 'before learners see them, so reject whenever in doubt. For each numbered claim, decide from the abstract alone '
+    + '(author names and year may come from the listed metadata), never from what you remember about the paper:\n'
+    + '- supported: does the abstract support the statement exactly as worded, with nothing added?\n'
+    + '- scope_ok: does the statement avoid overgeneralising (species, population, sample, correlation vs causation, '
+    + 'hypothesis stated as finding, single study or case stated as general fact)?\n'
+    + `- region_fit: is the finding specifically about the ${region.label}, rather than a neighbouring structure, `
+    + 'a larger structure that contains it, or a whole system? A learner will read it as a fact about this region.\n'
+    + '- tier: established (the abstract presents it as textbook knowledge), single-study (one study, cohort, case or series), '
+    + 'or contested (the abstract itself signals controversy).\n'
     + '- problem: empty if fine, otherwise one sentence.\n'
     + 'Return one verdict per claim index.\n\n'
     + verified.map(claim => {
       const c = chosen[claim.index];
       return `Claim ${claim.index}: ${claim.statement}\nQuote: ${claim.quote}\nMetadata: ${c.authors} (${c.journal}, ${c.year})\nAbstract: ${c.abstract}`;
-    }).join('\n\n'), CHECK));
+    }).join('\n\n'), CHECK, 'opus'));
   const out = [];
   for (const claim of verified) {
     const verdict = check.verdicts.find(v => v.index === claim.index);
-    if (!verdict?.supported || !verdict.scope_ok || verdict.tier === 'contested') {
+    if (!verdict?.supported || !verdict.scope_ok || !verdict.region_fit || verdict.tier === 'contested') {
       log(`  dropped by check (${region.id} #${claim.index}): ${verdict?.problem || 'no verdict'}`);
       continue;
     }
     const source = chosen[claim.index];
     const meta = await crossref(source.doi);
+    if (source.doi && !meta) {
+      log(`  dropped (${region.id} #${claim.index}): DOI ${source.doi} not found in Crossref`);
+      continue;
+    }
+    if (meta && titleOverlap(meta.title, source.title) < 0.6) {
+      log(`  dropped (${region.id} #${claim.index}): Crossref title "${meta.title}" does not match "${source.title}"`);
+      continue;
+    }
     const authors = meta?.authors?.length ? meta.authors : source.authors.replace(/\.$/, '').split(/,\s*/).filter(Boolean);
     out.push({
       region: region.id, statement: claim.statement,
@@ -276,7 +302,7 @@ async function factsFor(region) {
         ...(source.pmid ? { urls: { europepmc: `https://europepmc.org/article/MED/${source.pmid}` } } : {}),
       },
       quote: claim.quote,
-      check: { by: 'codex', problem: verdict.problem || undefined },
+      check: { by: 'claude-opus', problem: verdict.problem || undefined },
     });
   }
   return out;
@@ -326,7 +352,7 @@ async function glossesFor(regions) {
     }
     out.push({ region: f.region, term: f.term, language: f.language, meaning,
       source: { name: `Wiktionary: ${f.term}`, url: `https://en.wiktionary.org/wiki/${encodeURIComponent(f.term)}#${f.language.replace(' ', '_')}` },
-      reviewed: false });
+    });
   }
   return out;
 }
@@ -348,7 +374,8 @@ async function main() {
   const { stage, regions: only, limit } = args();
   const atlas = JSON.parse(await readFile(new URL('src/datasets/brain-atlas/files/regions.json', root), 'utf8'));
   const read = async name => parse(await readFile(new URL(name, lessonDir), 'utf8'));
-  const [curriculum, glossesFile, factsFile] = await Promise.all([read('curriculum.yml'), read('glosses.yml'), read('facts.yml')]);
+  const [curriculum, glossesFile, factsFile, rejectedFile] = await Promise.all(
+    [read('curriculum.yml'), read('glosses.yml'), read('facts.yml'), read('rejected.yml')]);
   const lesson = buildLesson({ curriculum, glosses: glossesFile, facts: factsFile, regions: atlas.regions });
   const byId = new Map(atlas.regions.map(r => [r.id, r]));
   const order = lesson.groups.flatMap(g => g.regions);
@@ -360,18 +387,19 @@ async function main() {
 
   if (stage === 'facts' || stage === 'all') {
     const existing = factsFile.facts ?? [];
-    const keep = existing.filter(f => f.reviewed || !targets.some(r => r.id === f.region));
+    // Re-running a region replaces its facts; the cache keeps unchanged stages free.
+    const keep = existing.filter(f => !targets.some(r => r.id === f.region));
     const entityIds = new Map(existing.flatMap(f => (f.attributedTo ?? []).map(a => [a.name, a.id])));
     const prior = new Map(existing.map(f => [`${f.region}|${f.doi}`, f]));
     const fresh = [];
     for (const region of targets) {
       log(`facts: ${region.id}`);
       try {
-        for (const fact of await factsFor(region)) {
-          if (keep.some(f => f.region === fact.region && f.doi === fact.doi)) continue;
+        const allowed = sourceFilter({ region: region.id, used: [...keep, ...fresh], rejected: rejectedFile.rejected ?? [] });
+        for (const fact of await factsFor(region, allowed)) {
           const before = prior.get(`${fact.region}|${fact.doi}`);
           fresh.push({
-            id: before?.id ?? randomUUID(), region: fact.region, statement: fact.statement, tier: fact.tier, reviewed: false,
+            id: before?.id ?? randomUUID(), region: fact.region, statement: fact.statement, tier: fact.tier,
             year: fact.year, doi: fact.doi,
             attributedTo: fact.authors.map(name => {
               if (!entityIds.has(name)) entityIds.set(name, randomUUID());
@@ -392,19 +420,19 @@ async function main() {
 
   if (stage === 'glosses' || stage === 'all') {
     const existing = glossesFile.glosses ?? [];
-    const keep = existing.filter(g => g.reviewed || !targets.some(r => r.id === g.region));
-    const todo = targets.filter(r => !keep.some(g => g.region === r.id));
+    // Existing word origins stay; only regions without one get a new draft.
+    const todo = targets.filter(r => !existing.some(g => g.region === r.id));
     const fresh = todo.length ? await glossesFor(todo) : [];
     await writeFile(new URL('glosses.yml', lessonDir), '# Word origins per region, written by scripts/brain-facts.mjs (glosses stage).\n'
-      + stringify({ glosses: [...keep, ...fresh] }, { lineWidth: 0 }));
+      + stringify({ glosses: [...existing, ...fresh] }, { lineWidth: 0 }));
     log(`glosses: ${fresh.length} new drafts`);
   }
 }
 
 async function writeFacts(facts) {
   const clean = JSON.parse(JSON.stringify(facts)); // drops undefined fields
-  await writeFile(new URL('facts.yml', lessonDir), '# Sourced facts per region, written by scripts/brain-facts.mjs. Entries stay\n'
-    + '# reviewed: false until a person has checked them against the source.\n' + stringify({ facts: clean }, { lineWidth: 0 }));
+  await writeFile(new URL('facts.yml', lessonDir), '# Sourced facts per region, written by scripts/brain-facts.mjs. Remove a wrong one\n'
+    + '# and list its source in rejected.yml, so a re-run does not bring it back.\n' + stringify({ facts: clean }, { lineWidth: 0 }));
 }
 
 if (import.meta.url === `file://${process.argv[1]}`) await main();

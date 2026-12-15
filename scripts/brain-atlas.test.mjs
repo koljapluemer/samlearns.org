@@ -9,7 +9,7 @@ import { addConfusion, indexAtlas, locationLine, makeQuestion, relation } from '
 import {
   BATCH_SIZE, ladderLevel, pickStep, replay,
 } from '../src/views/brain-atlas/scheduler.mjs';
-import { normalize } from './brain-facts.mjs';
+import { normalize, sourceFilter, sourceKey } from './brain-facts.mjs';
 
 const files = new URL('../src/datasets/brain-atlas/files/', import.meta.url);
 const lessonDir = new URL('../src/datasets/brain-lessons/', import.meta.url);
@@ -279,4 +279,29 @@ test('confusions steer neighbour questions, and relations read sensibly', () => 
 test('quote matching tolerates typography but not changed words', () => {
   assert.ok(normalize('The “hippocampus” — in rats').includes(normalize('the "hippocampus" - in rats')));
   assert.ok(!normalize('larger in males').includes(normalize('larger in females')));
+});
+
+test('a source backs facts on one region only, and never where a person rejected it', async () => {
+  const { facts } = await read('facts.yml');
+  const { rejected } = await read('rejected.yml');
+  const regionOf = new Map();
+  for (const fact of facts) {
+    const key = sourceKey(fact);
+    assert.ok(key, fact.id);
+    assert.equal(regionOf.get(key) ?? fact.region, fact.region, `${key} backs facts on two regions`);
+    regionOf.set(key, fact.region);
+    assert.ok(!rejected.some(r => sourceKey(r) === key && (!r.region || r.region === fact.region)), `${fact.id} was rejected`);
+  }
+  for (const r of rejected) assert.ok(sourceKey(r) && (!r.region || ids.has(r.region)) && r.reason, JSON.stringify(r));
+});
+
+test('the source filter skips used and rejected papers', () => {
+  const allowed = sourceFilter({
+    region: 'uvula-of-vermis',
+    used: [{ doi: '10.1/A' }, { doi: null, artifact: { urls: { europepmc: 'https://europepmc.org/article/MED/123' } } }],
+    rejected: [{ region: 'uvula-of-vermis', doi: '10.1/b' }, { region: 'declive', doi: '10.1/c' }, { pmid: '999' }],
+  });
+  assert.deepEqual(['10.1/a', '10.1/B', '10.1/c', '10.1/d'].map(doi => allowed({ doi, pmid: null })), [false, false, true, true]);
+  assert.equal(allowed({ doi: null, pmid: '123' }), false);
+  assert.equal(allowed({ doi: null, pmid: '999' }), false);
 });

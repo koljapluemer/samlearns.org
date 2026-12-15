@@ -1,8 +1,7 @@
 # The one thing to learn with each region's place in the model: what it does
 # (or, for sulci and cavities, what it marks). Each line completes "the region
 # that …", so practice can ask for a region by its role. Textbook-level only;
-# single studies belong in facts.yml. Hand-written drafts until a person has
-# checked them (reviewed: true). See doc/brain-atlas.md.
+# single studies belong in facts.yml. See src/views/brain-atlas/README.md.
 core:
   # Landmarks
   - {region: lateral-ventricle, core: holds cerebrospinal fluid inside each cerebral hemisphere}

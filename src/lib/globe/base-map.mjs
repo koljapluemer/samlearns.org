@@ -18,6 +18,8 @@ import { EARTH_KM } from './sphere.mjs';
  */
 
 const CELL = 30;
+/** Drawn until finer layers arrive, and loaded first. */
+const COARSE = '110m.json';
 const graticule = geoGraticule10();
 
 /**
@@ -44,6 +46,8 @@ export function createBaseMap(redraw) {
   /** @type {Map<string, BaseShapes>} */
   const layers = new Map();
   let loading = new Set();
+  /** Settles once the current pack's coarse layer is in or has failed. */
+  let ready = Promise.resolve();
   /** @type {WeakMap<CanvasRenderingContext2D, unknown[]>} */
   let painted = new WeakMap();
 
@@ -84,6 +88,9 @@ export function createBaseMap(redraw) {
 
   /** The layers to draw now. @param {import('d3').GeoProjection} projection @param {number} width @param {number} height @param {boolean} moving */
   function detail(projection, width, height, moving) {
+    // Finer layers wait for the coarse one, so it arrives first.
+    const fallback = layers.get(COARSE);
+    if (!fallback) return { shapes: [], rivers: false };
     const kmPerPx = EARTH_KM / projection.scale();
     const level = kmPerPx > (moving ? 2.6 : 9) ? '110m' : moving || kmPerPx > 2.6 ? '50m' : '10m';
     load('50m.json');
@@ -95,25 +102,37 @@ export function createBaseMap(redraw) {
     }
     const coarse = level !== '110m' && layers.get('50m.json');
     if (coarse) return { shapes: [coarse], rivers: !moving };
-    const fallback = layers.get('110m.json');
-    return { shapes: fallback ? [fallback] : [], rivers: false };
+    return { shapes: [fallback], rivers: false };
   }
 
   return {
     invalidate,
     /**
-     * Switches to a dataset, given its already loaded 110m.json. Without
-     * either, the globe stays plain ocean.
-     * @param {import('theadoc').Pack | undefined} next @param {any} coarse
+     * Switches to a dataset and loads its coarse layer. Without the dataset,
+     * or when that layer fails, the globe stays plain ocean. The promise
+     * settles once the layer is in or has failed, never rejecting: a view
+     * awaits it while loading, so its first paint shows land.
+     * @param {import('theadoc').Pack | undefined} next
      */
-    use(next, coarse) {
-      const available = coarse ? next : undefined;
-      if (available === pack) return;
-      pack = available;
+    use(next) {
+      if (next === pack) return ready;
+      pack = next;
       layers.clear();
-      loading = new Set();
-      if (pack) layers.set('110m.json', toShapes(coarse));
+      const from = loading = new Set();
       invalidate();
+      if (!next) return ready = Promise.resolve();
+      from.add(COARSE);
+      return ready = next.json(COARSE).then(data => {
+        if (from !== loading) return;
+        from.delete(COARSE);
+        layers.set(COARSE, toShapes(data));
+        invalidate();
+      }, error => {
+        if (from !== loading) return;
+        console.warn(error);
+        pack = undefined;
+        invalidate();
+      });
     },
 
     /**

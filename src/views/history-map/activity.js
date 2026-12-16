@@ -1,9 +1,8 @@
-import { datasetSetup } from 'theadoc';
 import {
   easeCubicInOut, geoArea, geoCircle, geoDistance, geoInterpolate, geoOrthographic, geoPath,
   pointers, select, timer, zoom, zoomIdentity,
 } from 'd3';
-import { datasetPicker, datasetSession, history, learn, loadProblem, query, slot, state } from 'theadoc';
+import { datasetPicker, datasetSession, datasetSetup, history, learn, loadProblem, query, slot, state } from 'theadoc';
 import {
   closedDashes, lerp, liveShape, prepare, resolvePath, routeScore, shapeAt, shapeLabelPoint, simplify,
   smooth, toleranceScore, visibleAt,
@@ -1268,17 +1267,15 @@ function summary() {
 const begin = () => datasetSession({
   slots: { lesson: 'required', base: 'optional', reference: 'optional' },
   async load({ lesson: lessonPack, base, reference }) {
-    const optional = (/** @type {Promise<any> | undefined} */ pending) => pending?.catch(error => { console.warn(error); return undefined; });
-    const [data, coarse, points, practiced] = await Promise.all([/** @type {import('theadoc').Pack} */ (lessonPack).json('lesson.json'),
-      optional(base?.json('110m.json')), optional(reference?.json('points.json')), query({ ns: 'wikidata', limit: 500 })]);
-    return { id: lessons.current, lesson: /** @type {Lesson} */ (data), base, coarse, points, practiced };
+    const [data, points, practiced] = await Promise.all([/** @type {import('theadoc').Pack} */ (lessonPack).json('lesson.json'),
+      reference?.json('points.json').catch(error => { console.warn(error); }), query({ ns: 'wikidata', limit: 500 }), baseMap.use(base)]);
+    return { id: lessons.current, lesson: /** @type {Lesson} */ (data), points, practiced };
   },
   start(data, scoped) {
     daily = undefined;
     ui.daily.hidden = false;
     useLesson(data.id, data.lesson);
     lessonState = scoped;
-    baseMap.use(data.base, data.coarse);
     capitals = data.points ?? [];
     recentPlaces = new Map(data.practiced.map(({ ref, effort }) => [ref.slice('wikidata:'.length), effort]));
     renderLayers();

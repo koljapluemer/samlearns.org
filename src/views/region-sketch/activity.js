@@ -445,19 +445,18 @@ ui.move.onclick = () => moveMap(!movingMap);
 datasetSession({
   slots: { topic: 'required', base: 'optional', borders: 'optional' },
   async load({ topic: pack, base, borders: bordersPack }) {
-    const [data, coast, countries] = await Promise.all([
+    const [data, countries] = await Promise.all([
       /** @type {import('theadoc').Pack} */ (pack).json('regions.json'),
-      base?.json('110m.json').catch(() => undefined),
       bordersPack?.json('map.geo.json').catch(() => undefined),
+      baseMap.use(base),
     ]);
-    return { data: /** @type {Topic} */ (data), id: topicSlot.current, base, coast, countries };
+    return { data: /** @type {Topic} */ (data), id: topicSlot.current, countries };
   },
-  start({ data, id, base, coast, countries }) {
+  start({ data, id, countries }) {
     topic = data;
     topicId = id;
     regions = new Map(topic.regions.map(region => [region.id, region]));
     borders = countries ? countryLines(countries) : undefined;
-    baseMap.use(base, coast);
     study();
   },
   onStatus(status) {

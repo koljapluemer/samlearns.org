@@ -754,15 +754,13 @@ function restore(saved) {
 datasetSession({
   slots: { cities: 'required', base: 'optional', borders: 'optional' },
   async load({ cities: pack, base, borders: bordersPack }) {
-    const optional = (/** @type {Promise<any> | undefined} */ pending) => pending?.catch(error => { console.warn(error); return undefined; });
-    const [rows, coarse] = await Promise.all([/** @type {import('theadoc').Pack} */ (pack).json('cities.json'), optional(base?.json('110m.json'))]);
-    return { rows: /** @type {City[]} */ (rows), base, coarse, bordersPack };
+    const [rows] = await Promise.all([/** @type {import('theadoc').Pack} */ (pack).json('cities.json'), baseMap.use(base)]);
+    return { rows: /** @type {City[]} */ (rows), bordersPack };
   },
   start(data, state, signal) {
     scoped = state;
     cities = data.rows;
     byId = new Map(cities.map(city => [city.id, city]));
-    baseMap.use(data.base, data.coarse);
     borders = undefined;
     baseMap.invalidate();
     // Borders are large: load them after the round is up.

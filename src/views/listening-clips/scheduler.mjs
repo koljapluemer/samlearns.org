@@ -7,6 +7,8 @@
 // check. Words without a memory start from their frequency rank, nudged by
 // what other views saw (`hints`).
 
+import { retrievability, review as reviewCard } from 'theadoc/srs';
+
 /**
  * @typedef {{
  *   id: string, video: string, start: number, end: number, text: string, lemma: string, form: string,
@@ -14,17 +16,11 @@
  * }} Clip
  * @typedef {0 | 1 | 2} Grade missed, caught part of it, understood
  * @typedef {{ clip: string, at: number, grade: Grade, plays: number, revealed: boolean, target?: string, heard?: boolean }} Review
- * @typedef {{ at: number, stability: number, difficulty: number }} Memory times in seconds
+ * @typedef {import('theadoc/srs').Card} Card
  * @typedef {{ ranks: Record<string, number>, hints?: Map<string, number>, now?: number }} Knowledge
  *   hints maps a word to the share of other views' scored events that went well
  */
 
-// FSRS-6 default weights, shared with the Tatoeba learner.
-const W = [
-  0.212, 1.2931, 2.3065, 8.2956, 6.4133, 0.8334, 3.0194, 0.001, 1.8722, 0.1666, 0.796, 1.4835,
-  0.0614, 0.2629, 1.6483, 0.6014, 1.8729, 0.5425, 0.0912, 0.0658, 0.1542,
-];
-const DAY = 86400;
 const FALLBACK_RANK = 2500;
 /** A memory below this recall is due. */
 export const DUE = 0.9;
@@ -37,35 +33,8 @@ export const RECENT = 5;
 /** Every this many gist ratings, a clean first play is followed by a target check. */
 export const CHECK_EVERY = 3;
 
-/** @param {Memory} memory @param {number} now seconds */
-export function recall(memory, now) {
-  const factor = 0.9 ** (-1 / W[20]) - 1;
-  const days = Math.max(0, now - memory.at) / DAY;
-  return (1 + factor * days / memory.stability) ** -W[20];
-}
-
-/** @param {Memory | undefined} old @param {number} at seconds @param {boolean} heard @returns {Memory} */
-export function remember(old, at, heard) {
-  const grade = heard ? 3 : 1;
-  const initialDifficulty = (/** @type {number} */ g) => W[4] - Math.exp((g - 1) * W[5]) + 1;
-  if (!old) return { at, stability: W[grade - 1], difficulty: clamp(initialDifficulty(grade), 1, 10) };
-  const d = old.difficulty;
-  const s = old.stability;
-  const r = recall(old, at);
-  let stability;
-  if (at - old.at < DAY) {
-    const gain = s ** -W[19] * Math.exp(W[17] * (grade - 3 + W[18]));
-    stability = s * (heard ? Math.max(gain, 1) : gain);
-  } else if (heard) {
-    stability = s * (1 + Math.exp(W[8]) * (11 - d) * s ** -W[9] * Math.expm1((1 - r) * W[10]));
-  } else {
-    const forgotten = W[11] * d ** -W[12] * ((s + 1) ** W[13] - 1) * Math.exp((1 - r) * W[14]);
-    stability = Math.min(forgotten, s / Math.exp(W[17] * W[18]));
-  }
-  const delta = -W[6] * (grade - 3) * (10 - d) / 9;
-  const difficulty = W[7] * initialDifficulty(4) + (1 - W[7]) * (d + delta);
-  return { at, stability: clamp(stability, 0.001, 36500), difficulty: clamp(difficulty, 1, 10) };
-}
+/** A card's recall at `now` in seconds. @param {Card} card @param {number} now */
+const recall = (card, now) => retrievability(card, new Date(now * 1000));
 
 /** @param {number} value @param {number} low @param {number} high */
 const clamp = (value, low, high) => Math.min(high, Math.max(low, value));
@@ -84,7 +53,7 @@ export function visualStrength(clip) {
  * Probability that the learner knows a word: its memory, else a beginner prior
  * from its frequency rank (even odds near rank 350), moved towards how it went
  * in other views.
- * @param {string} key @param {Map<string, Memory>} memory @param {number} now seconds @param {Knowledge} knowledge
+ * @param {string} key @param {Map<string, Card>} memory @param {number} now seconds @param {Knowledge} knowledge
  */
 export function known(key, memory, now, { ranks, hints }) {
   const card = memory.get(key);
@@ -125,7 +94,7 @@ export function predict(clip, p, listening) {
  */
 export function replay(clips, reviews, knowledge) {
   const byId = new Map(clips.map(clip => [clip.id, clip]));
-  /** @type {Map<string, Memory>} */
+  /** @type {Map<string, Card>} */
   const memory = new Map();
   /** @type {Map<string, number>} */
   const lastSeen = new Map();
@@ -140,7 +109,8 @@ export function replay(clips, reviews, knowledge) {
       listening = clamp(listening + (review.grade / 2 - predicted) * 0.075, -0.45, 0.35);
     }
     const target = review.target ?? clip?.lemma;
-    if (review.heard !== undefined && target) memory.set(target, remember(memory.get(target), time, review.heard));
+    // A word heard is Good, one missed Again.
+    if (review.heard !== undefined && target) reviewCard(memory, target, new Date(time * 1000), review.heard ? 1 : -2);
   });
   return { memory, lastSeen, listening, time };
 }

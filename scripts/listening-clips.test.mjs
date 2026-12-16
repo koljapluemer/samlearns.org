@@ -1,8 +1,9 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
+import { retrievability, review } from 'theadoc/srs';
 import {
-  CHECK_EVERY, RECENT, known, pick, predict, recall, remember, replay, reviewsFrom, shouldCheck,
+  CHECK_EVERY, DUE, RECENT, known, pick, predict, replay, reviewsFrom, shouldCheck,
 } from '../src/views/listening-clips/scheduler.mjs';
 
 const DAY = 86400;
@@ -23,18 +24,37 @@ test('a small pool starts with the supported anchor, then moves to a different c
   assert.equal(pick(clips, reviews, { ranks, now }), 1);
 });
 
-test('FSRS recall reaches ninety percent at the stability', () => {
-  const memory = remember(undefined, 0, true);
-  const at = Math.round(memory.stability * DAY);
-  assert.ok(Math.abs(recall(memory, at) - 0.9) < 0.00001);
-  assert.ok(recall(memory, at + DAY) < 0.9);
+/** @param {number} at ms @param {boolean} heard */
+const check = (at, heard) => ({ clip: 'a', target: 'piegare', at, grade: /** @type {const} */ (2), plays: 2, revealed: false, heard });
+
+test('target checks review the word as Good when heard and Again when not', () => {
+  const clips = [clip('a', 'fold', 'direct')];
+  const { memory } = replay(clips, [check(now, true), check(now + 10 * DAY * 1000, false)], { ranks });
+  /** @type {Map<string, import('theadoc/srs').Card>} */
+  const expected = new Map();
+  review(expected, 'piegare', new Date(now), 1);
+  review(expected, 'piegare', new Date(now + 10 * DAY * 1000), -2);
+  assert.deepEqual(memory.get('piegare'), expected.get('piegare'));
 });
 
 test('a forgotten word loses stability, a heard one gains it after a day', () => {
-  const first = remember(undefined, 0, true);
-  const later = 10 * DAY;
-  assert.ok(remember(first, later, true).stability > first.stability);
-  assert.ok(remember(first, later, false).stability < first.stability);
+  const clips = [clip('a', 'fold', 'direct')];
+  const stability = (/** @type {ReturnType<typeof check>[]} */ reviews) =>
+    /** @type {import('theadoc/srs').Card} */ (replay(clips, reviews, { ranks }).memory.get('piegare')).stability;
+  const first = stability([check(now, true)]);
+  const later = now + 10 * DAY * 1000;
+  assert.ok(stability([check(now, true), check(later, true)]) > first);
+  assert.ok(stability([check(now, true), check(later, false)]) < first);
+});
+
+test('replay time never runs backwards, and a word heard lately is not due', () => {
+  const clips = [clip('a', 'fold', 'direct')];
+  const { memory, time } = replay(clips, [check(now, true), check(now - DAY * 1000, true)], { ranks });
+  assert.equal(time, now / 1000);
+  const card = /** @type {import('theadoc/srs').Card} */ (memory.get('piegare'));
+  assert.equal(card.reps, 2);
+  assert.ok(retrievability(card, new Date(now)) >= DUE);
+  assert.ok(retrievability(card, new Date(now + 100 * DAY * 1000)) < DUE);
 });
 
 test('the frequency prior gives common words good odds and moves towards other views', () => {

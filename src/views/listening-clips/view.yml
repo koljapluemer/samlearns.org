@@ -3,6 +3,7 @@ tags: [languages, listening, vocabulary]
 title: Listening clips
 description: Watch a few seconds of an Italian video, someone folding, pouring or cutting, and rate how much you understood by ear.
 embeds: [youtube]
+libraries: [theadoc/srs]
 datasets:
   clips:
     kind: video-clips

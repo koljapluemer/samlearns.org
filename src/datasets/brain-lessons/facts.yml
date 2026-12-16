@@ -1,283 +1,103 @@
 # Sourced facts per region, written by scripts/brain-facts.mjs. Remove a wrong one
 # and list its source in rejected.yml, so a re-run does not bring it back.
 facts:
-  - id: 8ae0a90a-5d22-4530-8ab2-db30ad7c23b4
-    region: lateral-ventricle
-    statement: Glioblastomas that touch the lateral ventricle come with shorter survival.
-    tier: single-study
-    year: 2016
-    doi: 10.1007/s11060-016-2278-7
+  - id: b3a97cf1-2e73-4eec-8c4d-987c90b8ea47
+    region: third-ventricle
+    statement: Benign tumors near the third ventricle can cause sudden deterioration and death.
+    tier: established
+    year: 1986
+    doi: 10.3171/jns.1986.64.2.0216
     attributedTo:
-      - id: 831e10ef-9fb7-478e-88fb-03032ca59e77
-        name: Akshitkumar M. Mistry
-      - id: 05e67871-0b95-4f22-9e29-17f7707ed775
-        name: Andrew T. Hale
-      - id: 6c07e989-144e-4a25-883e-86e806f88d26
-        name: Lola B. Chambless
+      - id: 98e0c4f8-cbcc-40c6-ba46-eb295007fd16
+        name: John W. Ryder
+      - id: 02fc39c7-07c0-42bf-a19e-91e49763451d
+        name: B. K. Kleinschmidt-DeMasters
+      - id: 2d6b48e7-12e0-4b11-ab49-532f890619d1
+        name: Ted S. Keller
     artifact:
-      name: "Influence of glioblastoma contact with the lateral ventricle on survival: a meta-analysis"
-      primaryUrl: https://doi.org/10.1007/s11060-016-2278-7
+      name: Sudden deterioration and death in patients with benign tumors of the third ventricle area
+      primaryUrl: https://doi.org/10.3171/jns.1986.64.2.0216
       urls:
-        europepmc: https://europepmc.org/article/MED/27644688
+        europepmc: https://europepmc.org/article/MED/3944631
     annotation:
-      id: 88f89b5c-336d-487a-bece-0c9da4bb6098
-      text: Patients with GBM contacting the LV have lower survival.
+      id: db8ff274-92fe-4a48-ae07-4906f06a3acf
+      text: Although sudden deterioration and death is a widely recognized complication in patients with benign tumors of the third ventricle area, the exact incidence of this dreaded occurrence is unknown
       locator: Abstract
     check:
-      by: codex
-  - id: cd6973b0-cbbb-4fe4-9128-f61c5e601992
-    region: lateral-ventricle
-    statement: In schizophrenia, a risk variant of the NRG1 gene goes with larger lateral ventricles.
-    tier: single-study
-    year: 2009
-    doi: 10.1016/j.biopsych.2008.10.020
-    attributedTo:
-      - id: 01e7c4fc-e68b-473b-bf26-f6c25ec31d98
-        name: Ignacio Mata
-      - id: e11840e7-bb78-430f-8c95-647b58d40818
-        name: Rocio Perez-Iglesias
-      - id: b73af948-21c0-4938-9814-198bcf4053db
-        name: Roberto Roiz-Santiañez
-    artifact:
-      name: A Neuregulin 1 Variant Is Associated with Increased Lateral Ventricle Volume in Patients with First-Episode Schizophrenia
-      primaryUrl: https://doi.org/10.1016/j.biopsych.2008.10.020
-      urls:
-        europepmc: https://europepmc.org/article/MED/19058791
-    annotation:
-      id: 5fa95ff8-4e82-48f5-badd-32ef04277173
-      text: The SNP8NRG243177 risk T allele was significantly associated, in an allele copy number-dependent fashion, with increased lateral ventricle volume.
-      locator: Abstract
-    check:
-      by: codex
-  - id: 1c513e1c-393d-4e6c-9782-20235847a82f
-    region: corpus-callosum
-    statement: The corpus callosum may have let each hemisphere specialize while keeping older functions.
+      by: claude-opus
+  - id: c3305bfc-8e00-41f9-a055-7c9aa20b1d97
+    region: third-ventricle
+    statement: Craniopharyngiomas can grow entirely inside the third ventricle, arising from its floor.
     tier: single-study
     year: 2000
-    doi: 10.1093/brain/123.7.1293
+    doi: 10.1097/00006123-200010000-00014
     attributedTo:
-      - id: 9168509e-2d18-4ef6-a9b2-401e6f67dcee
-        name: M. S. Gazzaniga
+      - id: 79f6da7b-d3ce-409d-8414-ae22c7241fbf
+        name: Giulio Maira
+      - id: 1852c70a-bc0c-479b-8ec2-e12b4b5b2ad0
+        name: Carmelo Anile
+      - id: 9420da0e-1b2d-4d64-9444-cb2d7207f294
+        name: Cesare Colosimo
     artifact:
-      name: "Cerebral specialization and interhemispheric communication: Does the corpus callosum enable the human condition?"
-      primaryUrl: https://doi.org/10.1093/brain/123.7.1293
+      name: "Craniopharyngiomas of the Third Ventricle: Trans-Lamina Terminalis Approach"
+      primaryUrl: https://doi.org/10.1097/00006123-200010000-00014
       urls:
-        europepmc: https://europepmc.org/article/MED/10869045
+        europepmc: https://europepmc.org/article/MED/11014425
     annotation:
-      id: 719caaa3-c379-4e13-b4b1-0a60bead45dc
-      text: When this is considered in the light of new studies on the lateralization of functions, it becomes reasonable to suppose that the corpus callosum has enabled the development of the many specialized systems by allowing the reworking of existing cortical areas while preserving existing functions.
+      id: 9bf1577c-ce94-4f53-92e3-184a468ef3c8
+      text: these tumors can also grow from the infundibulum or tuber cinereum on the floor of the third ventricle, developing exclusively into the third ventricle.
       locator: Abstract
     check:
-      by: codex
-  - id: dec267ce-c993-4a4e-a329-1601807283e0
-    region: corpus-callosum
-    statement: The corpus callosum is about 11% larger in left-handed and ambidextrous people.
-    tier: single-study
-    year: 1985
-    doi: 10.1126/science.4023705
-    attributedTo:
-      - id: 9c884666-1e65-4544-af2e-d948c48a922d
-        name: Sandra F. Witelson
-    artifact:
-      name: "The Brain Connection: The Corpus Callosum Is Larger in Left-Handers"
-      primaryUrl: https://doi.org/10.1126/science.4023705
-      urls:
-        europepmc: https://europepmc.org/article/MED/4023705
-    annotation:
-      id: 10e658a1-4877-468c-a78a-ee92485423c7
-      text: The corpus callosum, the main fiber tract connecting the two cerebral hemispheres, was larger by about 0.75 square centimeter, or 11 percent, in left-handed and ambidextrous people than in those with consistent right-hand preference.
-      locator: Abstract
-    check:
-      by: codex
-  - id: 0e9f66db-8b74-45df-aaba-db8985ababf7
-    region: corpus-callosum
-    statement: Musicians who started training before age 7 have a larger front corpus callosum.
-    tier: single-study
-    year: 1995
-    doi: 10.1016/0028-3932(95)00045-5
-    attributedTo:
-      - id: cb07d237-b8ce-45a6-ba27-c299f56f4d79
-        name: Gottfried Schlaug
-      - id: 18985cdb-3611-4607-95f4-c68ca56e7f2b
-        name: Lutz Jäncke
-      - id: e2fea91b-1a4e-4fe0-9ccb-0a3951f57d35
-        name: Yanxiong Huang
-    artifact:
-      name: Increased corpus callosum size in musicians
-      primaryUrl: https://doi.org/10.1016/0028-3932(95)00045-5
-      urls:
-        europepmc: https://europepmc.org/article/MED/8524453
-    annotation:
-      id: a64c9342-26fe-4103-962b-ef40f3878813
-      text: Our analyses revealed that the anterior half of the CC was significantly larger in musicians. This difference was due to the larger anterior CC in the subgroup of musicians who had begun musical training before the age of 7.
-      locator: Abstract
-    check:
-      by: codex
-  - id: 4c10c0a1-a1eb-4d3a-8cfd-adfd597ead33
-    region: third-ventricle
-    statement: In cats, prostaglandins injected into the third ventricle raise body temperature within a minute.
-    tier: single-study
-    year: 1971
-    doi: 10.1113/jphysiol.1971.sp009620
-    attributedTo:
-      - id: 3ba2b947-6db8-46d4-ad36-c5a314a7631d
-        name: A. S. Milton
-      - id: e989b2ac-6a2b-4974-afae-80b84dd0aa36
-        name: Sabine Wendlandt
-    artifact:
-      name: Effects on body temperature of prostaglandins of the A, E and F series on injection into the third ventricle of unanaesthetized cats and rabbits
-      primaryUrl: https://doi.org/10.1113/jphysiol.1971.sp009620
-      urls:
-        europepmc: https://europepmc.org/article/MED/4330929
-    annotation:
-      id: 8e1254b3-bf0d-4260-8f83-ea2e6d75e006
-      text: In cats prostaglandin E(1) and E(2) (PGE(1) and PGE(2)) produced hyperthermia which mostly began within a minute of injection and lasted 1 or more hours.
-      locator: Abstract
-    check:
-      by: codex
-  - id: d484ee8c-abbe-4531-9fda-e80d14b254c1
-    region: third-ventricle
-    statement: In rats, tissue around the front of the third ventricle is needed for angiotensin-driven thirst.
-    tier: single-study
-    year: 1978
-    doi: 10.1016/0006-8993(78)90592-9
-    attributedTo:
-      - id: 5babe8a7-bc48-42f7-a763-5591c0d90014
-        name: James Buggy
-      - id: 3d695849-a8bb-40af-b847-846746a6146a
-        name: Alan Kim Johnson
-    artifact:
-      name: "Angiotensin-induced thirst: Effects of third ventricle obstruction and periventricular ablation"
-      primaryUrl: https://doi.org/10.1016/0006-8993(78)90592-9
-      urls:
-        europepmc: https://europepmc.org/article/MED/656950
-    annotation:
-      id: 6e6c549c-5061-41e5-841d-81712f0dd640
-      text: Electrolytic lesions which bilaterally destroyed preoptic-hypothalamic periventricular tissue surrounding AV3V abolished drinking responses normally elicited by intracerebral injections of angiotensin.
-      locator: Abstract
-    check:
-      by: codex
-  - id: ef3ee5dd-63c8-4d84-8f17-bffb979cc84a
+      by: claude-opus
+  - id: 65bde080-24ea-4a66-b773-6985a2a1c56a
     region: pons
-    statement: Stimulating the pedunculopontine nucleus nearly doubled REM sleep in Parkinson's patients.
+    statement: In monkeys, omnipause neurons for saccades lie in the nucleus raphe interpositus of the pons.
     tier: single-study
-    year: 2009
-    doi: 10.1002/ana.21631
+    year: 1988
+    doi: 10.1002/cne.902670302
     attributedTo:
-      - id: 53c84cea-6720-4f27-a25c-2df04d0be0b9
-        name: Andrew S. Lim
-      - id: e58c22d5-0e61-41a4-a638-b3a711720b50
-        name: Elena Moro
-      - id: b5112604-aa57-4317-982e-36342eb9924e
-        name: Andres M. Lozano
+      - id: 9adb293e-4a67-4a9c-8950-dcbe4b4f3532
+        name: J. A. Büttner‐Ennever
+      - id: 400ea3ed-ce57-44b9-a630-f3cadd945e4b
+        name: B. Cohen
+      - id: 84c89687-91b0-4325-ba81-4f00b28b2cfd
+        name: M. Pause
     artifact:
-      name: Selective enhancement of rapid eye movement sleep by deep brain stimulation of the human pons
-      primaryUrl: https://doi.org/10.1002/ana.21631
+      name: Raphe nucleus of the pons containing omnipause neurons of the oculomotor system in the monkey, and Its homologue in man
+      primaryUrl: https://doi.org/10.1002/cne.902670302
       urls:
-        europepmc: https://europepmc.org/article/MED/19670451
+        europepmc: https://europepmc.org/article/MED/2830321
     annotation:
-      id: 476b50cc-e8fa-4f4f-a311-cda6ab183fdf
-      text: We demonstrated a near doubling of nocturnal REM sleep between the DBS "off" and DBS "on" states, without significant changes in other sleep states.
+      id: d55f9fac-b8fc-463b-aa08-d19c7df1df29
+      text: It is concluded that the omnipause neurons lie within the rip in the monkey.
       locator: Abstract
     check:
-      by: codex
-  - id: 6309d174-e877-46ad-bb84-c476b56bc8b5
-    region: pons
-    statement: Strokes confined to the pons are most often caused by disease of basilar artery branches.
-    tier: single-study
-    year: 1996
-    doi: 10.1212/wnl.46.1.165
-    attributedTo:
-      - id: 8dd9c3ca-e36a-4c37-9bf7-fcc1f4cf6750
-        name: Claudio Bassetti
-      - id: fa7dfa7c-4dcd-456f-98b8-0d92cd694225
-        name: Julien Bogousslavsky
-      - id: 4d2c4649-10ce-4856-ac7a-e49500d98f4d
-        name: Alain Barth
-    artifact:
-      name: Isolated infarcts of the pons
-      primaryUrl: https://doi.org/10.1212/wnl.46.1.165
-      urls:
-        europepmc: https://europepmc.org/article/MED/8559368
-    annotation:
-      id: eee617b9-b032-4d27-a259-371f1f4dba2f
-      text: The results of etiologic work-up emphasize the concept of basilar artery branch disease, which was the most common presumed cause of stroke (16/36, 44%).
-      locator: Abstract
-    check:
-      by: codex
-  - id: 1d43f7d1-9245-4398-b1b3-5f600b52f610
-    region: pons
-    statement: The ventral pons does not shrink with age, and it is larger in men.
-    tier: single-study
-    year: 2001
-    doi: null
-    attributedTo:
-      - id: c85ad6d7-9de7-45bb-a246-e7c6048a27b9
-        name: Raz N
-      - id: de8fdeef-c5bd-4d8e-8780-efd0cffdde52
-        name: Gunning-Dixon F
-      - id: 3b479f5c-d50b-48fc-bff6-471ff69d8bfc
-        name: Head D
-    artifact:
-      name: "Age and sex differences in the cerebellum and the ventral pons: a prospective MR study of healthy adults."
-      primaryUrl: https://europepmc.org/article/MED/11415913
-      urls:
-        europepmc: https://europepmc.org/article/MED/11415913
-    annotation:
-      id: d789283b-de9b-49e0-97fa-48b2601dca58
-      text: In accord with all reports in the literature, the size of the ventral pons was unrelated to age. The volume of the cerebellar hemispheres, the vermis, and the ventral pons were larger in men, even after adjustment for height.
-      locator: Abstract
-    check:
-      by: codex
-  - id: ff6512d0-5d7a-469c-944d-f3c803fc8009
+      by: claude-opus
+  - id: 149423e8-6e7f-44cf-821f-88e0975a7b49
     region: midbrain
-    statement: Parkinson's disease destroys up to 98% of dopamine neurons in one pocket of the substantia nigra.
+    statement: The midbrain periaqueductal gray is organized into longitudinal columns of neurons.
     tier: single-study
-    year: 1999
-    doi: 10.1093/brain/122.8.1437
+    year: 1994
+    doi: 10.1016/0166-2236(94)90047-7
     attributedTo:
-      - id: ce58f959-95bb-4412-8fbf-0d3dae6dd1ba
-        name: P. Damier
-      - id: 28926ddb-77b6-41b8-8a2a-b0242ca65fcf
-        name: E. C. Hirsch
-      - id: 6c4e7b0c-f799-4eb4-a7ac-89589fe62a6b
-        name: Y. Agid
+      - id: 93c87d96-cf35-4c90-b656-a6d063668ac9
+        name: Richard Bandler
+      - id: 50d79c1b-fc5e-41e9-ab82-baea3f2ab5dd
+        name: Michael T. Shipley
     artifact:
-      name: The substantia nigra of the human brain
-      primaryUrl: https://doi.org/10.1093/brain/122.8.1437
+      name: "Columnar organization in the midbrain periaqueductal gray: modules for emotional expression?"
+      primaryUrl: https://doi.org/10.1016/0166-2236(94)90047-7
       urls:
-        europepmc: https://europepmc.org/article/MED/10430830
+        europepmc: https://europepmc.org/article/MED/7817403
     annotation:
-      id: e67df3a7-0009-4692-8bd0-00fe1b363dc4
-      text: Depletion was maximum (98%) in the main pocket (nigrosome 1), located in the caudal and mediolateral part of the substantia nigra pars compacta.
+      id: b724c9e0-ff4b-445d-a9ee-70fc769b6964
+      text: This organization takes the form of longitudinal columns of afferent inputs, output neurons and intrinsic interneurons.
       locator: Abstract
     check:
-      by: codex
-  - id: a9b6bc89-058f-4e71-8453-6abf8f3901c3
-    region: midbrain
-    statement: In monkeys, midbrain dopamine neurons respond far more to rewards than to unpleasant stimuli.
-    tier: single-study
-    year: 1996
-    doi: 10.1038/379449a0
-    attributedTo:
-      - id: 104a96cd-e5c3-4e86-975e-a126e0e173a7
-        name: Jacques Mirenowicz
-      - id: 6de9eaf3-240b-403f-909f-854289d43c31
-        name: Wolfram Schultz
-    artifact:
-      name: Preferential activation of midbrain dopamine neurons by appetitive rather than aversive stimuli
-      primaryUrl: https://doi.org/10.1038/379449a0
-      urls:
-        europepmc: https://europepmc.org/article/MED/8559249
-    annotation:
-      id: 2ce70428-6b6a-4daa-b394-80151ea10f4f
-      text: In contrast to appetitive events, primary and conditioned non-noxious aversive stimuli either failed to activate dopamine neurons or, in cases of close resemblance with appetitive stimuli, induced weaker responses than appetitive stimuli.
-      locator: Abstract
-    check:
-      by: codex
+      by: claude-opus
   - id: 269b3660-7450-4863-8e37-16f6004324dd
     region: medulla-oblongata
-    statement: Infants who died of SIDS show weaker serotonin receptor binding in the medulla.
+    statement: Serotonin receptor binding in the ventral medulla was lower in infants who died of SIDS.
     tier: single-study
     year: 2000
     doi: 10.1093/jnen/59.5.377
@@ -295,85 +115,61 @@ facts:
         europepmc: https://europepmc.org/article/MED/10888367
     annotation:
       id: 68bbfbb4-fae5-497a-ad0c-874bcd44acea
-      text: Serotonergic binding was significantly lowered in the SIDS victims compared with controls in the arcuate nucleus (SIDS, 6 +/- 1 fmol/mg tissue; acutes, 19 +/- 1; and chronics, 16 +/- 1; p = 0.0001) and n. raphé obscurus (SIDS, 28 +/- 3 fmol/mg tissue; acutes, 66 +/- 6; and chronics, 59 +/- 1; p = 0.0001).
+      text: Serotonergic binding was significantly lowered in the SIDS victims compared with controls in the arcuate nucleus (SIDS, 6 +/- 1 fmol/mg tissue; acutes, 19 +/- 1; and chronics, 16 +/- 1; p = 0.0001)
       locator: Abstract
     check:
-      by: codex
-  - id: cff5d504-5259-48fc-8981-9e56026d35a7
+      by: claude-opus
+  - id: 4c52263d-d3bc-46ce-ad10-a5457302520b
     region: fourth-ventricle
-    statement: Bleeding that distends the fourth ventricle is a sign of impending brain death.
+    statement: Ultra-slow fMRI fluctuations in the fourth ventricle can mark drowsiness during scanning.
     tier: single-study
-    year: 1994
-    doi: 10.3171/jns.1994.80.5.0805
+    year: 2022
+    doi: 10.1016/j.neuroimage.2022.119424
     attributedTo:
-      - id: 8c9ba02e-77d0-41dd-828d-f9b1087cd4de
-        name: Scott A. Shapiro
-      - id: a410e7eb-0ac6-479c-99ef-15bf8f090983
-        name: Robert L. Campbell
-      - id: bfe19ffc-6204-460f-aa52-9208fdf772fa
-        name: Thomas Scully
+      - id: 699252ca-a7a5-48be-8a8f-96e13d101a9f
+        name: Javier Gonzalez-Castillo
+      - id: e9793228-9981-4e2e-822c-557b13c2cb9a
+        name: Isabel S. Fernandez
+      - id: 5c5b38a5-d55c-4e86-9828-9bdc6d6d99b9
+        name: Daniel A. Handwerker
     artifact:
-      name: "Hemorrhagic dilation of the fourth ventricle: an ominous predictor"
-      primaryUrl: https://doi.org/10.3171/jns.1994.80.5.0805
+      name: Ultra-slow fMRI fluctuations in the fourth ventricle as a marker of drowsiness
+      primaryUrl: https://doi.org/10.1016/j.neuroimage.2022.119424
       urls:
-        europepmc: https://europepmc.org/article/MED/8169618
+        europepmc: https://europepmc.org/article/MED/35781079
     annotation:
-      id: b8e34161-257a-418a-86ff-3dbbbee85cd8
-      text: Overall, 28 patients (56%) had hemorrhagic dilation of the fourth ventricle and all 28 suffered brain death, despite aggressive therapy in 79% of cases.
+      id: f6d0f51d-6093-41f9-9260-396f260b7e1c
+      text: Our results replicate the observation that fourth ventricle ultra-slow fluctuations (∼0.05Hz) with inflow-like characteristics (decreasing in intensity for successive slices) are present in scans during which subjects did not comply with instructions to keep their eyes open (i.e., drowsy scans).
       locator: Abstract
     check:
-      by: codex
-  - id: 0fd969ec-5585-4633-9357-f5ea70cdcd44
-    region: fourth-ventricle
-    statement: Surgeons stimulate the floor of the fourth ventricle to locate cranial nerve nuclei.
+      by: claude-opus
+  - id: cd216952-9910-4c7f-b210-c34caaa841e9
+    region: thalamus
+    statement: Central thalamic deep brain stimulation improved behaviour in one minimally conscious patient.
     tier: single-study
-    year: 1995
-    doi: 10.1227/00006123-199511000-00011
+    year: 2007
+    doi: 10.1038/nature06041
     attributedTo:
-      - id: 0d9907fe-9be6-4c12-bb08-8a253f647e17
-        name: Nobu Morota
-      - id: ee392eef-3dbf-408a-82e8-7a934a41d700
-        name: Vedran Deletis
-      - id: 083e90a8-5680-4d18-bcac-2dfd902f2cb1
-        name: Fred J. Epstein
+      - id: f724b1c3-dbe9-4dd6-bd89-a56b720a3ace
+        name: N. D. Schiff
+      - id: e7e216aa-ddca-4a1c-9e5c-f7093ac78b44
+        name: J. T. Giacino
+      - id: 0d466c19-651f-4305-be55-98ab37380b09
+        name: K. Kalmar
     artifact:
-      name: Brain Stem Mapping
-      primaryUrl: https://doi.org/10.1227/00006123-199511000-00011
+      name: Behavioural improvements with thalamic stimulation after severe traumatic brain injury
+      primaryUrl: https://doi.org/10.1038/nature06041
       urls:
-        europepmc: https://europepmc.org/article/MED/8559341
+        europepmc: https://europepmc.org/article/MED/17671503
     annotation:
-      id: 2effe292-e59e-4a4f-b0c6-5478e36bcd43
-      text: This technique helped to intraoperatively locate the facial colliculus and the motor nuclei of cranial nerves IX/X and XII in 14 patients undergoing removal of brain stem tumors.
+      id: 76fc70b1-05f8-4092-9574-8a313b37db24
+      text: bilateral deep brain electrical stimulation (DBS) of the central thalamus modulates behavioural responsiveness in a patient who remained in MCS for 6 yr following traumatic brain injury before the intervention.
       locator: Abstract
     check:
-      by: codex
-  - id: f1041793-f11f-41ce-8692-22b187126643
-    region: fourth-ventricle
-    statement: In hydrocephalus, an enlarged fourth ventricle can need a shunt of its own.
-    tier: single-study
-    year: 1978
-    doi: 10.3171/jns.1978.49.6.0910
-    attributedTo:
-      - id: 828e68c0-5fb9-40b0-ac20-0c5f999c0ee1
-        name: John C. Hawkins
-      - id: 8b4086ed-c1f8-4987-937f-f7263c4220d5
-        name: Harold J. Hoffman
-      - id: 64acc874-ceb1-4369-810f-330412b5cff4
-        name: Robin P. Humphreys
-    artifact:
-      name: Isolated fourth ventricle as a complication of ventricular shunting
-      primaryUrl: https://doi.org/10.3171/jns.1978.49.6.0910
-      urls:
-        europepmc: https://europepmc.org/article/MED/310451
-    annotation:
-      id: 65cc6660-a8b6-454a-bfdc-e1afd8172f26
-      text: In all cases, the cerebellar signs persisted and computerized tomography scans revealed enlargement of the fourth ventricle. Shunting of the fourth ventricle returned the patients to normal function.
-      locator: Abstract
-    check:
-      by: codex
+      by: claude-opus
   - id: ef955abe-9c5b-43c3-881a-6d069e7e1368
     region: thalamus
-    statement: Stimulating the thalamus's VIM nucleus ends or greatly eases tremor in about 9 of 10 cases.
+    statement: High-frequency stimulation of the thalamic Vim nucleus can relieve tremor.
     tier: single-study
     year: 1991
     doi: 10.1016/0140-6736(91)91175-t
@@ -394,104 +190,10 @@ facts:
       text: Of the 43 thalami stimulated, 27 showed complete relief from tremor and 11 major improvement (88%).
       locator: Abstract
     check:
-      by: codex
-  - id: cd216952-9910-4c7f-b210-c34caaa841e9
-    region: thalamus
-    statement: Thalamic stimulation made a patient more responsive after 6 years in a minimally conscious state.
-    tier: single-study
-    year: 2007
-    doi: 10.1038/nature06041
-    attributedTo:
-      - id: f724b1c3-dbe9-4dd6-bd89-a56b720a3ace
-        name: N. D. Schiff
-      - id: e7e216aa-ddca-4a1c-9e5c-f7093ac78b44
-        name: J. T. Giacino
-      - id: 0d466c19-651f-4305-be55-98ab37380b09
-        name: K. Kalmar
-    artifact:
-      name: Behavioural improvements with thalamic stimulation after severe traumatic brain injury
-      primaryUrl: https://doi.org/10.1038/nature06041
-      urls:
-        europepmc: https://europepmc.org/article/MED/17671503
-    annotation:
-      id: 76fc70b1-05f8-4092-9574-8a313b37db24
-      text: Here, in a 6-month double-blind alternating crossover study, we show that bilateral deep brain electrical stimulation (DBS) of the central thalamus modulates behavioural responsiveness in a patient who remained in MCS for 6 yr following traumatic brain injury before the intervention.
-      locator: Abstract
-    check:
-      by: codex
-  - id: b004cdf9-b788-455a-8a0b-28c07fb20d87
-    region: thalamus
-    statement: Disturbed thalamus–cortex rhythms are linked to tinnitus, chronic pain, Parkinson's and depression.
-    tier: single-study
-    year: 1999
-    doi: 10.1073/pnas.96.26.15222
-    attributedTo:
-      - id: ae294ed8-ca31-4edb-8d75-6939928da931
-        name: Rodolfo R. Llinás
-      - id: cdc7c7a9-5ba0-4187-9200-78f948a52e69
-        name: Urs Ribary
-      - id: c99cdfc9-f976-451a-8f32-026a84729125
-        name: Daniel Jeanmonod
-    artifact:
-      name: "Thalamocortical dysrhythmia: A neurological and neuropsychiatric syndrome characterized by magnetoencephalography"
-      primaryUrl: https://doi.org/10.1073/pnas.96.26.15222
-      urls:
-        europepmc: https://europepmc.org/article/MED/10611366
-    annotation:
-      id: 06ea6c80-5c02-468f-b5a0-b7e61fc75199
-      text: Compared with controls, patients showed increased low-frequency theta rhythmicity, in conjunction with a widespread and marked increase of coherence among high- and low-frequency oscillations. These data indicate the presence of a thalamocortical dysrhythmia, which we propose is responsible for all the above mentioned conditions.
-      locator: Abstract
-    check:
-      by: codex
-  - id: 3e88378c-b9bc-4cdd-9308-3ea910cbcc4e
-    region: caudate-nucleus
-    statement: Caudate damage rarely affects movement but often causes apathy and other behaviour changes.
-    tier: single-study
-    year: 1994
-    doi: 10.1093/brain/117.4.859
-    attributedTo:
-      - id: 6ebba503-8691-45e0-b923-66c73203b1f4
-        name: Kailash P. Bhatia
-      - id: a779b764-80c2-4e8a-adc0-7c24a508a4e5
-        name: C.David Marsden
-    artifact:
-      name: The behavioural and motor consequences of focal lesions of the basal ganglia in man
-      primaryUrl: https://doi.org/10.1093/brain/117.4.859
-      urls:
-        europepmc: https://europepmc.org/article/MED/7922471
-    annotation:
-      id: 2158879b-a6ef-4a53-9743-a7fcb5bf5245
-      text: Lesions of the caudate nucleus rarely caused motor disorders but were more likely to cause behavioural problems. Chorea has been described in only 6% of those with caudate lesions, and dystonia in only 9%.
-      locator: Abstract
-    check:
-      by: codex
-  - id: ff135675-6655-4530-a413-be2df3a54194
-    region: caudate-nucleus
-    statement: Grafting adrenal tissue into the caudate was an early experimental treatment for Parkinson's.
-    tier: single-study
-    year: 1987
-    doi: 10.1056/nejm198704023161402
-    attributedTo:
-      - id: 2cf69242-0203-4145-a505-3e3d6e40a4af
-        name: Ignacio Madrazo
-      - id: 6e1da315-de91-4174-81db-5a60818909d1
-        name: René Drucker-Colín
-      - id: 83248062-fba0-4b7f-a3bc-72f21b88fedd
-        name: Víctor Díaz
-    artifact:
-      name: Open Microsurgical Autograft of Adrenal Medulla to the Right Caudate Nucleus in Two Patients with Intractable Parkinson's Disease
-      primaryUrl: https://doi.org/10.1056/nejm198704023161402
-      urls:
-        europepmc: https://europepmc.org/article/MED/3821826
-    annotation:
-      id: 779c1f19-8cab-48df-a194-4a050dc452b1
-      text: We describe the treatment of two young patients (35 and 39 years old) with intractable and incapacitating Parkinson's disease, in whom fragments of the adrenal medulla were autotransplanted to the right caudate nucleus. Clinical improvement was noted in both patients at 15 and 6 days (respectively) after implantation and has continued in both.
-      locator: Abstract
-    check:
-      by: codex
+      by: claude-opus
   - id: acfd100f-d501-4fb5-ad8e-6b23a45e268c
     region: putamen
-    statement: Huntington's disease cuts NMDA receptor binding in the putamen by over 90%.
+    statement: NMDA receptor binding is greatly reduced in the putamen of people with Huntington's disease.
     tier: single-study
     year: 1988
     doi: 10.1126/science.2841762
@@ -512,34 +214,10 @@ facts:
       text: NMDA receptor binding was reduced by 93 percent in putamen from HD brains compared to binding in normal brains.
       locator: Abstract
     check:
-      by: codex
-  - id: e9ba8642-1ce9-4a0f-a3fc-f698fc3ce446
-    region: putamen
-    statement: "Putamen damage is associated with spatial neglect: ignoring one side of space."
-    tier: single-study
-    year: 2002
-    doi: 10.1093/brain/awf032
-    attributedTo:
-      - id: a3df0483-5210-4d23-9409-cc828f845456
-        name: Hans‐Otto Karnath
-      - id: 16face55-0c9a-44c6-8186-e6b7baa92c15
-        name: Marc Himmelbach
-      - id: 48b4fc7c-5107-4b8e-8ccf-743471ca5c6a
-        name: Chris Rorden
-    artifact:
-      name: "The subcortical anatomy of human spatial neglect: putamen, caudate nucleus and pulvinar"
-      primaryUrl: https://doi.org/10.1093/brain/awf032
-      urls:
-        europepmc: https://europepmc.org/article/MED/11844735
-    annotation:
-      id: fcfe3630-4e08-49a4-9af8-a5c049f4997e
-      text: Analysis revealed that the putamen, the pulvinar and, to a smaller degree, the caudate nucleus are the subcortical structures typically associated with spatial neglect in humans.
-      locator: Abstract
-    check:
-      by: codex
+      by: claude-opus
   - id: 5514c79e-a61c-4706-a4b8-67dbb73649b2
     region: globus-pallidus
-    statement: Repeated gadolinium contrast MRI scans can make the globus pallidus look brighter on later scans.
+    statement: Repeated gadolinium contrast MRI scans may cause high T1 signal in the globus pallidus.
     tier: single-study
     year: 2014
     doi: 10.1148/radiol.13131669
@@ -560,82 +238,34 @@ facts:
       text: High SI in the dentate nucleus and globus pallidus on unenhanced T1-weighted images may be a consequence of the number of previous gadolinium-based contrast material administrations.
       locator: Abstract
     check:
-      by: codex
-  - id: d5572216-9026-4a66-bc47-854de500ecd4
-    region: globus-pallidus
-    statement: In parkinsonian monkeys, many globus pallidus neurons start firing in oscillations.
-    tier: single-study
-    year: 1995
-    doi: 10.1152/jn.1995.74.4.1800
-    attributedTo:
-      - id: 59b4a4e7-5ae9-4e28-b337-1555b404d134
-        name: A. Nini
-      - id: 1b29dbb1-0d5e-4dca-9067-9a8518d55207
-        name: A. Feingold
-      - id: 39e6b3a3-2405-4a55-9307-bf14832a961e
-        name: H. Slovin
-    artifact:
-      name: Neurons in the globus pallidus do not show correlated activity in the normal monkey, but phase-locked oscillations appear in the MPTP model of parkinsonism
-      primaryUrl: https://doi.org/10.1152/jn.1995.74.4.1800
-      urls:
-        europepmc: https://europepmc.org/article/MED/8989416
-    annotation:
-      id: 8ac0dd1c-6ad5-4272-ba40-e6c251f510dc
-      text: After the MPTP treatment, many pallidal neurons (49/140; 35%) became oscillatory, and 19% (n = 31/162) of pallidal pairs had oscillatory cross-correlograms.
-      locator: Abstract
-    check:
-      by: codex
-  - id: 7fa07236-c60b-4d4b-81dc-eead1929070b
+      by: claude-opus
+  - id: 00dcf79e-7bc4-412d-b764-1d0889a62db5
     region: nucleus-accumbens
-    statement: The nucleus accumbens activates more as an expected money reward grows, but not for losses.
+    statement: Deep brain stimulation of the nucleus accumbens eased depression in some resistant patients.
     tier: single-study
-    year: 2001
-    doi: 10.1523/jneurosci.21-16-j0002.2001
+    year: 2010
+    doi: 10.1016/j.biopsych.2009.09.013
     attributedTo:
-      - id: a200521f-5ffa-48a6-b08c-c4ddff995503
-        name: Brian Knutson
-      - id: 9986dc86-51a7-4b5d-a110-aa8b0624d4c8
-        name: Charles M. Adams
-      - id: 7786d207-a8c3-4988-aec9-b5f1f1ccf723
-        name: Grace W. Fong
+      - id: 5a24ecc6-ff01-4636-a661-6bab6317efab
+        name: Bettina H. Bewernick
+      - id: 21146cf8-8967-4f42-95cc-10517f87e1d4
+        name: René Hurlemann
+      - id: ca8872ca-ff96-4b71-8a3f-135df019cc55
+        name: Andreas Matusch
     artifact:
-      name: Anticipation of Increasing Monetary Reward Selectively Recruits Nucleus Accumbens
-      primaryUrl: https://doi.org/10.1523/jneurosci.21-16-j0002.2001
+      name: Nucleus Accumbens Deep Brain Stimulation Decreases Ratings of Depression and Anxiety in Treatment-Resistant Depression
+      primaryUrl: https://doi.org/10.1016/j.biopsych.2009.09.013
       urls:
-        europepmc: https://europepmc.org/article/MED/11459880
+        europepmc: https://europepmc.org/article/MED/19914605
     annotation:
-      id: 983dde51-4ed5-43f3-b04e-5ae997520455
-      text: Whereas anticipation of increasing rewards elicited both increasing self-reported happiness and NAcc activation, anticipation of increasing punishment elicited neither.
+      id: d82ce72e-eb68-43b7-b06d-017ee3716361
+      text: Twelve months following initiation of DBS treatment, five patients reached 50% reduction of the HDRS (responders, HDRS = 15.4 [+/-2.8]).
       locator: Abstract
     check:
-      by: codex
-  - id: 22457821-e0dc-4611-af75-37c3fcf5c59a
-    region: nucleus-accumbens
-    statement: In depression, the nucleus accumbens responds less to rewards.
-    tier: single-study
-    year: 2009
-    doi: 10.1176/appi.ajp.2008.08081201
-    attributedTo:
-      - id: 72774664-502a-478a-bea0-d92613dcb401
-        name: Diego A. Pizzagalli
-      - id: 2129198f-0d90-45c0-aa74-72f716b599df
-        name: Avram J. Holmes
-      - id: b782c573-6de1-4fec-989a-6aac7bc6004f
-        name: Daniel G. Dillon
-    artifact:
-      name: Reduced Caudate and Nucleus Accumbens Response to Rewards in Unmedicated Individuals With Major Depressive Disorder
-      primaryUrl: https://doi.org/10.1176/appi.ajp.2008.08081201
-      urls:
-        europepmc: https://europepmc.org/article/MED/19411368
-    annotation:
-      id: eac8a5ee-dc9c-4bdc-9bbd-bef0fcb64c59
-      text: Relative to comparison subjects, participants with major depression showed significantly weaker responses to gains in the left nucleus accumbens and the caudate bilaterally.
-      locator: Abstract
-    check:
-      by: codex
+      by: claude-opus
   - id: d150bde3-2294-4ee4-a8f0-276a57e9b49f
     region: nucleus-accumbens
-    statement: Deep brain stimulation of the nucleus accumbens nearly halved symptoms of severe OCD.
+    statement: Deep brain stimulation of the nucleus accumbens may reduce symptoms in treatment-refractory OCD.
     tier: single-study
     year: 2010
     doi: 10.1001/archgenpsychiatry.2010.122
@@ -656,150 +286,34 @@ facts:
       text: In the open phase, the mean (SD) Y-BOCS score decreased by 46%, from 33.7 (3.6) at baseline to 18.0 (11.4) after 8 months
       locator: Abstract
     check:
-      by: codex
-  - id: 42e4bcc5-9b2d-40f9-89d6-e74c87c90fbe
+      by: claude-opus
+  - id: f103a676-5e43-427b-a651-d8b59ca5e5cd
     region: hippocampus
-    statement: The adult human hippocampus keeps making new neurons in its dentate gyrus.
+    statement: Aerobic exercise training increased hippocampal volume in older adults and improved spatial memory.
     tier: single-study
-    year: 1998
-    doi: 10.1038/3305
+    year: 2011
+    doi: 10.1073/pnas.1015950108
     attributedTo:
-      - id: b480f25a-755d-463f-b1ff-3f8b1777e11e
-        name: Peter S. Eriksson
-      - id: c05afecb-7fdc-44ea-8467-a14c5cc493cb
-        name: Ekaterina Perfilieva
-      - id: ecc67b0f-8df2-4a13-8df9-fafbc8726998
-        name: Thomas Björk-Eriksson
+      - id: e3d1d6c9-ca70-4bc4-a750-eafb5965d097
+        name: Kirk I. Erickson
+      - id: 2daaa5c3-6c5a-44a5-a063-a6c653eacf58
+        name: Michelle W. Voss
+      - id: 4ed5c8dd-45b5-46d2-ba3f-21da116989f8
+        name: Ruchika Shaurya Prakash
     artifact:
-      name: Neurogenesis in the adult human hippocampus
-      primaryUrl: https://doi.org/10.1038/3305
+      name: Exercise training increases size of hippocampus and improves memory
+      primaryUrl: https://doi.org/10.1073/pnas.1015950108
       urls:
-        europepmc: https://europepmc.org/article/MED/9809557
+        europepmc: https://europepmc.org/article/MED/21282661
     annotation:
-      id: 7cdd9457-8565-4dde-86fd-40a5ea2c70e9
-      text: Using immunofluorescent labeling for BrdU and for one of the neuronal markers, NeuN, calbindin or neuron specific enolase (NSE), we demonstrate that new neurons, as defined by these markers, are generated from dividing progenitor cells in the dentate gyrus of adult humans.
+      id: b30d6503-6b2a-4936-9fa2-96b53a94d85b
+      text: aerobic exercise training increases the size of the anterior hippocampus, leading to improvements in spatial memory. Exercise training increased hippocampal volume by 2%
       locator: Abstract
     check:
-      by: codex
-  - id: 665cfa47-993f-44a3-be3d-26e0cae5c9b5
-    region: hippocampus
-    statement: In mice, reactivating hippocampal cells of a fear memory with light makes them freeze.
-    tier: single-study
-    year: 2012
-    doi: 10.1038/nature11028
-    attributedTo:
-      - id: c1cc411d-7fda-4107-b49f-0e1d39fa071c
-        name: Xu Liu
-      - id: 1157a922-c92d-4336-9a0b-0ae777160ff3
-        name: Steve Ramirez
-      - id: 74d6babc-0b6e-417d-beb1-e8a957bcb968
-        name: Petti T. Pang
-    artifact:
-      name: Optogenetic stimulation of a hippocampal engram activates fear memory recall
-      primaryUrl: https://doi.org/10.1038/nature11028
-      urls:
-        europepmc: https://europepmc.org/article/MED/22441246
-    annotation:
-      id: 8f69ec49-135b-4271-aff8-0651f8f38989
-      text: Here we show in mice that optogenetic reactivation of hippocampal neurons activated during fear conditioning is sufficient to induce freezing behaviour.
-      locator: Abstract
-    check:
-      by: codex
-  - id: b42ccd93-ecc9-4bf4-8eb0-e4a40d227369
-    region: amygdala
-    statement: A patient lacking both amygdalae read fear in faces normally once told to look at the eyes.
-    tier: single-study
-    year: 2005
-    doi: 10.1038/nature03086
-    attributedTo:
-      - id: 0e660c11-d122-4085-8401-0494cbe42887
-        name: Ralph Adolphs
-      - id: 4237ee1c-3d06-4f1b-9e25-765baf395bf8
-        name: Frederic Gosselin
-      - id: 3ff38f96-5b4d-40e6-84b8-a9b6560fac80
-        name: Tony W. Buchanan
-    artifact:
-      name: A mechanism for impaired fear recognition after amygdala damage
-      primaryUrl: https://doi.org/10.1038/nature03086
-      urls:
-        europepmc: https://europepmc.org/article/MED/15635411
-    annotation:
-      id: 22bd7cfa-d596-4286-a535-10fe48a4f111
-      text: Notably, SM's recognition of fearful faces became entirely normal when she was instructed explicitly to look at the eyes.
-      locator: Abstract
-    check:
-      by: codex
-  - id: dca80c0e-91d0-47e3-bdab-274e3df2aaaa
-    region: fornix
-    statement: Stimulation near the fornix evoked vivid autobiographical memories in one patient.
-    tier: single-study
-    year: 2008
-    doi: 10.1002/ana.21295
-    attributedTo:
-      - id: f1777683-4de2-4a3a-8c7f-b1d7f83d4cea
-        name: Clement Hamani
-      - id: 24a5a866-e8d9-42dd-af95-4452fc72a21f
-        name: Mary Pat McAndrews
-      - id: 62d13a26-54fa-4b35-835d-a872ea958047
-        name: Melanie Cohn
-    artifact:
-      name: Memory enhancement induced by hypothalamic/fornix deep brain stimulation
-      primaryUrl: https://doi.org/10.1002/ana.21295
-      urls:
-        europepmc: https://europepmc.org/article/MED/18232017
-    annotation:
-      id: 99f70b0e-6045-43b7-9a51-93f361206307
-      text: We observed, quite unexpectedly, that stimulation evoked detailed autobiographical memories. Associative memory tasks conducted in a double-blinded "on" versus "off" manner demonstrated that stimulation increased recollection but not familiarity-based recognition, indicating a functional engagement of the hippocampus.
-      locator: Abstract
-    check:
-      by: codex
-  - id: 546b830c-9f0b-4908-a86a-fb17e69c08f1
-    region: fornix
-    statement: Damage to the fornix on both sides predicts poor memory.
-    tier: single-study
-    year: 2000
-    doi: 10.1093/brain/123.4.800
-    attributedTo:
-      - id: 945bfdc8-5cd4-4239-99ab-eb9fefa45de9
-        name: J. P. Aggleton
-    artifact:
-      name: Differential cognitive effects of colloid cysts in the third ventricle that spare or compromise the fornix
-      primaryUrl: https://doi.org/10.1093/brain/123.4.800
-      urls:
-        europepmc: https://europepmc.org/article/MED/10734011
-    annotation:
-      id: de36ddb4-50c9-4c64-98ef-cc392937dfb2
-      text: The only consistent predictor of poor memory performance that could be detected from MRIs was the presence of bilateral interruption of the fornix, which occurred in three of the subjects.
-      locator: Abstract
-    check:
-      by: codex
-  - id: 9fe0d727-3b49-45d7-894a-879c3ab819d4
-    region: fornix
-    statement: The fornix is the main output of the hippocampus, an area hit early in Alzheimer's.
-    tier: established
-    year: 2012
-    doi: 10.1016/j.jalz.2011.05.2416
-    attributedTo:
-      - id: 77fd0f5a-f886-44f8-83e2-926fb38c4f49
-        name: Michelle M. Mielke
-      - id: d2e0a707-ef5f-4314-b828-b053a35dbf41
-        name: Ozioma C. Okonkwo
-      - id: 1c51a412-1644-488a-9e8d-0db53ccbd3aa
-        name: Kenichi Oishi
-    artifact:
-      name: Fornix integrity and hippocampal volume predict memory decline and progression to Alzheimer's disease
-      primaryUrl: https://doi.org/10.1016/j.jalz.2011.05.2416
-      urls:
-        europepmc: https://europepmc.org/article/MED/22404852
-    annotation:
-      id: 32a8fd7c-4227-43a4-bb6a-a6e3f08b2e8e
-      text: The fornix is the predominant outflow tract of the hippocampus, a brain region known to be affected early in the course of Alzheimer's disease (AD).
-      locator: Abstract
-    check:
-      by: codex
+      by: claude-opus
   - id: 104dd035-da36-452c-add9-9ad730ae8082
     region: hypothalamus
-    statement: In rats, destroying the suprachiasmatic nuclei permanently abolishes daily rhythms.
+    statement: In rats, suprachiasmatic nucleus lesions permanently abolish circadian drinking and activity cycles.
     tier: single-study
     year: 1972
     doi: 10.1073/pnas.69.6.1583
@@ -818,11 +332,11 @@ facts:
       text: Bilateral electrolytic lesions in the suprachiasmatic nuclei permanently eliminated nocturnal and circadian rhythms in drinking behavior and locomotor activity of albino rats.
       locator: Abstract
     check:
-      by: codex
+      by: claude-opus
   - id: 26c7ecb6-bb33-4862-8325-ebc98106b0cc
     region: hypothalamus
-    statement: A hypothalamic switch turns off arousal for sleep; when it fails, narcolepsy results.
-    tier: single-study
+    statement: A switch in the hypothalamus turns off the brain's arousal system during sleep.
+    tier: established
     year: 2005
     doi: 10.1038/nature04284
     attributedTo:
@@ -839,123 +353,33 @@ facts:
         europepmc: https://europepmc.org/article/MED/16251950
     annotation:
       id: 33547477-030c-4a15-ae60-8d5ac1d6f223
-      text: A key switch in the hypothalamus shuts off this arousal system during sleep. Other hypothalamic neurons stabilize the switch, and their absence results in inappropriate switching of behavioural states, such as occurs in narcolepsy.
+      text: A key switch in the hypothalamus shuts off this arousal system during sleep.
       locator: Abstract
     check:
-      by: codex
-  - id: dc2a7c06-b695-45e7-9237-27c7f2de1944
+      by: claude-opus
+  - id: 1a2d2a10-ae0f-4a12-94bf-1a54e55057dc
     region: mamillary-body
-    statement: In monkeys, mamillary body damage impairs learning new scenes as much as cutting the fornix.
-    tier: single-study
-    year: 1997
-    doi: 10.1162/jocn.1997.9.4.512
+    statement: Lesions of the mammillary bodies in rats impair spatial memory tasks.
+    tier: established
+    year: 2010
+    doi: 10.1016/j.neuropsychologia.2009.10.019
     attributedTo:
-      - id: 2d688877-e312-42a0-9f2c-24aeb251f998
-        name: Amanda Parker
-      - id: 8e5488f8-08c5-49aa-a4af-cb2b8b9fbffa
-        name: David Gaffan
+      - id: 67acade0-5da6-4b4c-bed0-7937c213056d
+        name: Seralynne D. Vann
     artifact:
-      name: "Mamillary Body Lesions in Monkeys Impair Object-in-Place Memory: Functional Unity of the Fornix-Mamillary System"
-      primaryUrl: https://doi.org/10.1162/jocn.1997.9.4.512
+      name: Re-evaluating the role of the mammillary bodies in memory
+      primaryUrl: https://doi.org/10.1016/j.neuropsychologia.2009.10.019
       urls:
-        europepmc: https://europepmc.org/article/MED/23968214
+        europepmc: https://europepmc.org/article/MED/19879886
     annotation:
-      id: b63656e6-23cf-4a3c-8da6-0b63359383da
-      text: Postoperatively the control animals' rate of learning new scenes was unchanged, but the animals with mamillary body lesions showed a severe impairment, equal to that seen in previous experiments after fornix transection.
+      id: 903f24d2-9dde-4ea5-84bc-3191e775ef67
+      text: Mammillary body and mammillothalamic tract lesions in rats impair performance on a number of spatial memory tasks and these deficits are consistent with impoverished spatial encoding.
       locator: Abstract
     check:
-      by: codex
-  - id: 2a9724a1-a149-4940-a0f9-12cd905170c5
-    region: mamillary-body
-    statement: Human mamillary bodies are as large as expected for a primate of our brain size.
-    tier: single-study
-    year: 1986
-    doi: 10.1016/0006-8993(86)90471-3
-    attributedTo:
-      - id: 4ca10668-515c-47ac-a1e8-5b75b52b4a55
-        name: Este Armstrong
-    artifact:
-      name: "Enlarged limbic structures in the human brain: the anterior thalamus and medial mamillary body"
-      primaryUrl: https://doi.org/10.1016/0006-8993(86)90471-3
-      urls:
-        europepmc: https://europepmc.org/article/MED/3080202
-    annotation:
-      id: 01e12f7c-8041-48d0-8327-a9b3ec86349d
-      text: "Morphometric analyses of two limbic structures, the anterior thalamic nuclei (AP) and the medial mamillary bodies (MB), in 27 primate species show, however, that: human nuclei are as large as MB or larger AP than differences in anthropoid brain sizes predict; and prosimians and anthropoid patterns differ."
-      locator: Abstract
-    check:
-      by: codex
-  - id: e356bf90-cd3b-4b8e-8e01-b6b06a205995
-    region: septum-pellucidum
-    statement: A cavum septum pellucidum is far more common in retired American football players.
-    tier: single-study
-    year: 2016
-    doi: 10.1089/neu.2014.3805
-    attributedTo:
-      - id: 2e414e0c-3997-496b-8491-811869b0c2c6
-        name: Raquel C. Gardner
-      - id: de559f20-e4dc-4327-8cbd-bc7ba6596b86
-        name: Christopher P. Hess
-      - id: f1d64908-279e-41fb-a0d1-d06c24ca7cbd
-        name: Marcel Brus-Ramer
-    artifact:
-      name: Cavum Septum Pellucidum in Retired American Pro-Football Players
-      primaryUrl: https://doi.org/10.1089/neu.2014.3805
-      urls:
-        europepmc: https://europepmc.org/article/MED/25970145
-    annotation:
-      id: b5cd8b27-e62d-468e-b528-9a498d17e770
-      text: Sixteen of 17 (94%) players had a CSP graded ≥2 compared with 3 of 17 (18%) controls.
-      locator: Abstract
-    check:
-      by: codex
-  - id: 379542a2-2bd2-4f54-97f2-b5204abf85ae
-    region: septum-pellucidum
-    statement: A cavum septum pellucidum is more common in people with schizophrenia.
-    tier: single-study
-    year: 1992
-    doi: 10.1016/0925-4927(92)90009-s
-    attributedTo:
-      - id: 85a3da05-c6a0-4a80-80b7-54a30f2b76d5
-        name: Gustav Degreef
-      - id: 25679130-860d-4010-8e82-2ee385b5f672
-        name: Bernhard Bogerts
-      - id: 86bee889-26df-464a-adc7-014fcfabff30
-        name: Peter Falkai
-    artifact:
-      name: Increased prevalence of the cavum septum pellucidum in magnetic resonance scans and post-mortem brains of schizophrenic patients
-      primaryUrl: https://doi.org/10.1016/0925-4927(92)90009-s
-      urls:
-        europepmc: https://europepmc.org/article/MED/1410074
-    annotation:
-      id: 2b5b3475-dfcd-49ab-9dbd-c671438dc7ef
-      text: We found a significantly increased prevalence of the CSP in both the MR scans and post-mortem brains of schizophrenic patients compared with controls.
-      locator: Abstract
-    check:
-      by: codex
-  - id: 44638339-33b9-4942-bbe6-c8ce9f29d6c5
-    region: precentral-gyrus
-    statement: The hand's motor area sits in a knob of the precentral gyrus shaped like an omega.
-    tier: single-study
-    year: 1997
-    doi: 10.1093/brain/120.1.141
-    attributedTo:
-      - id: 251363f2-bf03-47d3-84ed-ec6b7698360f
-        name: T. Yousry
-    artifact:
-      name: Localization of the motor hand area to a knob on the precentral gyrus. A new landmark
-      primaryUrl: https://doi.org/10.1093/brain/120.1.141
-      urls:
-        europepmc: https://europepmc.org/article/MED/9055804
-    annotation:
-      id: 1c412798-62d5-4cbf-aa39-4341c827a93c
-      text: The segment of the precentral gyrus that most often contained motor hand function was a knob-like structure, that is shaped like an omega or epsilon in the axial plane and like a hook in the sagittal plane.
-      locator: Abstract
-    check:
-      by: codex
+      by: claude-opus
   - id: da41b46e-909c-4af9-8f84-cbb65a25af6c
     region: precentral-gyrus
-    statement: A small stroke in the left precentral gyrus can cause foreign accent syndrome.
+    statement: A small left precentral gyrus stroke caused foreign accent syndrome without aphasia in one patient.
     tier: single-study
     year: 1993
     doi: 10.1212/wnl.43.7.1361
@@ -976,100 +400,56 @@ facts:
       text: MRI demonstrated an infarction in the middle fifth of the posterior lateral aspect of the left precentral gyrus. Limited motor cortex damage causes FAS without dysarthria, apraxia of speech, or aphasia.
       locator: Abstract
     check:
-      by: codex
-  - id: c65f82e5-19e9-4d44-a224-f5e56356e500
+      by: claude-opus
+  - id: 789a61b7-ac99-488f-bb00-3f5f85eab183
+    region: precentral-gyrus
+    statement: Stimulating the human precentral gyrus can produce a hand-to-mouth movement resembling self-feeding.
+    tier: single-study
+    year: 2014
+    doi: 10.1073/pnas.1321909111
+    attributedTo:
+      - id: 73e46b96-20c2-4fd1-bcd9-972954082fa8
+        name: Michel Desmurget
+      - id: 0b15828a-52fe-4394-9015-483641ee8018
+        name: Nathalie Richard
+      - id: 2e3d5d57-369f-491b-ba18-ebcacdf124d3
+        name: Sylvain Harquel
+    artifact:
+      name: Neural representations of ethologically relevant hand/mouth synergies in the human precentral gyrus
+      primaryUrl: https://doi.org/10.1073/pnas.1321909111
+      urls:
+        europepmc: https://europepmc.org/article/MED/24706796
+    annotation:
+      id: e03be37f-723f-4a5d-a057-e60c62280c01
+      text: a motor representation, resembling self-feeding, where electrical stimulation causes the closing hand to approach the opening mouth
+      locator: Abstract
+    check:
+      by: claude-opus
+  - id: 147f9f97-0d5f-4090-8a7e-278b7712479d
     region: postcentral-gyrus
-    statement: The fingers are mapped in order on the postcentral gyrus, thumb lowest and most lateral.
+    statement: Magnetic stimulation of the postcentral gyrus can evoke tingling sensations in a body-map pattern.
     tier: single-study
-    year: 2008
-    doi: 10.1093/cercor/bhm257
+    year: 1993
+    doi: 10.1097/00001756-199305000-00027
     attributedTo:
-      - id: ab1165f3-303b-44ac-829f-bc2204a85404
-        name: A. J. Nelson
-      - id: db005656-ad40-4544-875c-2ab4e5c9d2e4
-        name: R. Chen
+      - id: 81b88128-3751-441c-b64d-aaa248f2ebf0
+        name: Morihiro Sugishita
+      - id: c1ada4ff-c9ca-482b-a1cb-74e181328b08
+        name: Yoshihiro Takayama
     artifact:
-      name: Digit Somatotopy within Cortical Areas of the Postcentral Gyrus in Humans
-      primaryUrl: https://doi.org/10.1093/cercor/bhm257
+      name: Paraesthesia elicited by repetitive magnetic stimulation of the postcentral gyrus
+      primaryUrl: https://doi.org/10.1097/00001756-199305000-00027
       urls:
-        europepmc: https://europepmc.org/article/MED/18245039
+        europepmc: https://europepmc.org/article/MED/8513141
     annotation:
-      id: 7832b261-409f-4cba-ad68-d234f88a05ca
-      text: Area 3b and the superior area 1 foci demonstrated an orderly somatotopic distribution for all digits of the hand, whereby the thumb was represented most lateral, anterior, and inferior and the fifth digit was most medial, posterior, and superior.
+      id: 65e1ef57-7f29-4c80-a605-c2facb3f23c7
+      text: "The paraesthesia showed somatotopical representation: the point eliciting the paraesthesia in the leg was separated from the point eliciting the paraesthesia in the hand 2.9 cm medially in one subject"
       locator: Abstract
     check:
-      by: codex
-  - id: dddaeac5-0868-4c8a-bf95-2c1feb28c9b7
-    region: postcentral-gyrus
-    statement: Losing position sense after a postcentral gyrus stroke can wreck hand control.
-    tier: single-study
-    year: 2015
-    doi: 10.2340/16501977-1900
-    attributedTo:
-      - id: a945c88f-8357-4235-a6d1-665f47c7bf6c
-        name: H Kato
-      - id: 28a3d247-78cf-44b4-be0e-9794b0f68dc5
-        name: M Izumiyama
-    artifact:
-      name: Impaired motor control due to proprioceptive sensory loss in a patient with cerebral infarction localized to the postcentral gyrus
-      primaryUrl: https://doi.org/10.2340/16501977-1900
-      urls:
-        europepmc: https://europepmc.org/article/MED/25268114
-    annotation:
-      id: 95146e4f-a9b5-4d88-9ef2-7f871c9ca20f
-      text: We report here a case of cerebral infarction localized to the postcentral gyrus that presented with severe impairment of motor control due to profound proprioceptive sensory loss.
-      locator: Abstract
-    check:
-      by: codex
-  - id: d316e7fb-5665-46eb-a197-a594fe4664ac
-    region: central-sulcus
-    statement: Musicians have a more pronounced hand knob (the omega sign) by the central sulcus.
-    tier: single-study
-    year: 2006
-    doi: 10.1111/j.1460-9568.2006.05031.x
-    attributedTo:
-      - id: ec295413-9e40-46da-9898-a19d998fed11
-        name: Marc Bangert
-      - id: cb07d237-b8ce-45a6-ba27-c299f56f4d79
-        name: Gottfried Schlaug
-    artifact:
-      name: Specialization of the specialized in features of external human brain morphology
-      primaryUrl: https://doi.org/10.1111/j.1460-9568.2006.05031.x
-      urls:
-        europepmc: https://europepmc.org/article/MED/17004946
-    annotation:
-      id: 70109d1d-b473-4f55-9627-a5ca63421b9d
-      text: Musicians had a more pronounced OS expression than non-musicians, with keyboard-players showing a left and string-players a right hemisphere advantage.
-      locator: Abstract
-    check:
-      by: codex
-  - id: f7209525-8e16-49b5-bd8e-3f33ab0382cc
-    region: central-sulcus
-    statement: Motor and sensory hand areas overlap rather than being split cleanly by the central sulcus.
-    tier: single-study
-    year: 1996
-    doi: 10.1212/wnl.46.2.360
-    attributedTo:
-      - id: 1322fa99-d262-4d7a-8945-87c6d85f9993
-        name: Yasuo Nii
-      - id: 2beece73-c2c5-4629-abb3-5c6b7c72cb7a
-        name: Sumio Uematsu
-      - id: 3695bc01-bab9-48cb-bca5-c94364f17d62
-        name: Ronald P Lesser
-    artifact:
-      name: Does the central sulcus divide motor and sensory functions
-      primaryUrl: https://doi.org/10.1212/wnl.46.2.360
-      urls:
-        europepmc: https://europepmc.org/article/MED/8614495
-    annotation:
-      id: 8bce8024-9769-4002-bff6-bad0995696f2
-      text: These data indicate a marked variability in the location of the human cortical hand area, and suggest that motor and sensory hand cortices overlap and are not divided in a simple manner by the central sulcus.
-      locator: Abstract
-    check:
-      by: codex
+      by: claude-opus
   - id: 6c6ee60d-ea4f-46a6-a1bc-5b3f039dd098
     region: central-sulcus
-    statement: A motor area that coordinates both sides of the body lies deep in the central sulcus.
+    statement: A motor association area deep in the central sulcus responds to movement of both body sides.
     tier: single-study
     year: 2023
     doi: 10.1038/s41593-023-01346-z
@@ -1087,85 +467,37 @@ facts:
         europepmc: https://europepmc.org/article/MED/37202552
     annotation:
       id: 3077106d-f650-4d79-ac9b-ad16ef36d929
-      text: Unexpectedly, this organization is interrupted by a previously undescribed motor association area in the depths of the midlateral aspect of the central sulcus. This 'Rolandic motor association' (RMA) area is active during movements of different body parts from both sides of the body and may be important for coordinating complex behaviors.
+      text: This 'Rolandic motor association' (RMA) area is active during movements of different body parts from both sides of the body and may be important for coordinating complex behaviors.
       locator: Abstract
     check:
-      by: codex
-  - id: 6e8339fd-262c-4738-a826-ccb0256debc0
+      by: claude-opus
+  - id: 1a03271e-7046-4043-8045-7ab39fbcfc1a
     region: superior-frontal-gyrus
-    statement: Left superior frontal gyrus damage impairs working memory, more so on harder tasks.
+    statement: People with schizophrenia had fewer oligodendrocytes in the superior frontal gyrus than controls.
     tier: single-study
-    year: 2006
-    doi: 10.1093/brain/awl244
+    year: 2003
+    doi: 10.1016/s0006-3223(03)00237-3
     attributedTo:
-      - id: 9dc165df-a26d-4292-a552-1022a075532e
-        name: F. d. Boisgueheneuc
-      - id: 42a83b43-0757-4891-bd19-e748c65efd5f
-        name: R. Levy
-      - id: e759499d-28f2-403c-838c-b3154f083e5c
-        name: E. Volle
+      - id: 7ea60301-5a15-4fe3-ba29-53bb1930f4e0
+        name: Patrick R Hof
+      - id: 5a96f800-4fdd-475f-838b-b98ed9ef667a
+        name: Vahram Haroutunian
+      - id: 69b5f1b7-f3ab-441f-8362-7a87701829b9
+        name: Victor L Friedrich
     artifact:
-      name: "Functions of the left superior frontal gyrus in humans: a lesion study"
-      primaryUrl: https://doi.org/10.1093/brain/awl244
+      name: Loss and altered spatial distribution of oligodendrocytes in the superior frontal gyrus in schizophrenia
+      primaryUrl: https://doi.org/10.1016/s0006-3223(03)00237-3
       urls:
-        europepmc: https://europepmc.org/article/MED/16984899
+        europepmc: https://europepmc.org/article/MED/12814859
     annotation:
-      id: f7907cff-4aa4-47bb-a4de-e1a0e1119ef7
-      text: As expected, patients with a left SFG lesion exhibited a WM deficit when compared with all control groups, and the impairment increased with the complexity of the tasks.
+      id: c12a12b0-57dc-41a7-b7ed-b59d5ae69d3e
+      text: A 28% decrease in total numbers (or densities) of cortical layer III oligodendrocytes and a 27% decrease in the white matter were detected in schizophrenic compared with control cases based on CNPase immunostaining.
       locator: Abstract
     check:
-      by: codex
-  - id: 24f6150a-4019-440b-acee-d6be241939c6
-    region: superior-frontal-gyrus
-    statement: The superior frontal gyrus is linked to finding jokes funny, not just getting them.
-    tier: single-study
-    year: 2015
-    doi: 10.1016/j.neuropsychologia.2015.10.013
-    attributedTo:
-      - id: 8ce05ee9-4b2c-42a0-a1f2-428c56a08f27
-        name: Darren W. Campbell
-      - id: b46cba38-fb2f-44f1-9921-6b529b6b5791
-        name: Marc G. Wallace
-      - id: 037d6481-b134-4d28-8290-be84f58ef828
-        name: Mandana Modirrousta
-    artifact:
-      name: "The neural basis of humour comprehension and humour appreciation: The roles of the temporoparietal junction and superior frontal gyrus"
-      primaryUrl: https://doi.org/10.1016/j.neuropsychologia.2015.10.013
-      urls:
-        europepmc: https://europepmc.org/article/MED/26474740
-    annotation:
-      id: eeadb45f-4591-4859-8918-1eb2a44bd3b0
-      text: A second key finding is that the superior frontal gyrus (SFG) was uniquely associated with humour-appreciation.
-      locator: Abstract
-    check:
-      by: codex
-  - id: ed3f1da7-08b6-4593-9ff9-20f37aee423c
-    region: middle-frontal-gyrus
-    statement: The middle frontal gyrus can hold a spatial memory active for up to 24 seconds.
-    tier: single-study
-    year: 2002
-    doi: 10.1162/08989290260045882
-    attributedTo:
-      - id: 947825f1-531a-48ca-a9d6-d27e3168d2dc
-        name: H.-C. Leung
-      - id: da645c0c-5c56-43bb-a76a-bed8ad8bba1e
-        name: J. C. Gore
-      - id: 13def55a-30bb-41ba-af87-fc4235e2ecdc
-        name: P. S. Goldman-Rakic
-    artifact:
-      name: Sustained Mnemonic Response in the Human Middle Frontal Gyrus during On-Line Storage of Spatial Memoranda
-      primaryUrl: https://doi.org/10.1162/08989290260045882
-      urls:
-        europepmc: https://europepmc.org/article/MED/12126506
-    annotation:
-      id: ff370234-62ba-4dd3-856e-355b89d84ac6
-      text: We here show that BA 46 can support a sustained mnemonic response for as long as 24 sec in a high-demand task and the signal change in this area exceeded that in the other prefrontal areas examined.
-      locator: Abstract
-    check:
-      by: codex
+      by: claude-opus
   - id: 5bd35845-0eda-411f-b263-db1ec8ce2431
     region: middle-frontal-gyrus
-    statement: Removing tissue from the left middle frontal gyrus can cause pure apraxia of speech.
+    statement: Damage to the left posterior middle frontal gyrus can cause apraxia of speech.
     tier: single-study
     year: 2020
     doi: 10.1093/neuros/nyaa002
@@ -1186,34 +518,10 @@ facts:
       text: The case reported here details a rare clinical entity, pure apraxia of speech resulting from resection of posterior middle frontal gyrus.
       locator: Abstract
     check:
-      by: codex
-  - id: 3a9fbe6f-1593-4bb3-b7d0-7029eec9b028
-    region: triangular-part-of-inferior-frontal-gyrus
-    statement: Disrupting the left inferior frontal gyrus makes people update their beliefs on bad news.
-    tier: single-study
-    year: 2012
-    doi: 10.1073/pnas.1205828109
-    attributedTo:
-      - id: 8f2a4fb8-4ead-44be-bc22-e1ee97c3b7c8
-        name: Tali Sharot
-      - id: ffecef61-82b2-46e1-8931-74b9ebd390f1
-        name: Ryota Kanai
-      - id: 4c04349f-b445-47f1-92c8-b5dc8dc1b6dd
-        name: David Marston
-    artifact:
-      name: Selectively altering belief formation in the human brain
-      primaryUrl: https://doi.org/10.1073/pnas.1205828109
-      urls:
-        europepmc: https://europepmc.org/article/MED/23011798
-    annotation:
-      id: e7d4c2e4-8638-4e9e-aee4-770137193cda
-      text: Here, we selectively improved people's tendency to incorporate bad news into their beliefs by disrupting the function of the left (but not right) inferior frontal gyrus using transcranial magnetic stimulation, thereby eliminating the engrained "good news/bad news effect."
-      locator: Abstract
-    check:
-      by: codex
+      by: claude-opus
   - id: 8adef4ff-4222-4bfb-a386-dcce951aad64
     region: opercular-part-of-inferior-frontal-gyrus
-    statement: Stimulating the back of the left inferior frontal gyrus briefly disrupts speech.
+    statement: Stimulating the caudal opercular part of the left inferior frontal gyrus can cause speech arrest.
     tier: single-study
     year: 2014
     doi: 10.1016/j.clinph.2014.01.023
@@ -1231,58 +539,10 @@ facts:
         europepmc: https://europepmc.org/article/MED/24613682
     annotation:
       id: 676d792a-e276-4cd4-a3f8-7b9f5cf00dfa
-      text: In both groups, SLR indicated location of M1 for laryngeal muscles, and LLR location of premotor cortex in the caudal opercular part of inferior frontal gyrus, recorded from laryngeal muscle, while stimulation of these areas in the dominant hemisphere induced transient speech disruptions.
+      text: LLR elicited by stimulation of the premotor cortex in the caudal opercular part of inferior frontal gyrus, recorded from laryngeal muscle, corresponded to speech arrest in patients and speech arrest and/or language disturbances in healthy subjects.
       locator: Abstract
     check:
-      by: codex
-  - id: f93d6096-7a30-40a5-99d3-f5b171776172
-    region: insula-subcentral-gyrus-and-ant-and-post-sulci
-    statement: The insula appears to be a critical brain substrate for addiction to smoking.
-    tier: single-study
-    year: 2007
-    doi: 10.1126/science.1135926
-    attributedTo:
-      - id: c36dd223-86bd-4c37-a4e1-0d2d66a0e4ee
-        name: Nasir H. Naqvi
-      - id: 00bc5302-9266-4056-bf91-399d8e62564f
-        name: David Rudrauf
-      - id: b9cb9e20-2edc-4323-9115-975e2bad1c5a
-        name: Hanna Damasio
-    artifact:
-      name: Damage to the Insula Disrupts Addiction to Cigarette Smoking
-      primaryUrl: https://doi.org/10.1126/science.1135926
-      urls:
-        europepmc: https://europepmc.org/article/MED/17255515
-    annotation:
-      id: efe99e57-24ee-4865-b6a7-5d03fd0554eb
-      text: This result suggests that the insula is a critical neural substrate in the addiction to smoking.
-      locator: Abstract
-    check:
-      by: codex
-  - id: 8bc8d200-f6d9-4d55-beb2-4ec5694ddc0c
-    region: superior-temporal-gyrus-lateral-part
-    statement: Single sites in the human STG respond selectively to distinct phonetic features of speech.
-    tier: single-study
-    year: 2014
-    doi: 10.1126/science.1245994
-    attributedTo:
-      - id: ca284287-a991-4954-826d-5719d3a5f324
-        name: Nima Mesgarani
-      - id: 1c695df1-8d8f-4055-acaf-70c2c3342095
-        name: Connie Cheung
-      - id: a092cfe6-fea5-452b-8cf9-059784119177
-        name: Keith Johnson
-    artifact:
-      name: Phonetic Feature Encoding in Human Superior Temporal Gyrus
-      primaryUrl: https://doi.org/10.1126/science.1245994
-      urls:
-        europepmc: https://europepmc.org/article/MED/24482117
-    annotation:
-      id: dd825be6-6691-42ac-abfa-06fcc32c42eb
-      text: At single electrodes, we found response selectivity to distinct phonetic features.
-      locator: Abstract
-    check:
-      by: codex
+      by: claude-opus
   - id: d75f5be0-bc1d-46ec-b039-4bb3d6824d11
     region: transverse-temporal-gyri
     statement: A larger left Heschl's gyrus went with more left auditory cortex responding to sound timing.
@@ -1306,31 +566,31 @@ facts:
       text: Specifically, larger volumes of left HG were associated with larger extents of rate-related cortex on the left, and larger volumes of right HG related to larger extents of spectral-related cortex on the right.
       locator: Abstract
     check:
-      by: codex
-  - id: 2299ce05-d4ee-4d23-923d-78d553d48fda
-    region: middle-temporal-gyrus
-    statement: The middle temporal gyrus is a vulnerable brain region in early Alzheimer's disease.
-    tier: established
-    year: 2022
-    doi: 10.1186/s40478-022-01494-6
+      by: claude-opus
+  - id: 356c07f1-4679-4edd-8936-218130cc51c6
+    region: inferior-temporal-gyrus
+    statement: Part of the posterior inferior temporal gyrus responds to math tasks, not just Arabic numerals.
+    tier: single-study
+    year: 2018
+    doi: 10.1016/j.neuroimage.2018.03.064
     attributedTo:
-      - id: 87ab18ed-7f37-42d0-ad2e-8f19c63a8648
-        name: Shuo Chen
-      - id: 9d1d0272-370a-4dcb-b094-17a2c1096170
-        name: Yuzhou Chang
-      - id: be8d6031-81ef-4210-b2e1-7aa7851e88fa
-        name: Liangping Li
+      - id: 9494a9df-3f7c-4efb-9aa0-61bd29d499e4
+        name: Mareike Grotheer
+      - id: 0cfc7d4b-76b6-4842-ae56-b6507bf95c5d
+        name: Brianna Jeska
+      - id: 359a99e5-42a4-4596-a53f-f0c69dd030c1
+        name: Kalanit Grill-Spector
     artifact:
-      name: Spatially resolved transcriptomics reveals genes associated with the vulnerability of middle temporal gyrus in Alzheimer’s disease
-      primaryUrl: https://doi.org/10.1186/s40478-022-01494-6
+      name: A preference for mathematical processing outweighs the selectivity for Arabic numbers in the inferior temporal gyrus
+      primaryUrl: https://doi.org/10.1016/j.neuroimage.2018.03.064
       urls:
-        europepmc: https://europepmc.org/article/MED/36544231
+        europepmc: https://europepmc.org/article/MED/29604456
     annotation:
-      id: 3466580c-8610-45f3-a323-37245b4e5729
-      text: Human middle temporal gyrus (MTG) is a vulnerable brain region in early Alzheimer's disease (AD), but little is known about the molecular mechanisms underlying this regional vulnerability.
+      id: 0e79bbd7-fe85-40a0-8fd8-35828e3cfa2f
+      text: mathematical processing, not preference to Arabic numbers, consistently drives both mean and distributed responses in the posterior ITG.
       locator: Abstract
     check:
-      by: codex
+      by: claude-opus
   - id: 6981253e-b2c0-4551-9487-04ba285b3691
     region: temporal-pole
     statement: Damage to the left temporal pole impairs naming of famous people and landmarks.
@@ -1350,53 +610,79 @@ facts:
       text: In lesion-deficit studies, we found that damage to the left temporal polar (TP) region leads to reliable and specific impairments in naming famous persons (e.g., "George Clooney") and famous landmarks (e.g., "Golden Gate Bridge").
       locator: Abstract
     check:
-      by: codex
-  - id: 244ef59d-0760-4016-b76d-2193e27bcb14
-    region: angular-gyrus
-    statement: The right angular gyrus is linked to awareness of being the author of one's own actions.
+      by: claude-opus
+  - id: 7d96973c-9b22-434c-a2bd-9183fe8b0545
+    region: supramarginal-gyrus
+    statement: The right supramarginal gyrus helps people overcome emotional egocentric bias in judging others.
     tier: single-study
-    year: 2008
-    doi: 10.1093/cercor/bhm050
+    year: 2013
+    doi: 10.1523/jneurosci.1488-13.2013
     attributedTo:
-      - id: 71ce0194-62bb-47f3-be07-ebf043b251e9
-        name: Chlöé Farrer
-      - id: 284aae0a-d68e-4c81-bf9c-d7fa34442abd
-        name: Scott H. Frey
-      - id: 43b64ac1-a1e1-4c13-8f97-4a1257a4a4c4
-        name: John D. Van Horn
+      - id: 455affda-0f1b-448a-9ee1-156f184d86e3
+        name: Giorgia Silani
+      - id: d39d8060-2e49-4c7e-8939-2bd934f11647
+        name: Claus Lamm
+      - id: a0d99eca-7e72-41b3-8904-56965a58de0d
+        name: Christian C. Ruff
     artifact:
-      name: The Angular Gyrus Computes Action Awareness Representations
-      primaryUrl: https://doi.org/10.1093/cercor/bhm050
+      name: Right Supramarginal Gyrus Is Crucial to Overcome Emotional Egocentricity Bias in Social Judgments
+      primaryUrl: https://doi.org/10.1523/jneurosci.1488-13.2013
       urls:
-        europepmc: https://europepmc.org/article/MED/17490989
+        europepmc: https://europepmc.org/article/MED/24068815
     annotation:
-      id: c5696bcc-3c0f-4649-aa0b-7c8f116e730f
-      text: We showed that right Ag is associated with both awareness of discrepancy between intended and movement consequences and awareness of action authorship.
+      id: 5fb3c5c0-6b1e-4e78-ac2c-48ce1da8e6f1
+      text: Our findings provide converging evidence from multiple methods and experiments that rSMG is crucial for overcoming emotional egocentricity.
       locator: Abstract
     check:
-      by: codex
-  - id: 7bf24d36-7843-4de8-b9e0-79e368fee688
+      by: claude-opus
+  - id: b8847865-554a-4d65-9797-af35a93dee88
     region: superior-parietal-lobule
-    statement: A left superior parietal stroke can impair writing and visually guided reaching.
+    statement: Magnetic stimulation of the superior parietal lobule disrupted abstract and incongruent reasoning.
     tier: single-study
-    year: 1981
-    doi: 10.1136/jnnp.44.5.430
+    year: 2011
+    doi: 10.1016/j.neuroimage.2011.06.076
     attributedTo:
-      - id: dd795beb-ce61-4144-876c-365a89c77856
-        name: S H Auerbach
-      - id: f84d109a-0b53-43a5-bd6d-d4c54e8b482c
-        name: M P Alexander
+      - id: 35766767-f0a6-4a27-92ff-d720c2bd9c2c
+        name: Takeo Tsujii
+      - id: 349c9b05-0235-4591-bdb9-e53d29d0371e
+        name: Kaoru Sakatani
+      - id: d0f2ef4e-1db4-4c14-a9e9-d0cd71c49363
+        name: Sayako Masuda
     artifact:
-      name: Pure agraphia and unilateral optic ataxia associated with a left superior parietal lobule lesion
-      primaryUrl: https://doi.org/10.1136/jnnp.44.5.430
+      name: "Evaluating the roles of the inferior frontal gyrus and superior parietal lobule in deductive reasoning: An rTMS study"
+      primaryUrl: https://doi.org/10.1016/j.neuroimage.2011.06.076
       urls:
-        europepmc: https://europepmc.org/article/MED/7264690
+        europepmc: https://europepmc.org/article/MED/21749923
     annotation:
-      id: 2f7a07ef-2992-4531-bc87-d92399003b6e
-      text: Impairment in visually guided reaching and pure agraphia are described in a patient with a left superior parietal embolic infarction.
+      id: 516b7890-ce08-46a8-9f76-0077c8626d65
+      text: We found that bilateral SPL (Brodmann area (BA) 7) stimulation disrupted performance on abstract and incongruent reasoning.
       locator: Abstract
     check:
-      by: codex
+      by: claude-opus
+  - id: 8715ade3-35d2-46e1-a1a9-30685542a962
+    region: cuneus
+    statement: The anteromedial cuneus becomes active about as early as the primary visual cortex in humans.
+    tier: single-study
+    year: 2001
+    doi: 10.1073/pnas.041600898
+    attributedTo:
+      - id: 5e0aa0b4-dbe9-4b97-bf02-c42807128173
+        name: Simo Vanni
+      - id: fd4d0339-0680-4779-bdad-d9e60ac53d31
+        name: Topi Tanskanen
+      - id: 40538059-bd1e-474c-aa38-7d0eb2db2237
+        name: Mika Seppä
+    artifact:
+      name: Coinciding early activation of the human primary visual cortex and anteromedial cuneus
+      primaryUrl: https://doi.org/10.1073/pnas.041600898
+      urls:
+        europepmc: https://europepmc.org/article/MED/11226316
+    annotation:
+      id: ba4ea52c-8e5f-4305-8579-bf0929f972fc
+      text: Activation emerged 55-70 ms after stimulus onset both in the primary posterior visual areas and in the anteromedial part of the cuneus. Other cortical areas were active after this initial dual activation.
+      locator: Abstract
+    check:
+      by: claude-opus
   - id: 2e321215-3aa8-4d18-8d4c-e6e53f39bc03
     region: calcarine-sulcus
     statement: Thomas Huxley named the calcarine sulcus while defending Darwin's theory of evolution.
@@ -1416,126 +702,83 @@ facts:
       text: Darwin's great defender, Thomas Huxley, demonstrated that this structure also existed in monkeys and apes, and that it was simply a manifestation of a 'particular sulcus' in the posterior cerebral cortex, which he named as the 'calcarine' sulcus.
       locator: Abstract
     check:
-      by: codex
-  - id: 4bd815f9-e258-472c-aded-6622dda572e1
+      by: claude-opus
+  - id: c5306de7-a4af-4de2-b04f-b9ba0ac36564
     region: lingual-gyrus
-    statement: Damage to both lingual gyri alone may not be enough to impair complex visual processing.
+    statement: In healthy students, larger lingual gyrus gray matter volume went with higher divergent thinking.
     tier: single-study
-    year: 1987
-    doi: 10.1136/jnnp.50.5.607
+    year: 2016
+    doi: 10.3389/fpsyg.2016.01532
     attributedTo:
-      - id: 3ec09ccf-1324-49fd-986a-49762fc30183
-        name: J Bogousslavsky
-      - id: 54bcb0d6-db7b-47f3-8a03-1ffdaf2c9288
-        name: J Miklossy
-      - id: 97399628-39cb-410e-a71a-707f18747366
-        name: J P Deruaz
+      - id: 310887bf-0dd7-4a96-98b5-7f24f6a2bc34
+        name: Lijie Zhang
+      - id: f64358df-99bd-4356-ae76-e7fdb2856fc6
+        name: Lei Qiao
+      - id: 2a1348b6-1184-4bed-b0c0-87351a702154
+        name: Qunlin Chen
     artifact:
-      name: "Lingual and fusiform gyri in visual processing: a clinico-pathologic study of superior altitudinal hemianopia."
-      primaryUrl: https://doi.org/10.1136/jnnp.50.5.607
+      name: Gray Matter Volume of the Lingual Gyrus Mediates the Relationship between Inhibition Function and Divergent Thinking
+      primaryUrl: https://doi.org/10.3389/fpsyg.2016.01532
       urls:
-        europepmc: https://europepmc.org/article/MED/3585386
+        europepmc: https://europepmc.org/article/MED/27752250
     annotation:
-      id: d95e42db-ecab-4440-9e04-5711aaf4c22e
-      text: It is suggested that bilateral destruction of the lingual gyrus alone is not sufficient to affect complex visual processing.
+      id: 6295847b-4da0-4644-942a-b26be6a88645
+      text: The results revealed that lower inhibition was associated with larger gray matter volume (GMV) in the lingual gyrus, which in turn was associated with higher DT.
       locator: Abstract
     check:
-      by: codex
-  - id: bb4875f2-b3b7-4307-81ed-9920432b54dc
+      by: claude-opus
+  - id: 2c6c8385-bb27-445f-9385-6761724deb3c
     region: occipital-pole
-    statement: Magnetic stimulation over the occipital pole can cause brief blind spots and flashes of light.
+    statement: A stroke in the occipital pole can cause quadrantanopia, loss of a quarter of the visual field.
     tier: single-study
-    year: 1998
-    doi: 10.1007/s002210050251
+    year: 2021
+    doi: 10.1097/md.0000000000027542
     attributedTo:
-      - id: 033a3ba0-63a1-438e-81f9-7dde56d9fb72
-        name: S. Kastner
-      - id: 789b4ded-68e7-425d-a8ed-abc427b28247
-        name: Iris Demmer
-      - id: b02a0591-091d-4350-827e-199ad390d402
-        name: U. Ziemann
+      - id: 13a4b047-2129-44a3-ba44-2e60abc5be61
+        name: Katarzyna Baltaziak
+      - id: 6fe38c0e-d591-4e7d-80a0-34fa28be97f1
+        name: Agata Szpringer
+      - id: 37712517-dae1-423f-a675-2869cedf6d30
+        name: Aleksandra Czarnek-Chudzik
     artifact:
-      name: Transient visual field defects induced by transcranial magnetic stimulation over human occipital pole
-      primaryUrl: https://doi.org/10.1007/s002210050251
+      name: Quadrantanopia as the only symptom of post-COVID stroke in the occipital pole
+      primaryUrl: https://doi.org/10.1097/md.0000000000027542
       urls:
-        europepmc: https://europepmc.org/article/MED/9547074
+        europepmc: https://europepmc.org/article/MED/34871216
     annotation:
-      id: a9af613a-4624-49df-bc28-4dca14b54aef
-      text: Transient visual field defects (VFDs) and phosphenes were induced in normal volunteers by means of transcranial magnetic stimulation (TMS) using a circular magnetic coil of 12.5 cm diameter placed with its lower rim 2-4 cm above the inion in the midline.
+      id: 048c2e5e-d0e4-47c3-9434-4fabf3a6a7fa
+      text: Quadrantanopia was the only symptom recognized by the patient of a stroke localized in the occipital pole of the brain.
       locator: Abstract
     check:
-      by: codex
-  - id: 240a87e9-f2f5-4494-b05f-d31250e039e4
-    region: occipital-pole
-    statement: In one patient, distorted vision came with a temporary blood flow rise in the left occipital pole.
+      by: claude-opus
+      problem: The evidence is a single COVID-19-related case report, and the gloss 'loss of a quarter of the visual field' does not come from the abstract.
+  - id: 7200f09c-d6d7-41b0-b750-25437a33c0a9
+    region: substantia-nigra
+    statement: In humans, MPTP exposure can cause lasting loss of pigmented neurons in the substantia nigra.
     tier: single-study
-    year: 1997
-    doi: null
+    year: 1999
+    doi: 10.1002/1531-8249(199910)46:4<598::aid-ana7>3.0.co;2-f
     attributedTo:
-      - id: 64c7e4e5-776c-4a58-9379-6c5ca9493230
-        name: Satoh M
-      - id: 14ad45e5-9e3c-484e-bc67-bcf0d772ad18
-        name: Suzuki K
-      - id: d9a982b8-49f9-42df-8b1e-8b1cc249af0c
-        name: Miyamura M
+      - id: 94e9aaa5-5d0c-442e-9284-792c73ecb977
+        name: J. W. Langston
+      - id: 8576e491-93d5-4cd5-bf4b-ce19c919bd49
+        name: L. S. Forno
+      - id: d23766d1-ff4f-40f2-9a87-e664b4dcd56c
+        name: J. Tetrud
     artifact:
-      name: "[Metamorphopsia and transient increase in the cerebral blood flow of the left occipital pole on 123I-IMP SPECT: a case report]."
-      primaryUrl: https://europepmc.org/article/MED/9396362
+      name: Evidence of active nerve cell degeneration in the substantia nigra of humans years after 1-methyl-4-phenyl-1,2,3,6-tetrahydropyridine exposure
+      primaryUrl: https://doi.org/10.1002/1531-8249(199910)46:4<598::aid-ana7>3.0.co;2-f
       urls:
-        europepmc: https://europepmc.org/article/MED/9396362
+        europepmc: https://europepmc.org/article/MED/10514096
     annotation:
-      id: bdbce26b-a063-46d1-8239-a0f1bab0456a
-      text: 123I-IMP SPECT demonstrated a marked increase in CBF of the left occipital pole while the patient realized the visual symptoms, and a marked decrease in CBF after the symptoms disappeared.
+      id: a1b47830-ef71-4a71-a830-98d5f91cfba2
+      text: Neuropathological examination revealed moderate to severe depletion of pigmented nerve cells in the substantia nigra in each case.
       locator: Abstract
     check:
-      by: codex
-  - id: 5c11d0ff-f23a-46b5-b7ba-6d26da54f477
-    region: parieto-occipital-sulcus
-    statement: A stroke at the parieto-occipital sulcus can make self-motion and surroundings seem slowed.
-    tier: single-study
-    year: 2020
-    doi: 10.7759/cureus.9443
-    attributedTo:
-      - id: 87a45628-31ea-4e48-877d-627847ae2bfe
-        name: Hassan Kesserwani
-    artifact:
-      name: "The Zeitraffer Phenomenon: A Strategic Ischemic Infarct of the Banks of the Parieto-Occipital Sulcus - A Unique Case Report and a Side Note on the Neuroanatomy of Visual Perception"
-      primaryUrl: https://doi.org/10.7759/cureus.9443
-      urls:
-        europepmc: https://europepmc.org/article/MED/32864267
-    annotation:
-      id: 61c4d997-f7e7-4b99-8952-4234b14569d2
-      text: our patient developed a specific entity; an optic flow motion deficit characterized by slow self-motion of the left half of his body (egomotion) and slow motion of the surroundings (allocentric motion) together constituting the Zeitraffer phenomenon.
-      locator: Abstract
-    check:
-      by: codex
-  - id: a4476345-0196-4e6c-b396-ff1195abe241
-    region: parieto-occipital-sulcus
-    statement: A wider parieto-occipital sulcus helps tell posterior cortical atrophy from typical Alzheimer's.
-    tier: single-study
-    year: 2020
-    doi: 10.1016/j.nicl.2020.102453
-    attributedTo:
-      - id: 89d8e31f-cf6c-40f7-8b88-373077ec7780
-        name: Giorgio G. Fumagalli
-      - id: 20f3191a-3dec-4abe-b679-2e15469e4f0e
-        name: Paola Basilico
-      - id: 2058c725-7c18-4035-b3ff-4f5a640a352f
-        name: Andrea Arighi
-    artifact:
-      name: Parieto-occipital sulcus widening differentiates posterior cortical atrophy from typical Alzheimer disease
-      primaryUrl: https://doi.org/10.1016/j.nicl.2020.102453
-      urls:
-        europepmc: https://europepmc.org/article/MED/33045537
-    annotation:
-      id: 594a7b44-6046-4c66-a8cb-bcef69563e85
-      text: Patients with PCA, compared to typical AD, showed higher widening of the parieto-occipital sulcus, assessed both with visual rating scales and Brainvisa.
-      locator: Abstract
-    check:
-      by: codex
+      by: claude-opus
   - id: 214bc194-3fbb-446e-a5a7-63bffe9020f3
     region: red-nucleus
-    statement: The red nucleus appears dark on T2-weighted MRI in normal brains.
+    statement: The red nucleus is one of several healthy brain regions rich in iron, seen as low T2 MRI signal.
     tier: single-study
     year: 1986
     doi: 10.2214/ajr.147.1.103
@@ -1556,10 +799,58 @@ facts:
       text: A prominently decreased signal intensity in the globus pallidum, reticular substantia nigra, red nucleus, and dentate nucleus was routinely noted in 150 consecutive individuals on T2-weighted images (SE 2000/100) using a high field strength (1.5 T)MR system.
       locator: Abstract
     check:
-      by: codex
+      by: claude-opus
+  - id: ace0b21c-9442-431e-9085-0b0292f6a037
+    region: red-nucleus
+    statement: In one migraine patient, the red nucleus showed increased T2 MRI signal during a visual aura.
+    tier: single-study
+    year: 1998
+    doi: 10.1212/wnl.51.5.1465
+    attributedTo:
+      - id: 3df89f61-e918-4f01-87c9-39c3e6dc8e7c
+        name: K.M.A. Welch
+      - id: 35254b3b-a0c3-4540-baa2-15aab21173af
+        name: Y. Cao
+      - id: a36089c8-cbfa-47c0-8f91-966a48d64d8f
+        name: S. Aurora
+    artifact:
+      name: MRI of the occipital cortex, red nucleus, and substantia nigra during visual aura of migraine
+      primaryUrl: https://doi.org/10.1212/wnl.51.5.1465
+      urls:
+        europepmc: https://europepmc.org/article/MED/9818884
+    annotation:
+      id: f73b7afd-b78f-4ef7-ab0f-dca0784b204c
+      text: An aura of left homonomous quadrantanopia was accompanied by increased T2-weighted contrast intensity of bilateral regions in the occipital cortex, and the red nucleus and substantia nigra bilaterally.
+      locator: Abstract
+    check:
+      by: claude-opus
+  - id: a8013692-242b-4c5f-bb61-6d08a2ab1370
+    region: subthalamic-nucleus
+    statement: Stimulating both subthalamic nuclei improved motor symptoms in three Parkinson's patients.
+    tier: single-study
+    year: 1995
+    doi: 10.1016/s0140-6736(95)90062-4
+    attributedTo:
+      - id: 6335af29-54c9-49de-a15c-4215dd16d53f
+        name: P. Limousin
+      - id: 1776d69b-dd22-4707-92d8-d7bc2d7d04bb
+        name: P. Pollak
+      - id: 07d15c8b-5f79-4370-a97d-9ac869303b06
+        name: A. Benazzouz
+    artifact:
+      name: Effect on parkinsonian signs and symptoms of bilateral subthalamic nucleus stimulation
+      primaryUrl: https://doi.org/10.1016/s0140-6736(95)90062-4
+      urls:
+        europepmc: https://europepmc.org/article/MED/7815888
+    annotation:
+      id: b1a1c24b-4623-465f-b020-c17032f3a488
+      text: 3 months after surgery, activities of daily living scores had improved by 58-88% and motor scores by 42-84%.
+      locator: Abstract
+    check:
+      by: claude-opus
   - id: 6c2c75f0-2d55-4f35-8603-973b668f0b1c
     region: subthalamic-nucleus
-    statement: Subthalamic stimulation may ease severe OCD symptoms but carries serious risks.
+    statement: Subthalamic stimulation may ease severe OCD symptoms but carried serious adverse event risks.
     tier: single-study
     year: 2008
     doi: 10.1056/nejmoa0708514
@@ -1580,7 +871,7 @@ facts:
       text: These preliminary findings suggest that stimulation of the subthalamic nucleus may reduce the symptoms of severe forms of OCD but is associated with a substantial risk of serious adverse events.
       locator: Abstract
     check:
-      by: codex
+      by: claude-opus
   - id: f490b8d3-c3e4-40d0-8733-63758ecf7be3
     region: superior-colliculus
     statement: In cats, removing the opposite superior colliculus can restore vision lost after cortical damage.
@@ -1600,33 +891,79 @@ facts:
       text: Return of vision to the hemianopic field after subsequent removal of the superior colliculus contralateral to the cortical lesion demonstrates that neither assumption is correct.
       locator: Abstract
     check:
-      by: codex
-  - id: c0e39c58-237b-444b-b523-09b09b1f6cc2
+      by: claude-opus
+  - id: 16a1dbda-d994-4e4c-afea-a1e1048adf1e
     region: superior-colliculus
-    statement: In monkeys, blocking GABA inhibition in the superior colliculus triggers unwanted saccades.
+    statement: In rodents, the superior colliculus appears to drive both orienting and defensive responses.
     tier: single-study
-    year: 1985
-    doi: 10.1152/jn.1985.53.1.266
+    year: 1989
+    doi: 10.1016/0166-2236(89)90052-0
     attributedTo:
-      - id: a93ca382-2276-4885-b390-b77a356ccab5
-        name: O. Hikosaka
-      - id: 7d967601-739c-430e-aaaa-99c82c934094
-        name: R. H. Wurtz
+      - id: eff90b94-8062-413e-ab76-17190fef321a
+        name: P. Dean
+      - id: f2f4a39e-3d1f-4c45-9327-85091733c1e4
+        name: P. Redgrave
+      - id: 3282598a-c591-41c0-b091-6515a8745073
+        name: G.W.M. Westby
     artifact:
-      name: Modification of saccadic eye movements by GABA-related substances. I. Effect of muscimol and bicuculline in monkey superior colliculus
-      primaryUrl: https://doi.org/10.1152/jn.1985.53.1.266
+      name: Event or emergency? Two response systems in the mammalian superior colliculus
+      primaryUrl: https://doi.org/10.1016/0166-2236(89)90052-0
       urls:
-        europepmc: https://europepmc.org/article/MED/2983037
+        europepmc: https://europepmc.org/article/MED/2470171
     annotation:
-      id: 4652ae51-132a-4d99-9aa8-794cd1923f06
-      text: In contrast to muscimol, injection of bicuculline facilitated the initiation of saccades. Injection was followed almost immediately by stereotyped and apparently irrepressible saccades made toward the center of the movement field of the SC cells at the injection site.
+      id: a394f840-0ec4-4e32-9890-c2035c15ba80
+      text: Recent studies of the effects of stimulating the superior colliculus (SC) in rodents suggest that this structure mediates at least two classes of response to novel sensory stimuli.
       locator: Abstract
     check:
-      by: codex
+      by: claude-opus
+  - id: 1cbec10b-f277-4d27-9e22-fbbb7e433fc8
+    region: pineal-gland
+    statement: Melatonin, made by the pineal gland, is secreted at night and signals biological night.
+    tier: established
+    year: 2005
+    doi: 10.1016/j.smrv.2004.05.002
+    attributedTo:
+      - id: 574ebee3-6de1-4c53-a4f1-cf1555ebb9e0
+        name: Josephine Arendt
+      - id: dca9281b-365b-4238-b8fd-acbc6fe21c6c
+        name: Debra Jean Skene
+    artifact:
+      name: Melatonin as a chronobiotic
+      primaryUrl: https://doi.org/10.1016/j.smrv.2004.05.002
+      urls:
+        europepmc: https://europepmc.org/article/MED/15649736
+    annotation:
+      id: 4e355561-c266-4e0c-9e3e-b83dcba8a0ad
+      text: Melatonin, hormone of the pineal gland, is concerned with biological timing. It is secreted at night in all species and in ourselves is thereby associated with sleep, lowered core body temperature, and other night time events.
+      locator: Abstract
+    check:
+      by: claude-opus
+  - id: e838d835-393e-4fbe-a631-acff807af436
+    region: pineal-gland
+    statement: The human pineal gland isn't directly light-sensitive but responds to light via a indirect pathway.
+    tier: established
+    year: 2004
+    doi: 10.1016/j.yfrne.2004.08.001
+    attributedTo:
+      - id: 5b5bcc98-2ce6-40c6-9ffd-577d59eddc48
+        name: M. Mila Macchi
+      - id: 4a7a97a8-e761-49c9-ad04-c372c8597ce6
+        name: Jeffrey N. Bruce
+    artifact:
+      name: Human pineal physiology and functional significance of melatonin
+      primaryUrl: https://doi.org/10.1016/j.yfrne.2004.08.001
+      urls:
+        europepmc: https://europepmc.org/article/MED/15589268
+    annotation:
+      id: 05c10702-2016-40f7-9139-cf85746c32e4
+      text: In mammals, including humans, the gland has lost direct photosensitivity, but responds to light via a multisynaptic pathway that includes a subset of retinal ganglion cells containing the newly discovered photopigment, melanopsin.
+      locator: Abstract
+    check:
+      by: claude-opus
   - id: a2c79db7-fd5c-4818-a99a-a493ba715ff3
     region: pineal-gland
-    statement: The human pineal gland often calcifies, which can reduce its melatonin production.
-    tier: established
+    statement: The pineal gland has the highest calcification rate of any organ in the human body.
+    tier: single-study
     year: 2018
     doi: 10.3390/molecules23020301
     attributedTo:
@@ -1646,7 +983,55 @@ facts:
       text: Unfortunately, this gland has the highest calcification rate among all organs and tissues of the human body. Pineal calcification jeopardizes melatonin's synthetic capacity and is associated with a variety of neuronal diseases.
       locator: Abstract
     check:
-      by: codex
+      by: claude-opus
+  - id: fa1ba159-28f1-4d89-8df4-d575a9da6756
+    region: optic-chiasm
+    statement: Mammals, unlike fish and birds, have ephrin-B at the optic chiasm and uncrossed retinal axons.
+    tier: single-study
+    year: 2000
+    doi: 10.1016/s0896-6273(00)81063-6
+    attributedTo:
+      - id: 513bece7-ceb4-4901-882f-0b14502c7651
+        name: Shinichi Nakagawa
+      - id: 23ed06fc-a545-4fd1-bb0f-c1dee6518523
+        name: Caroline Brennan
+      - id: a1871dba-c430-4502-b887-e28ccb574950
+        name: Karl G. Johnson
+    artifact:
+      name: Ephrin-B Regulates the Ipsilateral Routing of Retinal Axons at the Optic Chiasm
+      primaryUrl: https://doi.org/10.1016/s0896-6273(00)81063-6
+      urls:
+        europepmc: https://europepmc.org/article/MED/10774728
+    annotation:
+      id: 6ccca5d7-43e6-427e-a9bc-d124ecc79f53
+      text: Ephrin-B is also found in the chiasm of mammals, which have ipsilateral projections, but not in the chiasm of fish and birds, which do not.
+      locator: Abstract
+    check:
+      by: claude-opus
+  - id: 7c4b44a7-d7b4-4cfc-934b-b41fb63cdd95
+    region: optic-chiasm
+    statement: In mammals, VEGF at the chiasm midline helps retinal axons cross to the opposite side.
+    tier: single-study
+    year: 2011
+    doi: 10.1016/j.neuron.2011.02.052
+    attributedTo:
+      - id: 81a8ac0d-0999-4f25-b361-c4f4fad87c2e
+        name: Lynda Erskine
+      - id: ed180c50-19c2-459d-ab82-de0a35679341
+        name: Susan Reijntjes
+      - id: e95e50c0-7d95-4d65-8e87-c4b3ff86bff9
+        name: Thomas Pratt
+    artifact:
+      name: VEGF Signaling through Neuropilin 1 Guides Commissural Axon Crossing at the Optic Chiasm
+      primaryUrl: https://doi.org/10.1016/j.neuron.2011.02.052
+      urls:
+        europepmc: https://europepmc.org/article/MED/21658587
+    annotation:
+      id: 37a492e8-82b7-497e-b2e6-915d75b38516
+      text: VEGF164 is expressed at the chiasm midline and is required for normal contralateral growth in vivo.
+      locator: Abstract
+    check:
+      by: claude-opus
   - id: 96dd777e-ec01-4b8c-a955-97da4995d306
     region: optic-chiasm
     statement: In mouse embryos, crossed and uncrossed retinal axons part ways at the chiasm midline.
@@ -1670,31 +1055,7 @@ facts:
       text: Evidence from labeling growing retinal axons with the carbocyanine dye Dil in mouse embryos indicates that the two subpopulations diverge at a zone along the midline of the optic chiasm.
       locator: Abstract
     check:
-      by: codex
-  - id: 03d2bc6b-518c-4dd8-be5d-6e6ba486e59b
-    region: optic-tract
-    statement: Optic tract size varies two- to threefold between people, in step with V1 and LGN size.
-    tier: single-study
-    year: 1997
-    doi: 10.1523/jneurosci.17-08-02859.1997
-    attributedTo:
-      - id: e53d5223-2c8f-4981-91d2-052611228d74
-        name: Timothy J. Andrews
-      - id: a81dbaae-6cc1-4f93-a9b4-ce8b9095c516
-        name: Scott D. Halpern
-      - id: 17f42dba-2e10-49d4-b861-f502b21b4fc3
-        name: Dale Purves
-    artifact:
-      name: Correlated Size Variations in Human Visual Cortex, Lateral Geniculate Nucleus, and Optic Tract
-      primaryUrl: https://doi.org/10.1523/jneurosci.17-08-02859.1997
-      urls:
-        europepmc: https://europepmc.org/article/MED/9092607
-    annotation:
-      id: afbdb000-134b-4c20-af4e-ef03db177855
-      text: Consistent with previous observations, there was a two- to threefold variation in the size of each of these visual components among the individuals studied. Importantly, this variation was coordinated within the visual system of any one individual.
-      locator: Abstract
-    check:
-      by: codex
+      by: claude-opus
   - id: 6cb71979-78af-4011-a660-ba94ce2f7548
     region: optic-tract
     statement: Optic tract damage can cause incongruous hemianopia, afferent pupil defect and optic disc atrophy.
@@ -1714,10 +1075,10 @@ facts:
       text: The involvement of the optic tract may be diagnosed in the presence of highly incongruous hemianopia, an afferent pupillary defect, and characteristic atrophy of the optic discs.
       locator: Abstract
     check:
-      by: codex
+      by: claude-opus
   - id: 3bb47374-ac07-4ac6-9f2b-41bdbc57e23b
     region: lateral-geniculate-body
-    statement: In monkeys with V1 lesions, inactivating the LGN abolished residual visual detection.
+    statement: In macaques with V1 lesions, the LGN is needed for visual detection and extrastriate activation.
     tier: single-study
     year: 2010
     doi: 10.1038/nature09179
@@ -1738,99 +1099,81 @@ facts:
       text: However, following reversible inactivation of the LGN in the V1-lesioned hemisphere, fMRI responses and behavioural detection were abolished.
       locator: Abstract
     check:
-      by: codex
-  - id: f03df52b-d58c-41e3-8d78-f0468b9cb8a6
+      by: claude-opus
+  - id: 7b114342-cb55-4e82-a4d2-61fda008cd94
     region: lateral-geniculate-body
-    statement: The ventral LGN and intergeniculate leaflet receive direct input from the retina.
+    statement: Primate LGN contains a third channel of neurons, the koniocellular cells.
     tier: established
-    year: 1997
-    doi: 10.1016/s0149-7634(96)00019-x
+    year: 2000
+    doi: 10.1146/annurev.neuro.23.1.127
     attributedTo:
-      - id: 1182c9ab-da27-4430-bff7-ecf142b5a4ed
-        name: MARY E HARRINGTON
+      - id: b73b4890-8166-4d62-a747-36cd2fe44eb4
+        name: Stewart H. C. Hendry
+      - id: a2412e2e-04f9-42e5-86b7-057bb427ebaa
+        name: R. Clay Reid
     artifact:
-      name: "The Ventral Lateral Geniculate Nucleus and the Intergeniculate Leaflet: Interrelated Structures in the Visual and Circadian Systems"
-      primaryUrl: https://doi.org/10.1016/s0149-7634(96)00019-x
+      name: The Koniocellular Pathway in Primate Vision
+      primaryUrl: https://doi.org/10.1146/annurev.neuro.23.1.127
       urls:
-        europepmc: https://europepmc.org/article/MED/9353800
+        europepmc: https://europepmc.org/article/MED/10845061
     annotation:
-      id: 3d673a0c-7436-4df8-ac44-68bd7f9f8164
-      text: The ventral lateral geniculate nucleus (vLGN) and the intergeniculate leaflet (IGL) are retinorecipient subcortical nuclei.
+      id: 191b627a-1a15-462c-8fb5-de719a92b5a8
+      text: A neurochemically distinct population of koniocellular (K) neurons makes up a third functional channel in primate lateral geniculate nucleus.
       locator: Abstract
     check:
-      by: codex
-  - id: a203ee73-95ad-480e-a4ef-aa664398b146
+      by: claude-opus
+  - id: f0e1b25f-77e8-4581-a899-e85d1e0ca948
     region: medial-geniculate-body
-    statement: In guinea pigs, fear conditioning retunes medial MGB neurons toward the conditioned tone frequency.
+    statement: In rats, the medial geniculate body sends projections to subcortical areas such as the amygdala.
     tier: single-study
-    year: 1992
-    doi: 10.1037//0735-7044.106.1.81
+    year: 1985
+    doi: 10.1002/cne.902420204
     attributedTo:
-      - id: f5ec003f-293b-45c7-98ff-034cf9552230
-        name: Jean-Marc Edeline
-      - id: 3627bb21-4b7f-4084-be8a-f162757854b3
-        name: Norman M. Weinberger
+      - id: 8d835e7a-1fb0-4a56-85c4-b14cccf16c6e
+        name: Joseph E. LeDoux
+      - id: d61722b1-5732-4a61-a0c0-f5959d0062a0
+        name: David A. Ruggiero
+      - id: 62589b40-4eb3-4561-b7a4-5ca740a016e9
+        name: Donald. J. Reis
     artifact:
-      name: "Associative retuning in the thalamic source of input to the amygdala and auditory cortex: Receptive field plasticity in the medial division of the medial geniculate body."
-      primaryUrl: https://doi.org/10.1037//0735-7044.106.1.81
+      name: Projections to the subcortical forebrain from anatomically defined regions of the medial geniculate body in the rat
+      primaryUrl: https://doi.org/10.1002/cne.902420204
       urls:
-        europepmc: https://europepmc.org/article/MED/1554440
+        europepmc: https://europepmc.org/article/MED/4086664
     annotation:
-      id: bd9f8bcd-f81a-430f-9f56-9022070d4fee
-      text: "Classical conditioning (tone-footshock), as indexed by rapid development of conditioned bradycardia, produced conditioned stimulus (CS)-frequency specific RF plasticity: increased response at the CS frequency with decreased responses at other frequencies, both immediately and after a 1-hr retention period."
+      id: 827d17cc-48d7-4af5-8413-aa23b425b43a
+      text: Injections of WGA-HRP in the MG produced anterograde transport to cortex and several subcortical areas, including the posterior caudate-putamen and amygdala, the ventromedial nucleus of the hypothalamus, and the subparafascicular thalamic nucleus.
       locator: Abstract
     check:
-      by: codex
-  - id: c0ca5ffc-63ef-42ac-9d97-c6edff666989
+      by: claude-opus
+  - id: 67cc63d3-ba47-4906-8ee6-801c58439db5
     region: medial-geniculate-body
-    statement: In rats, MGB stimulus-specific adaptation persists when auditory cortex is deactivated.
+    statement: In cats, the inferior colliculus sends a GABAergic, possibly inhibitory, input to the MGB.
     tier: single-study
-    year: 2011
-    doi: 10.1523/jneurosci.1915-11.2011
+    year: 1996
+    doi: 10.1073/pnas.93.15.8005
     attributedTo:
-      - id: d807d948-3221-495a-b470-40c72fdd85ae
-        name: Flora M. Antunes
-      - id: 440e8cf1-064d-4ae6-b55b-cc3db95ecee3
-        name: Manuel S. Malmierca
+      - id: 6b13dce2-0307-4135-a364-d5f4903f536c
+        name: J A Winer
+      - id: c8abce90-d878-464e-9063-c60675cd185f
+        name: R L Saint Marie
+      - id: db17c91b-8c00-4a3d-a53f-7e9029ad334d
+        name: D T Larue
     artifact:
-      name: Effect of Auditory Cortex Deactivation on Stimulus-Specific Adaptation in the Medial Geniculate Body
-      primaryUrl: https://doi.org/10.1523/jneurosci.1915-11.2011
+      name: GABAergic feedforward projections from the inferior colliculus to the medial geniculate body.
+      primaryUrl: https://doi.org/10.1073/pnas.93.15.8005
       urls:
-        europepmc: https://europepmc.org/article/MED/22114297
+        europepmc: https://europepmc.org/article/MED/8755593
     annotation:
-      id: e8b46511-b0de-4509-9d6a-79326f985391
-      text: Here we report that SSA in the auditory thalamus of the rat remains intact when the AC is deactivated by cooling, thus demonstrating that the AC is not necessary for the generation of SSA in the thalamus.
+      id: fa5a7065-a659-44c3-bcda-d29f20eff24c
+      text: This input travels with the classical inferior colliculus projection to the MGB, and it is a direct ascending GABAergic pathway to the sensory thalamus that may be inhibitory.
       locator: Abstract
     check:
-      by: codex
-  - id: 5ac511f4-dd00-4a34-ae3c-4e02525b1fee
-    region: arcuate-fasciculus
-    statement: Literacy is linked to changes in the temporo-parietal part of the left arcuate fasciculus.
-    tier: single-study
-    year: 2012
-    doi: 10.1093/cercor/bhs383
-    attributedTo:
-      - id: 8c3dae6d-f183-457e-b506-dc05dedfaa3e
-        name: M. Thiebaut de Schotten
-      - id: 0a8dfc6a-8aa7-4bc2-98b4-a8a1d66a6820
-        name: L. Cohen
-      - id: da7e5fbe-f800-44a9-a2c0-5b8f5f943fc6
-        name: E. Amemiya
-    artifact:
-      name: Learning to Read Improves the Structure of the Arcuate Fasciculus
-      primaryUrl: https://doi.org/10.1093/cercor/bhs383
-      urls:
-        europepmc: https://europepmc.org/article/MED/23236205
-    annotation:
-      id: 8d426b24-8e4d-41c0-a571-0d7370c7360a
-      text: Literacy related to an increase in fractional anisotropy and a decrease in perpendicular diffusivity in the temporo-parietal portion of the left arcuate fasciculus.
-      locator: Abstract
-    check:
-      by: codex
+      by: claude-opus
   - id: 37a98f37-6f77-46e2-8cd2-a966a8bf3c15
     region: optic-radiation
-    statement: Anterior temporal lobe surgery can cause loss of the upper visual field on the opposite side.
-    tier: established
+    statement: Surgery near Meyer's loop of the optic radiation can cause upper visual field loss.
+    tier: single-study
     year: 2012
     doi: 10.1002/ana.22619
     attributedTo:
@@ -1850,34 +1193,32 @@ facts:
       text: Anterior temporal lobe resection (ATLR) is an effective treatment for refractory temporal lobe epilepsy but may result in a contralateral superior visual field deficit (VFD) that precludes driving in the seizure-free patient.
       locator: Abstract
     check:
-      by: codex
-  - id: 4a2aa477-2aad-4991-98c0-09c8fd7206e6
-    region: uncinate-fasciculus
-    statement: Damage to the right uncinate fasciculus after stroke is linked to impaired emotional empathy.
-    tier: single-study
-    year: 2014
-    doi: 10.1002/ana.24300
+      by: claude-opus
+  - id: 153ca9ae-181a-4f2b-9141-b47f77aedd8b
+    region: middle-cerebellar-peduncle
+    statement: The middle cerebellar peduncle carries cortico-ponto-cerebellar fibers for eye movements.
+    tier: established
+    year: 2017
+    doi: 10.1007/s13760-017-0860-1
     attributedTo:
-      - id: 1c51a412-1644-488a-9e8d-0db53ccbd3aa
-        name: Kenichi Oishi
-      - id: 06bc8339-f56b-4ee1-b100-ca786c22d50d
-        name: Andreia V. Faria
-      - id: f40506b8-773b-470e-8fdd-8b4fd4488da7
-        name: John Hsu
+      - id: 4c8c23c6-7979-4743-8f57-e1ecbba94459
+        name: Sung-Hee Kim
+      - id: fc09d716-4a48-44c0-be58-45489601b749
+        name: Ji-Soo Kim
     artifact:
-      name: Critical role of the right uncinate fasciculus in emotional empathy
-      primaryUrl: https://doi.org/10.1002/ana.24300
+      name: Eye movement abnormalities in middle cerebellar peduncle strokes
+      primaryUrl: https://doi.org/10.1007/s13760-017-0860-1
       urls:
-        europepmc: https://europepmc.org/article/MED/25377694
+        europepmc: https://europepmc.org/article/MED/29129037
     annotation:
-      id: c47e8fb9-2d46-4ebe-9426-808e3008036b
-      text: Participants with right uncinate fasciculus lesions were significantly more impaired than right hemisphere stroke patients without uncinate fasciculus lesions in the emotional empathy task.
+      id: c4100f86-7e7b-4cb6-a2d5-4c60f71e4532
+      text: The middle cerebellar peduncle (MCP) is a major conduit for cortico-ponto-cerebellar fibers that convey information related to eye movements.
       locator: Abstract
     check:
-      by: codex
+      by: claude-opus
   - id: 88946ccf-7f61-4d30-b843-f5ae7447b461
     region: anterior-commissure
-    statement: In some people born without a corpus callosum, an enlarged anterior commissure may make up for it.
+    statement: An enlarged anterior commissure may compensate for a missing corpus callosum in some people.
     tier: single-study
     year: 2002
     doi: 10.1037/0894-4105.16.4.459
@@ -1896,32 +1237,10 @@ facts:
       text: This suggests that in some cases of callosal agenesis, probably a minority, an enlarged anterior commissure may compensate for the lack of the corpus callosum.
       locator: Abstract
     check:
-      by: codex
-  - id: 6a74becd-4966-4e7e-88b6-1a5c57703a0d
-    region: posterior-quadrangular-lobule
-    statement: The cerebellum contains more neurons and synapses than any other brain structure.
-    tier: established
-    year: 2015
-    doi: 10.3389/fnins.2015.00420
-    attributedTo:
-      - id: a0915542-4e41-4f40-8d9e-606e11326e64
-        name: David R. Hampson
-      - id: f391b6c7-33bf-4320-9978-9a2db30c16f0
-        name: Gene J. Blatt
-    artifact:
-      name: Autism spectrum disorders and neuropathology of the cerebellum
-      primaryUrl: https://doi.org/10.3389/fnins.2015.00420
-      urls:
-        europepmc: https://europepmc.org/article/MED/26594141
-    annotation:
-      id: 94648230-4b71-46ad-b390-e36141b6f3a2
-      text: The cerebellum contains the largest number of neurons and synapses of any structure in the central nervous system.
-      locator: Abstract
-    check:
-      by: codex
+      by: claude-opus
   - id: 704f7b12-77dc-482f-a029-3afd63031d36
     region: superior-cerebellar-peduncle
-    statement: In progressive supranuclear palsy, the superior cerebellar peduncle often shrinks.
+    statement: The superior cerebellar peduncle is thinner in progressive supranuclear palsy than in controls.
     tier: single-study
     year: 2003
     doi: 10.1212/01.wnl.0000068011.21396.f4
@@ -1939,13 +1258,13 @@ facts:
         europepmc: https://europepmc.org/article/MED/12796528
     annotation:
       id: d432fecb-28f6-4f1c-959e-39392816230d
-      text: SCP atrophy is common in PSP and correlates with disease duration.
+      text: The average width of the SCP was less in PSP (range 0.09 to 0.24 cm) than in controls (range 0.21 to 0.43 cm;
       locator: Abstract
     check:
-      by: codex
+      by: claude-opus
   - id: 689a0c98-6818-4321-80f7-c15fa6b7da6f
     region: superior-cerebellar-peduncle
-    statement: The superior cerebellar peduncle runs right beside the lateral wall of the fourth ventricle.
+    statement: The superior cerebellar peduncle lies next to the fourth ventricle wall, so surgery can injure it.
     tier: single-study
     year: 2013
     doi: 10.1007/s00381-013-2205-6
@@ -1963,129 +1282,37 @@ facts:
         europepmc: https://europepmc.org/article/MED/23817992
     annotation:
       id: 9a4fc54f-8a79-4e78-9080-1ea4234cd577
-      text: The SCP travels immediately adjacent to the lateral wall of the fourth ventricle and just medial to the middle cerebellar peduncle.
+      text: These tracts sit immediately adjacent to the wall of the ventricle and are highly vulnerable when an aggressive resection for these tumors is performed.
       locator: Abstract
     check:
-      by: codex
-  - id: 8748cfcd-a108-4083-b6f5-f410afb6785b
-    region: flocculus
-    statement: Flocculus output may guide learning in a reflex that keeps vision steady during head turns.
+      by: claude-opus
+  - id: 5de55899-7a20-413b-a486-9a7f3efefd84
+    region: culmen
+    statement: In guinea pigs, cooling the culmen boosts drug-induced stepping but cannot trigger it.
     tier: single-study
-    year: 1988
-    doi: 10.1126/science.3055293
+    year: 1987
+    doi: 10.1016/0304-3940(87)90030-9
     attributedTo:
-      - id: 4ca03a17-ac60-4fdc-8949-bef4795b6746
-        name: Stephen G. Lisberger
+      - id: 4ce81ab8-991c-4176-adea-9213003b011e
+        name: Shiyi Liu
+      - id: 2a5790bf-c7e9-451f-9285-ee8e256880b1
+        name: Hong Wang
+      - id: 8f8dbd51-c81a-463e-b6be-175a75660e44
+        name: Wenyuan Zhang
     artifact:
-      name: The Neural Basis for Learning of Simple Motor Skills
-      primaryUrl: https://doi.org/10.1126/science.3055293
+      name: Effect of cooling of the culmen of the cerebellar vermis on chemically induced stepping in guinea pigs
+      primaryUrl: https://doi.org/10.1016/0304-3940(87)90030-9
       urls:
-        europepmc: https://europepmc.org/article/MED/3055293
+        europepmc: https://europepmc.org/article/MED/3561857
     annotation:
-      id: 1ba92770-5f1b-43b6-b1ef-c9341b61264c
-      text: A hypothesis is proposed in which the output from the cerebellar cortex of the flocculus guides learning; the locus of learning is in the brain stem, in VOR pathways that are under inhibitory control from the flocculus.
+      id: 92e4dd78-ee8b-4641-a9f0-066cf6fe8462
+      text: Cooling could only facilitate, but not trigger stepping movements.
       locator: Abstract
     check:
-      by: codex
-  - id: 62016cc0-0b30-444b-bb0e-50e98b490aee
-    region: tuber-of-vermis
-    statement: In rhombencephalosynapsis, the vermis is absent or underdeveloped from birth.
-    tier: single-study
-    year: 2002
-    doi: 10.1055/s-2002-34498
-    attributedTo:
-      - id: db0e2393-1296-464e-b17a-641b5a15a2db
-        name: S. P. Toelle
-      - id: 5f08a581-9d8b-4350-93f4-68341bad58fb
-        name: C. Yalcinkaya
-      - id: 8784e0c8-e799-4143-8fc9-582824d41000
-        name: N. Kocer
-    artifact:
-      name: "Rhombencephalosynapsis: Clinical Findings and Neuroimaging in 9 Children"
-      primaryUrl: https://doi.org/10.1055/s-2002-34498
-      urls:
-        europepmc: https://europepmc.org/article/MED/12368992
-    annotation:
-      id: 490b525e-41c5-42a0-8bf4-bec4f338f2ff
-      text: Rhombencephalosynapsis is a rare congenital abnormality characterised by dorsal fusion of the cerebellar hemispheres, agenesis or hypogenesis of the vermis, fusion of dentate nuclei and superior cerebellar peduncles.
-      locator: Abstract
-    check:
-      by: codex
-  - id: d6ea1e57-1826-4659-962d-2ac39a785033
-    region: peduncle-of-flocculus
-    statement: In rabbits, some single Purkinje cells in the flocculus send branches to two different nuclei.
-    tier: single-study
-    year: 1994
-    doi: 10.1002/cne.903490308
-    attributedTo:
-      - id: dd252b67-52b5-4233-b759-4f207421c3e4
-        name: C. I. De Zeeuw
-      - id: f0d22d40-babd-466c-91dd-900fc8228e68
-        name: D. R. Wylie
-      - id: 526a90fc-9b88-4dd6-b010-d798bfe26440
-        name: P. L. Digiorgi
-    artifact:
-      name: Projections of individual purkinje cells of identified zones in the flocculus to the vestibular and cerebellar nuclei in the rabbit
-      primaryUrl: https://doi.org/10.1002/cne.903490308
-      urls:
-        europepmc: https://europepmc.org/article/MED/7852634
-    annotation:
-      id: ef987d96-d214-433d-aa3e-c7738acc4099
-      text: Some of the labeled Purkinje cell axons branched and innervated two nuclei.
-      locator: Abstract
-    check:
-      by: codex
-  - id: cc4503e9-1b42-4c71-af0a-a8fdf3350ae1
-    region: nodule-of-vermis
-    statement: Dandy-Walker malformation includes an incomplete cerebellar vermis, hydrocephalus and a cyst.
-    tier: established
-    year: 1985
-    doi: 10.1111/j.1399-0004.1985.tb00401.x
-    attributedTo:
-      - id: b770e6a3-68fb-4deb-b2a3-e21ea0940a3b
-        name: Jeffrey C. Murray
-      - id: 84b525f4-ea8e-49f9-a254-9f92662a0aa0
-        name: Jennifer A. Johnson
-      - id: 51fe0e7e-2052-49dd-a409-094fdab49ff2
-        name: Thomas D. Bird
-    artifact:
-      name: "Dandy‐Walker malformation: etiologic heterogeneity and empiric recurrence risks"
-      primaryUrl: https://doi.org/10.1111/j.1399-0004.1985.tb00401.x
-      urls:
-        europepmc: https://europepmc.org/article/MED/4064366
-    annotation:
-      id: d1816591-e74e-4d68-829e-08e79769c433
-      text: The Dandy-Walker malformation (DWM) includes hydrocephalus, incomplete cerebellar vermis and a posterior fossa cyst.
-      locator: Abstract
-    check:
-      by: codex
-  - id: 28282762-5601-42f7-8ec7-1c464198a321
-    region: superior-occipital-gyri
-    statement: How two key grooves connect helps define the pattern of gyri on the outer occipital lobe.
-    tier: single-study
-    year: 2012
-    doi: 10.3171/2012.1.jns11978
-    attributedTo:
-      - id: 4c96c582-2620-4314-808e-24ea6a234629
-        name: Raphael V. Alves
-      - id: ca6e3b46-2923-4486-85a5-2e5246dba5ad
-        name: Guilherme C. Ribas
-      - id: 2c590e5c-5308-4e88-aab5-1506ae31110d
-        name: Richard G. Párraga
-    artifact:
-      name: The occipital lobe convexity sulci and gyri
-      primaryUrl: https://doi.org/10.3171/2012.1.jns11978
-      urls:
-        europepmc: https://europepmc.org/article/MED/22339163
-    annotation:
-      id: c2ab13ba-d0ab-48f0-b573-05a46ba7452c
-      text: The morphology of the transverse occipital sulcus and the intraoccipital sulcus connection was identified as the most important aspect to define the gyral pattern of the occipital lobe convexity.
-      locator: Abstract
-    check:
-      by: codex
+      by: claude-opus
   - id: 8eb7ae72-fb10-4e58-a5ac-d796313ae023
     region: temporal-plane
-    statement: Seizures triggered by music can start in Heschl's gyrus and the superior temporal plane.
+    statement: Music-triggered seizures can start in Heschl's gyrus and the superior temporal plane.
     tier: single-study
     year: 2018
     doi: 10.3171/2017.3.jns162559
@@ -2106,34 +1333,56 @@ facts:
       text: Five seizures occurred during the monitoring period, and a seizure onset zone was localized to HG and the STP.
       locator: Abstract
     check:
-      by: codex
-  - id: 03e2ad7b-1717-48de-ba5f-317114e7fd47
-    region: inferior-longitudinal-fasciculus
-    statement: One patient who gradually lost face recognition had a markedly reduced right ILF.
+      by: claude-opus
+  - id: fb550914-b25a-4c12-961e-099d58f51451
+    region: temporal-plane
+    statement: Blindness is linked to more coordinated structure between the two superior temporal planes.
     tier: single-study
-    year: 2014
-    doi: 10.1016/j.cortex.2012.09.010
+    year: 2017
+    doi: 10.1016/j.bandl.2017.03.008
     attributedTo:
-      - id: 48ed78bd-d9b1-49b4-8a06-93240bfc065f
-        name: Dario Grossi
-      - id: 950d1b99-a508-4b2c-b409-74942be35bcb
-        name: Andrea Soricelli
-      - id: 916e96f0-0b5d-4b11-82e1-f318d380295d
-        name: Marta Ponari
+      - id: 4dcd1a0b-f990-4748-995b-517c983335bb
+        name: Hicret Atilgan
+      - id: d4674766-71cd-4710-9657-f7e1d3faa55a
+        name: Olivier Collignon
+      - id: 88937985-c754-4186-96fd-8008e7a314f5
+        name: Uri Hasson
     artifact:
-      name: "Structural connectivity in a single case of progressive prosopagnosia: The role of the right inferior longitudinal fasciculus"
-      primaryUrl: https://doi.org/10.1016/j.cortex.2012.09.010
+      name: Structural neuroplasticity of the superior temporal plane in early and late blindness
+      primaryUrl: https://doi.org/10.1016/j.bandl.2017.03.008
       urls:
-        europepmc: https://europepmc.org/article/MED/23099263
+        europepmc: https://europepmc.org/article/MED/28426947
     annotation:
-      id: 000aaa5f-ce09-4d5d-b90b-efdd14fdd44b
-      text: Right ILF was markedly reduced in G.S., while left ILF and IFOFs were apparently preserved.
+      id: 119c6855-b6a8-4aeb-8138-df6df565bcc9
+      text: Our findings indicate that blindness strongly impacts STP, resulting in a more coordinated pattern of interhemispheric morphometric development.
       locator: Abstract
     check:
-      by: codex
+      by: claude-opus
+  - id: 6b831b5e-2b7c-481e-878b-d9d70f349949
+    region: inferior-fronto-occipital-fasciculus
+    statement: In one stroke patient, right IFOF injury accompanied allocentric neglect.
+    tier: single-study
+    year: 2018
+    doi: 10.1097/md.0000000000009295
+    attributedTo:
+      - id: 987ed872-1e7f-44d6-b399-d99052f8d77d
+        name: Sung Ho Jang
+      - id: 77fe52c5-dce7-4037-b1cf-18eaadabeb37
+        name: Woo Hyuk Jang
+    artifact:
+      name: The allocentric neglect due to injury of the inferior fronto-occipital fasciculus in a stroke patient
+      primaryUrl: https://doi.org/10.1097/md.0000000000009295
+      urls:
+        europepmc: https://europepmc.org/article/MED/29480825
+    annotation:
+      id: 5506da74-e144-444b-aeaf-dc1a17fcbbd6
+      text: However, the right IFOF was discontinued in the anterior portion around the frontal lobe.
+      locator: Abstract
+    check:
+      by: claude-opus
   - id: 2d57b837-9224-4e70-a056-e551e81b19c1
     region: superior-longitudinal-fasciculus-ii
-    statement: SLF II changes after ankle-tracking practice predicted gains in middle-aged and older adults.
+    statement: SLF II changes after ankle-tracking practice predicted gains in middle-aged and older adults
     tier: single-study
     year: 2022
     doi: 10.1186/s12984-022-01042-2
@@ -2154,119 +1403,55 @@ facts:
       text: Therefore, the SLF II, which is known to perform these brain functions, showed corresponding neural plasticity after such learning, and its plasticity also predicted the behavioral gains.
       locator: Abstract
     check:
-      by: codex
-  - id: 0493205f-48e7-4192-91e1-612b997c55c8
-    region: corticopontine-tract-parietal
-    statement: Türck's bundle carries fibres from the parietal, temporal and occipital lobes to the pons.
-    tier: established
-    year: 2013
-    doi: 10.1080/0964704x.2012.761076
-    attributedTo:
-      - id: 8b8d3245-8476-490f-92a6-be147c1860ed
-        name: Eliasz Engelhardt
-    artifact:
-      name: Cerebrocerebellar System and Türck's Bundle
-      primaryUrl: https://doi.org/10.1080/0964704x.2012.761076
-      urls:
-        europepmc: https://europepmc.org/article/MED/23789971
-    annotation:
-      id: ea9e2596-9b84-4d92-921f-c6ebfe7ba915
-      text: Two bundles relate the cerebral cortex to the cerebellum-an anterior (frontopontine) projection (Arnold's bundle) and a posterior (temporo-occipito-parietal-pontine) projection (Türck's bundle).
-      locator: Abstract
-    check:
-      by: codex
-  - id: 8b710e81-a86e-472b-96f6-6a6b20e8e889
+      by: claude-opus
+  - id: 13742902-b240-4f39-94fc-513ed8dc4a5d
     region: reticulospinal-tract
-    statement: In monkeys, the brainstem's reticular formation can influence arm muscles on both sides of the body.
+    statement: In monkeys, the reticulospinal tract connects directly to motoneurons of hand muscles.
     tier: single-study
-    year: 2006
-    doi: 10.1007/s00221-006-0374-1
+    year: 2009
+    doi: 10.1523/jneurosci.3720-08.2009
     attributedTo:
-      - id: 86f302d5-a4bd-42fa-8211-8d9429afad3d
-        name: Adam G. Davidson
-      - id: d191b740-f94c-4ccb-9a19-3ca1e886212b
-        name: John A. Buford
+      - id: 70177bb7-8dcc-457a-a19e-4506ef4fcaf9
+        name: C. Nicholas Riddle
+      - id: 59308cf1-c427-49a8-9775-462b83d65493
+        name: Steve A. Edgley
+      - id: 10477f84-ad94-483a-b1a2-64bc8f1de000
+        name: Stuart N. Baker
     artifact:
-      name: "Bilateral actions of the reticulospinal tract on arm and shoulder muscles in the monkey: stimulus triggered averaging"
-      primaryUrl: https://doi.org/10.1007/s00221-006-0374-1
+      name: Direct and Indirect Connections with Upper Limb Motoneurons from the Primate Reticulospinal Tract
+      primaryUrl: https://doi.org/10.1523/jneurosci.3720-08.2009
       urls:
-        europepmc: https://europepmc.org/article/MED/16506008
+        europepmc: https://europepmc.org/article/MED/19369568
     annotation:
-      id: eb82f35c-30ea-4058-85ab-920d1765678e
-      text: Ipsilateral and contralateral PStEs were equally prevalent; bilateral responses were typical.
+      id: 2274cb26-097a-45ba-8571-4a480e825ce4
+      text: We found that motoneurons receive monosynaptic and disynaptic reticulospinal inputs, including monosynaptic excitatory connections to motoneurons that innervate intrinsic hand muscles, a connection not previously known to exist.
       locator: Abstract
     check:
-      by: codex
-  - id: 8ae5b4df-ba89-4b92-929d-71046727faee
+      by: claude-opus
+  - id: 1ddb4b9b-e9e7-4c86-9b33-93bb1cb7bd24
     region: medial-lemniscus
-    statement: Damage in the medial part of the medial lemniscus can tilt a person's sense of vertical.
+    statement: In some people, a branch of the motor pathway runs through the medial lemniscus in the brainstem.
     tier: single-study
-    year: 2008
-    doi: 10.1093/brain/awn201
+    year: 2009
+    doi: 10.1097/wnr.0b013e32832a5c86
     attributedTo:
-      - id: ffec77e4-4e98-4f6b-bcc7-dd42d10904d8
-        name: A. Zwergal
-      - id: a0d2e8d7-39a3-4620-b0d3-fa5d7243d707
-        name: J. Buttner-Ennever
-      - id: 871e88d2-71c5-4fa2-8fba-1431c50df905
-        name: T. Brandt
+      - id: 7b9d7f28-25ae-405b-80e2-eacf15fbf512
+        name: Ji Heon Hong
+      - id: b1682cdf-4723-4f11-8d73-2d8d2e7d97d6
+        name: Su Min Son
+      - id: 1bb0d0b5-23d6-4abe-adf2-f1c44614ae90
+        name: Woo Mok Byun
     artifact:
-      name: An ipsilateral vestibulothalamic tract adjacent to the medial lemniscus in humans
-      primaryUrl: https://doi.org/10.1093/brain/awn201
+      name: Aberrant pyramidal tract in medial lemniscus of brainstem in the human brain
+      primaryUrl: https://doi.org/10.1097/wnr.0b013e32832a5c86
       urls:
-        europepmc: https://europepmc.org/article/MED/18772222
+        europepmc: https://europepmc.org/article/MED/19402216
     annotation:
-      id: feed520b-7533-4df0-8c35-c728dba2de84
-      text: "In all cases, an isolated ipsilateral deviation of the subjective visual vertical (mean: 4.1, range: 2.7- 6.6) was found without any further signs of vestibular or eye movement disorders like ocular torsion or skew deviation. Distinct lesions in thin-slice brainstem MRI showed an overlap zone in the medial portion of the medial lemniscus."
+      id: 5642ba00-956c-4aff-9bd4-4365effaf49b
+      text: The aberrant pyramidal tract (APT) refers to the collateral pathway of the pyramidal tract through the medial lemniscus in the brainstem.
       locator: Abstract
     check:
-      by: codex
-  - id: 5dc9b79f-6599-4b1c-ac91-60d695474498
-    region: medial-lemniscus
-    statement: Some pyramidal tract fibers normally travel through the medial lemniscus in the human brainstem.
-    tier: single-study
-    year: 2001
-    doi: 10.1159/000052099
-    attributedTo:
-      - id: 8b702f89-a617-41f0-86ff-b498c376ccdd
-        name: Mariko Yamashita
-      - id: 2dda19a8-39c3-4840-80eb-4d3db847eeba
-        name: Toru Yamamoto
-    artifact:
-      name: Aberrant Pyramidal Tract in the Medial Lemniscus of the Human Brainstem:Normal Distribution and PathologicalChanges
-      primaryUrl: https://doi.org/10.1159/000052099
-      urls:
-        europepmc: https://europepmc.org/article/MED/11244269
-    annotation:
-      id: 89a15ead-e151-4819-b93a-3fb04a2c1b79
-      text: We were able to identify the APT in all brains except for one with holoprosencephaly. The APT left the pyramidal tract within the crus cerebri and passed in the medial lemniscus of the pons through the upper medulla oblongata.
-      locator: Abstract
-    check:
-      by: codex
-  - id: cf820980-eeb8-4a70-b069-6057669ba183
-    region: corticopontine-tract-occipital
-    statement: The corticopontine tract can degenerate in sporadic olivopontocerebellar atrophy.
-    tier: single-study
-    year: 1991
-    doi: 10.1007/bf01600284
-    attributedTo:
-      - id: bdf7a318-cd98-4731-80b1-822bf1999711
-        name: S. Yagishita
-      - id: 47847eac-a7da-41f2-be7d-0ca3a0e12b93
-        name: S. Yokoi
-      - id: 815fd0cc-104a-48c4-bb7b-8e29677beea8
-        name: K. Iwabuchi
-    artifact:
-      name: Degeneration of the corticopontine tract in olivopontocerebellar atrophy
-      primaryUrl: https://doi.org/10.1007/bf01600284
-      urls:
-        europepmc: https://europepmc.org/article/MED/1899961
-    annotation:
-      id: 307846f9-9cec-4b9e-bfcc-3cd8e9b0a379
-      text: Five of nine cases showed degeneration of the myelinated nerve fibres in this tract.
-      locator: Abstract
-    check:
-      by: codex
+      by: claude-opus
   - id: bd0f89f7-3fdf-4fdf-8227-050ec9dc7033
     region: middle-longitudinal-fasciculus
     statement: The human middle longitudinal fasciculus runs medial to the arcuate fasciculus.
@@ -2290,4 +1475,1182 @@ facts:
       text: On the basis of our findings, fiber dissection provides evidence for a long horizontal bundle medial to the arcuate fasciculus and extending to the superior temporal gyrus.
       locator: Abstract
     check:
-      by: codex
+      by: claude-opus
+  - id: 08928aef-fc9a-4a4a-b486-51262790142b
+    region: frontal-aslant-tract
+    statement: Electrical stimulation of the left frontal aslant tract during awake surgery can provoke stuttering.
+    tier: single-study
+    year: 2015
+    doi: 10.1007/s00415-015-7949-3
+    attributedTo:
+      - id: e1a98f34-791c-4ac9-83f6-0e26923b6330
+        name: Rahsan Kemerdere
+      - id: ad264b78-579d-45ad-bdb1-72d26be0c1a6
+        name: Nicolas Menjot de Champfleur
+      - id: 9efa87d2-3a89-47a9-afec-3d97b147b9be
+        name: Jérémy Deverdun
+    artifact:
+      name: "Role of the left frontal aslant tract in stuttering: a brain stimulation and tractographic study"
+      primaryUrl: https://doi.org/10.1007/s00415-015-7949-3
+      urls:
+        europepmc: https://europepmc.org/article/MED/26559819
+    annotation:
+      id: f12b2f6b-ced2-47f7-b5d3-da7398e3a307
+      text: All patients experienced intraoperative stuttering during axonal electrostimulation. On postsurgical tractographies, the subcortical distribution of stimulated sites matched the topographical position of the left frontal aslant tract.
+      locator: Abstract
+    check:
+      by: claude-opus
+  - id: 199d5357-7502-43a4-af4b-a4e0183a30f0
+    region: frontal-aslant-tract
+    statement: The left frontal aslant tract links the posterior inferior frontal gyrus to the pre-SMA.
+    tier: single-study
+    year: 2018
+    doi: 10.1162/jocn_a_01244
+    attributedTo:
+      - id: fcc199c0-1b3e-459a-8876-a458f8fdeec0
+        name: Benjamin L. Chernoff
+      - id: 172787d7-d6d1-4f8f-ba3a-c2cf69b7cc24
+        name: Alex Teghipco
+      - id: 698801c2-a502-40bc-880f-73a4d08d4049
+        name: Frank E. Garcea
+    artifact:
+      name: "A Role for the Frontal Aslant Tract in Speech Planning: A Neurosurgical Case Study"
+      primaryUrl: https://doi.org/10.1162/jocn_a_01244
+      urls:
+        europepmc: https://europepmc.org/article/MED/29569513
+    annotation:
+      id: 2e23b74a-3270-4b87-b9eb-06a2b9973cb8
+      text: A role in speech planning has been proposed for a recently described pathway, the frontal aslant tract (FAT), which connects the posterior inferior frontal gyrus to the pre-SMA.
+      locator: Abstract
+    check:
+      by: claude-opus
+  - id: b25324f6-36e4-43c4-8659-30f6a40943eb
+    region: corticopontine-tract-frontal
+    statement: The frontopontine projection, called Arnold's bundle, links the frontal cortex to the cerebellum.
+    tier: established
+    year: 2013
+    doi: 10.1080/0964704x.2012.761076
+    attributedTo:
+      - id: 8b8d3245-8476-490f-92a6-be147c1860ed
+        name: Eliasz Engelhardt
+    artifact:
+      name: Cerebrocerebellar System and Türck's Bundle
+      primaryUrl: https://doi.org/10.1080/0964704x.2012.761076
+      urls:
+        europepmc: https://europepmc.org/article/MED/23789971
+    annotation:
+      id: 6334f457-6354-4c3f-9bbe-619dcd9a11bb
+      text: Two bundles relate the cerebral cortex to the cerebellum-an anterior (frontopontine) projection (Arnold's bundle) and a posterior (temporo-occipito-parietal-pontine) projection (Türck's bundle).
+      locator: Abstract
+    check:
+      by: claude-opus
+  - id: c35151cb-e783-4726-b402-b2597ead7324
+    region: anterior-thalamic-radiation
+    statement: Diffusion imaging suggests the medial forebrain bundle and anterior thalamic radiation converge.
+    tier: single-study
+    year: 2012
+    doi: 10.1176/appi.neuropsych.11080180
+    attributedTo:
+      - id: 25c10304-3625-4428-a286-4e03a216c6aa
+        name: Volker A. Coenen
+      - id: 5eb483a2-de72-4fac-acc9-33c6129b8f72
+        name: Jaak Panksepp
+      - id: d897cab9-1646-4c58-98bd-0cbf91c98442
+        name: Trevor A. Hurwitz
+    artifact:
+      name: "Human Medial Forebrain Bundle (MFB) and Anterior Thalamic Radiation (ATR): Imaging of Two Major Subcortical Pathways and the Dynamic Balance of Opposite Affects in Understanding Depression"
+      primaryUrl: https://doi.org/10.1176/appi.neuropsych.11080180
+      urls:
+        europepmc: https://europepmc.org/article/MED/22772671
+    annotation:
+      id: 9e06c170-dedd-4305-bebf-aca8425490e2
+      text: Authors highlight novel connectivity, such as supero-lateral-branch MFB and ATR convergence, caudally as well as rostrally, in the anterior limb of the internal capsule and medial prefrontal cortex.
+      locator: Abstract
+    check:
+      by: claude-opus
+  - id: 7ab3f5f3-246d-45e5-9cdf-a2f5244d15a2
+    region: anterior-thalamic-radiation
+    statement: The anterior thalamic radiation carries nerve fibers between the thalamus and prefrontal cortex.
+    tier: established
+    year: 2010
+    doi: 10.1016/j.pscychresns.2010.04.013
+    attributedTo:
+      - id: 3ad56bca-5a4c-4745-8609-eac573420710
+        name: Daniel Mamah
+      - id: f37ab789-603c-41cf-8ad3-d1879fae08b5
+        name: Thomas E. Conturo
+      - id: 5a62e3c6-6a0d-43b2-8298-5e4a9a933de1
+        name: Michael P. Harms
+    artifact:
+      name: "Anterior thalamic radiation integrity in schizophrenia: A diffusion-tensor imaging study"
+      primaryUrl: https://doi.org/10.1016/j.pscychresns.2010.04.013
+      urls:
+        europepmc: https://europepmc.org/article/MED/20619618
+    annotation:
+      id: 33135497-700c-43eb-909b-67f9ba03a0d5
+      text: The anterior limb of the internal capsule (ALIC) is a white matter structure, the medial portion of which includes the anterior thalamic radiation (ATR) carrying nerve fibers between thalamus and prefrontal cortex.
+      locator: Abstract
+    check:
+      by: claude-opus
+  - id: 31bb2cec-2acc-49ec-b23c-4aaac0551590
+    region: anterior-thalamic-radiation
+    statement: People with schizophrenia had lower white matter anisotropy in the right anterior internal capsule.
+    tier: single-study
+    year: 2010
+    doi: 10.1016/j.pscychresns.2010.04.013
+    attributedTo:
+      - id: 3ad56bca-5a4c-4745-8609-eac573420710
+        name: Daniel Mamah
+      - id: f37ab789-603c-41cf-8ad3-d1879fae08b5
+        name: Thomas E. Conturo
+      - id: 5a62e3c6-6a0d-43b2-8298-5e4a9a933de1
+        name: Michael P. Harms
+    artifact:
+      name: "Anterior thalamic radiation integrity in schizophrenia: A diffusion-tensor imaging study"
+      primaryUrl: https://doi.org/10.1016/j.pscychresns.2010.04.013
+      urls:
+        europepmc: https://europepmc.org/article/MED/20619618
+    annotation:
+      id: 36631635-d44e-4598-a5fe-998498254495
+      text: Compared with controls, schizophrenia participants had 4.55% lower anisotropy in right tALIC, and 5.38% lower anisotropy in right mALIC. There were no significant group anisotropy differences on the left.
+      locator: Abstract
+    check:
+      by: claude-opus
+  - id: a7775fde-a002-40bd-9bcf-137f12d8bb35
+    region: superior-frontal-sulcus
+    statement: The superior frontal sulcus is the major sulcus on the dorsolateral frontal cortex.
+    tier: established
+    year: 2024
+    doi: 10.1002/hbm.26635
+    attributedTo:
+      - id: 45f6c79e-2bcb-431d-a0b7-bdbdd39a151c
+        name: Kristina Drudik
+      - id: a26831db-1691-49ff-bef9-149a878dbced
+        name: Michael Petrides
+    artifact:
+      name: "The superior frontal sulcus in the human brain: Morphology and probability maps"
+      primaryUrl: https://doi.org/10.1002/hbm.26635
+      urls:
+        europepmc: https://europepmc.org/article/MED/38544425
+    annotation:
+      id: 42622dc0-28f5-4ce1-b4e2-e256e0e97b2c
+      text: The superior frontal sulcus (SFS) is the major sulcus on the dorsolateral frontal cortex that defines the lateral limit of the superior frontal gyrus.
+      locator: Abstract
+    check:
+      by: claude-opus
+  - id: 392c6a7c-7df7-42fe-bf75-1cc8c89c1ff4
+    region: postcentral-sulcus
+    statement: Different segments of the postcentral sulcus line up with sensorimotor maps of different body parts.
+    tier: single-study
+    year: 2015
+    doi: 10.1111/ejn.13049
+    attributedTo:
+      - id: 606daa1d-e60a-43bd-bdab-c974235f4e20
+        name: Veronika Zlatkina
+      - id: 6d848b0a-c6ff-40a8-88e1-bf1dfb871d65
+        name: Céline Amiez
+      - id: a26831db-1691-49ff-bef9-149a878dbced
+        name: Michael Petrides
+    artifact:
+      name: The postcentral sulcal complex and the transverse postcentral sulcus and their relation to sensorimotor functional organization
+      primaryUrl: https://doi.org/10.1111/ejn.13049
+      urls:
+        europepmc: https://europepmc.org/article/MED/26296305
+    annotation:
+      id: 6fd1f4dd-6585-46ad-a233-f4b168272753
+      text: The findings demonstrate that the postcentral sulcus of each subject may be divided into five segments and there is a tight relationship between sensorimotor representations of different body parts and specific segments of the postcentral sulcus.
+      locator: Abstract
+    check:
+      by: claude-opus
+  - id: ccc8ef56-f26c-4bf6-b69b-22d5d21ffb1c
+    region: intraparietal-sulcus
+    statement: The human intraparietal sulci respond selectively to changes in the number of items seen.
+    tier: single-study
+    year: 2004
+    doi: 10.1016/j.neuron.2004.10.014
+    attributedTo:
+      - id: b75419e2-7536-4613-9e4d-0a8b9f3dc969
+        name: Manuela Piazza
+      - id: f9d5fdd7-b0f5-490e-b9ba-769a6d019a2d
+        name: Véronique Izard
+      - id: e98ee4d0-8701-4d0c-8ff0-96736998528c
+        name: Philippe Pinel
+    artifact:
+      name: Tuning Curves for Approximate Numerosity in the Human Intraparietal Sulcus
+      primaryUrl: https://doi.org/10.1016/j.neuron.2004.10.014
+      urls:
+        europepmc: https://europepmc.org/article/MED/15504333
+    annotation:
+      id: a0efbf10-10ec-4631-ab3a-090c1a4c4f88
+      text: When participants viewed sets of items with a variable number, the bilateral intraparietal sulci responded selectively to number change.
+      locator: Abstract
+    check:
+      by: claude-opus
+  - id: 6d07355f-73ea-4fd7-87fa-1602f6f16168
+    region: intraparietal-sulcus
+    statement: Intraparietal sulcus lesions can impair spatial attention in patients.
+    tier: single-study
+    year: 2011
+    doi: 10.1093/brain/awr085
+    attributedTo:
+      - id: d4e8b750-36a7-40b9-99c6-8f8592ee9a57
+        name: Céline R. Gillebert
+      - id: f08760d8-1070-494f-b804-397f8bedd666
+        name: Dante Mantini
+      - id: 7eb3e8d6-b7d6-40bf-bf03-816d87d591d6
+        name: Vincent Thijs
+    artifact:
+      name: Lesion evidence for the critical role of the intraparietal sulcus in spatial attention
+      primaryUrl: https://doi.org/10.1093/brain/awr085
+      urls:
+        europepmc: https://europepmc.org/article/MED/21576110
+    annotation:
+      id: db011aab-8d13-483d-bfec-ab80e520989a
+      text: The ability of the patients with an intraparietal sulcus lesion to reorient their spatial focus of attention and to select between competing stimuli was impaired for contralesional targets compared with controls
+      locator: Abstract
+    check:
+      by: claude-opus
+  - id: 3ef65f7d-fe8b-473c-a74a-0869b9e6ee22
+    region: precentral-sulcus-inferior-part
+    statement: The inferior precentral sulcus is usually the sulcus just behind the sylvian ascending ramus.
+    tier: single-study
+    year: 1989
+    doi: null
+    attributedTo:
+      - id: 345197f4-fa36-4147-81f4-efe049ed6b03
+        name: Ebeling U
+      - id: 19ab43f8-cc76-40cd-a6db-f3f00ba16cc5
+        name: Steinmetz H
+      - id: de07d5fc-e7bd-434c-9728-f2ee80824e58
+        name: Huang Y
+    artifact:
+      name: Topography and identification of the inferior precentral sulcus in MR imaging.
+      primaryUrl: https://europepmc.org/article/MED/2505537
+      urls:
+        europepmc: https://europepmc.org/article/MED/2505537
+    annotation:
+      id: 5076fa00-f0f0-4801-8083-4f59cab554e1
+      text: Most frequently, the inferior precentral sulcus is the sulcus posterior to the anterior ascending sylvian ramus (95% in the MR study, 87% in the anatomic study).
+      locator: Abstract
+    check:
+      by: claude-opus
+  - id: 6dc3aa17-5b66-4a73-9d93-50b54cacb168
+    region: transverse-occipital-sulcus
+    statement: Disrupting the transverse occipital sulcus with TMS impairs scene but not object categorization.
+    tier: single-study
+    year: 2013
+    doi: 10.1162/jocn_a_00372
+    attributedTo:
+      - id: 47167509-121d-4088-bc83-0bff5cb3e385
+        name: Rachel E. Ganaden
+      - id: 4364b9f4-8b3c-4a0b-b49d-990660fc6577
+        name: Caitlin R. Mullin
+      - id: f9df2d2c-991a-4bab-aee8-d5447835def9
+        name: Jennifer K. E. Steeves
+    artifact:
+      name: Transcranial Magnetic Stimulation to the Transverse Occipital Sulcus Affects Scene but Not Object Processing
+      primaryUrl: https://doi.org/10.1162/jocn_a_00372
+      urls:
+        europepmc: https://europepmc.org/article/MED/23410031
+    annotation:
+      id: 97eb85a9-6462-4b93-8cb0-b78b2c3afd43
+      text: Transiently interrupting the TOS resulted in significantly lower accuracies for scene categorization compared with control conditions. This demonstrates a causal role of the TOS in scene processing
+      locator: Abstract
+    check:
+      by: claude-opus
+  - id: 9106ce64-382f-4de1-a398-baeea15f42ba
+    region: transverse-occipital-sulcus
+    statement: The transverse occipital sulcus responds mainly to scenes, unlike the nearby inferior IPS.
+    tier: single-study
+    year: 2013
+    doi: 10.1162/jocn_a_00422
+    attributedTo:
+      - id: defcefd8-c72d-4571-a3f2-43c98a1442a3
+        name: Katherine C. Bettencourt
+      - id: 81223b87-0ce5-4929-a068-e4add212a35c
+        name: Yaoda Xu
+    artifact:
+      name: The Role of Transverse Occipital Sulcus in Scene Perception and Its Relationship to Object Individuation in Inferior Intraparietal Sulcus
+      primaryUrl: https://doi.org/10.1162/jocn_a_00422
+      urls:
+        europepmc: https://europepmc.org/article/MED/23662863
+    annotation:
+      id: 4d118294-d8a0-4a3d-8d9a-41fc6c67e253
+      text: the response of TOS was predominantly scene selective, whereas activity in inferior IPS was primarily driven by the number of objects present in the display, regardless of scene context.
+      locator: Abstract
+    check:
+      by: claude-opus
+  - id: 3f85ca56-e0fa-47f0-adca-4ad7bf22b231
+    region: transverse-occipital-sulcus
+    statement: The transverse occipital sulcus responds less to objects of unusual size for their scene.
+    tier: single-study
+    year: 2021
+    doi: 10.1038/s42003-021-02294-9
+    attributedTo:
+      - id: 307fd27c-0218-472e-a1a7-d19382219d30
+        name: Lauren E. Welbourne
+      - id: 1f0e7316-470b-4baa-95ab-11611f7863f6
+        name: Aditya Jonnalagadda
+      - id: 3ba5c47a-c9db-41c4-852a-52fca71f54fd
+        name: Barry Giesbrecht
+    artifact:
+      name: The transverse occipital sulcus and intraparietal sulcus show neural selectivity to object-scene size relationships
+      primaryUrl: https://doi.org/10.1038/s42003-021-02294-9
+      urls:
+        europepmc: https://europepmc.org/article/MED/34158579
+    annotation:
+      id: f6da8f77-de2a-4d86-a9f4-bfe20bc6e7bb
+      text: "We find that regions involved in scene processing (transverse occipital sulcus) and spatial attention (intraparietal sulcus) have the strongest responsiveness and selectivity to object-scene scale consistency: reduced activity to mis-scaled objects (either unusually smaller or larger)."
+      locator: Abstract
+    check:
+      by: claude-opus
+  - id: ee43621b-270a-4233-983d-a78d99082e3f
+    region: precentral-sulcus-superior-part
+    statement: The frontal eye field lies at the ventral part of the superior precentral sulcus.
+    tier: established
+    year: 2012
+    doi: 10.1016/j.neuroimage.2011.11.051
+    attributedTo:
+      - id: 49a5d1ed-82c8-47e2-9651-55505e15aa48
+        name: J. Derrfuss
+      - id: 5e49c944-2a72-4bdd-9257-54eb87486950
+        name: V.L. Vogt
+      - id: 1f41d16f-a3f5-4928-8a13-25a21763b80a
+        name: C.J. Fiebach
+    artifact:
+      name: "Functional organization of the left inferior precentral sulcus: Dissociating the inferior frontal eye field and the inferior frontal junction"
+      primaryUrl: https://doi.org/10.1016/j.neuroimage.2011.11.051
+      urls:
+        europepmc: https://europepmc.org/article/MED/22155041
+    annotation:
+      id: 7bda0ea3-6cc3-4b77-9a29-5cf9896430e1
+      text: The FEF has been extensively studied and has been found to lie at the ventral part of the superior precentral sulcus.
+      locator: Abstract
+    check:
+      by: claude-opus
+  - id: 84d519ec-234c-4f5f-96db-976d675b70f4
+    region: inferior-temporal-sulcus
+    statement: Surgeons can reach the amygdala and hippocampus via the inferior temporal sulcus.
+    tier: single-study
+    year: 2003
+    doi: 10.1093/neurosurgery/52.5.1117
+    attributedTo:
+      - id: 2dee532c-db72-419a-b562-0f7f81e23703
+        name: Yasushi Miyagi
+      - id: a257ce3d-5dd7-4942-a720-26f879b9777f
+        name: Fumio Shima
+      - id: b132e164-c8a2-4837-940e-bbeffd0c5bce
+        name: Katsuya Ishido
+    artifact:
+      name: Inferior Temporal Sulcus Approach for Amygdalohippocampectomy Guided by a Laser Beam of Stereotactic Navigator
+      primaryUrl: https://doi.org/10.1093/neurosurgery/52.5.1117
+      urls:
+        europepmc: https://europepmc.org/article/MED/12699556
+    annotation:
+      id: 8f0389a1-684c-4c31-b2dd-7b5a1a5f4a95
+      text: Combined with the stereotactic navigation system, the ITS approach provides the least invasive amygdalohippocampectomy that preserves optic radiation.
+      locator: Abstract
+    check:
+      by: claude-opus
+  - id: 476ec711-6e3c-42c8-bc89-c274ff31aee9
+    region: white-matter-of-telencephalon
+    statement: In humans, the corpus callosum holds almost 80% of the brain's commissural axons.
+    tier: established
+    year: 2024
+    doi: 10.3389/fnana.2023.1276325
+    attributedTo:
+      - id: e9bad126-6829-4059-8ca4-94c6e9ba946b
+        name: Maria Gavrish
+      - id: 24467e38-b463-4974-a0dc-5f0f3c8dd760
+        name: Angelina Kustova
+      - id: b8bcecdc-ef09-41f4-828e-e4805233c3a6
+        name: Juan C. Celis Suescún
+    artifact:
+      name: "Molecular mechanisms of corpus callosum development: a four-step journey"
+      primaryUrl: https://doi.org/10.3389/fnana.2023.1276325
+      urls:
+        europepmc: https://europepmc.org/article/MED/38298831
+    annotation:
+      id: af973195-b352-4182-a70c-3d02db9f89d7
+      text: In humans it contains almost 80% of all commissural axons in the brain.
+      locator: Abstract
+    check:
+      by: claude-opus
+  - id: 46278779-ada1-47a9-85bf-d167df08de8d
+    region: white-matter-of-telencephalon
+    statement: Corpus callosum axons first grow toward the midline, then cross it into the opposite hemisphere.
+    tier: single-study
+    year: 2024
+    doi: 10.3389/fnana.2023.1276325
+    attributedTo:
+      - id: e9bad126-6829-4059-8ca4-94c6e9ba946b
+        name: Maria Gavrish
+      - id: 24467e38-b463-4974-a0dc-5f0f3c8dd760
+        name: Angelina Kustova
+      - id: b8bcecdc-ef09-41f4-828e-e4805233c3a6
+        name: Juan C. Celis Suescún
+    artifact:
+      name: "Molecular mechanisms of corpus callosum development: a four-step journey"
+      primaryUrl: https://doi.org/10.3389/fnana.2023.1276325
+      urls:
+        europepmc: https://europepmc.org/article/MED/38298831
+    annotation:
+      id: 1e98d83b-728d-42fc-9d2b-1d8aa3ad6bae
+      text: During the second stage, callosal axons navigate toward the midline within a compact bundle. Next stage is the midline crossing into contralateral hemisphere.
+      locator: Abstract
+    check:
+      by: claude-opus
+  - id: 21a6894b-fd7c-4504-abe9-a9becbbaff1a
+    region: choroid-plexus
+    statement: In brain organoids, SARS-CoV-2 infects choroid plexus cells and damages the blood-CSF barrier.
+    tier: single-study
+    year: 2020
+    doi: 10.1016/j.stem.2020.10.001
+    attributedTo:
+      - id: 59295a12-96d2-4f8b-88f8-f4f30847dc28
+        name: Laura Pellegrini
+      - id: 7a6c89c6-3c28-4759-b3a3-6de9e05a1a2c
+        name: Anna Albecka
+      - id: 901ba966-7519-4692-a5f8-72df60030e08
+        name: Donna L. Mallery
+    artifact:
+      name: SARS-CoV-2 Infects the Brain Choroid Plexus and Disrupts the Blood-CSF Barrier in Human Brain Organoids
+      primaryUrl: https://doi.org/10.1016/j.stem.2020.10.001
+      urls:
+        europepmc: https://europepmc.org/article/MED/33113348
+    annotation:
+      id: e6bf397a-21be-4ee9-b624-7bd7b98ee60d
+      text: Finally, we show that infection with SARS-CoV-2 damages the choroid plexus epithelium, leading to leakage across this important barrier that normally prevents entry of pathogens, immune cells, and cytokines into cerebrospinal fluid and the brain.
+      locator: Abstract
+    check:
+      by: claude-opus
+  - id: 7a4d50d3-7e3b-4126-acfc-a00bca99b83f
+    region: choroid-plexus
+    statement: Half of childhood choroid plexus tumors studied contained DNA related to simian virus 40.
+    tier: single-study
+    year: 1992
+    doi: 10.1056/nejm199204093261504
+    attributedTo:
+      - id: 0c92b8dc-a30b-418e-9199-e904e3d87c71
+        name: Daniel J. Bergsagel
+      - id: 6fd9210e-3a24-475f-9ea0-942769f79674
+        name: Milton J. Finegold
+      - id: 67d6c53a-7e95-493d-bc20-075bab1a2869
+        name: Janet S. Butel
+    artifact:
+      name: DNA Sequences Similar to Those of Simian Virus 40 in Ependymomas and Choroid Plexus Tumors of Childhood
+      primaryUrl: https://doi.org/10.1056/nejm199204093261504
+      urls:
+        europepmc: https://europepmc.org/article/MED/1312224
+    annotation:
+      id: 483bc65a-40c5-4831-b819-cab0a3180b53
+      text: Half of the choroid plexus tumors and most of the ependymomas that we studied contained and expressed a segment of T-antigen gene related to SV40.
+      locator: Abstract
+    check:
+      by: claude-opus
+  - id: 0ff0bda8-7470-4222-9cf9-8e169f452fed
+    region: hippocampal-commissure
+    statement: In mice, a delayed hippocampal commissure goes with a later missing corpus callosum.
+    tier: single-study
+    year: 1997
+    doi: 10.1002/(sici)1098-1063(1997)7:1<2::aid-hipo2>3.0.co;2-r
+    attributedTo:
+      - id: 839999c3-096c-44f6-ae03-f6e234f62e6b
+        name: D.J. Livy
+      - id: 741cf261-9103-493a-89aa-86c5efb8b244
+        name: Douglas Wahlsten
+    artifact:
+      name: Retarded formation of the hippocampal commissure in embryos from mouse strains lacking a corpus callosum
+      primaryUrl: https://doi.org/10.1002/(sici)1098-1063(1997)7:1<2::aid-hipo2>3.0.co;2-r
+      urls:
+        europepmc: https://europepmc.org/article/MED/9138666
+    annotation:
+      id: 8c536c94-2427-4938-b80e-10b5bca068bd
+      text: This delay in time of crossing was correlated with later CC defect expression.
+      locator: Abstract
+    check:
+      by: claude-opus
+  - id: 43d16429-e6c5-4fc9-ba8a-c36ff3fd2ee9
+    region: mediodorsal-nucleus
+    statement: In human and monkey fetuses, mediodorsal cholinesterase staining rises then fades.
+    tier: single-study
+    year: 1983
+    doi: 10.1002/cne.902190405
+    attributedTo:
+      - id: f2ee99e9-7630-4cf8-8f4c-272bb0c928eb
+        name: Ivica Kostovic
+      - id: bb5456ce-7677-41b2-83ca-2d463abbd4e5
+        name: Patricia S. Goldman‐Rakic
+    artifact:
+      name: Transient cholinesterase staining in the mediodorsal nucleus of the thalamus and its connections in the developing human and monkey brain
+      primaryUrl: https://doi.org/10.1002/cne.902190405
+      urls:
+        europepmc: https://europepmc.org/article/MED/6196382
+    annotation:
+      id: cefe215a-2494-4219-8638-b74ea9d432ba
+      text: The dramatic but transient increase in ChE staining in MD during fetal development as well as the sequentially related changes in its projections indicate that this early appearing enzyme may play a role in the development of the frontal lobe
+      locator: Abstract
+    check:
+      by: claude-opus
+  - id: ec401f17-bb7e-4bfd-9eda-756cbb463e89
+    region: ventral-anterior-nucleus
+    statement: In dogs, the ventral anterior nucleus sends projections to the head of the caudate nucleus.
+    tier: single-study
+    year: 1986
+    doi: 10.1002/cne.902470104
+    attributedTo:
+      - id: fe3eee77-79cc-4e9d-b995-a30a540e8743
+        name: Duke Tanaka
+      - id: d0aba248-c423-498b-8f12-0e1f7276939f
+        name: Lori G. Isaacson
+      - id: 01c31f7b-a553-4946-b320-2f2fc76915d0
+        name: Beverly K. Trosko
+    artifact:
+      name: Thalamostriatal projections from the ventral anterior nucleus in the dog
+      primaryUrl: https://doi.org/10.1002/cne.902470104
+      urls:
+        europepmc: https://europepmc.org/article/MED/2423563
+    annotation:
+      id: 804318d8-f176-4a8d-bcbf-028a7927ebf6
+      text: Injections of tritiated leucine and proline into the lateral, central, and medial parts of VA resulted in anterograde label over the dorsolateral, midlateral, and dorsal parts of the head of the caudate nucleus, respectively.
+      locator: Abstract
+    check:
+      by: claude-opus
+  - id: 2debfbd8-32a6-4b7e-b6b3-1c2815e77715
+    region: basolateral-complex
+    statement: In mice, a set of basolateral amygdala neurons encodes how unpleasant pain feels.
+    tier: single-study
+    year: 2019
+    doi: 10.1126/science.aap8586
+    attributedTo:
+      - id: 361737b0-e164-4531-8863-da656be62047
+        name: Gregory Corder
+      - id: b3bf6ab8-791a-4d6a-92fb-40e830b5598b
+        name: Biafra Ahanonu
+      - id: bf26006b-1369-4b9f-95ba-317afa842979
+        name: Benjamin F. Grewe
+    artifact:
+      name: An amygdalar neural ensemble that encodes the unpleasantness of pain
+      primaryUrl: https://doi.org/10.1126/science.aap8586
+      urls:
+        europepmc: https://europepmc.org/article/MED/30655440
+    annotation:
+      id: 8c89d932-fc54-4772-94da-94fbc540cdec
+      text: we identified a distinct neural ensemble in the basolateral amygdala that encodes the negative affective valence of pain.
+      locator: Abstract
+    check:
+      by: claude-opus
+  - id: d67f272c-5bca-4a18-8021-2eb810eac87c
+    region: basolateral-complex
+    statement: In rats, basolateral amygdala lesions disrupt fear conditioning to both sound and light cues.
+    tier: single-study
+    year: 1995
+    doi: 10.1523/jneurosci.15-03-02301.1995
+    attributedTo:
+      - id: 17b24e5a-9942-42d1-8709-19d2055860e4
+        name: S Campeau
+      - id: 561af2a7-1a48-46e4-b9ad-b993ce4cdee5
+        name: M Davis
+    artifact:
+      name: Involvement of the central nucleus and basolateral complex of the amygdala in fear conditioning measured with fear-potentiated startle in rats trained concurrently with auditory and visual conditioned stimuli
+      primaryUrl: https://doi.org/10.1523/jneurosci.15-03-02301.1995
+      urls:
+        europepmc: https://europepmc.org/article/MED/7891168
+    annotation:
+      id: 9ca4f83e-3eff-47d3-8986-543b36ab9494
+      text: pre- or post-training electrolytic or NMDA-induced lesions of the basolateral complex of the amygdala, which damaged the lateral nucleus, and most of the basolateral nucleus, disrupted fear-potentiated startle to both CS modalities.
+      locator: Abstract
+    check:
+      by: claude-opus
+  - id: be053f34-8e66-4552-bc2f-dd928d44e8e3
+    region: olive
+    statement: The inferior olive provides the climbing fibers to Purkinje cells in the cerebellar cortex.
+    tier: established
+    year: 1998
+    doi: 10.1016/s0166-2236(98)01310-1
+    attributedTo:
+      - id: 2fdefead-5306-4054-b768-d84dcf7fa658
+        name: Chris I. De Zeeuw
+      - id: 730d5ab8-5e2f-4918-abef-5c472cda69d0
+        name: Casper C. Hoogenraad
+      - id: 8bf09094-74ac-4d03-bcde-eb0852250ac8
+        name: S.K.E. Koekkoek
+    artifact:
+      name: Microcircuitry and function of the inferior olive
+      primaryUrl: https://doi.org/10.1016/s0166-2236(98)01310-1
+      urls:
+        europepmc: https://europepmc.org/article/MED/9735947
+    annotation:
+      id: dc129e64-c8b3-4d93-92d3-cd6277ad2ffb
+      text: The inferior olive, which provides the climbing fibers to Purkinje cells in the cerebellar cortex, has been implicated in various functions, such as learning and timing of movements, and comparing intended with achieved movements.
+      locator: Abstract
+    check:
+      by: claude-opus
+  - id: 6a734551-621d-4ebc-8a68-7bd14807a439
+    region: lateral-nucleus
+    statement: In rats, neurons in the dorsal lateral amygdala respond to both sound and footshock.
+    tier: single-study
+    year: 1993
+    doi: 10.1037//0735-7044.107.3.444
+    attributedTo:
+      - id: 3d90e1d5-a1de-4da9-a3e5-92c30a9ded99
+        name: Lizabeth M. Romanski
+      - id: d20137c7-d390-4ab5-90f7-feacf9b9b28b
+        name: Marie-Christine Clugnet
+      - id: b8ea659d-8d6e-4650-9409-c0f4c0b19184
+        name: Fabio Bordi
+    artifact:
+      name: Somatosensory and auditory convergence in the lateral nucleus of the amygdala.
+      primaryUrl: https://doi.org/10.1037//0735-7044.107.3.444
+      urls:
+        europepmc: https://europepmc.org/article/MED/8329134
+    annotation:
+      id: 0990f4ac-e81f-4038-8d99-a31b8fb94cfe
+      text: Neurons in the dorsal subdivision of the AL responded to both somatosensory and auditory stimuli, whereas neurons in the ventrolateral AL responded only to somatosensory stimuli and neurons in the ventromedial AL did not respond to either stimuli.
+      locator: Abstract
+    check:
+      by: claude-opus
+  - id: 06d0ec69-6720-46a1-b199-fd3e22d34688
+    region: globus-pallidus-internal
+    statement: Unilateral right GPi deep brain stimulation reduced tics in two patients with Tourette's syndrome.
+    tier: single-study
+    year: 2012
+    doi: 10.1177/030006051204000545
+    attributedTo:
+      - id: 0df4066f-c624-4bcf-a53b-25f454d7cf4b
+        name: S Dong
+      - id: 778f769f-99fd-4272-828b-8e6bd72c4ecd
+        name: P Zhuang
+      - id: b89ec979-af56-4d5e-9cd4-6b91e2fa32f4
+        name: X-H Zhang
+    artifact:
+      name: "Unilateral Deep Brain Stimulation of the Right Globus Pallidus Internus in Patients with Tourette's Syndrome: Two Cases with Outcomes After 1 Year and a Brief Review of the Literature"
+      primaryUrl: https://doi.org/10.1177/030006051204000545
+      urls:
+        europepmc: https://europepmc.org/article/MED/23206487
+    annotation:
+      id: 909f6008-5322-4649-ab08-71250eb79ad5
+      text: Improvements in tic severity of 58.5% and 53.1% were observed at 12 months in the older and younger patient, respectively; improvements were determined by the Yale Global Tic Severity Scale.
+      locator: Abstract
+    check:
+      by: claude-opus
+  - id: f2268780-4ddc-4dfb-a97c-0241ac19bd73
+    region: globus-pallidus-internal
+    statement: In monkeys, GPi neuron activity did not track forearm rotation amplitude, direction or velocity.
+    tier: single-study
+    year: 2007
+    doi: 10.1016/j.brainres.2007.04.028
+    attributedTo:
+      - id: ee60fb6e-4e42-4582-bf47-8c55b1da7509
+        name: Martha Johnson Gdowski
+      - id: e407bf2d-8bff-4ff4-b871-804f3346b90e
+        name: Lee E. Miller
+      - id: 1da2bfc9-002f-422a-956e-b472d6ddbf88
+        name: Christina A. Bastianen
+    artifact:
+      name: Signaling patterns of globus pallidus internal segment neurons during forearm rotation
+      primaryUrl: https://doi.org/10.1016/j.brainres.2007.04.028
+      urls:
+        europepmc: https://europepmc.org/article/MED/17499221
+    annotation:
+      id: 857da6db-ddf6-48ee-a5ea-3daf4bf90439
+      text: Our analyses revealed no systematic relationship between the depth of modulation of GPi neurons and forearm rotation amplitude, direction, or velocity.
+      locator: Abstract
+    check:
+      by: claude-opus
+  - id: 9e4cb961-f938-48ef-ba8c-dbe5c048f699
+    region: stria-medullaris-thalami
+    statement: In rats, paraventricular nucleus fibers reach the pineal gland through the stria medullaris.
+    tier: single-study
+    year: 1986
+    doi: 10.1007/bf00212551
+    attributedTo:
+      - id: 4ddd1f05-b215-40ee-8609-050791dabbb1
+        name: Stefan Reuss
+      - id: 21897bc8-65ed-41f1-8532-3e385c3d714f
+        name: Morten M�ller
+    artifact:
+      name: Direct projections to the rat pineal gland via the stria medullaris thalami
+      primaryUrl: https://doi.org/10.1007/bf00212551
+      urls:
+        europepmc: https://europepmc.org/article/MED/3521883
+    annotation:
+      id: e4145af4-8415-47eb-b43f-bf98a495128e
+      text: Numerous peroxidase-positive fibers were observed, ipsilateral to the injection site, in the stria medullaris thalami and could be followed into the medial habenular nucleus and the habenular commissure.
+      locator: Abstract
+    check:
+      by: claude-opus
+  - id: 1a8f396a-9816-4957-9bea-e2bb1cfb2f51
+    region: stria-medullaris-thalami
+    statement: Diffusion tensor imaging can visualize the stria medullaris, the main input to the lateral habenula.
+    tier: single-study
+    year: 2016
+    doi: 10.1016/j.nicl.2016.10.018
+    attributedTo:
+      - id: 832d4ac3-c9a4-4741-94fc-c6bf337c263f
+        name: Ryan B. Kochanski
+      - id: 4bef9d97-0d13-441c-9a8e-7486e017156c
+        name: Robert Dawe
+      - id: be358acb-51f0-4741-bf3d-b8347e560c40
+        name: Daniel B. Eddelman
+    artifact:
+      name: Identification of the stria medullaris thalami using diffusion tensor imaging
+      primaryUrl: https://doi.org/10.1016/j.nicl.2016.10.018
+      urls:
+        europepmc: https://europepmc.org/article/MED/27872807
+    annotation:
+      id: 38bf0449-c86b-45d9-a98c-51f00999472a
+      text: In all hemispheres the SM was reliably visualized.
+      locator: Abstract
+    check:
+      by: claude-opus
+  - id: d2de5b61-aa50-44ff-b4ec-97303ce0dd4a
+    region: stria-medullaris-thalami
+    statement: The stria medullaris is a white matter tract linking frontolimbic areas to the habenula.
+    tier: established
+    year: 2018
+    doi: 10.3389/fnana.2018.00039
+    attributedTo:
+      - id: 3d3a85df-8e61-44b6-937d-19559bb9dbf5
+        name: Darren W. Roddy
+      - id: b029fbcc-c1e3-4caf-af51-120608086222
+        name: Elena Roman
+      - id: c12f455e-5b47-4eb0-bfda-7ae9b8c54f66
+        name: Shane Rooney
+    artifact:
+      name: "Awakening Neuropsychiatric Research Into the Stria Medullaris: Development of a Diffusion-Weighted Imaging Tractography Protocol of This Key Limbic Structure"
+      primaryUrl: https://doi.org/10.3389/fnana.2018.00039
+      urls:
+        europepmc: https://europepmc.org/article/MED/29867378
+    annotation:
+      id: 871c903f-b3f1-43f3-993b-e73fe0a9e372
+      text: The Stria medullaris (SM) Thalami is a discrete white matter tract that directly connects frontolimbic areas to the habenula, allowing the forebrain to influence midbrain monoaminergic output.
+      locator: Abstract
+    check:
+      by: claude-opus
+  - id: c3817d66-b900-4932-a6e0-8ffd74ef4520
+    region: anterior-hypothalamus
+    statement: In hamsters, vasopressin injected into the anterior hypothalamus increases biting attacks.
+    tier: single-study
+    year: 1997
+    doi: 10.1523/jneurosci.17-11-04331.1997
+    attributedTo:
+      - id: a45a2670-3586-4400-890b-c65814289fe1
+        name: Craig F. Ferris
+      - id: acdcc1e8-236b-4e76-98ed-f53f1e9710fb
+        name: Richard H. Melloni Jr
+      - id: e01d6f8a-c32a-4ab3-8ecf-af32ca5e47bd
+        name: Gary Koppel
+    artifact:
+      name: Vasopressin/Serotonin Interactions in the Anterior Hypothalamus Control Aggressive Behavior in Golden Hamsters
+      primaryUrl: https://doi.org/10.1523/jneurosci.17-11-04331.1997
+      urls:
+        europepmc: https://europepmc.org/article/MED/9151749
+    annotation:
+      id: e3252b1e-0129-4745-bd31-88615fa1fa0b
+      text: Conversely, AVP microinjections into the AH significantly shorten the latency to bite and increase biting attacks.
+      locator: Abstract
+    check:
+      by: claude-opus
+  - id: ac1c639b-f129-42bd-946b-c22d4addc46a
+    region: vestibular-nuclei
+    statement: In monkeys, vestibular nucleus neurons largely cancel signals from self-generated head movements.
+    tier: single-study
+    year: 2004
+    doi: 10.1523/jneurosci.3988-03.2004
+    attributedTo:
+      - id: 7cdacc12-2ffe-4ae5-b37c-6f3afa0c7a96
+        name: Jefferson E. Roy
+      - id: 024520ff-f656-4891-aaf1-cd444d54a3e7
+        name: Kathleen E. Cullen
+    artifact:
+      name: "Dissociating Self-Generated from Passively Applied Head Motion: Neural Mechanisms in the Vestibular Nuclei"
+      primaryUrl: https://doi.org/10.1523/jneurosci.3988-03.2004
+      urls:
+        europepmc: https://europepmc.org/article/MED/14999061
+    annotation:
+      id: 1b864a88-c593-4f91-8974-15d3396bf11a
+      text: Because self-generated vestibular inputs are selectively cancelled early in processing, we propose that this gating is important for the computation of spatial orientation and control of posture by higher-order structures.
+      locator: Abstract
+    check:
+      by: claude-opus
+  - id: 97cb7917-c98e-4cf7-af19-beb73a3058d1
+    region: vestibular-nuclei
+    statement: In guinea pigs, vestibular nucleus activity drops after same-side inner-ear loss, then recovers.
+    tier: single-study
+    year: 1998
+    doi: 10.1152/jn.1998.80.5.2352
+    attributedTo:
+      - id: 172b1ad7-b504-40db-b2a3-c5f0898e33e4
+        name: Laurence Ris
+      - id: 85bde32a-2108-471e-b85c-7ee1e0c8a185
+        name: Emile Godaux
+    artifact:
+      name: Neuronal Activity in the Vestibular Nuclei After Contralateral or Bilateral Labyrinthectomy in the Alert Guinea Pig
+      primaryUrl: https://doi.org/10.1152/jn.1998.80.5.2352
+      urls:
+        europepmc: https://europepmc.org/article/MED/9819248
+    annotation:
+      id: 6b931b8b-f1da-46fa-b935-0ce057038a7c
+      text: After unilateral labyrinthectomy, the resting discharge of the ipsilateral monosynaptically activated vestibular neurons fell from 36.9 +/- 21 spikes/s (basal activity) to 6.7 +/- 17.0 spikes/s 1 h after the lesion and then recovered
+      locator: Abstract
+    check:
+      by: claude-opus
+  - id: 35eaa39c-d8fa-4083-b47f-50a4c607981d
+    region: adenohypophysis
+    statement: In lymphocytic adenohypophysitis, ACTH is the anterior pituitary hormone most often impaired.
+    tier: single-study
+    year: 1997
+    doi: 10.1507/endocrj.44.1
+    attributedTo:
+      - id: 9cbbdd80-1e74-46aa-beaf-83ef9783d6b8
+        name: KOZO HASHIMOTO
+      - id: fa8b9fe3-943f-4362-96e2-a01672bfc1b9
+        name: TOSIHIRO TAKAO
+      - id: 66a77e2c-ed03-4cad-9580-8db8c062079d
+        name: SHINYA MAKINO
+    artifact:
+      name: Lymphocytic Adenohypophysitis and Lymphocytic Infundibuloneurohypophysitis.
+      primaryUrl: https://doi.org/10.1507/endocrj.44.1
+      urls:
+        europepmc: https://europepmc.org/article/MED/9152609
+    annotation:
+      id: 724e3979-2ea7-4917-bcdb-322106e8ebd9
+      text: Most patients showed signs of either isolated or multiple anterior pituitary hormone deficiency. ACTH secretion was impaired the most frequently, followed by TSH, gonadotropins, GH and PRL secretion.
+      locator: Abstract
+    check:
+      by: claude-opus
+  - id: 2ad7cb45-4c8e-4f17-999c-9a947d71d408
+    region: neurohypophysis
+    statement: In salt-loaded rats, glucose use rises in the posterior pituitary but not in hypothalamic nuclei.
+    tier: single-study
+    year: 1979
+    doi: 10.1126/science.462184
+    attributedTo:
+      - id: 9d26e52a-c835-4416-b433-0ddad452a25c
+        name: William J. Schwartz
+      - id: 6a1f6a14-b2fc-4b31-8dc5-5999ec00abe1
+        name: Carolyn B. Smith
+      - id: 5a0bf099-c117-4eed-8120-53d1dc7c9667
+        name: Leslie Davidsen
+    artifact:
+      name: Metabolic Mapping of Functional Activity in the Hypothalamo-Neurohypophysial System of the Rat
+      primaryUrl: https://doi.org/10.1126/science.462184
+      urls:
+        europepmc: https://europepmc.org/article/MED/462184
+    annotation:
+      id: 958ba981-0a00-43c2-bee2-ded40743ff62
+      text: Physiological stimulation of the hypothalamo-neurohypophysial system by salt loading of rats resulted in a dramatically increased glucose utilization in the posterior pituitary but not in the paraventricular or supraoptic nuclei.
+      locator: Abstract
+    check:
+      by: claude-opus
+  - id: 2df4a7e6-3d05-4fb6-a8a8-b5188a71ec41
+    region: central-nucleus
+    statement: In rhesus monkeys, the central amygdala helps drive fear behavior and stress hormone responses.
+    tier: single-study
+    year: 2004
+    doi: 10.1523/jneurosci.0292-04.2004
+    attributedTo:
+      - id: d37f6347-832e-4850-98ae-3fd39bc866ca
+        name: Ned H. Kalin
+      - id: 8993906b-e91d-4aae-8040-c7560561d787
+        name: Steven E. Shelton
+      - id: dac4442b-f24c-4519-9f05-cf774b17d36f
+        name: Richard J. Davidson
+    artifact:
+      name: The Role of the Central Nucleus of the Amygdala in Mediating Fear and Anxiety in the Primate
+      primaryUrl: https://doi.org/10.1523/jneurosci.0292-04.2004
+      urls:
+        europepmc: https://europepmc.org/article/MED/15201323
+    annotation:
+      id: cd0f2a5a-9aea-4136-be40-2f4d1c7684a7
+      text: These findings suggest that in primates, the CeA is involved in mediating fear- and anxiety-related behavioral and pituitary-adrenal responses as well as in modulating brain CRF activity.
+      locator: Abstract
+    check:
+      by: claude-opus
+  - id: 5b3a046d-c336-455b-8edc-f73ded4102e7
+    region: central-nucleus
+    statement: In rats, the central amygdala is needed for fear-potentiated startle but not light-enhanced startle.
+    tier: single-study
+    year: 1997
+    doi: 10.1523/jneurosci.17-23-09375.1997
+    attributedTo:
+      - id: 5c55ef68-cef9-4f0c-a551-011f9235e4a6
+        name: David L. Walker
+      - id: 240bcca4-0806-4152-ad8c-26cf8a1dbcdc
+        name: Michael Davis
+    artifact:
+      name: Double Dissociation between the Involvement of the Bed Nucleus of the Stria Terminalis and the Central Nucleus of the Amygdala in Startle Increases Produced by Conditioned versus Unconditioned Fear
+      primaryUrl: https://doi.org/10.1523/jneurosci.17-23-09375.1997
+      urls:
+        europepmc: https://europepmc.org/article/MED/9364083
+    annotation:
+      id: a5181033-ef4c-43af-a1e5-0cf7e49effc2
+      text: Infusions into the central nucleus of the amygdala blocked fear-potentiated but not light-enhanced startle, and infusions into the bed nucleus of the stria terminalis blocked light-enhanced but not fear-potentiated startle.
+      locator: Abstract
+    check:
+      by: claude-opus
+  - id: f8356c96-3b23-40c2-b484-dd30434612a2
+    region: habenula
+    statement: In rodent depression models, ketamine's fast effect involves blocking lateral habenula bursting.
+    tier: single-study
+    year: 2018
+    doi: 10.1038/nature25509
+    attributedTo:
+      - id: 77350888-e72e-47c4-b250-231f5052af08
+        name: Yan Yang
+      - id: 9faf92f8-cdd2-43ab-8154-310d7a1a5720
+        name: Yihui Cui
+      - id: 0b2b696f-09f5-4d6c-acd0-0a8398cb0f99
+        name: Kangning Sang
+    artifact:
+      name: Ketamine blocks bursting in the lateral habenula to rapidly relieve depression
+      primaryUrl: https://doi.org/10.1038/nature25509
+      urls:
+        europepmc: https://europepmc.org/article/MED/29446381
+    annotation:
+      id: c3c9ef1e-08e7-4f92-b85b-67f037d8e1c1
+      text: Here we show that blockade of NMDAR-dependent bursting activity in the 'anti-reward center', the lateral habenula (LHb), mediates the rapid antidepressant actions of ketamine in rat and mouse models of depression.
+      locator: Abstract
+    check:
+      by: claude-opus
+  - id: 27f96ab4-32bf-484c-bbe1-0bc35edc2aef
+    region: habenula
+    statement: In rodents, α5 nicotinic receptors in the medial habenula help limit nicotine intake.
+    tier: single-study
+    year: 2011
+    doi: 10.1038/nature09797
+    attributedTo:
+      - id: 9b6d685f-174f-4e08-bb32-4c45f01f5071
+        name: Christie D. Fowler
+      - id: 02d033b0-b633-44ce-a713-ad0a93e2b54f
+        name: Qun Lu
+      - id: 8e80ae43-b6bb-4c4e-87bb-57b5b8025512
+        name: Paul M. Johnson
+    artifact:
+      name: Habenular α5 nicotinic receptor subunit signalling controls nicotine intake
+      primaryUrl: https://doi.org/10.1038/nature09797
+      urls:
+        europepmc: https://europepmc.org/article/MED/21278726
+    annotation:
+      id: 155c4174-93d8-4d25-a793-7b242cd167a9
+      text: Our findings indicate that nicotine activates the habenulo-interpeduncular pathway through α5-containing nAChRs, triggering an inhibitory motivational signal that acts to limit nicotine intake.
+      locator: Abstract
+    check:
+      by: claude-opus
+  - id: 0e992867-6942-4ae9-80ce-8b996ad95db6
+    region: interpeduncular-fossa
+    statement: Perforating arteries enter the upper interpeduncular fossa through a small space.
+    tier: single-study
+    year: 1986
+    doi: 10.3171/jns.1986.64.3.0484
+    attributedTo:
+      - id: 994979d5-ec95-4e25-afb4-1cf286ce4abe
+        name: Alfredo Pedroza
+      - id: 85fa71fb-8a43-4718-ae98-63f45f439d22
+        name: Manuel Dujovny
+      - id: 4c86222a-6896-435b-a48f-f721b21cdbdd
+        name: James I. Ausman
+    artifact:
+      name: Microvascular anatomy of the interpeduncular fossa
+      primaryUrl: https://doi.org/10.3171/jns.1986.64.3.0484
+      urls:
+        europepmc: https://europepmc.org/article/MED/3950725
+    annotation:
+      id: b9c7b71c-1e8e-416b-9558-e8291ff7b8d4
+      text: The perforating branches penetrated through a small space in the upper part of the interpeduncular fossa. The anterior two-thirds of this space was occupied by the posterior perforated substance (PPS)
+      locator: Abstract
+    check:
+      by: claude-opus
+  - id: 7f03d39e-123b-419f-8808-ffc73cec0461
+    region: interpeduncular-fossa
+    statement: A lipoma in the interpeduncular fossa can be found in a child with oculomotor nerve palsy.
+    tier: single-study
+    year: 2012
+    doi: 10.1097/pec.0b013e3182447716
+    attributedTo:
+      - id: 0e2a3fdf-8e67-47f5-861f-819adc90c355
+        name: Jay R. Malone
+      - id: e764e6c6-d019-442b-871d-ac952ad27236
+        name: Amanda Bogie
+      - id: 4e1230d2-bb5b-4d03-b47c-f61a954b04eb
+        name: Cathryn Crittenden-Byers
+    artifact:
+      name: Interpeduncular Fossa Lipoma
+      primaryUrl: https://doi.org/10.1097/pec.0b013e3182447716
+      urls:
+        europepmc: https://europepmc.org/article/MED/22307184
+    annotation:
+      id: bd91e383-71ca-49cb-aef3-f498f6191506
+      text: On magnetic resonance imaging, he was found to have an intracranial lipoma of the left interpeduncular fossa.
+      locator: Abstract
+    check:
+      by: claude-opus
+  - id: 88471433-1988-4395-b8f6-62b4dfbef4cc
+    region: superior-salivatory-nucleus
+    statement: In rats, the superior salivatory nucleus drives parasympathetic vasodilation of the choroid.
+    tier: single-study
+    year: 2021
+    doi: 10.1016/j.exer.2021.108541
+    attributedTo:
+      - id: 8b76e2cb-71e2-4ff1-9cda-2881909849d1
+        name: Chunyan Li
+      - id: 23b48536-588f-466e-b028-7ae87689243a
+        name: Malinda E.C. Fitzgerald
+      - id: 11e5b15b-1168-4ee4-a8e0-0649fdc7aead
+        name: Nobel Del Mar
+    artifact:
+      name: Role of the superior salivatory nucleus in parasympathetic control of choroidal blood flow and in maintenance of retinal health
+      primaryUrl: https://doi.org/10.1016/j.exer.2021.108541
+      urls:
+        europepmc: https://europepmc.org/article/MED/33736985
+    annotation:
+      id: e30adbdc-a035-4141-a281-9fac4859fb72
+      text: Our studies indicate that the SSN-PPG circuit mediates parasympathetic vasodilation of choroid, which appears to contribute to ChBF baroregulation during low ABP.
+      locator: Abstract
+    check:
+      by: claude-opus
+  - id: 5b17d2d3-b729-496d-aa56-ea5ad218c2b6
+    region: superior-salivatory-nucleus
+    statement: In rats, lacrimal gland neurons form a ventral subgroup of the superior salivatory nucleus.
+    tier: single-study
+    year: 1999
+    doi: 10.1016/s0165-1838(99)00032-6
+    attributedTo:
+      - id: 156a4513-fb98-45f9-95ec-4094e65097d4
+        name: Ida E Tóth
+      - id: 2300ebfc-29a9-4aa3-8580-2252bf78bff6
+        name: Zsolt Boldogkői
+      - id: fc0db8f5-3f6a-4324-b282-6e0afed8547b
+        name: István Medveczky
+    artifact:
+      name: "Lacrimal preganglionic neurons form a subdivision of the superior salivatory nucleus of rat: transneuronal labelling by pseudorabies virus"
+      primaryUrl: https://doi.org/10.1016/s0165-1838(99)00032-6
+      urls:
+        europepmc: https://europepmc.org/article/MED/10494749
+    annotation:
+      id: 4f13e3ea-ded1-429c-be0c-7d13dfb6689f
+      text: Simultaneous injection of Bartha strain of pseudorabies virus into the submandibular gland, and a lacZ gene-containing Bartha-derived virus strain into the lacrimal gland (and vice versa) demarcated a ventral lacrimal and a dorsal submandibular subgroup in the SSN.
+      locator: Abstract
+    check:
+      by: claude-opus
+  - id: 20be23f7-b68f-4b22-abfb-3a257c6a7c14
+    region: superior-temporal-gyrus-lateral-part
+    statement: Speech sounds are organised into phonetic categories in the human posterior superior temporal gyrus.
+    tier: single-study
+    year: 2010
+    doi: 10.1038/nn.2641
+    attributedTo:
+      - id: 4e886432-ee06-49fc-9fb0-c22ec97513ba
+        name: Edward F Chang
+      - id: 3a3064a2-8461-4eed-ac2f-6c384bfb6fbc
+        name: Jochem W Rieger
+      - id: 13d92d3e-f6af-49ee-b57e-8d3b0ea5d795
+        name: Keith Johnson
+    artifact:
+      name: Categorical speech representation in human superior temporal gyrus
+      primaryUrl: https://doi.org/10.1038/nn.2641
+      urls:
+        europepmc: https://europepmc.org/article/MED/20890293
+    annotation:
+      id: f326b1dc-9c6e-4d9d-9255-4a14d358a293
+      text: We found that the neural representation of speech sounds is categorically organized in the human posterior superior temporal gyrus.
+      locator: Abstract
+    check:
+      by: claude-opus
+  - id: c33cd2d3-1e72-471e-8b82-c438da4c8c6e
+    region: pulvinar
+    statement: Bilateral high signal in the pulvinar on MRI helps diagnose variant Creutzfeldt-Jakob disease.
+    tier: single-study
+    year: 2000
+    doi: 10.1016/s0140-6736(00)02140-1
+    attributedTo:
+      - id: 37be7400-7b8f-46fc-99fe-773b20eda118
+        name: Martin Zeidler
+      - id: 4552f899-0156-40f5-bdd9-2950b195cc47
+        name: Robin J Sellar
+      - id: 57ad756b-b141-4f36-ad26-4f955607f7d8
+        name: Donald A Collie
+    artifact:
+      name: The pulvinar sign on magnetic resonance imaging in variant Creutzfeldt-Jakob disease
+      primaryUrl: https://doi.org/10.1016/s0140-6736(00)02140-1
+      urls:
+        europepmc: https://europepmc.org/article/MED/10791525
+    annotation:
+      id: 7f6356c6-b794-44ec-97a5-aad3617dea0c
+      text: In the appropriate clinical context the MRI identification of bilaterally increased pulvinar signal is a useful non-invasive test for the diagnosis of vCJD.
+      locator: Abstract
+    check:
+      by: claude-opus
+  - id: 1a563570-f6cf-43fa-ab5a-e5c0ced5626a
+    region: globus-pallidus-external
+    statement: In macaques, about 30% of GPe neurons project to the neostriatum.
+    tier: single-study
+    year: 1999
+    doi: 10.1097/00001756-199905140-00014
+    attributedTo:
+      - id: 4c4090d3-1944-4681-8813-d073de50a173
+        name: Hitoshi Kita
+      - id: dcbced28-5d6d-4ae1-881c-2c5260a312da
+        name: Hironobu Tokuno
+      - id: ef64d3f5-d7fb-4b3c-bdfb-f82f56dc6fbc
+        name: Atsushi Nambu
+    artifact:
+      name: Monkey globus pallidus external segment neurons projecting to the neostriatum
+      primaryUrl: https://doi.org/10.1097/00001756-199905140-00014
+      urls:
+        europepmc: https://europepmc.org/article/MED/10380964
+    annotation:
+      id: 405c65eb-65a6-4139-988d-16e3e67530f0
+      text: Counting neurons labeled with WGA-HRP and those stained with neuronal markers indicated that approximately 30% of GPe neurons project to neostriatum. Approximately 2/3 of the pallidostriatal neurons are PV-immunoreactive.
+      locator: Abstract
+    check:
+      by: claude-opus
+  - id: 91831fbd-3e74-46d3-93ae-74992a203445
+    region: posterior-hypothalamus
+    statement: In cats, blocking the posterior hypothalamus with muscimol induces sleep.
+    tier: single-study
+    year: 1989
+    doi: 10.1016/0006-8993(89)91623-5
+    attributedTo:
+      - id: 092f9111-2ef1-44e0-bc9a-849feb68d5c1
+        name: Jian-Sheng Lin
+      - id: 5db6b913-16ca-43df-9a70-f3d5ee59c292
+        name: Kazuya Sakai
+      - id: 4853caac-1e5e-4c6d-955b-8f873c1686b9
+        name: Giovanna Vanni-Mercier
+    artifact:
+      name: A critical role of the posterior hypothalamus in the mechanisms of wakefulness determined by microinjection of muscimol in freely moving cats
+      primaryUrl: https://doi.org/10.1016/0006-8993(89)91623-5
+      urls:
+        europepmc: https://europepmc.org/article/MED/2924157
+    annotation:
+      id: 58eef733-3abd-49a2-875b-0e43c5bb55cb
+      text: In contrast, microinjections of muscimol in the middle and anterior parts of the posterior hypothalamus induced long-lasting behavioral and electroencephalographic signs of sleep with short latency.
+      locator: Abstract
+    check:
+      by: claude-opus
+  - id: c6a3fb7f-9b8a-465e-a1b7-094c55c7807e
+    region: posterior-hypothalamus
+    statement: Posterior hypothalamic stimulation relieved drug-resistant cluster headache in five patients.
+    tier: single-study
+    year: 2003
+    doi: 10.1093/neurosurgery/52.5.1095
+    attributedTo:
+      - id: 2bb76453-aaf2-435c-b021-a10536a4ee6d
+        name: Angelo Franzini
+      - id: a2a6f055-ba31-4549-a4c8-4e1885de37f0
+        name: Paolo Ferroli
+      - id: 22dd97dc-2dd5-4710-8883-d3d79fbdd57e
+        name: Massimo Leone
+    artifact:
+      name: "Stimulation of the Posterior Hypothalamus for Treatment of Chronic Intractable Cluster Headaches: First Reported Series"
+      primaryUrl: https://doi.org/10.1093/neurosurgery/52.5.1095
+      urls:
+        europepmc: https://europepmc.org/article/MED/12699552
+    annotation:
+      id: 1e06724e-24f2-4ed0-b9ff-4209bcf7d806
+      text: Since this treatment, all five patients continue to be pain-free after 2 to 22 months of follow-up monitoring.
+      locator: Abstract
+    check:
+      by: claude-opus

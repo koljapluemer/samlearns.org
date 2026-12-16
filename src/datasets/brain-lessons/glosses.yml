@@ -168,3 +168,990 @@ glosses:
     source:
       name: "Wiktionary: operculum"
       url: https://en.wiktionary.org/wiki/operculum#Latin
+  - region: insula-subcentral-gyrus-and-ant-and-post-sulci
+    term: insula
+    language: Latin
+    meaning: island
+    source:
+      name: "Wiktionary: insula"
+      url: https://en.wiktionary.org/wiki/insula#Latin
+  - region: superior-temporal-gyrus-lateral-part
+    term: tempus
+    language: Latin
+    meaning: the temples (sides of the head)
+    source:
+      name: "Wiktionary: tempus"
+      url: https://en.wiktionary.org/wiki/tempus#Latin
+  - region: transverse-temporal-gyri
+    term: transversus
+    language: Latin
+    meaning: going or lying across, athwart, crosswise
+    source:
+      name: "Wiktionary: transversus"
+      url: https://en.wiktionary.org/wiki/transversus#Latin
+  - region: middle-temporal-gyrus
+    term: tempus
+    language: Latin
+    meaning: the temples (sides of the head)
+    source:
+      name: "Wiktionary: tempus"
+      url: https://en.wiktionary.org/wiki/tempus#Latin
+  - region: inferior-temporal-gyrus
+    term: tempus
+    language: Latin
+    meaning: the temples (sides of the head)
+    source:
+      name: "Wiktionary: tempus"
+      url: https://en.wiktionary.org/wiki/tempus#Latin
+  - region: temporal-pole
+    term: tempus
+    language: Latin
+    meaning: the temples (sides of the head)
+    source:
+      name: "Wiktionary: tempus"
+      url: https://en.wiktionary.org/wiki/tempus#Latin
+  - region: supramarginal-gyrus
+    term: margo
+    language: Latin
+    meaning: border, margin, edge
+    source:
+      name: "Wiktionary: margo"
+      url: https://en.wiktionary.org/wiki/margo#Latin
+  - region: angular-gyrus
+    term: angulus
+    language: Latin
+    meaning: An angle
+    source:
+      name: "Wiktionary: angulus"
+      url: https://en.wiktionary.org/wiki/angulus#Latin
+  - region: superior-parietal-lobule
+    term: paries
+    language: Latin
+    meaning: a wall; the wall of a house or room
+    source:
+      name: "Wiktionary: paries"
+      url: https://en.wiktionary.org/wiki/paries#Latin
+  - region: precuneus
+    term: cuneus
+    language: Latin
+    meaning: wedge
+    source:
+      name: "Wiktionary: cuneus"
+      url: https://en.wiktionary.org/wiki/cuneus#Latin
+  - region: cuneus
+    term: cuneus
+    language: Latin
+    meaning: wedge
+    source:
+      name: "Wiktionary: cuneus"
+      url: https://en.wiktionary.org/wiki/cuneus#Latin
+  - region: calcarine-sulcus
+    term: calcar
+    language: Latin
+    meaning: spur (equestrian, or of a cock)
+    source:
+      name: "Wiktionary: calcar"
+      url: https://en.wiktionary.org/wiki/calcar#Latin
+  - region: lingual-gyrus
+    term: lingua
+    language: Latin
+    meaning: the tongue
+    source:
+      name: "Wiktionary: lingua"
+      url: https://en.wiktionary.org/wiki/lingua#Latin
+  - region: occipital-pole
+    term: occiput
+    language: Latin
+    meaning: the occiput; the poll (the back part of the head)
+    source:
+      name: "Wiktionary: occiput"
+      url: https://en.wiktionary.org/wiki/occiput#Latin
+  - region: parieto-occipital-sulcus
+    term: paries
+    language: Latin
+    meaning: a wall; the wall of a house or room
+    source:
+      name: "Wiktionary: paries"
+      url: https://en.wiktionary.org/wiki/paries#Latin
+  - region: lat-fis-post
+    term: fissura
+    language: Latin
+    meaning: a cleft, chink; a fissure
+    source:
+      name: "Wiktionary: fissura"
+      url: https://en.wiktionary.org/wiki/fissura#Latin
+  - region: substantia-nigra
+    term: niger
+    language: Latin
+    meaning: black, dark brown
+    source:
+      name: "Wiktionary: niger"
+      url: https://en.wiktionary.org/wiki/niger#Latin
+  - region: red-nucleus
+    term: ruber
+    language: Latin
+    meaning: red approximately like red ochre
+    source:
+      name: "Wiktionary: ruber"
+      url: https://en.wiktionary.org/wiki/ruber#Latin
+  - region: subthalamic-nucleus
+    term: thalamus
+    language: Latin
+    meaning: inner chamber
+    source:
+      name: "Wiktionary: thalamus"
+      url: https://en.wiktionary.org/wiki/thalamus#Latin
+  - region: superior-colliculus
+    term: colliculus
+    language: Latin
+    meaning: small hill, hillock, knoll
+    source:
+      name: "Wiktionary: colliculus"
+      url: https://en.wiktionary.org/wiki/colliculus#Latin
+  - region: inferior-colliculus
+    term: colliculus
+    language: Latin
+    meaning: small hill, hillock, knoll
+    source:
+      name: "Wiktionary: colliculus"
+      url: https://en.wiktionary.org/wiki/colliculus#Latin
+  - region: pineal-gland
+    term: pinea
+    language: Latin
+    meaning: pinecone
+    source:
+      name: "Wiktionary: pinea"
+      url: https://en.wiktionary.org/wiki/pinea#Latin
+  - region: optic-tract
+    term: tractus
+    language: Latin
+    meaning: a drawing, dragging, hauling, pulling
+    source:
+      name: "Wiktionary: tractus"
+      url: https://en.wiktionary.org/wiki/tractus#Latin
+  - region: lateral-geniculate-body
+    term: geniculum
+    language: Latin
+    meaning: little knee, knee
+    source:
+      name: "Wiktionary: geniculum"
+      url: https://en.wiktionary.org/wiki/geniculum#Latin
+  - region: medial-geniculate-body
+    term: geniculum
+    language: Latin
+    meaning: little knee, knee
+    source:
+      name: "Wiktionary: geniculum"
+      url: https://en.wiktionary.org/wiki/geniculum#Latin
+  - region: corticospinal-tract
+    term: cortex
+    language: Latin
+    meaning: the bark of a tree
+    source:
+      name: "Wiktionary: cortex"
+      url: https://en.wiktionary.org/wiki/cortex#Latin
+  - region: arcuate-fasciculus
+    term: arcuatus
+    language: Latin
+    meaning: curved, arched
+    source:
+      name: "Wiktionary: arcuatus"
+      url: https://en.wiktionary.org/wiki/arcuatus#Latin
+  - region: optic-radiation
+    term: radius
+    language: Latin
+    meaning: a spoke of a wheel
+    source:
+      name: "Wiktionary: radius"
+      url: https://en.wiktionary.org/wiki/radius#Latin
+  - region: uncinate-fasciculus
+    term: uncinatus
+    language: Latin
+    meaning: bearing hooks, barbed
+    source:
+      name: "Wiktionary: uncinatus"
+      url: https://en.wiktionary.org/wiki/uncinatus#Latin
+  - region: middle-cerebellar-peduncle
+    term: pedunculus
+    language: Latin
+    meaning: alternative form of pedīculus
+    source:
+      name: "Wiktionary: pedunculus"
+      url: https://en.wiktionary.org/wiki/pedunculus#Latin
+  - region: anterior-commissure
+    term: commissura
+    language: Latin
+    meaning: A joining or connecting together
+    source:
+      name: "Wiktionary: commissura"
+      url: https://en.wiktionary.org/wiki/commissura#Latin
+  - region: posterior-quadrangular-lobule
+    term: quadrangulus
+    language: Latin
+    meaning: quadrangular (four-sided)
+    source:
+      name: "Wiktionary: quadrangulus"
+      url: https://en.wiktionary.org/wiki/quadrangulus#Latin
+  - region: biventral-lobule
+    term: venter
+    language: Latin
+    meaning: the belly
+    source:
+      name: "Wiktionary: venter"
+      url: https://en.wiktionary.org/wiki/venter#Latin
+  - region: anterior-quadrangular-lobule
+    term: quadrangulus
+    language: Latin
+    meaning: quadrangular (four-sided)
+    source:
+      name: "Wiktionary: quadrangulus"
+      url: https://en.wiktionary.org/wiki/quadrangulus#Latin
+  - region: gracile-lobule
+    term: gracilis
+    language: Latin
+    meaning: slender, slim, thin
+    source:
+      name: "Wiktionary: gracilis"
+      url: https://en.wiktionary.org/wiki/gracilis#Latin
+  - region: tonsil-of-cerebellum
+    term: tonsilla
+    language: Latin
+    meaning: a sharp-pointed pole
+    source:
+      name: "Wiktionary: tonsilla"
+      url: https://en.wiktionary.org/wiki/tonsilla#Latin
+  - region: base-of-peduncle
+    term: pedunculus
+    language: Latin
+    meaning: alternative form of pedīculus
+    source:
+      name: "Wiktionary: pedunculus"
+      url: https://en.wiktionary.org/wiki/pedunculus#Latin
+  - region: superior-cerebellar-peduncle
+    term: pedunculus
+    language: Latin
+    meaning: alternative form of pedīculus
+    source:
+      name: "Wiktionary: pedunculus"
+      url: https://en.wiktionary.org/wiki/pedunculus#Latin
+  - region: wing-of-central-lobule
+    term: ala
+    language: Latin
+    meaning: a wing
+    source:
+      name: "Wiktionary: ala"
+      url: https://en.wiktionary.org/wiki/ala#Latin
+  - region: culmen
+    term: culmen
+    language: Latin
+    meaning: top, roof, summit, peak
+    source:
+      name: "Wiktionary: culmen"
+      url: https://en.wiktionary.org/wiki/culmen#Latin
+  - region: flocculus
+    term: flocculus
+    language: Latin
+    meaning: "diminutive of floccus: a small tuft"
+    source:
+      name: "Wiktionary: flocculus"
+      url: https://en.wiktionary.org/wiki/flocculus#Latin
+  - region: declive
+    term: declivis
+    language: Latin
+    meaning: sloping or shelving (downwards)
+    source:
+      name: "Wiktionary: declivis"
+      url: https://en.wiktionary.org/wiki/declivis#Latin
+  - region: tuber-of-vermis
+    term: tuber
+    language: Latin
+    meaning: a hump, bump, swelling, protuberance; excrescence
+    source:
+      name: "Wiktionary: tuber"
+      url: https://en.wiktionary.org/wiki/tuber#Latin
+  - region: peduncle-of-flocculus
+    term: flocculus
+    language: Latin
+    meaning: "diminutive of floccus: a small tuft"
+    source:
+      name: "Wiktionary: flocculus"
+      url: https://en.wiktionary.org/wiki/flocculus#Latin
+  - region: uvula-of-vermis
+    term: uvula
+    language: Latin
+    meaning: diminutive of ūva
+    source:
+      name: "Wiktionary: uvula"
+      url: https://en.wiktionary.org/wiki/uvula#Latin
+  - region: pyramis-of-vermis
+    term: pyramis
+    language: Latin
+    meaning: a pyramid
+    source:
+      name: "Wiktionary: pyramis"
+      url: https://en.wiktionary.org/wiki/pyramis#Latin
+  - region: central-lobule
+    term: centrum
+    language: Latin
+    meaning: center
+    source:
+      name: "Wiktionary: centrum"
+      url: https://en.wiktionary.org/wiki/centrum#Latin
+  - region: folium-of-vermis
+    term: folium
+    language: Latin
+    meaning: a leaf
+    source:
+      name: "Wiktionary: folium"
+      url: https://en.wiktionary.org/wiki/folium#Latin
+  - region: lingula-of-cerebellum
+    term: lingula
+    language: Latin
+    meaning: tongue, a narrow strip of land
+    source:
+      name: "Wiktionary: lingula"
+      url: https://en.wiktionary.org/wiki/lingula#Latin
+  - region: nodule-of-vermis
+    term: nodulus
+    language: Latin
+    meaning: diminutive of nōdus (“knot”)
+    source:
+      name: "Wiktionary: nodulus"
+      url: https://en.wiktionary.org/wiki/nodulus#Latin
+  - region: orbital-gyri
+    term: orbita
+    language: Latin
+    meaning: a track or rut made in the ground by a wheel
+    source:
+      name: "Wiktionary: orbita"
+      url: https://en.wiktionary.org/wiki/orbita#Latin
+  - region: lateral-occipitotemporal-gyrus
+    term: occiput
+    language: Latin
+    meaning: the occiput; the poll (the back part of the head)
+    source:
+      name: "Wiktionary: occiput"
+      url: https://en.wiktionary.org/wiki/occiput#Latin
+  - region: medial-occipitotemporal-gyrus-parahippocampal
+    term: hippocampus
+    language: Latin
+    meaning: a seahorse
+    source:
+      name: "Wiktionary: hippocampus"
+      url: https://en.wiktionary.org/wiki/hippocampus#Latin
+  - region: lateral-occipital-gyrus-middle-occipital-gyrus
+    term: occiput
+    language: Latin
+    meaning: the occiput; the poll (the back part of the head)
+    source:
+      name: "Wiktionary: occiput"
+      url: https://en.wiktionary.org/wiki/occiput#Latin
+  - region: superior-occipital-gyri
+    term: occiput
+    language: Latin
+    meaning: the occiput; the poll (the back part of the head)
+    source:
+      name: "Wiktionary: occiput"
+      url: https://en.wiktionary.org/wiki/occiput#Latin
+  - region: straight-gyrus-gyrus-rectus
+    term: rectus
+    language: Latin
+    meaning: drawn in a straight line, straight
+    source:
+      name: "Wiktionary: rectus"
+      url: https://en.wiktionary.org/wiki/rectus#Latin
+  - region: temporal-plane
+    term: planum
+    language: Latin
+    meaning: a plain, level ground
+    source:
+      name: "Wiktionary: planum"
+      url: https://en.wiktionary.org/wiki/planum#Latin
+  - region: cingulate-gyrus-posteroventral-part
+    term: cingulum
+    language: Latin
+    meaning: A girdle which encircles the hips
+    source:
+      name: "Wiktionary: cingulum"
+      url: https://en.wiktionary.org/wiki/cingulum#Latin
+  - region: orbital-part-of-inferior-frontal-gyrus
+    term: orbita
+    language: Latin
+    meaning: a track or rut made in the ground by a wheel
+    source:
+      name: "Wiktionary: orbita"
+      url: https://en.wiktionary.org/wiki/orbita#Latin
+  - region: inferior-fronto-occipital-fasciculus
+    term: fasciculus
+    language: Latin
+    meaning: a small bundle or package
+    source:
+      name: "Wiktionary: fasciculus"
+      url: https://en.wiktionary.org/wiki/fasciculus#Latin
+  - region: inferior-longitudinal-fasciculus
+    term: fasciculus
+    language: Latin
+    meaning: a small bundle or package
+    source:
+      name: "Wiktionary: fasciculus"
+      url: https://en.wiktionary.org/wiki/fasciculus#Latin
+  - region: dentatorubrothalamic-tract
+    term: dens
+    language: Latin
+    meaning: a tooth
+    source:
+      name: "Wiktionary: dens"
+      url: https://en.wiktionary.org/wiki/dens#Latin
+  - region: superior-longitudinal-fasciculus-ii
+    term: fasciculus
+    language: Latin
+    meaning: a small bundle or package
+    source:
+      name: "Wiktionary: fasciculus"
+      url: https://en.wiktionary.org/wiki/fasciculus#Latin
+  - region: corticopontine-tract-parietal
+    term: pons
+    language: Latin
+    meaning: A bridge
+    source:
+      name: "Wiktionary: pons"
+      url: https://en.wiktionary.org/wiki/pons#Latin
+  - region: reticulospinal-tract
+    term: reticulum
+    language: Latin
+    meaning: a net
+    source:
+      name: "Wiktionary: reticulum"
+      url: https://en.wiktionary.org/wiki/reticulum#Latin
+  - region: corticopontine-tract-occipital
+    term: pons
+    language: Latin
+    meaning: A bridge
+    source:
+      name: "Wiktionary: pons"
+      url: https://en.wiktionary.org/wiki/pons#Latin
+  - region: middle-longitudinal-fasciculus
+    term: fasciculus
+    language: Latin
+    meaning: a small bundle or package
+    source:
+      name: "Wiktionary: fasciculus"
+      url: https://en.wiktionary.org/wiki/fasciculus#Latin
+  - region: corticobulbar-tract
+    term: bulbus
+    language: Latin
+    meaning: bulb
+    source:
+      name: "Wiktionary: bulbus"
+      url: https://en.wiktionary.org/wiki/bulbus#Latin
+  - region: superior-longitudinal-fasciculus-i
+    term: fasciculus
+    language: Latin
+    meaning: a small bundle or package
+    source:
+      name: "Wiktionary: fasciculus"
+      url: https://en.wiktionary.org/wiki/fasciculus#Latin
+  - region: superior-thalamic-radiation
+    term: radius
+    language: Latin
+    meaning: a spoke of a wheel
+    source:
+      name: "Wiktionary: radius"
+      url: https://en.wiktionary.org/wiki/radius#Latin
+  - region: corticostriatal-tract-superior
+    term: stria
+    language: Latin
+    meaning: A furrow, channel, groove, hollow
+    source:
+      name: "Wiktionary: stria"
+      url: https://en.wiktionary.org/wiki/stria#Latin
+  - region: corticostriatal-tract-posterior
+    term: stria
+    language: Latin
+    meaning: A furrow, channel, groove, hollow
+    source:
+      name: "Wiktionary: stria"
+      url: https://en.wiktionary.org/wiki/stria#Latin
+  - region: frontal-aslant-tract
+    term: frons
+    language: Latin
+    meaning: the forehead, brow, front
+    source:
+      name: "Wiktionary: frons"
+      url: https://en.wiktionary.org/wiki/frons#Latin
+  - region: corticopontine-tract-frontal
+    term: pons
+    language: Latin
+    meaning: A bridge
+    source:
+      name: "Wiktionary: pons"
+      url: https://en.wiktionary.org/wiki/pons#Latin
+  - region: posterior-thalamic-radiation
+    term: radius
+    language: Latin
+    meaning: a spoke of a wheel
+    source:
+      name: "Wiktionary: radius"
+      url: https://en.wiktionary.org/wiki/radius#Latin
+  - region: corticostriatal-tract-anterior
+    term: stria
+    language: Latin
+    meaning: A furrow, channel, groove, hollow
+    source:
+      name: "Wiktionary: stria"
+      url: https://en.wiktionary.org/wiki/stria#Latin
+  - region: superior-longitudinal-fasciculus-iii
+    term: fasciculus
+    language: Latin
+    meaning: a small bundle or package
+    source:
+      name: "Wiktionary: fasciculus"
+      url: https://en.wiktionary.org/wiki/fasciculus#Latin
+  - region: anterior-thalamic-radiation
+    term: radius
+    language: Latin
+    meaning: a spoke of a wheel
+    source:
+      name: "Wiktionary: radius"
+      url: https://en.wiktionary.org/wiki/radius#Latin
+  - region: inferior-cerebellar-peduncle
+    term: pedunculus
+    language: Latin
+    meaning: alternative form of pedīculus
+    source:
+      name: "Wiktionary: pedunculus"
+      url: https://en.wiktionary.org/wiki/pedunculus#Latin
+  - region: acoustic-radiation
+    term: radius
+    language: Latin
+    meaning: a spoke of a wheel
+    source:
+      name: "Wiktionary: radius"
+      url: https://en.wiktionary.org/wiki/radius#Latin
+  - region: superior-temporal-sulcus
+    term: sulcus
+    language: Latin
+    meaning: A furrow made by a plow
+    source:
+      name: "Wiktionary: sulcus"
+      url: https://en.wiktionary.org/wiki/sulcus#Latin
+  - region: superior-frontal-sulcus
+    term: sulcus
+    language: Latin
+    meaning: A furrow made by a plow
+    source:
+      name: "Wiktionary: sulcus"
+      url: https://en.wiktionary.org/wiki/sulcus#Latin
+  - region: postcentral-sulcus
+    term: sulcus
+    language: Latin
+    meaning: A furrow made by a plow
+    source:
+      name: "Wiktionary: sulcus"
+      url: https://en.wiktionary.org/wiki/sulcus#Latin
+  - region: inferior-frontal-sulcus
+    term: sulcus
+    language: Latin
+    meaning: A furrow made by a plow
+    source:
+      name: "Wiktionary: sulcus"
+      url: https://en.wiktionary.org/wiki/sulcus#Latin
+  - region: paracentral-gyrus-and-sulcus
+    term: centrum
+    language: Latin
+    meaning: center
+    source:
+      name: "Wiktionary: centrum"
+      url: https://en.wiktionary.org/wiki/centrum#Latin
+  - region: inferior-occipital-gyrus-and-sulcus
+    term: occiput
+    language: Latin
+    meaning: the occiput; the poll (the back part of the head)
+    source:
+      name: "Wiktionary: occiput"
+      url: https://en.wiktionary.org/wiki/occiput#Latin
+  - region: intraparietal-sulcus
+    term: paries
+    language: Latin
+    meaning: a wall; the wall of a house or room
+    source:
+      name: "Wiktionary: paries"
+      url: https://en.wiktionary.org/wiki/paries#Latin
+  - region: cingulate-gyrus-and-sulcus-middle-anterior-part
+    term: cingulum
+    language: Latin
+    meaning: A girdle which encircles the hips
+    source:
+      name: "Wiktionary: cingulum"
+      url: https://en.wiktionary.org/wiki/cingulum#Latin
+  - region: orbital-sulci-h-shaped-orbital-sulci
+    term: orbita
+    language: Latin
+    meaning: a track or rut made in the ground by a wheel
+    source:
+      name: "Wiktionary: orbita"
+      url: https://en.wiktionary.org/wiki/orbita#Latin
+  - region: circular-sulcus-of-insula
+    term: circularis
+    language: Latin
+    meaning: circular, round
+    source:
+      name: "Wiktionary: circularis"
+      url: https://en.wiktionary.org/wiki/circularis#Latin
+  - region: orbital-gyri-frontomarginal-gyrus-and-sulcus
+    term: orbita
+    language: Latin
+    meaning: a track or rut made in the ground by a wheel
+    source:
+      name: "Wiktionary: orbita"
+      url: https://en.wiktionary.org/wiki/orbita#Latin
+  - region: precentral-sulcus-inferior-part
+    term: sulcus
+    language: Latin
+    meaning: A furrow made by a plow
+    source:
+      name: "Wiktionary: sulcus"
+      url: https://en.wiktionary.org/wiki/sulcus#Latin
+  - region: paracentral-sulcus
+    term: centrum
+    language: Latin
+    meaning: center
+    source:
+      name: "Wiktionary: centrum"
+      url: https://en.wiktionary.org/wiki/centrum#Latin
+  - region: cingulate-gyrus-and-sulcus-middle-posterior-part
+    term: cingulum
+    language: Latin
+    meaning: A girdle which encircles the hips
+    source:
+      name: "Wiktionary: cingulum"
+      url: https://en.wiktionary.org/wiki/cingulum#Latin
+  - region: transverse-occipital-sulcus
+    term: transversus
+    language: Latin
+    meaning: going or lying across, athwart, crosswise
+    source:
+      name: "Wiktionary: transversus"
+      url: https://en.wiktionary.org/wiki/transversus#Latin
+  - region: subparietal-sulcus
+    term: paries
+    language: Latin
+    meaning: a wall; the wall of a house or room
+    source:
+      name: "Wiktionary: paries"
+      url: https://en.wiktionary.org/wiki/paries#Latin
+  - region: cingulate-sulcus-marginal-part
+    term: cingulum
+    language: Latin
+    meaning: A girdle which encircles the hips
+    source:
+      name: "Wiktionary: cingulum"
+      url: https://en.wiktionary.org/wiki/cingulum#Latin
+  - region: olfactory-sulcus
+    term: olfacio
+    language: Latin
+    meaning: to smell, scent
+    source:
+      name: "Wiktionary: olfacio"
+      url: https://en.wiktionary.org/wiki/olfacio#Latin
+  - region: precentral-sulcus-superior-part
+    term: sulcus
+    language: Latin
+    meaning: A furrow made by a plow
+    source:
+      name: "Wiktionary: sulcus"
+      url: https://en.wiktionary.org/wiki/sulcus#Latin
+  - region: cingulate-gyrus-and-sulcus-posterior-dorsal-part
+    term: cingulum
+    language: Latin
+    meaning: A girdle which encircles the hips
+    source:
+      name: "Wiktionary: cingulum"
+      url: https://en.wiktionary.org/wiki/cingulum#Latin
+  - region: occipitotemporal-sulcus-lateral-part
+    term: occiput
+    language: Latin
+    meaning: the occiput; the poll (the back part of the head)
+    source:
+      name: "Wiktionary: occiput"
+      url: https://en.wiktionary.org/wiki/occiput#Latin
+  - region: lunate-sulcus
+    term: lunatus
+    language: Latin
+    meaning: crescent- or half-moon-shaped
+    source:
+      name: "Wiktionary: lunatus"
+      url: https://en.wiktionary.org/wiki/lunatus#Latin
+  - region: inferior-temporal-sulcus
+    term: sulcus
+    language: Latin
+    meaning: A furrow made by a plow
+    source:
+      name: "Wiktionary: sulcus"
+      url: https://en.wiktionary.org/wiki/sulcus#Latin
+  - region: sulcus-interm-prim-jensen
+    term: sulcus
+    language: Latin
+    meaning: A furrow made by a plow
+    source:
+      name: "Wiktionary: sulcus"
+      url: https://en.wiktionary.org/wiki/sulcus#Latin
+  - region: anterior-occipital-sulcus
+    term: occiput
+    language: Latin
+    meaning: the occiput; the poll (the back part of the head)
+    source:
+      name: "Wiktionary: occiput"
+      url: https://en.wiktionary.org/wiki/occiput#Latin
+  - region: orbital-sulci-lateral-orbital-sulcus
+    term: orbita
+    language: Latin
+    meaning: a track or rut made in the ground by a wheel
+    source:
+      name: "Wiktionary: orbita"
+      url: https://en.wiktionary.org/wiki/orbita#Latin
+  - region: lat-fis-ant-horizont
+    term: fissura
+    language: Latin
+    meaning: a cleft, chink; a fissure
+    source:
+      name: "Wiktionary: fissura"
+      url: https://en.wiktionary.org/wiki/fissura#Latin
+  - region: lat-fis-ant-vertical
+    term: fissura
+    language: Latin
+    meaning: a cleft, chink; a fissure
+    source:
+      name: "Wiktionary: fissura"
+      url: https://en.wiktionary.org/wiki/fissura#Latin
+  - region: stria-terminalis
+    term: stria
+    language: Latin
+    meaning: A furrow, channel, groove, hollow
+    source:
+      name: "Wiktionary: stria"
+      url: https://en.wiktionary.org/wiki/stria#Latin
+  - region: hippocampal-commissure
+    term: hippocampus
+    language: Latin
+    meaning: a seahorse
+    source:
+      name: "Wiktionary: hippocampus"
+      url: https://en.wiktionary.org/wiki/hippocampus#Latin
+  - region: mediodorsal-nucleus
+    term: nucleus
+    language: Latin
+    meaning: (small) nut
+    source:
+      name: "Wiktionary: nucleus"
+      url: https://en.wiktionary.org/wiki/nucleus#Latin
+  - region: ventral-anterior-nucleus
+    term: venter
+    language: Latin
+    meaning: the belly
+    source:
+      name: "Wiktionary: venter"
+      url: https://en.wiktionary.org/wiki/venter#Latin
+  - region: anterior-nuclei-of-thalamus
+    term: thalamus
+    language: Latin
+    meaning: inner chamber
+    source:
+      name: "Wiktionary: thalamus"
+      url: https://en.wiktionary.org/wiki/thalamus#Latin
+  - region: pulvinar
+    term: pulvinar
+    language: Latin
+    meaning: a sofa, cushioned seat
+    source:
+      name: "Wiktionary: pulvinar"
+      url: https://en.wiktionary.org/wiki/pulvinar#Latin
+  - region: globus-pallidus-external
+    term: globus
+    language: Latin
+    meaning: any round object; a sphere; a globe
+    source:
+      name: "Wiktionary: globus"
+      url: https://en.wiktionary.org/wiki/globus#Latin
+  - region: ventral-laterodorsal-nucleus
+    term: venter
+    language: Latin
+    meaning: the belly
+    source:
+      name: "Wiktionary: venter"
+      url: https://en.wiktionary.org/wiki/venter#Latin
+  - region: intralaminar-and-lateral-posterior-nuclei
+    term: lamina
+    language: Latin
+    meaning: a plate, leaf, layer
+    source:
+      name: "Wiktionary: lamina"
+      url: https://en.wiktionary.org/wiki/lamina#Latin
+  - region: ventral-lateroventral-nucleus
+    term: venter
+    language: Latin
+    meaning: the belly
+    source:
+      name: "Wiktionary: venter"
+      url: https://en.wiktionary.org/wiki/venter#Latin
+  - region: corticomedial-group
+    term: cortex
+    language: Latin
+    meaning: the bark of a tree
+    source:
+      name: "Wiktionary: cortex"
+      url: https://en.wiktionary.org/wiki/cortex#Latin
+  - region: lateral-hypothalamus
+    term: thalamus
+    language: Latin
+    meaning: inner chamber
+    source:
+      name: "Wiktionary: thalamus"
+      url: https://en.wiktionary.org/wiki/thalamus#Latin
+  - region: pyramid-of-medulla-oblongata
+    term: pyramis
+    language: Latin
+    meaning: a pyramid
+    source:
+      name: "Wiktionary: pyramis"
+      url: https://en.wiktionary.org/wiki/pyramis#Latin
+  - region: olive
+    term: oliva
+    language: Latin
+    meaning: an olive (fruit)
+    source:
+      name: "Wiktionary: oliva"
+      url: https://en.wiktionary.org/wiki/oliva#Latin
+  - region: lateral-nucleus
+    term: nucleus
+    language: Latin
+    meaning: (small) nut
+    source:
+      name: "Wiktionary: nucleus"
+      url: https://en.wiktionary.org/wiki/nucleus#Latin
+  - region: globus-pallidus-internal
+    term: globus
+    language: Latin
+    meaning: any round object; a sphere; a globe
+    source:
+      name: "Wiktionary: globus"
+      url: https://en.wiktionary.org/wiki/globus#Latin
+  - region: stria-medullaris-thalami
+    term: medulla
+    language: Latin
+    meaning: bone marrow
+    source:
+      name: "Wiktionary: medulla"
+      url: https://en.wiktionary.org/wiki/medulla#Latin
+  - region: anterior-hypothalamus
+    term: thalamus
+    language: Latin
+    meaning: inner chamber
+    source:
+      name: "Wiktionary: thalamus"
+      url: https://en.wiktionary.org/wiki/thalamus#Latin
+  - region: tuberal-hypothalamus
+    term: tuber
+    language: Latin
+    meaning: a hump, bump, swelling, protuberance; excrescence
+    source:
+      name: "Wiktionary: tuber"
+      url: https://en.wiktionary.org/wiki/tuber#Latin
+  - region: vestibular-nuclei
+    term: vestibulum
+    language: Latin
+    meaning: entrance (to anything)
+    source:
+      name: "Wiktionary: vestibulum"
+      url: https://en.wiktionary.org/wiki/vestibulum#Latin
+  - region: septal-nuclei
+    term: septum
+    language: Latin
+    meaning: alternative form of saeptum
+    source:
+      name: "Wiktionary: septum"
+      url: https://en.wiktionary.org/wiki/septum#Latin
+  - region: posterior-commissure
+    term: commissura
+    language: Latin
+    meaning: A joining or connecting together
+    source:
+      name: "Wiktionary: commissura"
+      url: https://en.wiktionary.org/wiki/commissura#Latin
+  - region: aqueduct-of-midbrain
+    term: aquaeductus
+    language: Latin
+    meaning: aqueduct; conduit
+    source:
+      name: "Wiktionary: aquaeductus"
+      url: https://en.wiktionary.org/wiki/aquaeductus#Latin
+  - region: central-nucleus
+    term: nucleus
+    language: Latin
+    meaning: (small) nut
+    source:
+      name: "Wiktionary: nucleus"
+      url: https://en.wiktionary.org/wiki/nucleus#Latin
+  - region: posterior-hypothalamus
+    term: thalamus
+    language: Latin
+    meaning: inner chamber
+    source:
+      name: "Wiktionary: thalamus"
+      url: https://en.wiktionary.org/wiki/thalamus#Latin
+  - region: nucleus-of-oculomotor-nerve
+    term: oculus
+    language: Latin
+    meaning: eye
+    source:
+      name: "Wiktionary: oculus"
+      url: https://en.wiktionary.org/wiki/oculus#Latin
+  - region: habenula
+    term: habena
+    language: Latin
+    meaning: reins of a bridle
+    source:
+      name: "Wiktionary: habena"
+      url: https://en.wiktionary.org/wiki/habena#Latin
+  - region: accessory-nucleus-of-oculomotor-nerve
+    term: oculus
+    language: Latin
+    meaning: eye
+    source:
+      name: "Wiktionary: oculus"
+      url: https://en.wiktionary.org/wiki/oculus#Latin
+  - region: preoptic-hypothalamus
+    term: thalamus
+    language: Latin
+    meaning: inner chamber
+    source:
+      name: "Wiktionary: thalamus"
+      url: https://en.wiktionary.org/wiki/thalamus#Latin
+  - region: motor-nucleus-of-facial-nerve
+    term: facies
+    language: Latin
+    meaning: a particular face, countenance or visage
+    source:
+      name: "Wiktionary: facies"
+      url: https://en.wiktionary.org/wiki/facies#Latin
+  - region: nucleus-of-abducens-nerve
+    term: abducens
+    language: Latin
+    meaning: present active participle of abdūcō
+    source:
+      name: "Wiktionary: abducens"
+      url: https://en.wiktionary.org/wiki/abducens#Latin
+  - region: interpeduncular-fossa
+    term: fossa
+    language: Latin
+    meaning: a ditch, trench, moat, fosse
+    source:
+      name: "Wiktionary: fossa"
+      url: https://en.wiktionary.org/wiki/fossa#Latin
+  - region: superior-salivatory-nucleus
+    term: saliva
+    language: Latin
+    meaning: spittle, saliva
+    source:
+      name: "Wiktionary: saliva"
+      url: https://en.wiktionary.org/wiki/saliva#Latin

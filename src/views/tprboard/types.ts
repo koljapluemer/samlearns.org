@@ -2,10 +2,7 @@
 
 export type RelationshipEffect = 'NOTHING' | 'RETURN' | 'DISAPPEAR' | 'DESTRUCT' | 'WIGGLE' | 'HELD'
 
-export type EbisuModel = [number, number, number]
-
 export type RoundOutcome = 'correct' | 'wrong'
-export type RoundSelectionMode = 'random' | 'sentence-review'
 
 export type HoldPlacement = {
   anchor: [number, number, number]
@@ -21,11 +18,6 @@ export type ObjectRecord = {
 }
 
 export type LocaleTaskMap = Record<string, string[]>
-
-export type LanguageOption = {
-  code: string
-  name: string
-}
 
 export type PlacedObject = {
   name: string
@@ -83,50 +75,4 @@ export type RoundPlan = {
   difficultyBreakdown: DifficultyBreakdown
   difficultyTarget: DifficultyTarget
   placedObjects: PlacedObject[]
-  reviewPredictedRecall: number | null
-  selectionMode: RoundSelectionMode
-}
-
-export type LearningItem = {
-  correctCount: number
-  ebisuModel: EbisuModel
-  incorrectCount: number
-  key: string
-  languageCode: string
-  lastReviewedAt: number
-  objectName: string
-  seenCount: number
-}
-
-export type SentenceLearningItem = {
-  correctCount: number
-  ebisuModel: EbisuModel
-  incorrectCount: number
-  key: string
-  languageCode: string
-  lastReviewedAt: number
-  seenCount: number
-  taskKey: string
-  textIndex: number
-}
-
-export type LearningEvent = {
-  attemptCount: number
-  boardObjectNames: string[]
-  completedAt: number
-  difficulty: number
-  hadWrongAttempt: boolean
-  id: string
-  languageCode: string
-  selectionMode: RoundSelectionMode
-  sourceName: string
-  targetName: string
-  taskKey: string
-  taskTextIndex: number
-}
-
-export type LanguageProgress = {
-  languageCode: string
-  lastBoardDifficulty: number
-  lastOutcome: RoundOutcome
 }

@@ -569,16 +569,19 @@ try {
       assert.fail('Drag did not reach the expected outcome');
     };
     await dragUntil(source, destination, async () => await count.textContent() === '1');
-    const learned = await page.evaluate(() => JSON.parse(localStorage.getItem('vizint-view-state/["guest"]/tprboard'))['learning/fra']);
-    assert.equal(learned.progress.lastOutcome, 'correct');
-    assert.equal(learned.sentences.length, 1);
+    const rounds = async () => (await readEvents(page)).filter(event => event.data?.language === 'fra').sort((a, b) => a.at - b.at);
+    const learned = await rounds();
+    assert.equal(learned.length, 1);
+    assert.equal(learned[0].score, 1);
+    assert.equal(typeof learned[0].data.task, 'string');
     await page.reload();
     await page.locator('#game[data-ready]').waitFor();
     assert.equal(await count.textContent(), '1');
     await dragUntil(point(0, .75, -4), point(-4, 0, -4), async () => await count.textContent() === '0');
     await dragUntil(source, destination, () => page.locator('#prompt.success').isVisible());
-    const retried = await page.evaluate(() => JSON.parse(localStorage.getItem('vizint-view-state/["guest"]/tprboard'))['learning/fra']);
-    assert.equal(retried.progress.lastOutcome, 'wrong');
+    const retried = await rounds();
+    assert.equal(retried.length, 2);
+    assert.equal(retried[1].score, -2);
   });
   await check('tprboard: a copied view recovers from local pack files', async page => {
     const copied = join(scratch, 'tprboard.html');

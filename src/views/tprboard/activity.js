@@ -1,8 +1,8 @@
 import { datasetSetup } from 'theadoc';
-import { learn, datasetSession, historyReady, loadProblem, slot, state } from 'theadoc';
-import { BoardScene } from './boardScene';
-import { createRelationshipIndex, planRound } from './tasks';
-import { loadLearningSnapshot, recordCompletedRound } from './learningStore';
+import { learn, datasetSession, history, historyReady, loadProblem, slot, state } from 'theadoc';
+import { BoardScene } from './boardScene.ts';
+import { replay as replayRounds, seedFromStored } from './learner.ts';
+import { createRelationshipIndex, planRound } from './tasks.ts';
 
 const game = document.querySelector('#game');
 const board = /** @type {HTMLDivElement} */ (document.querySelector('#board'));
@@ -81,13 +81,9 @@ async function startRound(active) {
   resetAudio();
   const version = replayVersion;
   round = undefined;
-  const snapshot = loadLearningSnapshot(active.code);
-  const planned = planRound({
-    languageProgress: snapshot.progress,
-    learningItemsByObjectName: snapshot.itemsByObjectName,
-    sentenceItemsByKey: snapshot.sentenceItemsByKey,
-    relationshipIndex: active.index,
-  });
+  // Progress from before rounds were events seeds the replay; it is never written again.
+  const learner = replayRounds(history(), active.code, seedFromStored(state.get(`learning/${active.code}`), active.code));
+  const planned = planRound({ learner, relationshipIndex: active.index });
   await scene.initialize(planned.placedObjects);
   if (active.signal.aborted || destroyed) return;
   wrong = false;
@@ -131,8 +127,10 @@ function handleTaskCompleted() {
     saveStreak();
   }
   prompt?.classList.add('success');
-  recordCompletedRound(active.code, activeTask, difficulty, wrong ? 'wrong' : 'correct');
-  learn({ score: wrong ? -1 : 1 });
+  /** @type {import('./learner.ts').RoundData} */
+  const data = { language: active.code, task: activeTask.key, text: activeTask.textIndex, difficulty };
+  // A wrong touch makes the sentence Again in replay.
+  learn({ score: wrong ? -2 : 1, data });
   nextRound = window.setTimeout(() => {
     void startRound(active).catch(error => {
       if (!active.signal.aborted) {
@@ -146,7 +144,6 @@ function handleTaskCompleted() {
 /** @param {string} id */
 function begin(id) {
   languageButton.textContent = languages.option(id).title;
-  if (languages.current === id) state.set('slot:language', id);
   languages.select(id);
   if (session) return;
   session = datasetSession({
@@ -165,7 +162,6 @@ function begin(id) {
       modelPack = models;
       practice = { ...active, signal };
       languageButton.textContent = active.speech.title;
-      state.set('slot:language', active.speech.id);
       await startRound(practice);
     },
     onStatus(status) {

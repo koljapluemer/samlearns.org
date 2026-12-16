@@ -1,7 +1,7 @@
 # TPR board: reports topics, not words
 
 TPR board reports a finished task only as its view topics
-(`learn({ score })` in `src/views/tprboard/activity.js`). The
+(`learn({ score, data })` in `src/views/tprboard/activity.js`). The
 words the learner heard and acted on never reach the word namespaces, so
 Sentence reading and Typing practice cannot prefer them, and the learner page
 cannot list them.
@@ -14,8 +14,8 @@ cannot list them.
 - TPR board languages are `arb, deu, fra, ita, tur, vie`. Word namespaces
   exist only for `vie`, `ita` and `arz` (doc/signals-graph.md), and `arb`
   (Modern Standard Arabic) is not `arz` (Egyptian Arabic).
-- Progress goes through `recordCompletedRound` in `./learningStore` and keeps
-  the task key, not the words.
+- Each round's event keeps the task key and text index in its `data`
+  (replayed by `src/views/tprboard/learner.ts`), not the words.
 
 ## Next steps
 

@@ -4,7 +4,7 @@ tags: [languages, listening, vocabulary]
 sizing: viewport
 media: true
 modelTextures: true
-libraries: [three]
+libraries: [three, theadoc/srs]
 previewReady: "#game[data-ready], #setup[open]"
 previewHash: "#language=tprboard-fra"
 datasets:
@@ -21,4 +21,4 @@ settings: none
 signals:
   emits:
     - ns: topic
-      when: a task is completed; score 1 unless a wrong item was touched, else -1
+      when: a task is completed; score 1 unless a wrong item was touched, else -2, with the task and board difficulty as data the view replays

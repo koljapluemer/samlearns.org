@@ -1,7 +1,7 @@
 import * as THREE from 'three'
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js'
-import { shuffled } from './utils'
-import type { PlacedObject, RelationshipEffect, TaskCandidate } from './types'
+import { shuffled } from './utils.ts'
+import type { PlacedObject, RelationshipEffect, TaskCandidate } from './types.ts'
 
 type SceneObject = PlacedObject & {
   wrapper: THREE.Group

@@ -88,7 +88,7 @@ Values: A view's manifest tag, reported through the runtime's `topics`
 - Emitted by **dont-translate**: a card is memorized, without a score, or rated; score -2, -1, 1 or 2 for again, hard, good or easy
 - Emitted by **flags-practice**: the first answer to a flag; score 1 if correct, else -1
 - Emitted by **script-reading**: a word is rated; score -2, -1, 1 or 2 for again, hard, good or easy
-- Emitted by **tprboard**: a task is completed; score 1 unless a wrong item was touched, else -1
+- Emitted by **tprboard**: a task is completed; score 1 unless a wrong item was touched, else -2, with the task and board difficulty as data the view replays
 - Emitted by **typing-practice**: a line is typed; score 1 for a clean line, -1 for nine in ten characters right, else -2
 - Emitted by **wave-reading**: a question is answered; score 1 on the first try, else -1
 - No view reads it yet.

@@ -1,26 +1,22 @@
 // Port of linguanodon's tprboard app/tasks.js - the round-planning/difficulty
-// algorithm. Pure functions/data, no DOM - logic kept as-is, only JSDoc->TS.
-import { predictRecall } from './ebisu'
-import { randomItem, shuffled } from './utils'
+// algorithm. Pure functions/data, no DOM. Sentence reviews use FSRS recall
+// from the replayed learner (./learner.ts) where the original used Ebisu.
+import { recall } from './learner.ts'
+import type { LastRound, Learner, Sentence } from './learner.ts'
+import { randomItem, shuffled } from './utils.ts'
 import type {
   DifficultyBreakdown,
   DifficultyTarget,
-  LanguageProgress,
-  LearningItem,
   LocaleTaskMap,
-  ObjectRecord,
   PlacedObject,
   PlayableRelationship,
   RelationshipDefinition,
   RelationshipIndex,
   RoundPlan,
-  RoundSelectionMode,
-  SentenceLearningItem,
   TaskCandidate
-} from './types'
+} from './types.ts'
 
 const BOARD_CAPACITY = 9
-const HOURS_PER_MILLISECOND = 1 / (1000 * 60 * 60)
 const MISSING_RELATIONSHIP_DIFFICULTY = 0.3
 const OVERLAPPING_RELATIONSHIP_DIFFICULTY = 2
 const REVIEW_MODE_PROBABILITY = 0.5
@@ -36,21 +32,9 @@ type CandidateSimulation = {
 }
 
 type PlanRoundOptions = {
-  languageProgress: LanguageProgress | null
-  learningItemsByObjectName: Map<string, LearningItem>
+  learner: Learner
   relationshipIndex: RelationshipIndex
-  sentenceItemsByKey: Map<string, SentenceLearningItem>
-}
-
-type TaskSelection = {
-  activeTask: TaskCandidate
-  reviewPredictedRecall: number | null
-  selectionMode: RoundSelectionMode
-}
-
-type ReviewTaskCandidate = {
-  predictedRecall: number
-  task: TaskCandidate
+  now?: number
 }
 
 function createTaskCandidate(edge: PlayableRelationship, textIndex: number): TaskCandidate {
@@ -230,42 +214,22 @@ function chooseRandomTask(relationshipIndex: RelationshipIndex): TaskCandidate {
   return createTaskCandidate(edge, textIndex)
 }
 
-function toReviewTaskCandidate(
-  relationshipIndex: RelationshipIndex,
-  sentenceItem: SentenceLearningItem,
-  reviewedAt: number
-): ReviewTaskCandidate | null {
-  if (sentenceItem.seenCount <= 0) {
+function toReviewTask(relationshipIndex: RelationshipIndex, sentence: Sentence, now: number): TaskCandidate | null {
+  if (recall(sentence, now) >= REVIEW_RECALL_THRESHOLD) {
     return null
   }
 
-  const task = resolveTaskCandidate(relationshipIndex, sentenceItem.taskKey, sentenceItem.textIndex)
-
-  if (!task) {
-    return null
-  }
-
-  const elapsedHours = Math.max((reviewedAt - sentenceItem.lastReviewedAt) * HOURS_PER_MILLISECOND, 0)
-  const predictedRecall = predictRecall(sentenceItem.ebisuModel, elapsedHours, true)
-
-  if (predictedRecall >= REVIEW_RECALL_THRESHOLD) {
-    return null
-  }
-
-  return {
-    predictedRecall,
-    task
-  }
+  return resolveTaskCandidate(relationshipIndex, sentence.taskKey, sentence.textIndex)
 }
 
 function chooseSentenceReviewTask(
   relationshipIndex: RelationshipIndex,
-  sentenceItemsByKey: Map<string, SentenceLearningItem>,
-  reviewedAt: number = Date.now()
-): ReviewTaskCandidate | null {
-  const eligibleTasks = [...sentenceItemsByKey.values()]
-    .map((sentenceItem) => toReviewTaskCandidate(relationshipIndex, sentenceItem, reviewedAt))
-    .filter((task): task is ReviewTaskCandidate => task !== null)
+  sentences: Map<string, Sentence>,
+  now: number
+): TaskCandidate | null {
+  const eligibleTasks = [...sentences.values()]
+    .map((sentence) => toReviewTask(relationshipIndex, sentence, now))
+    .filter((task): task is TaskCandidate => task !== null)
 
   if (!eligibleTasks.length) {
     return null
@@ -274,27 +238,16 @@ function chooseSentenceReviewTask(
   return randomItem(eligibleTasks)
 }
 
-function selectTask(
-  relationshipIndex: RelationshipIndex,
-  sentenceItemsByKey: Map<string, SentenceLearningItem>
-): TaskSelection {
+function selectTask(relationshipIndex: RelationshipIndex, sentences: Map<string, Sentence>, now: number): TaskCandidate {
   if (Math.random() < REVIEW_MODE_PROBABILITY) {
-    const reviewTask = chooseSentenceReviewTask(relationshipIndex, sentenceItemsByKey)
+    const reviewTask = chooseSentenceReviewTask(relationshipIndex, sentences, now)
 
     if (reviewTask) {
-      return {
-        activeTask: reviewTask.task,
-        reviewPredictedRecall: reviewTask.predictedRecall,
-        selectionMode: 'sentence-review'
-      }
+      return reviewTask
     }
   }
 
-  return {
-    activeTask: chooseRandomTask(relationshipIndex),
-    reviewPredictedRecall: null,
-    selectionMode: 'random'
-  }
+  return chooseRandomTask(relationshipIndex)
 }
 
 function isCorrectAction(sourceName: string, targetName: string, correctTask: TaskCandidate): boolean {
@@ -354,13 +307,10 @@ export function calculateBoardDifficulty(placedObjects: PlacedObject[], correctT
 
 function resolveDifficultyRule(
   activeTask: TaskCandidate,
-  learningItemsByObjectName: Map<string, LearningItem>,
-  languageProgress: LanguageProgress | null
+  seenObjects: Set<string>,
+  lastRound: LastRound | null
 ): DifficultyTarget {
-  const sourceItem = learningItemsByObjectName.get(activeTask.sourceName)
-  const targetItem = learningItemsByObjectName.get(activeTask.targetName)
-
-  if (!sourceItem || !targetItem) {
+  if (!seenObjects.has(activeTask.sourceName) || !seenObjects.has(activeTask.targetName)) {
     return {
       kind: 'ceiling',
       reason: 'One or both task objects are new to the player, so difficulty must stay below 2.',
@@ -368,7 +318,7 @@ function resolveDifficultyRule(
     }
   }
 
-  if (!languageProgress) {
+  if (!lastRound) {
     return {
       kind: 'floor',
       reason:
@@ -377,18 +327,18 @@ function resolveDifficultyRule(
     }
   }
 
-  if (languageProgress.lastOutcome === 'wrong') {
+  if (lastRound.outcome === 'wrong') {
     return {
       kind: 'ceiling',
-      reason: `The previous ${languageProgress.languageCode} round was wrong, so difficulty must stay below the last board difficulty of ${languageProgress.lastBoardDifficulty}.`,
-      value: languageProgress.lastBoardDifficulty
+      reason: `The previous ${lastRound.languageCode} round was wrong, so difficulty must stay below the last board difficulty of ${lastRound.difficulty}.`,
+      value: lastRound.difficulty
     }
   }
 
   return {
     kind: 'floor',
-    reason: `The previous ${languageProgress.languageCode} round was correct, so difficulty must exceed the last board difficulty of ${languageProgress.lastBoardDifficulty}.`,
-    value: languageProgress.lastBoardDifficulty
+    reason: `The previous ${lastRound.languageCode} round was correct, so difficulty must exceed the last board difficulty of ${lastRound.difficulty}.`,
+    value: lastRound.difficulty
   }
 }
 
@@ -486,14 +436,9 @@ function drawCandidatesForStep(
   return candidates
 }
 
-function buildRoundPlan(
-  selection: TaskSelection,
-  learningItemsByObjectName: Map<string, LearningItem>,
-  languageProgress: LanguageProgress | null,
-  relationshipIndex: RelationshipIndex
-): RoundPlan {
-  const sourceObject = relationshipIndex.objectByName.get(selection.activeTask.sourceName)
-  const targetObject = relationshipIndex.objectByName.get(selection.activeTask.targetName)
+function buildRoundPlan(activeTask: TaskCandidate, learner: Learner, relationshipIndex: RelationshipIndex): RoundPlan {
+  const sourceObject = relationshipIndex.objectByName.get(activeTask.sourceName)
+  const targetObject = relationshipIndex.objectByName.get(activeTask.targetName)
 
   if (!sourceObject || !targetObject) {
     throw new Error('The selected task references an object missing from the object pool.')
@@ -501,42 +446,38 @@ function buildRoundPlan(
 
   const placedObjects = [sourceObject, targetObject]
   const selectedNames = new Set(placedObjects.map(({ name }) => name))
-  const difficultyTarget = resolveDifficultyRule(selection.activeTask, learningItemsByObjectName, languageProgress)
-  let difficultyBreakdown = calculateBoardDifficulty(placedObjects, selection.activeTask)
+  const difficultyTarget = resolveDifficultyRule(activeTask, learner.seenObjects, learner.lastRound)
+  let difficultyBreakdown = calculateBoardDifficulty(placedObjects, activeTask)
 
   if (difficultyTarget.kind === 'ceiling' && difficultyBreakdown.total >= difficultyTarget.value) {
     return {
-      activeTask: selection.activeTask,
+      activeTask,
       difficulty: difficultyBreakdown.total,
       difficultyBreakdown,
       difficultyTarget,
-      placedObjects,
-      reviewPredictedRecall: selection.reviewPredictedRecall,
-      selectionMode: selection.selectionMode
+      placedObjects
     }
   }
 
   if (difficultyTarget.kind === 'floor' && difficultyBreakdown.total > difficultyTarget.value) {
     return {
-      activeTask: selection.activeTask,
+      activeTask,
       difficulty: difficultyBreakdown.total,
       difficultyBreakdown,
       difficultyTarget,
-      placedObjects,
-      reviewPredictedRecall: selection.reviewPredictedRecall,
-      selectionMode: selection.selectionMode
+      placedObjects
     }
   }
 
   while (placedObjects.length < BOARD_CAPACITY) {
-    const candidateNames = drawCandidatesForStep(relationshipIndex, selection.activeTask, selectedNames)
+    const candidateNames = drawCandidatesForStep(relationshipIndex, activeTask, selectedNames)
 
     if (!candidateNames.length) {
       break
     }
 
     const simulations = shuffled(candidateNames)
-      .map((candidateName) => simulateCandidate(candidateName, placedObjects, relationshipIndex, selection.activeTask))
+      .map((candidateName) => simulateCandidate(candidateName, placedObjects, relationshipIndex, activeTask))
       .filter((simulation): simulation is CandidateSimulation => simulation !== null)
     const chosenSimulation = chooseBestSimulation(simulations, difficultyTarget)
 
@@ -558,22 +499,14 @@ function buildRoundPlan(
   }
 
   return {
-    activeTask: selection.activeTask,
+    activeTask,
     difficulty: difficultyBreakdown.total,
     difficultyBreakdown,
     difficultyTarget,
-    placedObjects,
-    reviewPredictedRecall: selection.reviewPredictedRecall,
-    selectionMode: selection.selectionMode
+    placedObjects
   }
 }
 
-export function planRound({ languageProgress, learningItemsByObjectName, relationshipIndex, sentenceItemsByKey }: PlanRoundOptions): RoundPlan {
-  const selection = selectTask(relationshipIndex, sentenceItemsByKey)
-
-  return buildRoundPlan(selection, learningItemsByObjectName, languageProgress, relationshipIndex)
-}
-
-export function objectHasRelationships(record: ObjectRecord): boolean {
-  return Object.keys(record.relationships ?? {}).length > 0
+export function planRound({ learner, relationshipIndex, now = Date.now() }: PlanRoundOptions): RoundPlan {
+  return buildRoundPlan(selectTask(relationshipIndex, learner.sentences, now), learner, relationshipIndex)
 }

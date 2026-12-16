@@ -93,7 +93,7 @@ datasetSession({
 ## Checks
 
 - `npm run check:views` validates manifests and activity scripts.
-- `npm run check:standalone` builds the site. It then checks that every `view.html` runs without a host and that a copied view works offline on its inline data. It also checks that views replay only their own history and keep progress when storage is slow, full or blocked.
+- `npm run check:standalone` builds the site. It then checks that every `view.html` runs without a host and that a copied view works offline on its inline data. It also checks that views replay only their own history and keep progress when storage is slow, full or blocked. The checks are in `scripts/standalone/`, one file per view or theme; `npm run check:standalone -- --no-build tprboard` runs one of them against the last build.
 
 Planned and considered changes to dataset loading, scheduling and shared libraries are in [views-future.md](views-future.md).
 

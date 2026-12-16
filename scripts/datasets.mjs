@@ -1,4 +1,3 @@
-import mapshaper from 'mapshaper';
 // Datasets: static data published separately from views and addressed by the
 // hash of their pack. See doc/datasets.md.
 import { createHash } from 'node:crypto';
@@ -6,6 +5,7 @@ import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { readdir, readFile } from 'node:fs/promises';
 import { extname } from 'node:path';
 import { parse } from 'yaml';
+import { addedFiles } from './dataset-kinds.mjs';
 import { validateDatasetRefs } from './signal-manifest.mjs';
 
 export const datasetRoot = new URL('../src/datasets/', import.meta.url);
@@ -140,16 +140,8 @@ export function createDatasetStore(registry = datasets) {
       packs.set(id, (async () => {
         const { title, kind, source, sourceUrl, licenseUrl, license, notice, meta } = get(id);
         const entries = await datasetFiles(id);
-        const output = new Map(entries);
-        if (kind === 'country-map' && entries.has('map.geo.json')) {
-          const geometry = new TextDecoder().decode(entries.get('map.geo.json'));
-          const simplified = await mapshaper.applyCommands(
-            '-i input.geojson -simplify 20% keep-shapes -o reverse-winding coarse.geojson',
-            { 'input.geojson': geometry },
-          );
-          output.set('map.coarse.geo.json', new TextEncoder().encode(simplified['coarse.geojson']));
-        }
-        return writePack({ id, kind, title, source, sourceUrl, license, licenseUrl, notice, meta }, output);
+        return writePack({ id, kind, title, source, sourceUrl, license, licenseUrl, notice, meta },
+          new Map([...entries, ...await addedFiles[kind]?.(entries) ?? []]));
       })());
     }
     return packs.get(id);

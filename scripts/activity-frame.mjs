@@ -1,4 +1,4 @@
-import { escapeHTML } from './learning-pages.mjs';
+import { escapeHTML } from '../src/shared/card.mjs';
 
 /** Players a view may embed, by the name its manifest's `embeds` gives them. */
 export const embedOrigins = { youtube: 'https://www.youtube-nocookie.com' };

@@ -1,9 +1,5 @@
 import { mkdir, writeFile } from 'node:fs/promises';
-
-export function escapeHTML(text) {
-  return text.replaceAll('&', '&amp;').replaceAll('<', '&lt;')
-    .replaceAll('>', '&gt;').replaceAll('"', '&quot;');
-}
+import { escapeHTML } from '../src/shared/card.mjs';
 
 const linkTo = (path, label) => `<a class="link  link-primary" href="${path}">${escapeHTML(label)}</a>`;
 

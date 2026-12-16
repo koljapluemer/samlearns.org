@@ -1,5 +1,6 @@
 @import "tailwindcss" source(none);
 @source "../scripts/build.mjs";
+@source "../scripts/pages.mjs";
 @source "../scripts/learning-pages.mjs";
 @source "./shared/search.mjs";
 @source "./shared/header-search.mjs";

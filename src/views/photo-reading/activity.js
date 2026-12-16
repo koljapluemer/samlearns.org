@@ -138,8 +138,7 @@ async function grade(level) {
   const sentence = language.sentences[index];
   const score = SCORES[level];
   learn({ about: topics, score, data: { language: language.meta.language, photo: at.photo, sentence: at.step } });
-  const refs = sentence.words.map(word => `${wordNamespace(language)}:${word}`);
-  for (let i = 0; i < refs.length; i += 32) learn({ about: refs.slice(i, i + 32), score });
+  learn({ about: sentence.words.map(word => `${wordNamespace(language)}:${word}`), score });
   busy = true;
   try {
     await show(await nextCard());

@@ -1,8 +1,9 @@
 // Checks that views are standalone: each published view.html works with no
-// host, a copied view.html works offline with its inline data, and the site
-// host only stores what a view may report.
+// host, a copied view.html works offline with its inline data, and a view keeps
+// its progress with and without the site around it.
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
+import { randomUUID } from 'node:crypto';
 import { once } from 'node:events';
 import { copyFile, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
@@ -71,6 +72,12 @@ async function answerWorldMap(frame) {
   await frame.locator('#answers button.correct, path[fill="#22c55e"]').first().waitFor();
   return prompt;
 }
+
+const readEvents = page => page.evaluate(async () => (await import('/storage.mjs')).readEvents());
+
+/** Stores a learning event as if a view had recorded it. */
+const storeEvent = (page, event) => page.evaluate(async record => (await import('/storage.mjs')).saveEvent(record),
+  { kind: 'learningEvent', id: randomUUID(), at: Date.now(), ...event });
 
 const viewFile = slug => join(fileURLToPath(dist), slug, 'view.html');
 
@@ -253,31 +260,12 @@ try {
     });
 
     await page.goto(`${origin}tatoeba-reading/`);
-    const embedded = page.frames().find(frame => frame.url().includes('/tatoeba-reading/view.html'));
-    const reader = embedded ?? await page.waitForEvent('framenavigated', {
-      predicate: frame => frame.url().includes('/tatoeba-reading/view.html'),
-    });
-    const reply = await reader.evaluate(() => new Promise(resolve => {
-      addEventListener('message', function receive(event) {
-        if (event.source !== parent || event.data.type !== 'signal-results' || event.data.request !== 9876) return;
-        removeEventListener('message', receive);
-        resolve(event.data);
-      });
-      parent.postMessage({ type: 'signals', ns: 'vie-word', request: 9876 }, '*');
-    }));
-    assert.ok(reply.events.every(event => event.about.some(({ ref }) => ref.startsWith('vie-word:'))));
-    assert.ok(prompts.every(prompt => reply.events.some(event => event.source === 'theadoc/typing-practice'
+    await page.frameLocator('#activity iframe').locator('[data-vizint-setup]').waitFor();
+    const stored = await readEvents(page);
+    assert.ok(prompts.every(prompt => stored.some(event => event.source === 'theadoc/typing-practice'
       && event.score !== undefined && event.about.some(({ ref }) => ref === `vie-word:${prompt.normalize('NFC').toLowerCase()}`))));
-    // A view cannot record as another: the host stamps the source, and refuses malformed events.
-    await reader.evaluate(() => {
-      parent.postMessage({ type: 'learn', event: { id: crypto.randomUUID(), about: ['vie-word:xin chào'], score: -1, source: 'theadoc/typing-practice' } }, '*');
-      parent.postMessage({ type: 'learn', event: { id: crypto.randomUUID(), about: ['not a ref'] } }, '*');
-      parent.postMessage({ type: 'learn', event: { id: crypto.randomUUID(), about: ['vie-word:ăn'], score: 0.5 } }, '*');
-    });
-    await page.waitForFunction(async () => (await (await import('/storage.mjs')).readEvents())
-      .some(event => event.source === 'theadoc/tatoeba-reading' && event.score === -1 && event.about.some(({ ref }) => ref === 'vie-word:xin chào')));
-    assert.ok(!(await page.evaluate(async () => (await (await import('/storage.mjs')).readEvents())
-      .some(event => event.about.some(({ ref }) => ref.startsWith('not') || ref === 'vie-word:ăn')))));
+    // A word missed in another view comes up first.
+    await storeEvent(page, { source: 'theadoc/tatoeba-reading', about: [{ ref: 'vie-word:xin chào' }], score: -1 });
     await page.goto(`${origin}typing-practice/`);
     await page.frameLocator('#activity iframe').locator('#typing-input:enabled').waitFor();
     assert.equal(await page.frameLocator('#activity iframe').locator('#current .prompt').first().textContent(), 'xin chào');
@@ -396,11 +384,7 @@ try {
     const world = page.frameLocator('#activity iframe');
     await world.locator('[data-vizint-setup] form button').click();
     await world.locator('#answers button').first().waitFor();
-    await world.locator('body').evaluate(() => {
-      parent.postMessage({ type: 'learn', event: { id: crypto.randomUUID(), about: [{ ref: 'wikidata:Q36', label: 'Poland' }], score: 1 } }, '*');
-    });
-    await page.waitForFunction(async () => (await (await import('/storage.mjs')).readEvents())
-      .some(event => event.source === 'theadoc/world-map' && event.about.some(({ ref }) => ref === 'wikidata:Q36')));
+    await storeEvent(page, { source: 'theadoc/world-map', about: [{ ref: 'wikidata:Q36', label: 'Poland' }], score: 1 });
     await page.goto(`${origin}history-map/`);
     const history = page.frameLocator('#activity iframe');
     await history.locator('[data-vizint-setup] label:has(input[value=hanse])').click();
@@ -585,7 +569,7 @@ try {
       assert.fail('Drag did not reach the expected outcome');
     };
     await dragUntil(source, destination, async () => await count.textContent() === '1');
-    const learned = await page.evaluate(() => JSON.parse(localStorage.getItem('vizint/tprboard/learning/fra')));
+    const learned = await page.evaluate(() => JSON.parse(localStorage.getItem('vizint-view-state/["guest"]/tprboard'))['learning/fra']);
     assert.equal(learned.progress.lastOutcome, 'correct');
     assert.equal(learned.sentences.length, 1);
     await page.reload();
@@ -593,7 +577,7 @@ try {
     assert.equal(await count.textContent(), '1');
     await dragUntil(point(0, .75, -4), point(-4, 0, -4), async () => await count.textContent() === '0');
     await dragUntil(source, destination, () => page.locator('#prompt.success').isVisible());
-    const retried = await page.evaluate(() => JSON.parse(localStorage.getItem('vizint/tprboard/learning/fra')));
+    const retried = await page.evaluate(() => JSON.parse(localStorage.getItem('vizint-view-state/["guest"]/tprboard'))['learning/fra']);
     assert.equal(retried.progress.lastOutcome, 'wrong');
   });
   await check('tprboard: a copied view recovers from local pack files', async page => {
@@ -639,30 +623,102 @@ document.querySelector('input').onchange = async ({ target }) => {
     assert.match(await page.locator('body').getAttribute('data-result'), /^world-countries world-countries \d{3}$/);
   });
 
-  await check('site: the host scopes history by view and ignores invalid or duplicate events', async page => {
-    await page.goto(`${origin}world-map/`);
-    const frame = page.frameLocator('#activity iframe');
+  await check('a view records under its own name and replays only its own events', async page => {
+    await page.addInitScript(() => { Math.random = () => 0; });
+    await page.goto(`${origin}robots.txt`);
+    // Practice of Andorra in another view must not count here.
+    await storeEvent(page, { source: 'theadoc/world-map', about: [{ ref: 'wikidata:Q228' }], score: 1, data: { country: 'AD' } });
+    await page.goto(`${origin}flags-practice/`);
+    const buttons = page.frameLocator('#activity iframe').locator('#answers button:enabled');
+    await buttons.first().waitFor();
+    assert.equal(await buttons.first().textContent(), 'Andorra');
+    await buttons.first().click();
+    await page.waitForFunction(async () => (await (await import('/storage.mjs')).readEvents()).length === 2);
+    assert.deepEqual((await readEvents(page)).map(event => event.source).sort(), ['theadoc/flags-practice', 'theadoc/world-map']);
+  });
+
+  // The view once gave up on its history after 800 ms and overwrote the round with an empty one.
+  await check('city-map: a slow history does not cost the round in progress', async page => {
+    const key = 'vizint-view-state/["guest"]/city-map';
+    const round = () => page.evaluate(name => JSON.parse(localStorage.getItem(name) ?? '{}')['round/world-cities'], key);
+    const cities = page.frameLocator('#activity iframe').locator('#cities li');
+    await page.goto(`${origin}city-map/`);
+    await cities.first().waitFor();
+    await page.goto(`${origin}robots.txt`);
+    await page.evaluate(name => {
+      const state = JSON.parse(localStorage.getItem(name));
+      const saved = state['round/world-cities'];
+      saved.placed[saved.ids[0]] = [10, 20];
+      localStorage.setItem(name, JSON.stringify(state));
+    }, key);
+    const before = await round();
+    await page.addInitScript(() => {
+      const { getAll } = IDBObjectStore.prototype;
+      IDBObjectStore.prototype.getAll = function (...args) {
+        const transaction = this.transaction;
+        Object.defineProperty(transaction, 'oncomplete', {
+          set: done => transaction.addEventListener('complete', () => setTimeout(done, 1500)),
+        });
+        return getAll.apply(this, args);
+      };
+    });
+    await page.goto(`${origin}city-map/`);
+    await cities.first().waitFor();
+    await page.waitForTimeout(2000);
+    const after = await round();
+    assert.deepEqual([after.ids, after.placed], [before.ids, before.placed]);
+  });
+
+  await check('progress that could not be saved is kept and saved on Retry', async page => {
+    await page.addInitScript(() => {
+      const { add } = IDBObjectStore.prototype;
+      IDBObjectStore.prototype.add = function (...args) {
+        if (!sessionStorage.allowed) throw new DOMException('Full', 'QuotaExceededError');
+        return add.apply(this, args);
+      };
+    });
+    await page.goto(`${origin}flags-practice/`);
+    await page.frameLocator('#activity iframe').locator('#answers button:enabled').first().click();
+    const retry = page.getByRole('button', { name: 'Retry' });
+    await retry.waitFor();
+    assert.equal(await page.locator('#save-status').textContent(), 'Could not save your progress.');
+    assert.equal((await readEvents(page)).length, 0);
+    await page.evaluate(() => { sessionStorage.allowed = '1'; });
+    await retry.click();
+    await retry.waitFor({ state: 'hidden' });
+    assert.equal((await readEvents(page)).length, 1);
+  });
+
+  await check('a copy takes over what an older copy had stored', async page => {
+    const copied = join(scratch, 'flags-practice-older.html');
+    await copyFile(viewFile('flags-practice'), copied);
+    await page.goto(pathToFileURL(harness).href);
+    const event = { kind: 'learningEvent', id: randomUUID(), at: Date.now(), about: [{ ref: 'wikidata:Q228' }], score: 1,
+      source: 'theadoc/flags-practice', data: { country: 'AD' } };
+    await page.evaluate(record => {
+      localStorage.setItem('vizint/flags-practice/events', JSON.stringify([record]));
+      localStorage.setItem('vizint/flags-practice/example', '"kept"');
+    }, event);
+    await page.goto(pathToFileURL(copied).href);
+    await page.waitForFunction(() => !localStorage.getItem('vizint/flags-practice/events'));
+    const [state, events] = await page.evaluate(async () => [
+      JSON.parse(localStorage.getItem('vizint-view-state/["guest"]/flags-practice')),
+      await new Promise(resolve => {
+        indexedDB.open('theadoc-learning-events', 1).onsuccess = ({ target }) => {
+          target.result.transaction('events').objectStore('events').getAll().onsuccess = found => resolve(found.target.result);
+        };
+      }),
+    ]);
+    assert.equal(state.example, 'kept');
+    assert.deepEqual(events, [event]);
+  }, { expectedErrors: /file:\/\/.*\.vzpk|net::ERR_FAILED/ });
+
+  await check('a view runs in a sandbox that blocks its storage', async page => {
+    await page.goto(`${origin}robots.txt`);
+    await page.setContent(`<iframe sandbox="allow-scripts" src="${origin}world-map/view.html" width="800" height="600"></iframe>`);
+    const frame = page.frameLocator('iframe');
     await frame.locator('[data-vizint-setup] form button').click();
-    await frame.locator('#answers button').first().waitFor();
     await answerWorldMap(frame);
-    const view = page.frames().find(item => item.url().includes('view.html'));
-    await view.evaluate(() => {
-      const id = crypto.randomUUID();
-      parent.postMessage({ type: 'learn', event: { id: 'invalid', about: ['topic:x'], data: {} } }, '*');
-      parent.postMessage({ type: 'learn', event: { id, about: ['topic:x'], source: 'theadoc/rounding', data: { marker: true } } }, '*');
-      parent.postMessage({ type: 'learn', event: { id, about: ['topic:x'], data: { marker: false } } }, '*');
-    });
-    const read = async () => page.evaluate(async () => {
-      const events = await (await import('/storage.mjs')).readEvents();
-      return { world: events.filter(event => event.source === 'theadoc/world-map'), rounding: events.filter(event => event.source === 'theadoc/rounding') };
-    });
-    await page.waitForFunction(async () => (await (await import('/storage.mjs')).readEvents()).some(event => event.data?.marker !== undefined));
-    await page.waitForTimeout(300);
-    const records = await read();
-    assert.equal(records.world.filter(record => record.data?.marker !== undefined).length, 1);
-    assert.ok(records.world.some(record => record.data?.marker === true));
-    assert.ok(records.world.some(record => record.score !== undefined), 'the answer itself was recorded');
-    assert.deepEqual(records.rounding, []);
   });
 } finally {
   server.close();

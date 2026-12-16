@@ -224,8 +224,7 @@ function grade(grade) {
     data: { kind: 'gist', language, clip: clip.id, grade, plays, revealed, target: clip.lemma },
   });
   if (grade === 2 && plays === 1 && !revealed) {
-    const refs = [...new Set(clip.words)].map(word => `${wordNamespace(clips)}:${word}`);
-    for (let i = 0; i < refs.length; i += 32) learn({ about: refs.slice(i, i + 32), score: 1 });
+    learn({ about: [...new Set(clip.words)].map(word => `${wordNamespace(clips)}:${word}`), score: 1 });
   }
   rate.hidden = true;
   progressLine();

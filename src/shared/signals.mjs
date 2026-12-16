@@ -1,6 +1,6 @@
 // Learning signals: what a learner did with which things, as theadoc-core
 // learning events, read by other views as hints. Pure functions, shared by the
-// view runtime, the site host, storage and the build scripts.
+// view runtime, storage and the build scripts.
 //
 // A ref names a thing as `namespace:value`, e.g. `topic:bezier curves`,
 // `vie-word:xin chào` or `wikidata:Q64`. Namespaces are not registered
@@ -15,6 +15,8 @@ export const HALF_LIFE = 7 * DAY;
 export const MAX_REFS = 32;
 export const MAX_VALUE = 160;
 export const MAX_LABEL = 160;
+/** Most characters of an event's `data` as JSON. */
+export const MAX_DATA = 16_384;
 export const NAMESPACE = /^[a-z][a-z0-9-]{0,31}$/u;
 
 // Unicode White_Space, as in theadoc-core's name identity.
@@ -90,7 +92,7 @@ export function report(input) {
   const { about, score, data } = /** @type {Record<string, unknown>} */ (input);
   if (!Array.isArray(about) || !about.length || about.length > MAX_REFS) return undefined;
   if (score !== undefined && !SCORES.includes(/** @type {number} */ (score))) return undefined;
-  if (data !== undefined && (!data || typeof data !== 'object' || Array.isArray(data))) return undefined;
+  if (data !== undefined && (!data || typeof data !== 'object' || Array.isArray(data) || JSON.stringify(data).length > MAX_DATA)) return undefined;
   /** @type {Map<string, About>} */
   const refs = new Map();
   for (const item of about) {

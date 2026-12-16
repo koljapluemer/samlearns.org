@@ -6,7 +6,7 @@ Add each activity under `src/views/<slug>/` with `activity.html`, `activity.css`
 
 A view is one self-contained HTML file. The build publishes it as `<slug>/view.html`, and the site embeds exactly that file. A view does all of its own learning logic: it generates questions, grades answers, schedules practice and shows feedback. It must work when opened on its own, in any iframe, or as a copied file. A host can listen to it, but a view never waits for one.
 
-The site embeds views with `allow-same-origin`, so a view runs on the site's origin. Players such as YouTube's refuse to work in a frame without a real origin. Views are therefore trusted code: the sandbox no longer keeps one view away from another's history or from the host page. Keep that boundary by convention. Use the runtime for history and preferences, never `localStorage`, IndexedDB or service workers directly, and never `window.parent` beyond what the runtime does. Show third-party text (Tatoeba sentences, captions, titles) with `textContent`, never `innerHTML`. Each view's Content-Security-Policy still lists what it may load and contact.
+The site embeds views with `allow-same-origin`, so a view runs on the site's origin. Players such as YouTube's refuse to work in a frame without a real origin. Views are therefore trusted code: the sandbox no longer keeps one view away from another's history or from the host page. Keep that boundary by convention. Use the runtime for history and preferences, never `localStorage`, IndexedDB or service workers directly, and never `window.parent`. Show third-party text (Tatoeba sentences, captions, titles) with `textContent`, never `innerHTML`. Each view's Content-Security-Policy still lists what it may load and contact.
 
 `activity.js` may import:
 
@@ -36,11 +36,11 @@ libraries: [d3, theadoc/srs]
 
 ## Learning events
 
-`learn({ about, score, data })` records what the learner did with which things as a theadoc-core learning event: refs such as `topic:rounding` or `wikidata:Q36`, an integer score when assessed (-1/1 for wrong/right, -2/-1/1/2 for again/hard/good/easy), and a small JSON `data` object only the view reads back. For example, World Map records the country's ref and topics, its score, and the country code and review mode as data. `history()` returns this view's events, sorted by time and ID; the view replays them for its own scheduling. Use `await historyReady()` before replaying a hosted view. Standalone views keep events in local storage where available and in memory otherwise.
+`learn({ about, score, data })` records what the learner did with which things as a theadoc-core learning event: refs such as `topic:rounding` or `wikidata:Q36`, an integer score when assessed (-1/1 for wrong/right, -2/-1/1/2 for again/hard/good/easy), and a small JSON `data` object only the view reads back. For example, World Map records the country's ref and topics, its score, and the country code and review mode as data. `history()` returns this view's events, sorted by time and ID; the view replays them for its own scheduling. Use `await historyReady()` before the first replay; `datasetSession` and `datasetSetup` already wait for it. The runtime stores events and preferences itself, the same way on the site, in a copied file and in an embed. Where storage is blocked, as in a sandboxed frame, they last for the visit.
 
 `await query({ ns })` returns summaries of other views' and apps' events. Declare what a view records and reads in the manifest's `signals`. See [Learning signals](signals.md) and the namespaces in use in [signals-graph.md](signals-graph.md). Other views' events should affect presentation or selection only; the view owns its scoring.
 
-`state.get(key)` and `state.set(key, value)` keep preferences. The host scopes history and preferences to the current view.
+`state.get(key)` and `state.set(key, value)` keep preferences, available at once. The runtime scopes history and preferences to the view.
 
 ## Manifest
 
@@ -93,7 +93,7 @@ datasetSession({
 ## Checks
 
 - `npm run check:views` validates manifests and activity scripts.
-- `npm run check:standalone` builds the site. It then checks that every `view.html` runs without a host and that a copied view works offline on its inline data. It also checks that the site host isolates history by view and rejects invalid messages.
+- `npm run check:standalone` builds the site. It then checks that every `view.html` runs without a host and that a copied view works offline on its inline data. It also checks that views replay only their own history and keep progress when storage is slow, full or blocked.
 
 Planned and considered changes to dataset loading, scheduling and shared libraries are in [views-future.md](views-future.md).
 

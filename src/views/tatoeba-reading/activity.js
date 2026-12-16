@@ -1,6 +1,7 @@
 import { translationChoices } from './languages.mjs';
-import { datasetChoice, datasetSetup, illustratedChoice } from 'theadoc';
-import { datasetPicker, datasetSession, history, learn, loadProblem, normalizeRef, query, slot, state, topics } from 'theadoc';
+import {
+  datasetChoice, datasetPicker, datasetSession, datasetSetup, history, illustratedChoice, learn, loadProblem, normalizeRef, query, slot, state, topics,
+} from 'theadoc';
 import { Model, SCORES, blame, replay } from './learner.mjs';
 import { flemmasOf, pick } from './scheduler.mjs';
 
@@ -29,7 +30,6 @@ const grades = node('grades');
 const translationCredits = node('translation-credits');
 const sources = /** @type {HTMLDetailsElement} */ (node('sources'));
 
-const PREDICTIONS = 2000;
 const VIA = /** @type {Record<string, string>} */ ({ eng: 'English', deu: 'German' });
 
 // The translations follow the language: each language names the learner
@@ -41,8 +41,6 @@ node('gloss-credit').querySelector('label')?.setAttribute('hidden', '');
 
 /** @type {Language | undefined} The loaded language. */
 let data;
-/** @type {import('theadoc').ScopedState | undefined} State of the loaded language. */
-let scoped;
 /** @type {Choice | undefined} */
 let current;
 /** @type {Model | undefined} The learner model the current sentence was picked with. */
@@ -132,9 +130,8 @@ const begin = () => datasetSession({
     });
   },
   scope: language => language.meta.language,
-  async start(language, state, signal) {
+  async start(language, _scoped, signal) {
     data = language;
-    scoped = state;
     node('language-pair').textContent = `${language.meta.name} → ${VIA[language.learner] ?? glosses.option().title}`;
     node('translations').lang = language.learner === 'deu' ? 'de' : 'en';
     sentenceNode.dir = language.meta.dir;
@@ -278,11 +275,7 @@ function grade(level) {
   const indexes = flemmasOf(current.sentence);
   reportWords(data, indexes, level);
   const words = indexes.map(index => flemmas[index][0]);
-  const event = learn({ about: topics, score: SCORES[level], data: { language: meta.language, sid: current.sentence.sid, words } });
-  const log = /** @type {unknown[]} */ (scoped?.get('predictions') ?? []);
-  log.push({ event: event?.id, pAllKnown: round(current.pAllKnown), pUnderstood: round(current.pUnderstood),
-    nNew: current.nNew, grade: level });
-  scoped?.set('predictions', log.slice(-PREDICTIONS));
+  learn({ about: topics, score: SCORES[level], data: { language: meta.language, sid: current.sentence.sid, words } });
   revealed = false;
   current = undefined;
   if (card.contains(document.activeElement)) node('reading').focus({ preventScroll: true });
@@ -294,9 +287,6 @@ function grade(level) {
     setStatus('Could not load the next sentence.');
   });
 }
-
-/** @param {number} value */
-const round = value => Math.round(value * 1e4) / 1e4;
 
 /**
  * Reports the words for other views: each word the learner likely missed
@@ -313,9 +303,7 @@ function reportWords(language, indexes, level) {
     const score = blamed[k] >= 0.5 ? -1 : level === SCORES.length - 1 ? 2 : 1;
     byScore.set(score, [...byScore.get(score) ?? [], wordRef(language, index)]);
   });
-  for (const [score, refs] of byScore) {
-    for (let i = 0; i < refs.length; i += 32) learn({ about: refs.slice(i, i + 32), score });
-  }
+  for (const [score, about] of byScore) learn({ about, score });
 }
 
 revealButton.addEventListener('click', () => reveal());

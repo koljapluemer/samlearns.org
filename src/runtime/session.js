@@ -1,5 +1,5 @@
 // A dataset session: the load-and-start cycle every dataset view runs. It
-// loads the view's slots, waits for the host's history, lets the view turn the
+// loads the view's slots, waits for the history, lets the view turn the
 // packs into its data, and starts the view on that data. Whenever a slot
 // changes, it starts over. Only the latest load ever starts the view.
 

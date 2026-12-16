@@ -32,18 +32,18 @@ const mine = history();                                      // this view's even
 const struggled = await query({ ns: 'vie-word', limit: 200 });
 ```
 
-- `learn({ about = topics, score, data })` records one thing the learner did and returns the event. `about` lists up to 32 refs, as strings or `{ ref, label }`, and defaults to the view's topics. Give `score` only when the work was assessed: -1 or 1 for wrong or right, or -2, -1, 1, 2 (again, hard, good, easy) when the view tells more. The view picks the score where it records the event; `theadoc/srs` replays scores as FSRS ratings. `data` holds a small JSON object only this view reads back. Repeats about the same refs within 30 seconds with neither score nor data are dropped, so a view can call `learn` on every drag.
-- `history()` returns this view's own events as `{ id, at, about, score, data, … }`, sorted by time and ID. Use `await historyReady()` before replaying a hosted view.
+- `learn({ about = topics, score, data })` records one thing the learner did and returns the event. `about` lists refs, as strings or `{ ref, label }`, and defaults to the view's topics. An event holds up to 32 refs; more, without `data`, become several events. Give `score` only when the work was assessed: -1 or 1 for wrong or right, or -2, -1, 1, 2 (again, hard, good, easy) when the view tells more. The view picks the score where it records the event; `theadoc/srs` replays scores as FSRS ratings. `data` holds a small JSON object only this view reads back. Repeats about the same refs within 30 seconds with neither score nor data are dropped, so a view can call `learn` on every drag.
+- `history()` returns this view's own events as `{ id, at, about, score, data, … }`, sorted by time and ID. Use `await historyReady()` before the first replay.
 - `query({ ns, refs, own = false, limit = 50 })` returns summaries of events from other views (and this one with `own`), filtered by namespace or by refs. Each summary is `{ ref, ns, label, effort, scored, meanScore, count, last, sources }`. `effort` counts events and `scored` the scored ones, both decaying by half every 7 days. `meanScore` is the decayed share of scored events that succeeded (score above 0), or `null` when nothing was scored. Summaries come most effort first.
 - `topics` is the view's manifest tags as `{ ref: 'topic:…', label }`. `normalizeRef` gives a ref's normal form, for matching query results against a view's own data.
 
 ## Storage
 
-The site host validates each event, stamps the recording view as its `source` (`theadoc/<view>`), so a view cannot record as another, and stores it as a `learningEvent` record in the browser's `theadoc-learning-events` IndexedDB. Nothing leaves the device. Events are never changed or deleted.
+The view runtime validates each event, stamps the view as its `source` (`theadoc/<view>`), and stores it as a `learningEvent` record in the browser's `theadoc-learning-events` IndexedDB (`src/shared/storage.mjs`). Nothing leaves the device. Events are never changed or deleted. When a save fails, the event waits in memory for the next save, and the site shows a notice with a Retry button.
 
-Which views a learner opened is not a learning event. The host keeps it separately for the front page's recent row, one `{ view, at }` record per view in the `theadoc-opened` IndexedDB, at most 100 views.
+Which views a learner opened is not a learning event. The site's page keeps it separately for the front page's recent row, one `{ view, at }` record per view in the `theadoc-opened` IndexedDB, at most 100 views.
 
-`query` asks the host for the matching events and sums them in the view with `summarize` from `src/shared/signals.mjs`.
+`query` reads the stored events and sums them with `summarize` from `src/shared/signals.mjs`.
 
 ## Declarations
 

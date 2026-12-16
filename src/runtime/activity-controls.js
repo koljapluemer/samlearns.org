@@ -1,4 +1,4 @@
-import { embedded, historyReady, state } from './view.js';
+import { historyReady, state } from './view.js';
 import { illustratedChoice } from './illustrated-choice.js';
 import { datasetChoice } from './choice-drawings.js';
 import { slot } from './datasets.js';
@@ -13,10 +13,8 @@ import { loadProblem } from './session.js';
 export async function datasetSetup(name, start, update, dependencies) {
   const target = slot(name);
   const dialog = /** @type {HTMLDialogElement} */ (document.querySelector('[data-vizint-setup]'));
-  const cards = /** @type {HTMLFieldSetElement | null} */ (dialog.querySelector('[data-vizint-choices]'));
-  const select = /** @type {HTMLSelectElement} */ (dialog.querySelector('select'));
-  const picker = cards ? illustratedChoice(cards, target.options.map(datasetChoice), { required: true }) : select;
-  if (!cards) for (const option of target.options) select.add(new Option(option.title, option.id));
+  const cards = /** @type {HTMLFieldSetElement} */ (dialog.querySelector('[data-vizint-choices]'));
+  const picker = illustratedChoice(cards, target.options.map(datasetChoice), { required: true });
   const resume = /** @type {HTMLButtonElement} */ (dialog.querySelector('[data-vizint-resume]'));
   const change = /** @type {HTMLButtonElement} */ (dialog.querySelector('[data-vizint-change]'));
   const form = /** @type {HTMLFormElement} */ (dialog.querySelector('form'));
@@ -27,10 +25,10 @@ export async function datasetSetup(name, start, update, dependencies) {
   let active = false;
   let pending = false;
   let revision = 0;
-  (cards ?? select).addEventListener('change', () => update?.(picker.value, false, false));
+  cards.addEventListener('change', () => update?.(picker.value, false, false));
   const validForm = () => Boolean(picker.value) && form.checkValidity()
     && (dependencies?.() ?? []).every(entry => entry.slot.options.some(option => option.id === entry.id));
-  const controlSelector = 'form button, form select, form .theadoc-choice input, [data-vizint-resume], [data-vizint-change]';
+  const controlSelector = 'form button, form .theadoc-choice input, [data-vizint-resume], [data-vizint-change]';
   async function apply(mode = '') {
     if (pending || !validForm()) return;
     const id = picker.value;
@@ -67,17 +65,14 @@ export async function datasetSetup(name, start, update, dependencies) {
       }
     }
   }
-  // The host's sandbox blocks native form submission before the submit event.
+  // Clicks rather than the form's submit event, which a sandboxed frame blocks.
+  // Enter in the form clicks the first submit button, so it arrives here too.
   for (const button of form.querySelectorAll('button[type="submit"]')) {
     button.addEventListener('click', event => {
       event.preventDefault();
       void apply(button.getAttribute('value') ?? '');
     });
   }
-  form.addEventListener('submit', event => {
-    event.preventDefault();
-    apply(event.submitter?.getAttribute('value') ?? '');
-  });
   cancel.onclick = () => dialog.close();
   dialog.addEventListener('close', () => {
     if (dialog.open) return;
@@ -92,8 +87,7 @@ export async function datasetSetup(name, start, update, dependencies) {
   change.onclick = () => {
     form.hidden = false;
     resume.hidden = change.hidden = true;
-    if (!cards && select.hidden) form.querySelector('button')?.focus();
-    else picker.focus();
+    picker.focus();
   };
   resume.onclick = () => apply();
   document.querySelector('[data-vizint-open-setup]')?.addEventListener('click', () => {
@@ -104,14 +98,11 @@ export async function datasetSetup(name, start, update, dependencies) {
     cancel.hidden = false;
     dialog.showModal();
   });
+  // `start` may read the history.
   await historyReady();
-  const linkSelection = () => {
-    const params = new URLSearchParams(location.hash.slice(1));
-    return embedded && params.has('_vizintSaved') ? null : params.get(name);
-  };
+  const linkSelection = () => new URLSearchParams(location.hash.slice(1)).get(name);
   const linked = linkSelection();
-  // `setup-selection` is where setup kept the choice until 2026-12; read it when nothing newer is saved.
-  const saved = state.get('slot:' + name) ?? state.get('setup-selection');
+  const saved = state.get('slot:' + name);
   const valid = (/** @type {unknown} */ id) => target.options.some(option => option.id === id);
   picker.value = valid(linked) ? String(linked) : valid(saved) ? String(saved) : target.current;
   const linkCompatible = update?.(picker.value, Boolean(linked), true) !== false;
@@ -122,7 +113,8 @@ export async function datasetSetup(name, start, update, dependencies) {
     picker.value = String(next);
     if (update?.(picker.value, true, true) !== false) void apply();
   });
-  if (valid(linked) && linkCompatible && validForm()) apply();
+  // With any link, such as `#daily`, the learner came for something: start with their last choice.
+  if ((valid(linked) || (location.hash.length > 1 && valid(saved))) && linkCompatible && validForm()) apply();
   else {
     form.hidden = resume.hidden = change.hidden = false;
     if (!linked && valid(saved) && validForm()) { form.hidden = true; resume.textContent = 'Resume ' + datasetChoice(target.option(picker.value)).title; }

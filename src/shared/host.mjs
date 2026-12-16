@@ -1,54 +1,16 @@
-import { learningEvent, matches, normalizeRef, NAMESPACE, report } from './signals.mjs';
-// The site's host for every view. A view does all of its own learning logic and
-// works without any host; this one listens, stores what the view reports,
-// returns the learner's history, and keeps the view's preferences.
-import { markOpened, readEvents, saveEvent } from './storage.mjs';
+// The site's page around a view. A view does all of its own learning logic,
+// keeps its own data and works without this page; here are the menu, the
+// notices, the address bar and the record of opened views.
+import { markOpened } from './storage.mjs';
 import { LINK_KEY, withSelection } from './link.mjs';
 
 const mount = document.querySelector('#activity');
 const slug = mount.dataset.entry;
-// The view's source in its learning events, as the runtime names it.
-const eventSource = `theadoc/${slug}`;
 const frame = document.querySelector('#activity-template').content.firstElementChild.cloneNode();
 const retry = document.querySelector('#retry');
 const status = document.querySelector('#save-status');
-// The key's `["guest"]` dates from when there were accounts; it keeps saved preferences.
-const stateKey = `vizint-view-state/["guest"]/${slug}`;
-const pending = [];
-let saving = false;
-
-function readState() {
-  try {
-    return JSON.parse(localStorage.getItem(stateKey) ?? '{}');
-  } catch {
-    return {};
-  }
-}
 
 const send = message => frame.contentWindow.postMessage(message, '*');
-
-function viewUrl() {
-  // A link to the page, such as `city-map/#daily` or `world-map/#map=africa-countries`,
-  // goes on to the view. A dataset it names wins over the saved one.
-  const linked = new URLSearchParams(location.hash.slice(1));
-  linked.delete('_vizintSaved');
-  const slots = new URLSearchParams();
-  for (const [key, value] of Object.entries(readState())) {
-    if (key.startsWith('slot:') && typeof value === 'string' && !linked.has(key.slice(5))) slots.set(key.slice(5), value);
-  }
-  // Saved slots alone still show setup; with a link the learner came for something, so start it.
-  if (slots.size && !linked.size) slots.set('_vizintSaved', '1');
-  for (const [key, value] of linked) slots.set(key, value);
-  return slots.size ? 'view.html#' + slots : 'view.html';
-}
-
-function remember(key, value) {
-  try {
-    localStorage.setItem(stateKey, JSON.stringify({ ...readState(), [key]: value }));
-  } catch {
-    // Preferences are a convenience; the view keeps working without them.
-  }
-}
 
 // The menu drawer. A modal <dialog> brings focus trapping, Escape and focus
 // return; a click on the backdrop lands on the dialog itself.
@@ -113,65 +75,19 @@ function notify(text) {
   saveLine.textContent = text || savedText;
 }
 
-async function persist() {
-  if (saving) return;
-  saving = true;
-  retry.hidden = true;
-  notify('');
-  try {
-    while (pending.length) {
-      await saveEvent(pending[0]);
-      pending.shift();
-    }
-  } catch {
-    retry.hidden = false;
-    notify('Could not save your progress.');
-  } finally {
-    saving = false;
-  }
-}
-
-async function sendHistory() {
-  let events = [];
-  try {
-    events = (await readEvents()).filter(event => event.source === eventSource);
-  } catch {
-    notify('Could not load your earlier progress.');
-  }
-  send({ type: 'history', events, state: readState() });
-}
+const problems = {
+  save: 'Could not save your progress.',
+  load: 'Could not load your earlier progress.',
+};
 
 window.addEventListener('message', ({ source, origin, data }) => {
-  // Views are served from this origin and keep it (allow-same-origin), which
-  // embedded players such as YouTube's need.
+  // Views are served from this origin and keep it (allow-same-origin), for
+  // their storage and for embedded players such as YouTube's.
   if (source !== frame.contentWindow || origin !== location.origin || !data) return;
-  if (data.type === 'hello') {
-    sendClearance();
-    void sendHistory();
-  }
-  // The host checks the event and stamps the source itself, so a view cannot
-  // report as another.
-  if (data.type === 'learn' && typeof data.event?.id === 'string'
-    && /^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/u.test(data.event.id)) {
-    const reported = report(data.event);
-    const json = reported?.data && JSON.stringify(reported.data);
-    if (reported && !(json?.length > 16_384)) {
-      pending.push(learningEvent(reported, eventSource, Date.now(), data.event.id));
-      void persist();
-    }
-  }
-  if (data.type === 'signals' && Number.isSafeInteger(data.request)) {
-    const { request } = data;
-    const ns = [data.ns ?? []].flat().filter(name => typeof name === 'string' && NAMESPACE.test(name)).slice(0, 16);
-    const refs = Array.isArray(data.refs) ? data.refs.slice(0, 1000).map(normalizeRef).filter(Boolean) : undefined;
-    const filter = { ns: ns.length ? ns : undefined, refs };
-    void readEvents().then(
-      events => send({ type: 'signal-results', request, events: [...events, ...pending].filter(event => event.about.some(({ ref }) => matches(ref, filter))) }),
-      () => send({ type: 'signal-results', request, events: [] }),
-    );
-  }
-  if (data.type === 'state' && typeof data.key === 'string' && data.key.length <= 200) {
-    remember(data.key, data.value);
+  if (data.type === 'hello') sendClearance();
+  if (data.type === 'storage') {
+    notify(problems[data.problem] ?? '');
+    retry.hidden = data.problem !== 'save';
   }
   // A dataset the learner chose goes into the address bar, so the page's link
   // opens the view with it. Replacing the entry keeps Back leaving the view.
@@ -187,8 +103,9 @@ addEventListener('hashchange', () => {
   frame.contentWindow?.location.replace(new URL(location.hash || '#', frame.contentWindow.location.href).href);
 });
 
-retry.addEventListener('click', persist);
-frame.src = viewUrl();
+retry.addEventListener('click', () => send({ type: 'save' }));
+// A link to the page, such as `city-map/#daily` or `world-map/#map=africa-countries`, goes on to the view.
+frame.src = 'view.html' + location.hash;
 frame.addEventListener('load', () => {
   const loading = mount.querySelector('.view-loading');
   loading?.addEventListener('transitionend', () => loading.remove(), { once: true });

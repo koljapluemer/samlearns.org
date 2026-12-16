@@ -84,30 +84,13 @@ toggle.addEventListener('click', async () => {
   }
 });
 
-// The credit shows on each visit until dismissed; it also lives in the drawer.
-const credit = document.querySelector('#credit-note');
-if (credit && !readState()['host:credit-dismissed']) {
-  credit.hidden = false;
-  // Auto-hides after a few seconds, but never while the pointer or focus is on it.
-  const hide = () => { credit.hidden = true; };
-  let timer = setTimeout(hide, 6000);
-  const pause = () => clearTimeout(timer);
-  const resume = () => {
-    if (credit.matches(':hover, :focus-within')) return;
-    clearTimeout(timer);
-    timer = setTimeout(hide, 3000);
-  };
-  credit.addEventListener('pointerenter', pause);
-  credit.addEventListener('focusin', pause);
-  credit.addEventListener('pointerleave', resume);
-  credit.addEventListener('focusout', resume);
-  document.querySelector('#credit-dismiss').addEventListener('click', () => {
-    clearTimeout(timer);
-    credit.hidden = true;
-    remember('host:credit-dismissed', true);
-    if (document.activeElement === document.body) menuOpen.focus();
-  });
-}
+// The credit line under the view opens the drawer at its Credits section.
+document.querySelector('#credit-line')?.addEventListener('click', () => {
+  menu.showModal();
+  const credits = document.querySelector('#credits');
+  credits.scrollIntoView({ block: 'nearest' });
+  credits.focus();
+});
 
 // Tells the view how much of its bottom edge the notices cover, so it can lift
 // what sits there out of their way while they show.
@@ -115,8 +98,8 @@ const notices = document.querySelector('.view-notices');
 let noticeClearance = 0;
 const sendClearance = () => send({ type: 'insets', bottom: noticeClearance });
 new ResizeObserver(() => {
-  const { height } = notices.getBoundingClientRect();
-  noticeClearance = height ? Math.ceil(height + parseFloat(getComputedStyle(notices).bottom)) : 0;
+  const { top, height } = notices.getBoundingClientRect();
+  noticeClearance = height ? Math.max(0, Math.ceil(mount.getBoundingClientRect().bottom - top)) : 0;
   sendClearance();
 }).observe(notices);
 

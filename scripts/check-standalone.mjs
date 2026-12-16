@@ -87,7 +87,9 @@ try {
     await page.goto(`${origin}rounding/`);
     const frame = await page.locator('#activity iframe').boundingBox();
     const viewport = page.viewportSize();
-    assert.deepEqual([frame.x, frame.y, frame.width, frame.height], [0, 0, viewport.width, viewport.height]);
+    const line = await page.locator('#credit-line').boundingBox();
+    assert.deepEqual([frame.x, frame.y, frame.width, frame.height], [0, 0, viewport.width, viewport.height - line.height]);
+    assert.equal(line.y + line.height, viewport.height);
     const open = page.locator('#menu-open');
     const menu = page.locator('#view-menu');
     await open.focus();
@@ -102,15 +104,15 @@ try {
     assert.equal(await page.evaluate(() => document.activeElement?.id), 'menu-open');
   });
 
-  await check('the credit note stays dismissed once closed', async page => {
+  await check('the credit line stays under the view and opens the credits', async page => {
     await page.goto(`${origin}history-map/`);
-    const note = page.locator('#credit-note');
-    await note.waitFor();
-    await note.getByRole('button', { name: 'Dismiss credit' }).click();
-    await note.waitFor({ state: 'hidden' });
-    await page.reload();
-    await page.locator('#activity iframe').waitFor();
-    assert.equal(await note.isHidden(), true);
+    const line = page.getByRole('button', { name: /Natural Earth/ });
+    await line.waitFor();
+    await page.waitForTimeout(7000);
+    assert.equal(await line.isVisible(), true);
+    await line.click();
+    await page.locator('#view-menu').waitFor();
+    assert.equal(await page.evaluate(() => document.activeElement?.id), 'credits');
   });
 
   await check('world map retains a user zoom across fullscreen', async page => {

@@ -173,7 +173,7 @@ addEventListener('message', ({ source, data }) => {
   resolveReady();
 });
 
-// The host's notices (the credit, a failed save) float over the view's bottom
+// The host's notices (a failed save) float over the view's bottom
 // edge; it says how far up they reach, and views may lift their controls by
 // var(--theadoc-notice-clearance).
 addEventListener('message', ({ source, data }) => {

@@ -47,6 +47,31 @@
   inset: 0;
 }
 
+/* The credit sits in a thin line under the view, never over it. */
+:root { --view-credit-height: 1.75rem; }
+body:has(#credit-line) #activity { inset-block-end: var(--view-credit-height); }
+
+.view-credit {
+  position: fixed;
+  inset-inline: 0;
+  inset-block-end: 0;
+  display: flex;
+  align-items: center;
+  gap: .375rem;
+  height: var(--view-credit-height);
+  padding-inline: .75rem;
+  border-block-start: 1px solid var(--color-base-300);
+  background: var(--color-base-100);
+  color: color-mix(in oklab, var(--color-base-content) 65%, transparent);
+  font-size: .75rem;
+  text-align: start;
+  cursor: pointer;
+}
+
+.view-credit:hover { color: var(--color-base-content); }
+.view-credit svg { flex: none; width: .875rem; height: .875rem; }
+.view-credit span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
 #activity iframe {
   display: block;
   width: 100%;

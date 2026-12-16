@@ -125,7 +125,8 @@ ${search ? `  <script type="module" src="${prefix}header-search.mjs"></script>
 }
 
 // A view fills the window. Everything about it lives in a drawer behind one
-// floating menu button; the credit also shows once as a dismissable note.
+// floating menu button; the credit stays in a thin line under the view, which
+// opens the drawer at its Credits section.
 function viewPage({ slug, title, description, source, tags, preview, og }) {
   const section = (heading, body) => `<section class="grid gap-2">
           <h3 class="text-sm font-semibold">${heading}</h3>
@@ -168,7 +169,10 @@ function viewPage({ slug, title, description, source, tags, preview, og }) {
         <p class="text-sm leading-relaxed text-base-content/75">${escapeHTML(description)}</p>
       </div>
       ${tags?.length ? section('Tags', tagLinks(tags)) : ''}
-      ${source ? section('Credits', `<p class="text-sm leading-relaxed text-base-content/75">${escapeHTML(source)}</p>`) : ''}
+      ${source ? `<section id="credits" class="grid gap-2" tabindex="-1">
+          <h3 class="text-sm font-semibold">Credits</h3>
+          <p class="text-sm leading-relaxed text-base-content/75">${escapeHTML(source)}</p>
+        </section>` : ''}
       <div class="mt-auto grid gap-3 border-t border-base-300 pt-4">
         <ul class="menu -mx-3 w-auto p-0">
           <li><a class="min-h-11" href="../learn/">${icon('search')} Find learning material</a></li>
@@ -181,11 +185,9 @@ function viewPage({ slug, title, description, source, tags, preview, og }) {
       </div>
     </div>
   </dialog>
+  ${source ? `<button id="credit-line" class="view-credit" type="button" aria-haspopup="dialog" aria-controls="view-menu"
+    title="Credits">${icon('info')}<span>${escapeHTML(source)}</span></button>` : ''}
   <div class="view-notices" aria-live="polite">
-    ${source ? `<div id="credit-note" class="view-toast" hidden>
-      <p class="text-sm">${escapeHTML(source)}</p>
-      <button class="btn btn-ghost btn-square btn-sm" type="button" id="credit-dismiss" aria-label="Dismiss credit">${icon('x')}</button>
-    </div>` : ''}
     <div id="save-toast" class="view-toast view-toast-error" hidden>
       <p id="save-status" class="text-sm" role="status"></p>
       <button class="btn btn-ghost btn-sm" type="button" id="retry" hidden>${icon('rotate-ccw')} Retry</button>

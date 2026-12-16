@@ -173,3 +173,15 @@ debate:
 ## Base map
 
 `world-physical` holds Natural Earth land, lakes and rivers at 1:110m and 1:50m, and at 1:10m split into 30° cells. The view loads 1:110m at once, 1:50m when zooming in, and only the 1:10m cells it needs when zoomed in close. While the globe moves, it draws a coarser level. To rebuild the files, download the layers named in `scripts/natural-earth-physical.mjs` and run it.
+
+## Code
+
+`activity.js` holds the view's state (the story, the year, explore or practice), the explore panel and loading, and passes each part what it reads and calls:
+
+- `map.mjs`: the globe (the camera from `theadoc/globe`), the base map, the story's shapes and labels, modern capitals, the learner's sketch and the callout, and the framing of stops.
+- `timeline.mjs`: the year readout and the pins and clusters along the track.
+- `exercises.mjs`: a practice round in the panel, its four kinds of exercise and their learning events.
+- `daily.mjs`: today's challenge across stories and its shared result.
+- `story.mjs` and `elements.mjs`: the story's types and lookups, stop icons and fades.
+
+The pure parts (`geometry.mjs`, `callout.mjs`, `pins.mjs`, `practice.mjs`, `staged-year.mjs`, `story.mjs`, `lesson.mjs`) are tested in `scripts/history-map.test.mjs`.

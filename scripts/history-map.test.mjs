@@ -371,3 +371,13 @@ test('a daily asks five places or sketches across stories, the same for everyone
   const days = ['2026-12-09', '2026-12-10', '2026-12-11'].map(day => JSON.stringify(build(`history-map/${day}`)));
   assert.ok(days.some(day => day !== JSON.stringify(round)));
 });
+
+test('story lookups: years read as BC before year 0, and a stop takes its focus colour', async () => {
+  const { colorOf, formatYear, stopById } = await import('../src/views/history-map/story.mjs');
+  assert.equal(formatYear(-257), '257 BC');
+  assert.equal(formatYear(1206.4), '1206');
+  const lesson = /** @type {any} */ ({ entities: { realm: { color: '#123456' } }, stops: [{ id: 'a', focus: ['realm'] }, { id: 'b', focus: ['gone'] }] });
+  assert.equal(stopById(lesson, 'b').id, 'b');
+  assert.equal(colorOf(lesson, stopById(lesson, 'a')), '#123456');
+  assert.equal(colorOf(lesson, stopById(lesson, 'b')), '#9a4a1f');
+});

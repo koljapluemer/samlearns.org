@@ -330,26 +330,34 @@ let activeTarget = '';
 let activeGloss = '';
 /** @type {{language: string, card: NonNullable<typeof current>, revealed: boolean} | undefined} */
 let pendingCard;
-void datasetSetup('target', () => {
-  const changedGloss = activeGloss !== glosses.current;
-  const target = slot('target').current;
-  if (!session) session = begin();
-  else if (activeTarget === target && changedGloss) {
-    if (data && current) pendingCard = { language: data.meta.language, card: current, revealed };
-    void session.reload();
-  }
-  activeTarget = target;
+const choose = () => {
+  activeTarget = slot('target').current;
   activeGloss = glosses.current;
-  state.set('gloss-for:' + target, activeGloss);
-}, (id, linked, restoring) => {
-  const requested = linked ? new URLSearchParams(location.hash.slice(1)).get('gloss') : null;
-  const previous = restoring ? state.get('gloss-for:' + id) : translation.value;
-  const learners = slot('target').option(id).learners ?? [];
-  const { options, selected } = translationChoices(learners, glosses.options, [requested ?? '', previous ?? '', glosses.current]);
-  translation.setOptions(options.map(datasetChoice));
-  if (selected) translation.value = selected;
-  const compatible = !requested || options.some(option => option.id === requested);
-  node('pair-status').textContent = !options.length ? 'No translations are available for this language.'
-    : compatible ? '' : 'The linked translation language is unavailable. Choose from the available languages.';
-  return compatible;
-}, () => [{ slot: glosses, id: translation.value }]);
+  state.set('gloss-for:' + activeTarget, activeGloss);
+};
+void datasetSetup('target', () => {
+  session = begin();
+  choose();
+}, {
+  again() {
+    // Another translation of the same language: keep the sentence on the card.
+    if (activeTarget === slot('target').current && activeGloss !== glosses.current) {
+      if (data && current) pendingCard = { language: data.meta.language, card: current, revealed };
+      void session?.reload();
+    }
+    choose();
+  },
+  update(id, origin) {
+    const requested = origin === 'link' ? new URLSearchParams(location.hash.slice(1)).get('gloss') : null;
+    const previous = origin === 'choice' ? translation.value : state.get('gloss-for:' + id);
+    const learners = slot('target').option(id).learners ?? [];
+    const { options, selected } = translationChoices(learners, glosses.options, [requested ?? '', previous ?? '', glosses.current]);
+    translation.setOptions(options.map(datasetChoice));
+    if (selected) translation.value = selected;
+    const compatible = !requested || options.some(option => option.id === requested);
+    node('pair-status').textContent = !options.length ? 'No translations are available for this language.'
+      : compatible ? '' : 'The linked translation language is unavailable. Choose from the available languages.';
+    return compatible;
+  },
+  also: () => [{ slot: glosses, id: translation.value }],
+});

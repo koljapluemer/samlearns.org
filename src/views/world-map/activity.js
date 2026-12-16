@@ -1,7 +1,6 @@
-import { datasetSetup } from 'theadoc';
 import { easeCubicInOut, geoDistance, geoInterpolate, geoOrthographic, geoPath, pointer, pointers,
   select, timer, zoom, zoomIdentity } from 'd3';
-import { datasetPicker, datasetSession, history, learn, loadProblem, slot, topics } from 'theadoc';
+import { datasetPicker, datasetSession, datasetSetup, history, learn, loadProblem, slot, topics } from 'theadoc';
 import { dailyRequested, formatSeconds, playedDaily, seeded, shareButton, shareText, today } from 'theadoc/daily';
 import { countryAnchor, countryParts, countryVisibility, fitCamera, MARKER_RADIUS, pickMarker } from './projection.ts';
 import { activityFor, dailyRound, nextExercise, replay } from './scheduler.mjs';
@@ -507,7 +506,7 @@ const begin = () => datasetSession({
 
 /** @type {ReturnType<typeof begin> | undefined} */
 let session;
-void datasetSetup('map', () => { session ??= begin(); });
+void datasetSetup('map', () => { session = begin(); });
 
 // --- Daily ------------------------------------------------------------------
 

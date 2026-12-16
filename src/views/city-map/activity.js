@@ -647,7 +647,7 @@ ui.daily.addEventListener('click', () => {
   startDaily();
 });
 
-/** A daily finished on another device: only its summary is here. @param {import('theadoc/daily').DailyResult} result */
+/** A daily whose placements are no longer stored: only its summary is here. @param {import('theadoc/daily').DailyResult} result */
 function showPlayed(result) {
   round = undefined;
   ui.play.hidden = true;

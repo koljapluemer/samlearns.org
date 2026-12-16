@@ -51,8 +51,7 @@ let time = 1200;
 let mode = 'explore';
 let stopIndex = 0;
 let free = false;
-/** @type {Set<string>} */
-// Modern reference places are opt-in, so the history reads first.
+/** Modern reference places are opt-in, so the history reads first. @type {Set<string>} */
 const hiddenLayers = new Set(/** @type {string[]} */ (state.get('hidden-layers') ?? ['reference']));
 /** @type {import('theadoc').ScopedState | undefined} */
 let lessonState;
@@ -349,11 +348,14 @@ const begin = () => datasetSession({
   },
 });
 
-/** @type {ReturnType<typeof begin> | undefined} */
-let session;
 void datasetSetup('lesson', mode => {
   if (mode === 'daily') wantDaily = true;
-  // The same story again: nothing reloads, so start the daily here.
-  if (session && wantDaily && story && lessons.current === story.id) void startDaily();
-  session ??= begin();
+  begin();
+}, {
+  again(mode) {
+    if (mode !== 'daily') return;
+    wantDaily = true;
+    // The same story again: nothing reloads, so start the daily here.
+    if (story && lessons.current === story.id) void startDaily();
+  },
 });

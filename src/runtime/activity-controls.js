@@ -5,12 +5,21 @@ import { slot } from './datasets.js';
 import { loadProblem } from './session.js';
 
 /**
+ * The setup dialog of a view: the learner picks a dataset for the slot `name`,
+ * unless a link or an earlier visit already says which.
  * @param {string} name
- * @param {(mode: string) => void} start
- * @param {(id: string, linked: boolean, restoring: boolean) => boolean | void} [update]
- * @param {() => { slot: import('./datasets.js').DatasetSlot, id: string }[]} [dependencies]
+ * @param {(mode: string) => unknown} start called once, when the first choice has loaded, with the
+ *   value of the submit button used; usually creates the dataset session, which follows later choices itself
+ * @param {{
+ *   again?: (mode: string) => void,
+ *   update?: (id: string, origin: 'link' | 'saved' | 'choice') => boolean | void,
+ *   also?: () => { slot: import('./datasets.js').DatasetSlot, id: string }[],
+ * }} [options]
+ * `again` is called in place of `start` for later choices, the same dataset included. `update` adapts
+ * the rest of the form to a dataset shown as picked, and may return false to refuse a link. `also`
+ * lists datasets of other slots to load and select along with the picked one.
  */
-export async function datasetSetup(name, start, update, dependencies) {
+export async function datasetSetup(name, start, { again, update, also = () => [] } = {}) {
   const target = slot(name);
   const dialog = /** @type {HTMLDialogElement} */ (document.querySelector('[data-vizint-setup]'));
   const cards = /** @type {HTMLFieldSetElement} */ (dialog.querySelector('[data-vizint-choices]'));
@@ -25,16 +34,16 @@ export async function datasetSetup(name, start, update, dependencies) {
   let active = false;
   let pending = false;
   let revision = 0;
-  cards.addEventListener('change', () => update?.(picker.value, false, false));
+  cards.addEventListener('change', () => update?.(picker.value, 'choice'));
   const validForm = () => Boolean(picker.value) && form.checkValidity()
-    && (dependencies?.() ?? []).every(entry => entry.slot.options.some(option => option.id === entry.id));
+    && also().every(entry => entry.slot.options.some(option => option.id === entry.id));
   const controlSelector = 'form button, form .theadoc-choice input, [data-vizint-resume], [data-vizint-change]';
   async function apply(mode = '') {
     if (pending || !validForm()) return;
     const id = picker.value;
     const request = ++revision;
     const controls = [...dialog.querySelectorAll(controlSelector)];
-    const requested = [{ slot: target, id }, ...(dependencies?.() ?? [])];
+    const requested = [{ slot: target, id }, ...also()];
     let failed = requested[0];
     pending = true;
     for (const control of controls) control.setAttribute('disabled', '');
@@ -49,7 +58,8 @@ export async function datasetSetup(name, start, update, dependencies) {
       target.select(id);
       status.textContent = '';
       if (dialog.open) dialog.close();
-      start(mode);
+      if (active) again?.(mode);
+      else start(mode);
       active = true;
     } catch (problem) {
       if (request !== revision) return;
@@ -92,7 +102,7 @@ export async function datasetSetup(name, start, update, dependencies) {
   resume.onclick = () => apply();
   document.querySelector('[data-vizint-open-setup]')?.addEventListener('click', () => {
     picker.value = target.current;
-    update?.(picker.value, false, true);
+    update?.(picker.value, 'saved');
     form.hidden = false;
     resume.hidden = change.hidden = true;
     cancel.hidden = false;
@@ -105,13 +115,13 @@ export async function datasetSetup(name, start, update, dependencies) {
   const saved = state.get('slot:' + name);
   const valid = (/** @type {unknown} */ id) => target.options.some(option => option.id === id);
   picker.value = valid(linked) ? String(linked) : valid(saved) ? String(saved) : target.current;
-  const linkCompatible = update?.(picker.value, Boolean(linked), true) !== false;
+  const linkCompatible = update?.(picker.value, linked ? 'link' : 'saved') !== false;
   addEventListener('hashchange', () => {
     if (active || pending) return;
     const next = linkSelection();
     if (!valid(next)) return;
     picker.value = String(next);
-    if (update?.(picker.value, true, true) !== false) void apply();
+    if (update?.(picker.value, 'link') !== false) void apply();
   });
   // With any link, such as `#daily`, the learner came for something: start with their last choice.
   if ((valid(linked) || (location.hash.length > 1 && valid(saved))) && linkCompatible && validForm()) apply();

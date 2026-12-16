@@ -1,5 +1,4 @@
-import { datasetSetup } from 'theadoc';
-import { datasetPicker, datasetSession, history, learn, loadProblem, slot, topics } from 'theadoc';
+import { datasetPicker, datasetSession, datasetSetup, history, learn, loadProblem, slot, topics } from 'theadoc';
 import { buildCatalog, languages } from './languages.mjs';
 import { selectRound } from './scheduler.mjs';
 
@@ -250,6 +249,4 @@ const begin = () => datasetSession({
   },
 });
 
-/** @type {ReturnType<typeof begin> | undefined} */
-let session;
-void datasetSetup('speech', choice => { session ??= begin(); });
+void datasetSetup('speech', begin);

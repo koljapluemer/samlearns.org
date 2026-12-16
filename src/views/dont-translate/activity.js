@@ -156,6 +156,4 @@ const begin = () => datasetSession({
   },
 });
 
-/** @type {ReturnType<typeof begin> | undefined} */
-let session;
-void datasetSetup('words', () => { session ??= begin(); });
+void datasetSetup('words', begin);

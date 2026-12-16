@@ -1,5 +1,4 @@
-import { datasetSetup } from 'theadoc';
-import { learn, datasetSession, history, historyReady, loadProblem, slot, state } from 'theadoc';
+import { datasetSession, datasetSetup, history, historyReady, learn, loadProblem, slot, state } from 'theadoc';
 import { BoardScene } from './boardScene.ts';
 import { replay as replayRounds, seedFromStored } from './learner.ts';
 import { createRelationshipIndex, planRound } from './tasks.ts';
@@ -141,18 +140,15 @@ function handleTaskCompleted() {
   }, 600);
 }
 
-/** @param {string} id */
-function begin(id) {
-  languageButton.textContent = languages.option(id).title;
-  languages.select(id);
-  if (session) return;
+function begin() {
+  languageButton.textContent = languages.option().title;
   session = datasetSession({
     slots: { models: 'required', language: 'required' },
     async load({ models, language }) {
       if (!models || !language) throw new Error('Missing TPR Board datasets');
-      /** @type {import('./types').PlacedObject[]} */
+      /** @type {import('./types.ts').PlacedObject[]} */
       const objects = await models.json('objects.json');
-      /** @type {import('./types').LocaleTaskMap} */
+      /** @type {import('./types.ts').LocaleTaskMap} */
       const tasks = await language.json('tasks.json');
       const index = createRelationshipIndex(objects.filter(({ record }) => models.has(`models/${record.model}`)), tasks);
       return { models, speech: language, code: String(language.meta.language), index };
@@ -203,8 +199,9 @@ async function initialize() {
   if (destroyed) return;
   streak = state.get('streak') ?? streak;
   renderStreak();
-  await datasetSetup('language', () => begin(languages.current), undefined,
-    () => [{ slot: slot('models'), id: slot('models').current }]);
+  await datasetSetup('language', begin, {
+    also: () => [{ slot: slot('models'), id: slot('models').current }],
+  });
 }
 
 let destroyed = false;

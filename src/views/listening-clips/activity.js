@@ -1,5 +1,4 @@
-import { datasetSetup } from 'theadoc';
-import { datasetSession, history, learn, loadProblem, normalizeRef, query, topics } from 'theadoc';
+import { datasetSession, datasetSetup, history, learn, loadProblem, normalizeRef, query, topics } from 'theadoc';
 import { createPlayer } from './player.mjs';
 import { pick, reviewsFrom, shouldCheck } from './scheduler.mjs';
 
@@ -291,6 +290,4 @@ document.addEventListener('keydown', event => {
   else if (!rate.hidden && ['1', '2', '3'].includes(key)) grade(/** @type {0 | 1 | 2} */ (3 - Number(key)));
 });
 
-/** @type {ReturnType<typeof begin> | undefined} */
-let session;
-void datasetSetup('clips', () => { session ??= begin(); });
+void datasetSetup('clips', begin);

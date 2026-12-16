@@ -1,5 +1,4 @@
-import { datasetSetup } from 'theadoc';
-import { datasetSession, history, learn, loadProblem, normalizeRef, query, topics } from 'theadoc';
+import { datasetSession, datasetSetup, history, learn, loadProblem, normalizeRef, query, topics } from 'theadoc';
 import { byPhoto, lastRead, pickSentence, sentenceHint } from './picker.mjs';
 
 /**
@@ -156,6 +155,4 @@ document.addEventListener('keydown', event => {
   if (['1', '2', '3', '4'].includes(event.key)) void grade(Number(event.key) - 1);
 });
 
-/** @type {ReturnType<typeof begin> | undefined} */
-let session;
-void datasetSetup('target', () => { session ??= begin(); });
+void datasetSetup('target', begin);

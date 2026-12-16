@@ -5,7 +5,7 @@
 #   updated: views whose code changed after they were added, not shown as new
 #   tags:    a row for every tag carried by at least `min` views (default 3),
 #            leaving out one that nearly repeats a larger tag's views; the
-#            browser shows `show` of them (default 6), and every tag has a page
+#            `show` largest are shown (default 6), and every tag has a page
 limit: 20                     # most cards in a row; a row may set its own
 rows:
   - { kind: recent, title: Continue where you left off }

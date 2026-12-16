@@ -6,12 +6,12 @@ Add each activity under `src/views/<slug>/` with `activity.html`, `activity.css`
 
 A view is one self-contained HTML file. The build publishes it as `<slug>/view.html`, and the site embeds exactly that file. A view does all of its own learning logic: it generates questions, grades answers, schedules practice and shows feedback. It must work when opened on its own, in any iframe, or as a copied file. A host can listen to it, but a view never waits for one.
 
-The site embeds views with `allow-same-origin`, so a view runs on the site's origin. Players such as YouTube's refuse to work in a frame without a real origin. Views are therefore trusted code: the sandbox no longer keeps one view away from another's history or from the host page. Keep that boundary by convention. Use the runtime for history and preferences, never `localStorage`, IndexedDB or service workers directly, and never `window.parent` beyond what the runtime does. Show third-party text (Tatoeba sentences, captions, titles) with `textContent`, never `innerHTML`. Each view's Content-Security-Policy still lists what it may load and contact. Generated drafts stay in a strict sandbox (`scripts/view-draft-check.mjs`).
+The site embeds views with `allow-same-origin`, so a view runs on the site's origin. Players such as YouTube's refuse to work in a frame without a real origin. Views are therefore trusted code: the sandbox no longer keeps one view away from another's history or from the host page. Keep that boundary by convention. Use the runtime for history and preferences, never `localStorage`, IndexedDB or service workers directly, and never `window.parent` beyond what the runtime does. Show third-party text (Tatoeba sentences, captions, titles) with `textContent`, never `innerHTML`. Each view's Content-Security-Policy still lists what it may load and contact.
 
 `activity.js` may import:
 
 - the `theadoc` runtime,
-- the packages declared in `libraries` (`d3`, `three`, `katex`, `ts-fsrs`); with `three`, also its addons under `three/examples/jsm/`,
+- the packages declared in `libraries` (`d3`, `three`, `ts-fsrs`); with `three`, also its addons under `three/examples/jsm/`,
 - shared libraries declared in `libraries`, such as `theadoc/srs` (see [Shared libraries](#shared-libraries)),
 - modules inside its own folder, such as `./scheduler.mjs` or `./projection.ts`.
 
@@ -25,10 +25,9 @@ Code that several views need, but that is not part of the runtime's contract wit
 libraries: [d3, theadoc/srs]
 ```
 
-- `scripts/activity-libraries.mjs` registers each library with a summary and the packages it `requires`. `package.json` exports it as `theadoc/<name>`, so Node tests import it by the same name.
+- `scripts/activity-libraries.mjs` registers each library with the packages it `requires`. `package.json` exports it as `theadoc/<name>`, so Node tests import it by the same name.
 - A library may import the runtime, files in its own folder and its required packages. It may not import view code or other folders.
 - Add a library only once two views need the same code. Keep the rest in the view.
-- Shared libraries are offered to checked-in views, not to view generation.
 - A library that rebuilds learner state from history, like `theadoc/srs`, changes every learner's schedule when it changes. Pin its behaviour with tests on fixed histories, as `scripts/replay.test.mjs` does.
 
 - `theadoc/globe`: `distanceKm`, `angle` and `EARTH_KM` for great circles; `createBaseMap` loads a `physical-map` dataset's layers as the zoom needs them and draws them on an orthographic globe in a canvas.
@@ -40,8 +39,6 @@ libraries: [d3, theadoc/srs]
 `learn({ about, score, data })` records what the learner did with which things as a theadoc-core learning event: refs such as `topic:rounding` or `wikidata:Q36`, an integer score when assessed (-1/1 for wrong/right, -2/-1/1/2 for again/hard/good/easy), and a small JSON `data` object only the view reads back. For example, World Map records the country's ref and topics, its score, and the country code and review mode as data. `history()` returns this view's events, sorted by time and ID; the view replays them for its own scheduling. Use `await historyReady()` before replaying a hosted view. Standalone views keep events in local storage where available and in memory otherwise.
 
 `await query({ ns })` returns summaries of other views' and apps' events. Declare what a view records and reads in the manifest's `signals`. See [Learning signals](signals.md) and the namespaces in use in [signals-graph.md](signals-graph.md). Other views' events should affect presentation or selection only; the view owns its scoring.
-
-Local view generation gives models a short version of these rules in `scripts/view-generation-contract.md`. Update it when the runtime or the manifest changes.
 
 `state.get(key)` and `state.set(key, value)` keep preferences. The host scopes history and preferences to the current view.
 
@@ -57,7 +54,7 @@ tags: [mathematics, arithmetic, rounding]
 
 Use `order` to place a view among others in catalog order, as in the front page's tag rows, `media: true` for audio and video from blob URLs, `modelTextures: true` for views that decode embedded glTF textures from blob URLs, and `embeds: [youtube]` for views that embed YouTube's player (from youtube-nocookie.com). The view's Content-Security-Policy allows exactly these.
 
-The front page's rows come from the views. `src/home.yml` only orders the kinds of row: tag rows, and the New and Recently updated rows from git history (see `scripts/home-rows.mjs`). Every tag has a page at `tags/<slug>/` with its views, views that are probably related by their other tags, and the tags that go with it (see `scripts/tags.mjs`). A tag carried by at least three views gets a front-page row unless its views nearly repeat a larger tag's; the front page shows six of those rows, drawn at random and weighted by size and by the tags of views the learner opened lately. Tags are therefore the only way to group views: tag a view with what it is about, so that it lands on the right pages, and not to place it on the front page.
+The front page's rows come from the views. `src/home.yml` only orders the kinds of row: tag rows, and the New and Recently updated rows from git history (see `scripts/home-rows.mjs`). Every tag has a page at `tags/<slug>/` with its views, views that are probably related by their other tags, and the tags that go with it (see `scripts/tags.mjs`). A tag carried by at least three views gets a front-page row unless its views nearly repeat a larger tag's; the front page shows the six largest. Tags are therefore the only way to group views: tag a view with what it is about, so that it lands on the right pages, and not to place it on the front page.
 
 ## Datasets
 
@@ -113,9 +110,9 @@ A view with a source credit gets a thin credit line under its frame, so the fram
 
 ## Setup, settings, and instructions
 
-Declare both fields in every view manifest. Use `setup: screen` when learners choose the material or complete a prerequisite before entry. Use `settings: inline` or `settings: panel` for preferences learners can change during an activity. Declare `none` for each surface the view does not need.
+Declare both fields in every view manifest. Use `setup: screen` when learners choose the material or complete a prerequisite before entry. Use `settings: inline` for preferences learners can change during an activity. Declare `none` for each surface the view does not need.
 
-Mark inline settings with `data-vizint-settings-inline`. For dialogs use `data-vizint-setup` or `data-vizint-settings` with a corresponding `data-vizint-open-*` button. Triggers reference the dialog ID through `aria-controls`. Provide a submit action in setup. Use `datasetSetup` for a staged dataset picker.
+Mark inline settings with `data-vizint-settings-inline`. Mark the setup dialog with `data-vizint-setup` and the buttons that open it with `data-vizint-open-setup`. They reference the dialog ID through `aria-controls`. Provide a submit action in setup. Use `datasetSetup` for a staged dataset picker.
 
 Instructions are the view's own: write them where, when and how the view needs them, or leave them out when the activity explains itself.
 

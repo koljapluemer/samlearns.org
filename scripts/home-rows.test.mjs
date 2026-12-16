@@ -34,23 +34,22 @@ test('rows come from the config in its order', () => {
     { kind: 'tags', min: 2, show: 1 },
   ] });
   const rows = homeRows(home, entries, parseViewLog(log), 999_000);
-  assert.deepEqual(rows.map(row => [row.title, titles(row), row.more, row.hidden]), [
-    ['Recent', [], undefined, undefined],
+  assert.deepEqual(rows.map(row => [row.title, titles(row), row.more]), [
+    ['Recent', [], undefined],
     // c is not committed yet, so it counts as added now; the row is cut at the limit.
-    ['New', ['c', 'b'], undefined, undefined],
+    ['New', ['c', 'b'], undefined],
     // a is the only view with a code change after it was added.
-    ['Updated', ['a'], undefined, undefined],
-    // Every tag row links to its page; past `show`, rows start hidden.
-    ['Mathematics', ['a', 'b'], 'tags/mathematics/', false],
-    ['Physics', ['b', 'c'], 'tags/physics/', true],
+    ['Updated', ['a'], undefined],
+    // A tag row links to its page; only the first `show` are built.
+    ['Mathematics', ['a', 'b'], 'tags/mathematics/'],
   ]);
 });
 
-test('a tag row is cut at the limit and knows its full size', () => {
+test('a tag row is cut at the limit', () => {
   const home = validateHome({ limit: 1, rows: [{ kind: 'tags', min: 2 }] });
-  assert.deepEqual(homeRows(home, entries, undefined).map(row => [row.tag, titles(row), row.size]), [
-    ['mathematics', ['a'], 2],
-    ['physics', ['b'], 2],
+  assert.deepEqual(homeRows(home, entries, undefined).map(row => [row.title, titles(row)]), [
+    ['Mathematics', ['a']],
+    ['Physics', ['b']],
   ]);
 });
 

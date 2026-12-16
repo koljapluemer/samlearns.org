@@ -1,12 +1,6 @@
 /dist/
-/dist-desktop/
-/dist-dev/
 /node_modules/
-/.learning-cache/
-/.view-generation/
 
-/scripts/eval-admin/.venv/
-/scripts/eval-admin/__pycache__/
 /scripts/cms/.venv/
 /scripts/cms/__pycache__/
 /.cache/

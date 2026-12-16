@@ -2,9 +2,8 @@ import { createServer } from 'node:http';
 import { open, readFile } from 'node:fs/promises';
 import { extname, resolve, sep } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
-import { outputFor, target } from '../src/targets.mjs';
 
-const root = fileURLToPath(new URL(`../${outputFor(target)}`, import.meta.url));
+const root = fileURLToPath(new URL('../dist/', import.meta.url));
 const mime = { '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript',
   '.mjs': 'text/javascript', '.wasm': 'application/wasm', '.json': 'application/json', '.webmanifest': 'application/manifest+json', '.png': 'image/png',
   '.xml': 'application/xml', '.txt': 'text/plain',

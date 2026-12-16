@@ -1,51 +1,26 @@
 import { readFile } from 'node:fs/promises';
 import { dirname, relative, resolve, sep } from 'node:path';
-import { fileURLToPath, pathToFileURL } from 'node:url';
+import { fileURLToPath } from 'node:url';
 import { build } from 'esbuild';
 
 const root = new URL('../', import.meta.url);
 const manifest = JSON.parse(await readFile(new URL('package.json', root), 'utf8'));
 
-export const activityLibraries = {
-  d3: {
-    aliases: /\bd3(?:\.js)?\b/i,
-    summary: 'Data scales, axes, shapes, SVG selections and geographic projections.',
-    notes: 'Provide the SVG in the activity markup. Load data from JavaScript constants.',
-  },
-  three: {
-    aliases: /\b(?:three[. -]?js|3js|3d)\b/i,
-    summary: 'Interactive 3D geometry and WebGL rendering.',
-    notes: 'WebGLRenderer requires WebGL 2. Handle an unavailable GPU context. Use procedural geometry and colors for offline use.',
-  },
-  katex: {
-    aliases: /\b(?:katex|la?tex|formulas?|equations?)\b/i,
-    summary: 'Typeset LaTeX math notation.',
-    notes: 'Render into an element from the activity markup with katex.render. Re-render to show live values. Its stylesheet and fonts are included automatically.',
-    styles: 'katex/dist/katex.min.css',
-  },
-};
-
 // theadoc's own shared modules: `src/lib/<name>/`, exported by package.json
 // as `theadoc/<name>` and bundled into each view that declares them. Each may
 // import the runtime, files in its own folder and the packages it requires.
 export const sharedLibraries = Object.fromEntries(Object.entries({
-  daily: { summary: 'Seeded daily challenges: day numbers, deterministic random, share text and button.', requires: [] },
-  globe: { summary: 'Great-circle distances and the physical base map for orthographic globe views.', requires: ['d3'] },
-  srs: { summary: 'FSRS card reviews shared by spaced-repetition views.', requires: ['ts-fsrs'] },
-}).flatMap(([name, entry]) => {
+  daily: { requires: [] },
+  globe: { requires: ['d3'] },
+  srs: { requires: ['ts-fsrs'] },
+}).map(([name, entry]) => {
   const target = manifest.exports?.[`./${name}`];
   if (typeof target !== 'string') throw new Error(`package.json does not export theadoc/${name}`);
-  const library = { ...entry, entry: fileURLToPath(new URL(target, root)) };
-  // Older activity source and manifests can still be rebuilt.
-  return [[`theadoc/${name}`, library], [`vizint/${name}`, library]];
+  return [`theadoc/${name}`, { ...entry, entry: fileURLToPath(new URL(target, root)) }];
 }));
 
-// Libraries checked-in views may use beyond those offered to generation.
-export const viewLibraries = {
-  ...activityLibraries,
-  'ts-fsrs': { summary: 'Spaced-repetition scheduling with FSRS.' },
-  ...sharedLibraries,
-};
+/** What a view may declare in `libraries`: npm packages, and the shared libraries. */
+export const viewLibraries = ['d3', 'three', 'ts-fsrs', ...Object.keys(sharedLibraries)];
 
 /** The shared library a file belongs to, if any. @param {string} file */
 export function sharedLibraryOf(file) {
@@ -55,70 +30,26 @@ export function sharedLibraryOf(file) {
 /** The runtime every view may import as `theadoc`, bundled like a library. */
 export const runtimeEntry = fileURLToPath(new URL('src/runtime/index.js', root));
 
-export function libraryNamesInBrief(brief) {
-  return Object.keys(activityLibraries).filter(name => activityLibraries[name].aliases.test(brief));
-}
-
 export function allowsLibraryImport(allowed, name) {
   return allowed.includes(name)
     || (allowed.includes('three') && /^three\/examples\/jsm\/[\w/-]+\.js$/.test(name));
 }
 
-export function validateLibraries(names, registry = activityLibraries) {
-  if (!Array.isArray(names) || new Set(names).size !== names.length ||
-      names.some(name => typeof name !== 'string' || !Object.hasOwn(registry, name))) {
-    throw new Error('Expected a list of unique supported activity libraries: ' + Object.keys(registry).join(', '));
+/** @param {unknown} names */
+export function validateLibraries(names) {
+  if (!Array.isArray(names) || new Set(names).size !== names.length || names.some(name => !viewLibraries.includes(name))) {
+    throw new Error('Expected a list of unique view libraries: ' + viewLibraries.join(', '));
   }
-}
-
-// Models often copy the catalog's version into the name ("three@0.187.0").
-export function normalizeLibraryNames(names) {
-  return Array.isArray(names)
-    ? names.map(name => typeof name === 'string' ? name.trim().replace(/(?<=.)@[^@]*$/, '') : name)
-    : names;
-}
-
-export function libraryVersion(name) {
-  return Object.hasOwn(viewLibraries, name) ? manifest.devDependencies[name] : undefined;
-}
-
-export function libraryCatalog() {
-  return Object.entries(activityLibraries).map(([name, entry]) =>
-    `${name} (version ${libraryVersion(name)}): ${entry.summary}`).join('\n');
-}
-
-export async function libraryReferences(names) {
-  validateLibraries(names);
-  return (await Promise.all(names.map(async name => {
-    const example = await readFile(new URL(`activity-library-examples/${name}.js`, import.meta.url), 'utf8');
-    return `${name} (version ${libraryVersion(name)})\n${activityLibraries[name].notes}\nExample:\n${example.trim()}`;
-  }))).join('\n\n');
-}
-
-// Frames load nothing over the network, so each library stylesheet inlines its
-// WOFF2 fonts and drops the WOFF and TrueType fallbacks.
-export async function libraryStyles(names = []) {
-  validateLibraries(names, viewLibraries);
-  return (await Promise.all(names.filter(name => viewLibraries[name].styles).map(async name => {
-    const file = fileURLToPath(new URL(`node_modules/${viewLibraries[name].styles}`, root));
-    const folder = pathToFileURL(dirname(file) + '/');
-    const css = await readFile(file, 'utf8');
-    const fonts = new Map();
-    for (const [, path] of css.matchAll(/url\(([^)]+\.woff2)\)/g)) {
-      fonts.set(path, (await readFile(new URL(path, folder))).toString('base64'));
-    }
-    return css.replace(/url\(([^)]+\.woff2)\) format\("woff2"\)(?:,url\([^)]+\) format\("[^"]+"\))*/g,
-      (_, path) => `url(data:font/woff2;base64,${fonts.get(path)}) format("woff2")`);
-  }))).join('\n');
 }
 
 /**
  * Bundles an activity into one script. It may import the `theadoc` runtime, its
  * declared libraries, and modules inside its own folder, nothing else. Shared
  * libraries follow the same rule within their own folder.
+ * @param {{ filename: string, source: string, libraries?: string[] }} activity
  */
 export async function bundleActivity({ filename, source, libraries = [] }) {
-  validateLibraries(libraries, viewLibraries);
+  validateLibraries(libraries);
   const resolveDir = fileURLToPath(root);
   const folder = dirname(filename) + sep;
   const { outputFiles } = await build({
@@ -136,7 +67,7 @@ export async function bundleActivity({ filename, source, libraries = [] }) {
             : shared ? { folder: dirname(shared.entry) + sep, allowed: shared.requires, kind: 'library', shown: relative(resolveDir, args.importer) }
             : undefined;
           if (!scope) return;
-          if (args.path === 'theadoc' || args.path === 'vizint') return { path: runtimeEntry };
+          if (args.path === 'theadoc') return { path: runtimeEntry };
           if (args.path.startsWith('.')) {
             if (!resolve(args.resolveDir, args.path).startsWith(scope.folder)) {
               return { errors: [{ text: `${scope.shown} imports "${args.path}" from outside its ${scope.kind} folder.` }] };

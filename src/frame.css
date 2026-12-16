@@ -30,7 +30,7 @@ body[data-vizint-content] { display: flow-root; width: min(100%, 56rem); margin:
   body[data-vizint-content] { padding-top: 4rem; }
 }
 
-dialog[data-vizint-setup], dialog[data-vizint-settings] {
+dialog[data-vizint-setup] {
   box-sizing: border-box;
   width: min(32rem, calc(100% - 2rem));
   max-height: calc(100% - 2rem);
@@ -63,17 +63,17 @@ dialog[data-vizint-setup], dialog[data-vizint-settings] {
   margin: 1rem 0 0;
 }
 
-:is(.theadoc-setup-actions, .vizint-setup-actions) {
+.theadoc-setup-actions {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: .5rem;
 }
 
-[data-vizint-setup] > :is(.theadoc-setup-actions, .vizint-setup-actions):has(> button:not([hidden])) { margin-top: 1rem; }
-[data-vizint-setup] form :is(.theadoc-setup-actions, .vizint-setup-actions) { margin-top: .2rem; }
+[data-vizint-setup] > .theadoc-setup-actions:has(> button:not([hidden])) { margin-top: 1rem; }
+[data-vizint-setup] form .theadoc-setup-actions { margin-top: .2rem; }
 
-[data-vizint-setup] :is(.theadoc-setup-actions, .vizint-setup-actions) > button,
+[data-vizint-setup] .theadoc-setup-actions > button,
 [data-vizint-setup] > button[data-vizint-close] {
   min-height: 2.75rem;
   max-width: 100%;
@@ -89,24 +89,24 @@ dialog[data-vizint-setup], dialog[data-vizint-settings] {
   overflow-wrap: anywhere;
 }
 
-[data-vizint-setup] :is(.theadoc-setup-actions, .vizint-setup-actions) > button:hover:not(:disabled),
+[data-vizint-setup] .theadoc-setup-actions > button:hover:not(:disabled),
 [data-vizint-setup] > button[data-vizint-close]:hover:not(:disabled) {
   border-color: var(--setup-accent);
   background: color-mix(in srgb, Canvas 92%, var(--setup-accent));
 }
 
-[data-vizint-setup] :is(.theadoc-setup-actions, .vizint-setup-actions) > :is([data-vizint-resume], [type="submit"]:first-child) {
+[data-vizint-setup] .theadoc-setup-actions > :is([data-vizint-resume], [type="submit"]:first-child) {
   border-color: transparent;
   background: var(--setup-accent);
   color: white;
 }
 
-[data-vizint-setup] :is(.theadoc-setup-actions, .vizint-setup-actions) > :is([data-vizint-resume], [type="submit"]:first-child):hover:not(:disabled) {
+[data-vizint-setup] .theadoc-setup-actions > :is([data-vizint-resume], [type="submit"]:first-child):hover:not(:disabled) {
   border-color: transparent;
   background: var(--setup-accent-hover);
 }
 
-[data-vizint-setup] :is(.theadoc-setup-actions, .vizint-setup-actions) > button:disabled { opacity: .6; }
+[data-vizint-setup] .theadoc-setup-actions > button:disabled { opacity: .6; }
 [data-vizint-setup] > button[data-vizint-close] { margin-top: .65rem; }
 [data-vizint-setup] > [role="status"]:not(:empty) { margin-top: .75rem; }
 [data-vizint-setup] form > [role="status"] { margin: 0; }
@@ -117,7 +117,7 @@ dialog[data-vizint-setup] form > label {
   gap: .25rem;
 }
 
-dialog[data-vizint-setup]::backdrop, dialog[data-vizint-settings]::backdrop {
+dialog[data-vizint-setup]::backdrop {
   background: rgb(15 23 42 / .55);
 }
 
@@ -176,7 +176,7 @@ body[data-vizint-content]:has(dialog[data-vizint-setup][open]) {
 }
 @media (forced-colors: active) {
   .theadoc-choice-list input:checked + .theadoc-choice-card { border-color: Highlight; }
-  [data-vizint-setup] :is(.theadoc-setup-actions, .vizint-setup-actions) > :is([data-vizint-resume], [type="submit"]:first-child) {
+  [data-vizint-setup] .theadoc-setup-actions > :is([data-vizint-resume], [type="submit"]:first-child) {
     border-color: ButtonText;
   }
 }

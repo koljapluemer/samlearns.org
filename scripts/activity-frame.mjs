@@ -11,12 +11,11 @@ const scriptJSON = value => JSON.stringify(value).replace(/</g, '\\u003c');
  * apart from dataset packs it may fetch from `connect` origins.
  */
 export function activityFrame({
-  title, common, libraryStyles = '', styles, markup, code, sizing, media, modelTextures, images, embeds = [], context, packs = [], connect = [],
+  title, common, styles, markup, code, sizing, media, modelTextures, images, embeds = [], context, packs = [], connect = [],
 }) {
   const imageSources = images || modelTextures ? ['blob:'] : [];
   const policy = [
     "default-src 'none'", "script-src 'unsafe-inline'", "style-src 'unsafe-inline'",
-    ...(libraryStyles ? ['font-src data:'] : []),
     ...(media ? ['media-src blob:'] : []),
     ...(embeds.length ? [`frame-src ${embeds.map(name => embedOrigins[name]).join(' ')}`] : []),
     ...(imageSources.length ? [`img-src ${imageSources.join(' ')}`] : []),
@@ -33,6 +32,6 @@ export function activityFrame({
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <meta http-equiv="Content-Security-Policy" content="${escapeHTML(policy)}">
-<title>${escapeHTML(title)}</title><style>${libraryStyles}\n${common}\n${styles}</style></head>
+<title>${escapeHTML(title)}</title><style>${common}\n${styles}</style></head>
 <body${sizing === 'viewport' ? '' : ' data-vizint-content'}>${markup}${data}<script>${code.replace(/<\/script/gi, '<\\/script')}</script></body></html>`;
 }

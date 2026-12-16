@@ -79,14 +79,13 @@ function viewDates(root) {
 
 /**
  * @typedef {{ slug: string, title: string, tags?: string[] }} Entry
- * @typedef {{ kind: string, title: string, views: Entry[], more?: string, limit?: number, tag?: string, size?: number, hidden?: boolean }} Row
+ * @typedef {{ kind: string, title: string, views: Entry[], more?: string, limit?: number }} Row
  */
 
 /**
  * Turns the row config into rows of catalog entries. Empty rows are left out,
  * except the recent row, which the browser fills. A tags row makes a row for
- * every tag `rowTags` picks; the first `show` are shown without JavaScript,
- * and the browser picks which to show from all of them (src/shared/home.mjs).
+ * each of the first `show` tags `rowTags` picks, largest first.
  * @param {{ limit: number, rows: any[] }} home @param {Entry[]} entries
  * @param {Map<string, { added: number, updated?: number }> | undefined} dates
  * @param {number} [now] when a view not committed yet counts as added
@@ -114,10 +113,9 @@ export function homeRows({ limit, rows }, entries, dates, now = Date.now()) {
       add('updated', row.title, newest(slug => (shownNew.has(slug) ? undefined : dates.get(slug)?.updated)), most);
     }
     if (row.kind === 'tags') {
-      rowTags(tagIndex(entries), row.min ?? 3).forEach((tag, index) => out.push({
-        kind: 'tag', title: tagTitle(tag.name), tag: tag.key, size: tag.views.length, views: tag.views.slice(0, most),
-        more: `tags/${tag.slug}/`, hidden: index >= (row.show ?? 6),
-      }));
+      for (const tag of rowTags(tagIndex(entries), row.min ?? 3).slice(0, row.show ?? 6)) {
+        out.push({ kind: 'tag', title: tagTitle(tag.name), views: tag.views.slice(0, most), more: `tags/${tag.slug}/` });
+      }
     }
   }
   return out;

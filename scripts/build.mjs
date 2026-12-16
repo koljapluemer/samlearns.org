@@ -1,23 +1,22 @@
 import { activityFrame } from './activity-frame.mjs';
-import { bundleActivity, libraryStyles } from './activity-libraries.mjs';
+import { bundleActivity } from './activity-libraries.mjs';
 import { datasetStore } from './datasets.mjs';
 import { createHash } from 'node:crypto';
 import { readFileSync, statSync } from 'node:fs';
 import { cp, mkdir, readFile, rm, writeFile } from 'node:fs/promises';
+import { fileURLToPath } from 'node:url';
 import { entries } from '../src/catalog.mjs';
 import { validateInteractionMarkup } from '../src/view-interactions.mjs';
-import { readActivityScript } from './activity-script.mjs';
 import { escapeHTML, writeLearningPages } from './learning-pages.mjs';
 import { loadHomeRows } from './home-rows.mjs';
 import { cardHTML } from '../src/shared/card.mjs';
 import { tagSlug, tagTitle } from '../src/shared/tags.mjs';
 import { relatedTags, relatedViews, tagIndex } from './tags.mjs';
 import { writePwa } from './pwa.mjs';
-import { outputFor, target } from '../src/targets.mjs';
 
 const root = new URL('../', import.meta.url);
 const read = (path) => readFile(new URL(path, root), 'utf8');
-const output = new URL(outputFor(target), root);
+const output = new URL('dist/', root);
 const lucide = import.meta.resolve('lucide-static/package.json');
 
 const brand = (file) => readFileSync(new URL(`brand/out/${file}`, root), 'utf8').trim();
@@ -36,10 +35,9 @@ function cardImage(path, source) {
 }
 
 // Link card, canonical URL and structured data for a public page.
-function pageMeta(title, { description = '', path, image, imageSize = [1200, 630], imageAlt = '', noindex = false, jsonLD } = {}) {
+function pageMeta(title, { description = '', path, image, imageSize = [1200, 630], imageAlt = '', jsonLD } = {}) {
   const tag = (attribute, name, content) => `\n  <meta ${attribute}="${name}" content="${escapeHTML(String(content))}">`;
   let meta = description ? tag('name', 'description', description) : '';
-  if (noindex) meta += tag('name', 'robots', 'noindex');
   if (!publicOrigin || path === undefined) return meta;
   const url = new URL(path, publicOrigin).href;
   meta += `\n  <link rel="canonical" href="${escapeHTML(url)}">`;
@@ -201,10 +199,6 @@ function viewPage({ slug, title, description, source, tags, preview, og }) {
 await rm(output, { recursive: true, force: true });
 await mkdir(output);
 await cp(new URL('src/shared/', root), output, { recursive: true });
-// The host: the web host's modules, then the target's own over them. Pages
-// import them by name (storage.mjs, capabilities.mjs); see src/hosts/README.md.
-await cp(new URL('src/hosts/web/', root), output, { recursive: true });
-if (target !== 'web') await cp(new URL(`src/hosts/${target}/`, root), output, { recursive: true });
 await cp(new URL('LICENSE', lucide), new URL('lucide-license.txt', output));
 for (const file of brandFiles) await cp(new URL(`brand/out/${file}`, root), new URL(file, output));
 if (hasSiteCard()) await cp(new URL(siteCard.source, root), new URL(siteCard.file, output));
@@ -268,8 +262,8 @@ for (const entry of entries) {
   const { slug, title, description, source, sizing } = entry;
   const markup = await read(`src/views/${slug}/activity.html`);
   validateInteractionMarkup(entry, markup);
-  const { parts, source: script } = await readActivityScript(entry);
-  const code = await bundleActivity({ filename: parts.at(-1).file, source: script, libraries: entry.libraries ?? [] });
+  const filename = fileURLToPath(new URL(`src/views/${slug}/activity.js`, root));
+  const code = await bundleActivity({ filename, source: await readFile(filename, 'utf8'), libraries: entry.libraries ?? [] });
   const styles = await read(`src/views/${slug}/activity.css`);
   const common = await read('src/frame.css');
   const data = await viewDatasets(entry);
@@ -278,7 +272,7 @@ for (const entry of entries) {
   const path = new URL(`${slug}/`, output);
   await mkdir(path, { recursive: true });
   await writeFile(new URL('view.html', path), activityFrame({
-    title, common, sizing, libraryStyles: await libraryStyles(entry.libraries), styles, markup, code, media: entry.media,
+    title, common, sizing, styles, markup, code, media: entry.media,
     context, packs: data.packs, connect, images: entry.images === true, modelTextures: entry.modelTextures === true,
     embeds: entry.embeds ?? [],
   }));
@@ -289,12 +283,11 @@ for (const entry of entries) {
 
 // The front page: rows of cards that scroll sideways. See src/home.yml.
 const homeRows = loadHomeRows(entries, root);
-function homeRow({ kind, title, views, more, limit, tag, size, hidden }, index) {
+function homeRow({ kind, title, views, more, limit }, index) {
   const id = `row-${index}`;
   const cards = views.map(({ slug, title, description, preview }) =>
     cardHTML({ path: `${slug}/`, title, description, preview: preview ? `${slug}/preview.png` : undefined }));
-  const data = kind === 'recent' ? ` data-row="recent" data-limit="${limit}" hidden`
-    : kind === 'tag' ? ` data-row="tag" data-tag="${escapeHTML(tag)}" data-size="${size}"${hidden ? ' hidden' : ''}` : '';
+  const data = kind === 'recent' ? ` data-row="recent" data-limit="${limit}" hidden` : '';
   const heading = more ? `<a class="link link-hover" href="./${escapeHTML(more)}">${escapeHTML(title)}</a>` : escapeHTML(title);
   return `
   <section class="home-section" aria-labelledby="${id}"${data}>
@@ -365,4 +358,4 @@ ${sitemapPaths.map(path => `  <url><loc>${escapeHTML(new URL(path, publicOrigin)
 
 await writePwa(output);
 
-console.log(`Built ${target}: ${entries.length} views and ${tags.size} tag pages.`);
+console.log(`Built ${entries.length} views and ${tags.size} tag pages.`);

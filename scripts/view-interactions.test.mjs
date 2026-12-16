@@ -10,16 +10,9 @@ test('every activity explicitly chooses its interaction modes', () => {
   assert.doesNotThrow(() => validateInteractions(direct));
 });
 
-test('inline settings and reopenable panels require reachable markup', () => {
+test('inline settings require marked markup', () => {
   assert.throws(() => validateInteractionMarkup({ ...direct, settings: 'inline' }, '<label>Hints</label>'), /markup/);
   assert.doesNotThrow(() => validateInteractionMarkup({ ...direct, settings: 'inline' }, '<label data-vizint-settings-inline>Hints</label>'));
-  const panel = { ...direct, settings: 'panel' };
-  const dialog = '<dialog id="prefs" data-vizint-settings><h2>Settings</h2><button data-vizint-close>Close</button></dialog>';
-  assert.throws(() => validateInteractionMarkup(panel, dialog), /trigger/);
-  assert.throws(() => validateInteractionMarkup(panel, dialog +
-    '<button data-vizint-open-settings aria-controls="wrong">Settings</button>'), /aria-controls/);
-  assert.doesNotThrow(() => validateInteractionMarkup(panel, dialog +
-    '<button data-vizint-open-settings aria-controls="prefs">Settings</button>'));
 });
 
 test('a setup screen needs a submit action', () => {

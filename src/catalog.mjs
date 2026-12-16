@@ -2,12 +2,11 @@ import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { parse } from 'yaml';
 import { validateInteractions } from './view-interactions.mjs';
 import { embedOrigins } from '../scripts/activity-frame.mjs';
-import { validateLibraries, viewLibraries } from '../scripts/activity-libraries.mjs';
+import { validateLibraries } from '../scripts/activity-libraries.mjs';
 import { datasets } from '../scripts/datasets.mjs';
 import { validateSignals } from '../scripts/signal-manifest.mjs';
-import { buildsOn, target, validatePlatforms } from './targets.mjs';
 
-const fields = 'order title description tags sizing source libraries previewReady previewHash media modelTextures images embeds datasets setup settings signals platforms requires'.split(' ');
+const fields = 'order title description tags sizing source libraries previewReady previewHash media modelTextures images embeds datasets setup settings signals'.split(' ');
 const segment = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 
 function exactFields(value, allowed, what) {
@@ -72,15 +71,14 @@ export async function loadCatalog(root = new URL('views/', import.meta.url)) {
         || data.embeds.some(name => !Object.hasOwn(embedOrigins, name)))) {
         throw new Error(`Expected embeds from ${Object.keys(embedOrigins).join(', ')}`);
       }
-      if ('libraries' in data) validateLibraries(data.libraries, viewLibraries);
+      if ('libraries' in data) validateLibraries(data.libraries);
       const slots = 'datasets' in data ? datasetSlots(data.datasets) : {};
-      const { order, datasets: _, platforms: __, requires: ___, ...entry } = data;
-      const reach = validatePlatforms({ platforms: data.platforms, requires: data.requires });
+      const { order, datasets: _, ...entry } = data;
       if (order !== undefined && !Number.isFinite(order)) throw new Error('Invalid order');
       const isFile = name => statSync(new URL(name, folder), { throwIfNoEntry: false })?.isFile() ?? false;
       const preview = isFile('preview.png');
       const og = isFile('og.png');
-      return { order: order ?? Infinity, entry: { slug, ...entry, ...reach, datasets: slots, preview, og } };
+      return { order: order ?? Infinity, entry: { slug, ...entry, datasets: slots, preview, og } };
     } catch (error) {
       throw new Error(`${manifest.pathname}: ${error.message}`, { cause: error });
     }
@@ -89,8 +87,4 @@ export async function loadCatalog(root = new URL('views/', import.meta.url)) {
     .map(({ entry }) => entry);
 }
 
-/** Every view, whatever the target. */
-export const allEntries = await loadCatalog();
-
-/** The views this build's target (THEADOC_TARGET) runs. */
-export const entries = allEntries.filter(entry => buildsOn(target, entry));
+export const entries = await loadCatalog();

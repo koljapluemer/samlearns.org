@@ -4,12 +4,6 @@ import { datasetChoice } from './choice-drawings.js';
 import { slot } from './datasets.js';
 import { loadProblem } from './session.js';
 
-/** @param {HTMLDialogElement} dialog @param {HTMLElement} trigger */
-export function activityPanel(dialog, trigger) {
-  trigger.addEventListener('click', () => dialog.showModal());
-  dialog.querySelector('[data-vizint-close]')?.addEventListener('click', () => dialog.close());
-}
-
 /**
  * @param {string} name
  * @param {(mode: string) => void} start

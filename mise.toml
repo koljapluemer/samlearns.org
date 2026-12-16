@@ -2,8 +2,8 @@
 node = "26"
 
 [tasks.dev]
-description = "Build, then serve the site, eval dashboard and MCP endpoint (prints links and agent commands)"
-run = "scripts/dev.sh"
+description = "Build the site and serve it"
+run = ["npm run build", "npm start"]
 
 [tasks.cms]
 description = "Serve the content admin for inline edits to view and dataset YAML"
@@ -16,10 +16,6 @@ run = ["npm ci", "npm run build"]
 [tasks.build]
 description = "Build the static site"
 run = "npm run build"
-
-[tasks.gen]
-description = "Generate a draft view from a prompt with local Ollama"
-run = "node scripts/view-generation.mjs generate"
 
 [tasks.deploy]
 description = "Build the static site and deploy it to www.samlearns.org on Netlify"

@@ -1,10 +1,7 @@
-import { geoCentroid, geoDistance, geoInterpolate, geoOrthographic, geoPath, pointers, select, zoom, zoomIdentity } from 'd3';
+import { geoCentroid, geoDistance, geoOrthographic, geoPath, select } from 'd3';
 import { datasetSession, history, learn, loadProblem, slot } from 'theadoc';
-import { captureStroke, createBaseMap, regionScore } from 'theadoc/globe';
+import { captureStroke, createBaseMap, createGlobeCamera, regionScore } from 'theadoc/globe';
 import { isDue } from 'theadoc/srs';
-
-/** The share of a region's outline a sketch must match to count as recalled. */
-const RECALLED = 0.5;
 import { chooseRound, introduce, replay } from './round.mjs';
 
 /**
@@ -14,7 +11,6 @@ import { chooseRound, introduce, replay } from './round.mjs';
  * the answer away. `hint` says what the topic's outlines cover.
  * @typedef {{ frame: [Coordinate, Coordinate], regions: Region[], languageAreas: boolean, hideBorders?: boolean, hint?: string }} Topic
  * @typedef {{ region: Region, position: Coordinate, color: string }} Outline
- * @typedef {{ center: Coordinate, k: number }} Camera
  * @typedef {'loading' | 'study' | 'draw' | 'feedback' | 'summary' | 'waiting'} Phase
  */
 
@@ -44,18 +40,14 @@ const PALETTE = { ocean: '#b6d8e2', land: '#f0eddd', coast: '#718e95', river: '#
 const STUDY_COLORS = ['#176b59', '#934624', '#4e4b98', '#9d385b'];
 const ANSWER_COLOR = '#226b59';
 const MAX_ZOOM = 42;
+/** The share of a region's outline a sketch must match to count as recalled. */
+const RECALLED = 0.5;
 const projection = geoOrthographic().clipAngle(90).precision(0.5);
 const path = geoPath(projection);
 const baseMap = createBaseMap(draw);
 /** @type {import('geojson').MultiLineString | undefined} */
 let borders;
 let width = 0, height = 0;
-const baseScale = () => Math.min(width, height) * 0.46;
-/** @type {Camera} */
-let camera = { center: [79, 21], k: 1 };
-let moving = false;
-let resetting = false;
-let previous = zoomIdentity;
 
 /** @type {Topic | undefined} */
 let topic;
@@ -80,54 +72,13 @@ let reviewTimer = 0;
 /** @type {{ points: Coordinate[], closed: boolean }} */
 let sketch = { points: [], closed: true };
 
-/** @type {import('d3').Selection<Element, unknown, null, undefined>} */
-const selection = select(/** @type {Element} */ (map));
-const zoomBehavior = zoom()
-  .scaleExtent([1, MAX_ZOOM])
-  .filter(event => {
-    if (event.button || event.target.closest?.('button')) return false;
-    return !drawing() || event.type === 'wheel' || (event.touches?.length ?? 0) > 1;
-  })
-  .on('start', event => { moving = Boolean(event.sourceEvent); })
-  .on('zoom', event => {
-    const next = event.transform;
-    if (!resetting) {
-      if (next.k !== previous.k) {
-        const points = event.sourceEvent ? pointers(event.sourceEvent, map) : [];
-        const at = points.length
-          ? /** @type {Coordinate} */ ([points.reduce((sum, p) => sum + p[0], 0) / points.length, points.reduce((sum, p) => sum + p[1], 0) / points.length])
-          : /** @type {Coordinate} */ ([width / 2, height / 2]);
-        const place = projection.invert?.(at);
-        if (place && onFront(place)) camera.center = geoInterpolate(camera.center, place)(1 - previous.k / next.k);
-      } else {
-        panBy(next.x - previous.x, next.y - previous.y);
-      }
-    }
-    camera.k = next.k;
-    previous = next;
-    draw();
-  })
-  .on('end', () => { moving = false; draw(); });
-selection.call(zoomBehavior).on('dblclick.zoom', null);
-
+const camera = createGlobeCamera(map, projection, {
+  view: { lon: 79, lat: 21, k: 1 }, maxZoom: MAX_ZOOM, onChange: draw,
+  // While drawing, one finger or the mouse draws; wheel and pinch still zoom.
+  filter: event => !event.target.closest?.('button') && (!drawing() || event.type === 'wheel' || (event.touches?.length ?? 0) > 1),
+});
+const { onFront } = camera;
 const drawing = () => phase === 'draw' && !movingMap;
-/** @param {Coordinate} position */
-const onFront = position => position.every(Number.isFinite) && geoDistance(camera.center, position) < Math.PI / 2;
-
-/** @param {number} dx @param {number} dy */
-function panBy(dx, dy) {
-  const degrees = 180 / Math.PI / (baseScale() * camera.k);
-  const [lon, lat] = camera.center;
-  camera.center = [lon - dx * degrees, Math.max(-85, Math.min(85, lat + dy * degrees))];
-}
-
-/** @param {Camera} next */
-function setCamera(next) {
-  camera = next;
-  resetting = true;
-  selection.call(zoomBehavior.transform, zoomIdentity.scale(next.k));
-  resetting = false;
-}
 
 /** @param {Coordinate[]} points @param {number} margin */
 function fit(points, margin) {
@@ -141,7 +92,7 @@ function fit(points, margin) {
   const x = Math.max(0.001, ...offsets.map(point => Math.abs(point[0])));
   const y = Math.max(0.001, ...offsets.map(point => Math.abs(point[1])));
   const wanted = Math.min(width * 0.5 / x, height * 0.5 / y) / margin;
-  setCamera({ center, k: Math.max(1, Math.min(MAX_ZOOM, wanted / baseScale())) });
+  camera.jumpTo({ lon: center[0], lat: center[1], k: Math.max(1, Math.min(MAX_ZOOM, wanted / camera.baseScale())) });
 }
 
 function resetMap() {
@@ -156,8 +107,8 @@ function resetMap() {
   }
 }
 
-node('zoom-in').onclick = () => selection.call(zoomBehavior.scaleBy, 1.5);
-node('zoom-out').onclick = () => selection.call(zoomBehavior.scaleBy, 1 / 1.5);
+node('zoom-in').onclick = () => camera.zoomBy(1.5, 0);
+node('zoom-out').onclick = () => camera.zoomBy(1 / 1.5, 0);
 node('reset').onclick = resetMap;
 
 map.addEventListener('keydown', event => {
@@ -166,14 +117,14 @@ map.addEventListener('keydown', event => {
   const shift = shifts[event.key];
   if (!shift) return;
   event.preventDefault();
-  panBy(...shift);
-  draw();
+  camera.panBy(...shift);
 });
 
 new ResizeObserver(() => {
   const first = !width || !height;
   width = map.clientWidth;
   height = map.clientHeight;
+  camera.resize(width, height);
   overlay.attr('viewBox', `0 0 ${width} ${height}`);
   if (first && topic) resetMap();
   else draw();
@@ -206,9 +157,7 @@ const polygon = region => ({ type: 'Polygon', coordinates: [region.ring] });
 
 function draw() {
   if (!width || !height) return;
-  const [lon, lat] = camera.center;
-  projection.translate([width / 2, height / 2]).scale(baseScale() * camera.k).rotate([-lon, -lat]);
-  baseMap.draw(context, projection, { width, height, moving, palette: PALETTE,
+  baseMap.draw(context, projection, { width, height, moving: camera.moving, palette: PALETTE,
     overLand: phase === 'draw' && topic?.hideBorders ? undefined : drawBorders });
   regionsLayer.selectAll('path').data(outlines).join('path')
     .attr('class', ({ region }) => region.id === focus ? 'region focused' : 'region')
@@ -228,11 +177,7 @@ function draw() {
 
 const stroke = captureStroke(map, {
   current: () => drawing() ? sketch : undefined,
-  coordinate(event) {
-    const box = map.getBoundingClientRect();
-    const at = projection.invert?.([event.clientX - box.left, event.clientY - box.top]);
-    return at && onFront(at) ? at : undefined;
-  },
+  coordinate: event => camera.lonLatAt(event.clientX, event.clientY),
   update(_sketch, finished) {
     complete = finished;
     ui.primary.disabled = !complete;

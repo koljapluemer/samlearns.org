@@ -1,9 +1,7 @@
-import {
-  easeCubicInOut, geoDistance, geoInterpolate, geoOrthographic, geoPath, pointers, select, timer, zoom, zoomIdentity,
-} from 'd3';
+import { easeCubicInOut, geoInterpolate, geoOrthographic, geoPath, select, timer } from 'd3';
 import { datasetPicker, datasetSession, history, learn, loadProblem, slot, topics } from 'theadoc';
 import { dailyRequested, playedDaily, seeded, shareButton, shareText, today } from 'theadoc/daily';
-import { createBaseMap, distanceKm, EARTH_KM } from 'theadoc/globe';
+import { createBaseMap, createGlobeCamera, distanceKm, EARTH_KM } from 'theadoc/globe';
 import { layoutLabels } from './labels.mjs';
 import { buildRound, replay } from './round.mjs';
 import { band, formatKm, MAX_POINTS, points } from './scoring.mjs';
@@ -12,7 +10,6 @@ import { band, formatKm, MAX_POINTS, points } from './scoring.mjs';
  * @typedef {import('./round.mjs').City} City
  * @typedef {import('./geometry.mjs').LonLat} LonLat
  * @typedef {import('./labels.mjs').Placement} Placement
- * @typedef {{ lon: number, lat: number, k: number }} Camera
  * @typedef {{ ids: string[], center: LonLat, placed: Record<string, LonLat>, elapsed: number, done?: { seconds: number }, daily?: number }} Round
  * @typedef {{ id: string, pointerId: number, from: 'list' | 'map', start: [number, number], lift: number, moved: boolean,
  *   over?: LonLat }} Drag
@@ -78,82 +75,19 @@ const labelOf = (/** @type {string} */ id) => byId.get(id)?.label ?? id;
 
 // --- Camera -----------------------------------------------------------------
 
-let camera = /** @type {Camera} */ ({ lon: 10, lat: 30, k: 1 });
-let moving = false;
 const projection = geoOrthographic().clipAngle(90).precision(0.4);
 const context2d = /** @type {CanvasRenderingContext2D} */ (canvas.getContext('2d'));
 let width = 0;
 let height = 0;
-const baseScale = () => Math.min(width, height) / 2 * 0.92;
-const scale = () => baseScale() * camera.k;
-const onFront = (/** @type {LonLat} */ point) => geoDistance(point, [camera.lon, camera.lat]) < Math.PI / 2 - 0.01;
-
-const mapSelection = select(mapElement);
-let previous = zoomIdentity;
-let programmatic = false;
-/** @type {ReturnType<typeof timer> | undefined} */
-let flight;
-const zoomBehavior = zoom()
-  .scaleExtent([1, MAX_ZOOM])
+const camera = createGlobeCamera(mapElement, projection, {
+  view: { lon: 10, lat: 30, k: 1 }, maxZoom: MAX_ZOOM, onChange: () => draw(),
   // Crosshairs drag themselves; everything else turns and zooms the globe.
-  .filter(event => !event.button && !drag && event.type !== 'dblclick'
-    && !(event.target instanceof Element && event.target.closest('.crosshair')))
-  .on('start', event => { if (event.sourceEvent) { flight?.stop(); flight = undefined; moving = true; } else if (!programmatic) moving = true; })
-  .on('zoom', event => {
-    const next = event.transform;
-    if (event.sourceEvent && !programmatic) {
-      if (next.k !== previous.k) {
-        // Zoom about the pointer: move the centre towards the place under it.
-        const points = pointers(event.sourceEvent, mapElement);
-        const at = points.length ? [points.reduce((s, p) => s + p[0], 0) / points.length, points.reduce((s, p) => s + p[1], 0) / points.length] : [width / 2, height / 2];
-        const place = projection.invert?.(/** @type {[number, number]} */ (at));
-        if (place && Number.isFinite(place[0]) && onFront(place)) {
-          [camera.lon, camera.lat] = geoInterpolate([camera.lon, camera.lat], place)(1 - previous.k / next.k);
-        }
-      } else {
-        const degrees = 180 / Math.PI / scale();
-        camera.lon -= (next.x - previous.x) * degrees;
-        camera.lat = Math.max(-85, Math.min(85, camera.lat + (next.y - previous.y) * degrees));
-      }
-    }
-    camera.k = next.k;
-    projection.scale(scale()).rotate([-camera.lon, -camera.lat]);
-    previous = next;
-    draw();
-  })
-  .on('end', () => { moving = Boolean(flight); draw(); });
-mapSelection.call(/** @type {any} */ (zoomBehavior)).on('dblclick.zoom', null);
+  filter: event => !drag && event.type !== 'dblclick' && !(event.target instanceof Element && event.target.closest('.crosshair')),
+});
+const { onFront } = camera;
 
-/** @param {number} k */
-function setZoom(k) {
-  programmatic = true;
-  mapSelection.call(/** @type {any} */ (zoomBehavior).transform, zoomIdentity.translate(previous.x, previous.y).scale(k));
-  programmatic = false;
-}
-
-/** @param {Camera} to */
-function flyTo(to, duration = 1100) {
-  flight?.stop();
-  const from = { ...camera };
-  const path = geoInterpolate([from.lon, from.lat], [to.lon, to.lat]);
-  const instant = reducedMotion();
-  moving = true;
-  flight = timer(elapsed => {
-    const t = instant ? 1 : easeCubicInOut(Math.min(1, elapsed / duration));
-    const [lon, lat] = path(t);
-    camera = { lon, lat, k: Math.exp(Math.log(from.k) + (Math.log(to.k) - Math.log(from.k)) * t) };
-    setZoom(camera.k);
-    if (t >= 1) {
-      flight?.stop();
-      flight = undefined;
-      moving = false;
-    }
-    draw();
-  });
-}
-
-node('zoom-in').addEventListener('click', () => mapSelection.transition().duration(250).call(/** @type {any} */ (zoomBehavior).scaleBy, 1.6));
-node('zoom-out').addEventListener('click', () => mapSelection.transition().duration(250).call(/** @type {any} */ (zoomBehavior).scaleBy, 1 / 1.6));
+node('zoom-in').addEventListener('click', () => camera.zoomBy(1.6));
+node('zoom-out').addEventListener('click', () => camera.zoomBy(1 / 1.6));
 
 // --- Base map ---------------------------------------------------------------
 
@@ -187,7 +121,7 @@ function readPalette() {
 /** @param {import('d3').GeoPath<any, any>} path */
 function drawBorders(path) {
   if (!borders) return;
-  const coarse = moving || EARTH_KM / scale() > 4;
+  const coarse = camera.moving || EARTH_KM / projection.scale() > 4;
   context2d.beginPath();
   path(coarse ? borders.coarse : borders.full);
   context2d.strokeStyle = palette.borders;
@@ -199,7 +133,7 @@ function drawBorders(path) {
 
 function drawBase() {
   baseMap.draw(context2d, projection, {
-    width, height, moving, palette, river: { width: 0.6, alpha: 0.7 }, overLand: drawBorders,
+    width, height, moving: camera.moving, palette, river: { width: 0.6, alpha: 0.7 }, overLand: drawBorders,
   });
 }
 
@@ -357,7 +291,6 @@ function draw() {
   if (frame) return;
   frame = requestAnimationFrame(() => {
     frame = 0;
-    projection.scale(scale()).translate([width / 2, height / 2]).rotate([-camera.lon, -camera.lat]);
     drawBase();
     drawOverlay();
   });
@@ -367,6 +300,7 @@ new ResizeObserver(() => {
   const box = mapElement.getBoundingClientRect();
   width = box.width;
   height = box.height;
+  camera.resize(width, height);
   overlay.attr('viewBox', `0 0 ${width} ${height}`);
   readPalette();
   draw();
@@ -464,21 +398,10 @@ function arm(id) {
   syncList();
 }
 
-/** The globe point under a client position, or undefined off the globe. @param {number} x @param {number} y @returns {LonLat | undefined} */
-function lonLatAtClient(x, y) {
-  const box = mapElement.getBoundingClientRect();
-  const [px, py] = [x - box.left, y - box.top];
-  if (px < 0 || py < 0 || px > box.width || py > box.height) return undefined;
-  const lonLat = projection.invert?.([px, py]);
-  return lonLat && Number.isFinite(lonLat[0]) && onFront(lonLat) ? lonLat : undefined;
-}
-
 /** @param {PointerEvent} event @param {string} id @param {'list' | 'map'} from */
 function beginDrag(event, id, from) {
   if (!round || round.done || drag || event.button) return;
-  flight?.stop();
-  flight = undefined;
-  moving = false;
+  camera.stop();
   draw();
   drag = {
     id, from, pointerId: event.pointerId, start: [event.clientX, event.clientY], moved: false,
@@ -496,7 +419,7 @@ function moveDrag(event) {
   if (!drag.moved) { drag.moved = true; arm(undefined); startClock(); }
   event.preventDefault();
   const [x, y] = [event.clientX, event.clientY - drag.lift];
-  drag.over = lonLatAtClient(x, y);
+  drag.over = camera.lonLatAt(x, y, true);
   ui.ghost.hidden = Boolean(drag.over);
   if (!drag.over) {
     ui.ghost.style.transform = `translate(${x}px, ${y}px)`;
@@ -543,7 +466,7 @@ overlayElement.addEventListener('pointerdown', event => {
 });
 mapElement.addEventListener('click', event => {
   if (!armed || !round || round.done) return;
-  const at = lonLatAtClient(event.clientX, event.clientY);
+  const at = camera.lonLatAt(event.clientX, event.clientY, true);
   if (!at) return;
   const id = armed;
   place(id, at);
@@ -673,8 +596,8 @@ function startRound(next, fly) {
     showClock(elapsed());
   }
   const view = { lon: next.center[0], lat: next.center[1], k: 1 };
-  if (fly) flyTo(view);
-  else { camera = view; setZoom(1); draw(); }
+  if (fly) camera.flyTo(view);
+  else { camera.jumpTo(view); draw(); }
   save();
 }
 

@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { geoOrthographic } from 'd3';
 import { createBaseMap } from 'theadoc/globe';
+import { flightAt, panned } from '../src/lib/globe/camera.mjs';
 
 const square = [[[[0, 0], [0, 10], [10, 10], [10, 0], [0, 0]]]];
 const layer = { land: square, lakes: [], rivers: [] };
@@ -85,4 +86,24 @@ test('a late layer from an earlier pack is ignored', async t => {
   second.pending.get('110m.json')?.resolve(layer);
   await ready;
   assert.equal(landFills(map), 1);
+});
+
+test('a drag turns the globe by the angle it covers and stops short of the poles', () => {
+  const scale = 180 / Math.PI;
+  assert.deepEqual(panned({ lon: 10, lat: 20, k: 2 }, 5, -3, scale), { lon: 5, lat: 17, k: 2 });
+  assert.equal(panned({ lon: 0, lat: 80, k: 1 }, 0, 50, scale).lat, 85);
+  assert.equal(panned({ lon: 0, lat: -80, k: 1 }, 0, -50, scale).lat, -85);
+});
+
+test('a flight follows the great circle and zooms evenly on a log scale', () => {
+  const from = { lon: 0, lat: 0, k: 1 };
+  const to = { lon: 90, lat: 0, k: 16 };
+  assert.deepEqual(flightAt(from, to, 0), from);
+  const end = flightAt(from, to, 1);
+  assert.ok(Math.abs(end.lon - 90) < 1e-9 && Math.abs(end.lat) < 1e-9 && Math.abs(end.k - 16) < 1e-9);
+  const middle = flightAt(from, to, 0.5);
+  assert.ok(Math.abs(middle.lon - 45) < 1e-9);
+  assert.ok(Math.abs(middle.k - 4) < 1e-9);
+  // Across the pole, the shortest way, not along the parallel.
+  assert.ok(flightAt({ lon: 0, lat: 60, k: 1 }, { lon: 180, lat: 60, k: 1 }, 0.5).lat > 89);
 });

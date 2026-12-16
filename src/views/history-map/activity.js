@@ -1,16 +1,11 @@
-import {
-  easeCubicInOut, geoArea, geoCircle, geoDistance, geoInterpolate, geoOrthographic, geoPath,
-  pointers, select, timer, zoom, zoomIdentity,
-} from 'd3';
+import { geoArea, geoCircle, geoDistance, geoOrthographic, geoPath, select } from 'd3';
 import { datasetPicker, datasetSession, datasetSetup, history, learn, loadProblem, query, slot, state } from 'theadoc';
 import {
   closedDashes, lerp, liveShape, prepare, resolvePath, routeScore, shapeAt, shapeLabelPoint, simplify,
   smooth, toleranceScore, visibleAt,
 } from './geometry.mjs';
 import { placeCallout, towards } from './callout.mjs';
-import { captureStroke, createBaseMap, distanceKm, EARTH_KM, regionScore, regionScoreText } from 'theadoc/globe';
-/** How much of an answer (0 to 1) must be right to count as recalled. */
-const RECALLED = 0.5;
+import { captureStroke, createBaseMap, createGlobeCamera, distanceKm, EARTH_KM, regionScore, regionScoreText } from 'theadoc/globe';
 import { dailyRequested, playedDaily, seeded, shareButton, shareText, today } from 'theadoc/daily';
 import { buildRound, dailyRound, dailyStories, MIN_SEEN, replay, whatOptions } from './practice.mjs';
 import { correctBlock, stagedScore, stagesFor } from './staged-year.mjs';
@@ -30,7 +25,7 @@ import { createOrdering } from './sortable.mjs';
  * @typedef {{ name: string, short: string, primaryUrl: string, urls?: Record<string, string>, scholarly?: boolean }} Source
  * @typedef {{ title: string, topic: string, domain: [number, number], reviewed: boolean, layers: Record<string, string>,
  *   sources: Record<string, Source>, icons: Record<string, { paths: string[] }>, entities: Record<string, Entity>, stops: Stop[] }} Lesson
- * @typedef {{ lon: number, lat: number, k: number }} Camera
+ * @typedef {import('theadoc/globe').GlobeView} Camera
  * @typedef {[number, number]} LonLat
  * @typedef {{ key: string, stop: Stop, entity: string }} CalloutContent
  * @typedef {{ mode: 'region' | 'route', points: LonLat[], closed: boolean }} Sketch
@@ -70,6 +65,8 @@ const ui = {
 const lessons = slot('lesson');
 node('picker').append(datasetPicker(lessons, { selectable: false }));
 
+/** How much of an answer (0 to 1) must be right to count as recalled. */
+const RECALLED = 0.5;
 const MAX_ZOOM = 40;
 const MIN_DOT_PX = 5;
 const LINE_DASH = '10 6';
@@ -85,14 +82,11 @@ let prepared = new Map();
 let capitals = [];
 /** How much the learner recently practised each place elsewhere, by Wikidata ID. @type {Map<string, number>} */
 let recentPlaces = new Map();
-/** @type {Camera} */
-let camera = { lon: 60, lat: 35, k: 1 };
 let time = 1200;
 /** @type {'explore' | 'practice'} */
 let mode = 'explore';
 let stopIndex = 0;
 let free = false;
-let moving = false;
 /** @type {Set<string>} */
 // Modern reference places are opt-in, so the history reads first.
 let hiddenLayers = new Set(/** @type {string[]} */ (state.get('hidden-layers') ?? ['reference']));
@@ -104,8 +98,6 @@ const projection = geoOrthographic().clipAngle(90).precision(0.4);
 const context2d = /** @type {CanvasRenderingContext2D} */ (canvas.getContext('2d'));
 let width = 0;
 let height = 0;
-const baseScale = () => Math.min(width, height) / 2 * 0.92;
-const scale = () => baseScale() * camera.k;
 
 const formatYear = (/** @type {number} */ at) => at < 0 ? `${-Math.round(at)} BC` : `${Math.round(at)}`;
 const stopById = (/** @type {string} */ id) => /** @type {Stop} */ (lesson?.stops.find(stop => stop.id === id));
@@ -142,75 +134,24 @@ function fadeOut(element, to = [{ opacity: 1 }, { opacity: 0 }], duration = 160)
 
 // --- Camera -----------------------------------------------------------------
 
-const mapSelection = select(mapElement);
-let previous = zoomIdentity;
-let programmatic = false;
-/** @type {ReturnType<typeof timer> | undefined} */
-let flight;
-const zoomBehavior = zoom()
-  .scaleExtent([1, MAX_ZOOM])
-  .filter(event => {
-    if (event.button) return false;
+const camera = createGlobeCamera(mapElement, projection, {
+  view: { lon: 60, lat: 35, k: 1 }, maxZoom: MAX_ZOOM, onChange: () => draw(),
+  filter: event => {
     // While sketching, one finger or the mouse draws; wheel and pinch still zoom.
     if (sketching()) return event.type === 'wheel' || (event.touches?.length ?? 0) > 1;
     return !(placing() && event.type === 'dblclick');
-  })
-  .on('start', event => { if (event.sourceEvent) { flight?.stop(); flight = undefined; moving = true; } else if (!programmatic) moving = true; })
-  .on('zoom', event => {
-    const next = event.transform;
-    if (event.sourceEvent && !programmatic) {
-      if (next.k !== previous.k) {
-        // Zoom about the pointer (or pinch centre): move the centre towards the
-        // place under it by the share of the view that the zoom removes.
-        const points = pointers(event.sourceEvent, mapElement);
-        const at = points.length ? [points.reduce((s, p) => s + p[0], 0) / points.length, points.reduce((s, p) => s + p[1], 0) / points.length] : [width / 2, height / 2];
-        const place = projection.invert?.(/** @type {[number, number]} */ (at));
-        if (place && Number.isFinite(place[0]) && onFront(place)) {
-          [camera.lon, camera.lat] = geoInterpolate([camera.lon, camera.lat], place)(1 - previous.k / next.k);
-        }
-      } else {
-        const degrees = 180 / Math.PI / scale();
-        camera.lon -= (next.x - previous.x) * degrees;
-        camera.lat = Math.max(-85, Math.min(85, camera.lat + (next.y - previous.y) * degrees));
-      }
-    }
-    camera.k = next.k;
-    projection.scale(scale()).rotate([-camera.lon, -camera.lat]);
-    previous = next;
-    draw();
-  })
-  .on('end', () => { moving = Boolean(flight); draw(); });
-mapSelection.call(/** @type {any} */ (zoomBehavior)).on('dblclick.zoom', null);
+  },
+});
+const { onFront } = camera;
 
-/** @param {number} k */
-function setZoom(k) {
-  programmatic = true;
-  mapSelection.call(/** @type {any} */ (zoomBehavior).transform, zoomIdentity.translate(previous.x, previous.y).scale(k));
-  programmatic = false;
-}
-
-/** Flies the camera, and optionally time, to a target. @param {Camera} to @param {number} [toTime] */
-function flyTo(to, toTime = time, duration = 1100) {
-  flight?.stop();
-  const from = { ...camera };
+/** Flies the camera, and time along with it, to a target. @param {Camera} to @param {number} [toTime] */
+function flyTo(to, toTime = time) {
   const fromTime = time;
-  const path = geoInterpolate([from.lon, from.lat], [to.lon, to.lat]);
-  const instant = reducedMotion();
-  moving = true;
-  flight = timer(elapsed => {
-    const t = instant ? 1 : easeCubicInOut(Math.min(1, elapsed / duration));
-    const [lon, lat] = path(t);
-    camera = { lon, lat, k: Math.exp(Math.log(from.k) + (Math.log(to.k) - Math.log(from.k)) * t) };
-    time = fromTime + (toTime - fromTime) * t;
-    setZoom(camera.k);
-    if (t >= 1) {
-      flight?.stop();
-      flight = undefined;
-      moving = false;
-      time = toTime;
-    }
-    syncTimeline();
-    draw();
+  camera.flyTo(to, {
+    frame(t) {
+      time = t >= 1 ? toTime : fromTime + (toTime - fromTime) * t;
+      syncTimeline();
+    },
   });
 }
 
@@ -230,14 +171,14 @@ function outline(ids, at) {
 
 /** A camera that shows all points, with room to spare. @param {number[][]} points @param {number} [margin] */
 function cameraFor(points, margin = 1.25) {
-  if (!points.length) return camera;
+  if (!points.length) return camera.view;
   const lons = points.map(p => p[0]);
   const lats = points.map(p => p[1]);
   const center = /** @type {[number, number]} */ ([(Math.min(...lons) + Math.max(...lons)) / 2, (Math.min(...lats) + Math.max(...lats)) / 2]);
   const radius = Math.max(...points.map(p => geoDistance(center, /** @type {[number, number]} */ (p)))) * margin;
   const half = Math.min(width, height) / 2 * 0.9;
   const wanted = half / Math.sin(Math.min(radius, 1.45));
-  return { lon: center[0], lat: center[1], k: Math.max(1, Math.min(MAX_ZOOM, wanted / baseScale())) };
+  return { lon: center[0], lat: center[1], k: Math.max(1, Math.min(MAX_ZOOM, wanted / camera.baseScale())) };
 }
 
 /** The camera a stop asks for. @param {Stop} stop @returns {Camera} */
@@ -259,7 +200,7 @@ function readPalette() {
 }
 
 function drawBase() {
-  baseMap.draw(context2d, projection, { width, height, moving, palette });
+  baseMap.draw(context2d, projection, { width, height, moving: camera.moving, palette });
 }
 
 // --- History overlay --------------------------------------------------------
@@ -295,8 +236,6 @@ function geometryOf(id) {
   }));
   return /** @type {import('geojson').MultiPolygon} */ ({ type: 'MultiPolygon', coordinates: parts });
 }
-
-const onFront = (/** @type {[number, number]} */ point) => geoDistance(point, [camera.lon, camera.lat]) < Math.PI / 2 - 0.01;
 
 /**
  * A polygon's label point now: computed once per keyframe and blended between
@@ -367,14 +306,14 @@ function drawOverlay() {
       let d = path(geometryOf(id)) ?? '';
       if (entity.shape === 'point' && onFront(/** @type {[number, number]} */ (entity.at))) {
         const [x, y] = /** @type {[number, number]} */ (projection(/** @type {[number, number]} */ (entity.at)));
-        const radius = /** @type {number} */ (entity.radius) / EARTH_KM * scale();
+        const radius = /** @type {number} */ (entity.radius) / EARTH_KM * projection.scale();
         if (radius < MIN_DOT_PX) d = `M${x - MIN_DOT_PX},${y}a${MIN_DOT_PX},${MIN_DOT_PX} 0 1,0 ${2 * MIN_DOT_PX},0a${MIN_DOT_PX},${MIN_DOT_PX} 0 1,0 ${-2 * MIN_DOT_PX},0`;
       }
       element.setAttribute('d', d);
       if (entity.shape === 'line') element.setAttribute('stroke-dasharray', LINE_DASH);
       // Fitting dashes to a closed outline measures the path, so only at rest.
       else if (!d) element.removeAttribute('stroke-dasharray');
-      else if (!moving) element.setAttribute('stroke-dasharray', closedDashes(element.getTotalLength()).map(n => n.toFixed(2)).join(' '));
+      else if (!camera.moving) element.setAttribute('stroke-dasharray', closedDashes(element.getTotalLength()).map(n => n.toFixed(2)).join(' '));
       else if (!element.hasAttribute('stroke-dasharray')) element.setAttribute('stroke-dasharray', LINE_DASH);
     });
 
@@ -395,7 +334,7 @@ function drawOverlay() {
     .attr('class', d => focus && !focus.has(d.id) ? 'muted' : '');
 
   // Modern capitals: a solid reference layer, distinct from the dashed history.
-  const showCapitals = !hiddenLayers.has('reference') && camera.k >= 2.5 && mode === 'explore';
+  const showCapitals = !hiddenLayers.has('reference') && camera.view.k >= 2.5 && mode === 'explore';
   const dots = showCapitals ? capitals.filter(place => onFront([place.lon, place.lat])) : [];
   // The two visible capitals whose city or country was practised most recently elsewhere stand out.
   const recency = (/** @type {typeof capitals[number]} */ place) => Math.max(
@@ -501,7 +440,7 @@ function drawCallout() {
   const entity = lesson.entities[callout.entity];
   const anchor = labelPosition(callout.entity);
   // Wait for the camera to arrive before showing a new callout.
-  if (!callout.shown && flight) return;
+  if (!callout.shown && camera.flying) return;
   const visible = Boolean(anchor && anchor.every(Number.isFinite));
   callout.element.style.visibility = visible ? '' : 'hidden';
   if (!anchor || !visible) { leaderLayer.selectAll('*').remove(); return; }
@@ -536,7 +475,6 @@ function draw() {
   if (frame) return;
   frame = requestAnimationFrame(() => {
     frame = 0;
-    projection.scale(scale()).translate([width / 2, height / 2]).rotate([-camera.lon, -camera.lat]);
     drawBase();
     drawOverlay();
   });
@@ -553,6 +491,7 @@ new ResizeObserver(() => {
   const box = mapElement.getBoundingClientRect();
   width = box.width;
   height = box.height;
+  camera.resize(width, height);
   overlay.attr('viewBox', `0 0 ${width} ${height}`);
   readPalette();
   refreshAvoid();
@@ -561,13 +500,8 @@ new ResizeObserver(() => {
 const avoidObserver = new ResizeObserver(() => { refreshAvoid(); draw(); });
 for (const element of [ui.panel, ui.toolbar, ui.toggle]) avoidObserver.observe(element);
 
-function zoomBy(/** @type {number} */ factor) {
-  const target = reducedMotion() ? mapSelection : mapSelection.transition().duration(250);
-  target.call(/** @type {any} */ (zoomBehavior).scaleBy, factor);
-}
-
-node('zoom-in').addEventListener('click', () => zoomBy(1.6));
-node('zoom-out').addEventListener('click', () => zoomBy(1 / 1.6));
+node('zoom-in').addEventListener('click', () => camera.zoomBy(1.6));
+node('zoom-out').addEventListener('click', () => camera.zoomBy(1 / 1.6));
 
 // --- Timeline ---------------------------------------------------------------
 
@@ -722,9 +656,7 @@ new ResizeObserver(() => renderPins()).observe(ui.pins);
 
 ui.time.addEventListener('input', () => {
   if (mode !== 'explore') return;
-  flight?.stop();
-  flight = undefined;
-  moving = false;
+  camera.stop();
   time = Number(ui.time.value);
   if (!free) {
     free = true;
@@ -811,7 +743,7 @@ function showStop(index, animate = true) {
   setScene({ visible: null, labelled: focus, emphasis: focus, callout: { key: `stop:${stop.id}`, stop, entity: stop.focus[0] } });
   const view = stopView(stop);
   if (animate) flyTo(view, stop.time);
-  else { camera = view; time = stop.time; setZoom(camera.k); syncTimeline(); draw(); }
+  else { camera.jumpTo(view); time = stop.time; syncTimeline(); draw(); }
   learn({ data: { lesson: lessonId, stops: [stop.id] } });
   updatePins();
   updateToggle();
@@ -1175,7 +1107,7 @@ function askPlace(stop, placeMode) {
   if (placeMode === 'point') {
     const [lon, lat] = /** @type {[number, number]} */ (entity.at);
     const offset = Math.random() * 12;
-    view = { lon: lon + Math.cos(bearing) * offset, lat: lat + Math.sin(bearing) * offset * 0.6, k: Math.max(1, Math.min(MAX_ZOOM, Math.min(width, height) / 2 / Math.sin(0.42) / baseScale())) };
+    view = { lon: lon + Math.cos(bearing) * offset, lat: lat + Math.sin(bearing) * offset * 0.6, k: Math.max(1, Math.min(MAX_ZOOM, Math.min(width, height) / 2 / Math.sin(0.42) / camera.baseScale())) };
     setPrompt(`Tap where this was: ${entity.label} (${formatYear(stop.time)}).`, stop);
   } else {
     const fit = cameraFor(outline([target], stop.time), 2.2);
@@ -1213,16 +1145,9 @@ function checkSketch(stop, target) {
   }
 }
 
-/** Screen point to lon/lat on the front of the globe. @param {PointerEvent | MouseEvent} event @returns {LonLat | undefined} */
-function lonLatAt(event) {
-  const box = mapElement.getBoundingClientRect();
-  const lonLat = projection.invert?.([event.clientX - box.left, event.clientY - box.top]);
-  return lonLat && Number.isFinite(lonLat[0]) && onFront(lonLat) ? lonLat : undefined;
-}
-
 const stroke = captureStroke(mapElement, {
   current: () => sketching() ? run?.sketch : undefined,
-  coordinate: lonLatAt,
+  coordinate: event => camera.lonLatAt(event.clientX, event.clientY),
   update(sketch, complete) {
     ui.confirm.disabled = !complete;
     ui.redraw.hidden = !complete;
@@ -1233,7 +1158,7 @@ const stroke = captureStroke(mapElement, {
 
 mapElement.addEventListener('click', event => {
   if (!lesson || !run || run.answered || run.place?.mode !== 'point') return;
-  const at = lonLatAt(event);
+  const at = camera.lonLatAt(event.clientX, event.clientY);
   if (!at) return;
   const { stop, target } = run.place;
   const entity = lesson.entities[target];

@@ -1,5 +1,9 @@
 # samlearns.org
 
+[![Country Sketch: Europe drawn from memory, fitted to the real map, 56% match with a score for each country](doc/media/country-sketch.webp)](doc/media/country-sketch.mp4)
+
+[Watch Country Sketch](doc/media/country-sketch.mp4): drawing Europe from memory, then comparing it with the map (30 seconds, no sound)
+
 Interactive visualizations and learning exercises, at [www.samlearns.org](https://www.samlearns.org). A static site and installable web app; what you learn stays in your browser.
 
 ```sh

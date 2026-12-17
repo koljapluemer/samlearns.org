@@ -342,6 +342,20 @@ function resolveDifficultyRule(
   }
 }
 
+/** A sentence as the learner hears it, without case or punctuation. */
+const spoken = (text: string) => text.toLowerCase().replace(/[^\p{L}\p{M}\p{N}]+/gu, ' ').trim()
+
+/**
+ * The other tasks the active sentence describes equally well: Vietnamese "bàn"
+ * is both the desk and the table. Only one of them may be possible on a board.
+ */
+function findRivalTasks(relationshipIndex: RelationshipIndex, activeTask: TaskCandidate): PlayableRelationship[] {
+  const sentence = spoken(activeTask.text)
+  return [...relationshipIndex.playableEdgesByKey.values()].filter(
+    ({ key, formulations }) => key !== activeTask.key && formulations.some((text) => spoken(text) === sentence)
+  )
+}
+
 function collectCandidateNames(
   relationshipIndex: RelationshipIndex,
   correctTask: TaskCandidate,
@@ -353,8 +367,15 @@ function collectCandidateNames(
     ['overlap', []]
   ])
 
+  const rivalTasks = findRivalTasks(relationshipIndex, correctTask)
+  const isPlaced = (name: string, candidateName: string) => name === candidateName || selectedNames.has(name)
+
   relationshipIndex.objectByName.forEach((objectRecord, objectName) => {
     if (selectedNames.has(objectName)) {
+      return
+    }
+
+    if (rivalTasks.some((rival) => isPlaced(rival.sourceName, objectName) && isPlaced(rival.targetName, objectName))) {
       return
     }
 

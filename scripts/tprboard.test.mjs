@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { readdirSync, readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import { replay, seedFromStored, sentenceKey, taskObjects } from '../src/views/tprboard/learner.ts';
 import { createRelationshipIndex, planRound } from '../src/views/tprboard/tasks.ts';
@@ -79,6 +79,40 @@ test('new objects cap the board, and a right last round raises the floor', () =>
   const seenAll = replay([round(start, 1)], 'fra');
   for (const { name } of objects) seenAll.seenObjects.add(name);
   assert.deepEqual([target(seenAll)?.kind, target(seenAll)?.value], ['floor', 1.3]);
+});
+
+test('no board allows a second task with the active sentence', () => {
+  const spoken = (/** @type {string} */ text) => text.toLowerCase().replace(/[^\p{L}\p{M}\p{N}]+/gu, ' ').trim();
+  const packs = readdirSync(new URL('../src/datasets/', import.meta.url))
+    .filter(name => name.startsWith('tprboard-') && name !== 'tprboard-models');
+  let ambiguous = 0;
+  for (const pack of packs) {
+    const relationshipIndex = createRelationshipIndex(objects, json(`${pack}/files/tasks.json`));
+    const edges = [...relationshipIndex.playableEdgesByKey.values()];
+    for (const { key, formulations } of edges) formulations.forEach((text, textIndex) => {
+      const rivals = edges.filter(edge => edge.key !== key && edge.formulations.some(other => spoken(other) === spoken(text)));
+      if (!rivals.length) return;
+      ambiguous += 1;
+      // A missed sentence is the only one due; a hard last round fills the board.
+      const learner = replay([round(start, -2, { task: key, text: textIndex })], 'fra');
+      learner.lastRound = { languageCode: 'fra', difficulty: 40, outcome: 'correct' };
+      const random = Math.random;
+      for (let run = 0; run < 100; run += 1) {
+        let first = true;
+        Math.random = () => { if (first) { first = false; return 0; } return random(); };
+        try {
+          const { activeTask, placedObjects } = planRound({ learner, relationshipIndex, now: start + 24 * HOUR });
+          assert.equal(activeTask.key, key);
+          assert.ok(placedObjects.length > 2);
+          const names = new Set(placedObjects.map(({ name }) => name));
+          for (const rival of rivals) {
+            assert.ok(!(names.has(rival.sourceName) && names.has(rival.targetName)), `${pack}: ${key} beside ${rival.key}`);
+          }
+        } finally { Math.random = random; }
+      }
+    });
+  }
+  assert.ok(ambiguous > 0);
 });
 
 test('progress stored before rounds were events seeds the replay', () => {

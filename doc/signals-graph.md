@@ -13,9 +13,9 @@ add a new one only for a new kind of thing. See [signals.md](signals.md).
 | `deu-word` | German words | German lemma, case-folded with Unicode full case folding, as in the photo-deu dataset | photo-reading, dont-translate | photo-reading | photo-deu, picture-words-deu |
 | `ita-word` | Italian words | Italian flemma (a lemma, part of speech ignored), as in the tatoeba-ita dataset | tatoeba-reading, photo-reading, listening-clips | tatoeba-reading, photo-reading, listening-clips | listening-clips-ita, photo-ita, tatoeba-ita |
 | `letter` | Letters | A base letter of a non-Latin script, lower case, without accents or points, positional forms merged (ς as σ, ך as כ) | minimal-pairs-practice, script-reading | — | script-words-grc |
-| `topic` | Topics | A view's manifest tag, reported through the runtime's `topics` | world-map, history-map, region-sketch, brain-atlas, city-map, minimal-pairs-practice, tatoeba-reading, photo-reading, listening-clips, rounding, matrix-multiplication, dont-translate, flags-practice, script-reading, tprboard, typing-practice, wave-reading | — | — |
+| `topic` | Topics | A view's manifest tag, reported through the runtime's `topics` | country-sketch, world-map, history-map, region-sketch, brain-atlas, city-map, minimal-pairs-practice, tatoeba-reading, photo-reading, listening-clips, rounding, matrix-multiplication, dont-translate, flags-practice, script-reading, tprboard, typing-practice, wave-reading | — | — |
 | `vie-word` | Vietnamese words | Vietnamese flemma (a lemma, part of speech ignored), as in the tatoeba-vie dataset | tatoeba-reading, photo-reading, dont-translate, typing-practice | tatoeba-reading, photo-reading, typing-practice | photo-vie, picture-words-vie, tatoeba-vie |
-| `wikidata` | Places | Wikidata item ID of a place (country, city or capital), e.g. Q36 for Poland | world-map, city-map, flags-practice | history-map | world-capitals, world-cities, world-countries, world-flags |
+| `wikidata` | Places | Wikidata item ID of a place (country, city or capital), e.g. Q36 for Poland | country-sketch, world-map, city-map, flags-practice | history-map | europe-shapes, world-capitals, world-cities, world-countries, world-flags |
 
 ## `apc-word`
 
@@ -74,6 +74,7 @@ Values: A base letter of a non-Latin script, lower case, without accents or poin
 
 Values: A view's manifest tag, reported through the runtime's `topics`
 
+- Emitted by **country-sketch**: a sketch is finished, scored the same way for each country drawn
 - Emitted by **world-map**: a country is found; score 1 if found at first try without a reveal, else -1
 - Emitted by **history-map**: an answer to an exercise; score 1 if at least half of it was right, else -2
 - Emitted by **region-sketch**: a sketch is checked; score 1 if it matches at least half the region's outline, else -2
@@ -115,14 +116,20 @@ Values: Vietnamese flemma (a lemma, part of speech ignored), as in the tatoeba-v
 
 Values: Wikidata item ID of a place (country, city or capital), e.g. Q36 for Poland
 
+- Emitted by **country-sketch**: a sketch is finished, once for each country drawn; score 2, 1, -1 or -2 by how well its shape, size and place match
 - Emitted by **world-map**: a country is found; score 1 if found at first try without a reveal, else -1
 - Emitted by **city-map**: each city of a finished round; score by distance, 2 under 75 km, 1 under 250 km, -1 under 750 km, else -2
 - Emitted by **flags-practice**: the first answer to a flag, about the flag's country; score 1 if correct, else -1
 - Read by **history-map**: bold the modern capitals whose city or country was practised elsewhere
+- Dataset **europe-shapes** holds 47 values (`countries.json` `countries[].wikidata`), e.g. `Q35`, `Q191`, `Q33`, `Q189`, `Q211`
 - Dataset **world-capitals** holds 391 values (`points.json` `[].wikidata, [].countryWikidata`), e.g. `Q1515`, `Q1519`, `Q3787`, `Q3761`, `Q3624`
 - Dataset **world-cities** holds 1207 values (`cities.json` `[].wikidata`), e.g. `Q1490`, `Q60`, `Q1489`, `Q1156`, `Q174`
 - Dataset **world-countries** holds 240 values (`map.geo.json` `features[].properties.wikidata`), e.g. `Q800`, `Q811`, `Q126125`, `Q26273`, `Q790`
 - Dataset **world-flags** holds 232 values (`flags.json` `[].wikidata`), e.g. `Q228`, `Q878`, `Q889`, `Q781`, `Q25228`
+- europe-shapes and world-capitals share 47 values
+- europe-shapes and world-cities share 2 values
+- europe-shapes and world-countries share 47 values
+- europe-shapes and world-flags share 46 values
 - world-capitals and world-cities share 199 values
 - world-capitals and world-countries share 195 values
 - world-capitals and world-flags share 193 values
@@ -135,20 +142,21 @@ Values: Wikidata item ID of a place (country, city or capital), e.g. Q36 for Pol
 Views report their manifest `tags` as `topic:` refs. Topics shared by several views:
 
 - `topic:languages`: region-sketch, minimal-pairs-practice, tatoeba-reading, photo-reading, listening-clips, dont-translate, script-reading, tprboard, typing-practice
+- `topic:geography`: country-sketch, world-map, history-map, region-sketch, city-map, flags-practice
 - `topic:vocabulary`: tatoeba-reading, photo-reading, listening-clips, dont-translate, tprboard, typing-practice
-- `topic:geography`: world-map, history-map, region-sketch, city-map, flags-practice
-- `topic:maps`: world-map, history-map, region-sketch, city-map
+- `topic:maps`: country-sketch, world-map, history-map, region-sketch, city-map
+- `topic:countries`: country-sketch, world-map, flags-practice
 - `topic:mathematics`: rounding, matrix-multiplication, wave-reading
 - `topic:reading`: tatoeba-reading, photo-reading, script-reading
-- `topic:countries`: world-map, flags-practice
 - `topic:listening`: listening-clips, tprboard
 
 Topics that appear together in more than one view:
 
 - `topic:languages` with `topic:vocabulary`: 6 views
-- `topic:geography` with `topic:maps`: 4 views
+- `topic:geography` with `topic:maps`: 5 views
+- `topic:countries` with `topic:geography`: 3 views
 - `topic:languages` with `topic:reading`: 3 views
-- `topic:countries` with `topic:geography`: 2 views
+- `topic:countries` with `topic:maps`: 2 views
 - `topic:languages` with `topic:listening`: 2 views
 - `topic:listening` with `topic:vocabulary`: 2 views
 - `topic:reading` with `topic:vocabulary`: 2 views

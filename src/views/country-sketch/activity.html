@@ -1,0 +1,45 @@
+<main id="app">
+  <div id="stage-area">
+    <div id="stage" role="application" aria-label="Drawing canvas" tabindex="0"></div>
+    <p id="hint" aria-hidden="true"></p>
+    <div id="context" role="group" aria-label="Edit the drawing">
+      <button id="close-shape" type="button" hidden>Close shape</button>
+      <button id="other-side" type="button" hidden>Other side</button>
+      <button id="remove-point" type="button" hidden>Remove point</button>
+    </div>
+    <div id="morph" role="group" aria-label="Compare with the real map" hidden>
+      <button id="replay" type="button">Replay</button>
+      <label for="blend">Sketch</label>
+      <input id="blend" type="range" min="0" max="1" step="0.005" value="0" aria-label="From your sketch to the real map">
+      <span>Reality</span>
+    </div>
+    <div id="stage-controls">
+      <button id="move" type="button" aria-pressed="false">Move canvas</button>
+      <div class="zoom" role="group" aria-label="Canvas controls">
+        <button id="zoom-in" type="button" aria-label="Zoom in">+</button>
+        <button id="zoom-out" type="button" aria-label="Zoom out">−</button>
+        <button id="zoom-fit" type="button" aria-label="Show everything" title="Show everything">↺</button>
+      </div>
+    </div>
+  </div>
+  <section id="panel" aria-labelledby="heading">
+    <label class="map-choice">Map <select id="map"></select></label>
+    <div id="task">
+      <h1 id="heading" tabindex="-1">Loading map…</h1>
+      <p id="message" aria-live="polite"></p>
+    </div>
+    <div id="countries"></div>
+    <ul id="results" hidden></ul>
+    <div id="drawing-actions" class="actions">
+      <button id="undo" type="button" disabled>Undo</button>
+      <button id="redo" type="button" disabled>Redo</button>
+      <button id="delete-shape" type="button" disabled>Delete shape</button>
+      <button id="finish" class="primary" type="button" disabled>Finish</button>
+    </div>
+    <div id="result-actions" class="actions" hidden>
+      <button id="show-all" type="button" hidden>Show all</button>
+      <button id="keep-editing" type="button">Keep editing</button>
+      <button id="new-sketch" class="primary" type="button">New sketch</button>
+    </div>
+  </section>
+</main>

@@ -1,0 +1,22 @@
+order: 10
+title: Country Sketch
+description: Draw the countries of Europe on a blank canvas, then watch your sketch turn into the real map.
+tags: [geography, countries, maps]
+sizing: viewport
+libraries: [d3, theadoc/globe]
+datasets:
+  map:
+    kind: country-shapes
+    label: Map
+    options: [europe-shapes]
+source: Country outlines from Natural Earth, with its borders for the German point of view.
+media: false
+setup: none
+settings: none
+previewReady: "#countries button"
+signals:
+  emits:
+    - ns: wikidata
+      when: a sketch is finished, once for each country drawn; score 2, 1, -1 or -2 by how well its shape, size and place match
+    - ns: topic
+      when: a sketch is finished, scored the same way for each country drawn

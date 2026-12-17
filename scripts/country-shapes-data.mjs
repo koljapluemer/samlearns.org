@@ -51,7 +51,14 @@ const PARTS = {
 // Natural Earth cuts landmasses at the 180° meridian; these continue there.
 /** @type {Record<string, Point>} */
 const ACROSS_180 = { RUS: [-175, 66.5] };
+// Only the part of Russia west of the Urals is compared with a sketch. The
+// outline stays whole; this line, north end first, says where to stop. It keeps
+// 3.95 million km², the usual figure for European Russia.
+/** @type {Record<string, { name: string, line: [Point, Point] }>} */
+const LIMITS = { RUS: { name: 'west of the Urals', line: [[64.5, 69], [60, 51]] } };
 const NAMES = { BIH: 'Bosnia and Herzegovina', VAT: 'Vatican City', TUR: 'Türkiye', MKD: 'North Macedonia', CZE: 'Czechia' };
+
+const round = (/** @type {number} */ value) => Math.round(value * 1000) / 1000;
 
 // Every colour has a contrast of at least 3 against the white canvas.
 const COLORS = ['#c0392b', '#d1600a', '#947000', '#5a861d', '#1f8a4c', '#0d8587',
@@ -81,12 +88,12 @@ const countries = Object.entries(REGIONS).flatMap(([region, codes]) => codes.map
   const main = [lands[0], ...(ACROSS_180[code] ? [at(ACROSS_180[code])] : [])];
   return {
     code, region, name: /** @type {Record<string, string>} */ (NAMES)[code] ?? feature.properties.NAME, wikidata: feature.properties.WIKIDATAID,
+    ...(LIMITS[code] ? { limit: { name: LIMITS[code].name, line: LIMITS[code].line.map(point => /** @type {Point} */ (projection(point)).map(round)) } } : {}),
     parts: [{ name: PARTS[code]?.main ?? '', lands: main },
       ...(PARTS[code]?.more ?? []).map(([name, point]) => ({ name, lands: [at(point)] }))],
   };
 }));
 
-const round = (/** @type {number} */ value) => Math.round(value * 1000) / 1000;
 const input = { type: 'FeatureCollection', features: countries.flatMap(({ code, parts }) => parts.flatMap(({ lands }, part) =>
   lands.map(land => ({
     type: 'Feature', properties: { id: `${code}/${part}` },
@@ -132,8 +139,8 @@ for (const a of shapes.map((_, index) => index).sort((x, y) => touching[y].size 
   colors.set(a, best.color);
 }
 
-const rows = shapes.map(({ code, name, wikidata, region, parts }, index) =>
-  '    ' + JSON.stringify({ code, name, wikidata, region, color: colors.get(index), parts }));
+const rows = shapes.map(({ code, name, wikidata, region, limit, parts }, index) =>
+  '    ' + JSON.stringify({ code, name, wikidata, region, color: colors.get(index), limit, parts }));
 await writeFile(new URL('../src/datasets/europe-shapes/files/countries.json', import.meta.url),
   `{\n  "center": ${JSON.stringify(CENTER)},\n  "countries": [\n${rows.join(',\n')}\n  ]\n}\n`);
 console.log(`Wrote ${rows.length} countries with ${shapes.flatMap(({ parts }) => parts).length} shapes.`);

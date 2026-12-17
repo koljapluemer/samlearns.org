@@ -1,10 +1,10 @@
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { test } from 'node:test';
-import { geoAzimuthalEqualArea } from 'd3';
+import { geoAzimuthalEqualArea, geoConicConformal } from 'd3';
 import { pointInRing } from 'theadoc/globe';
-import { centroid, signedArea } from '../src/views/country-sketch/curve.mjs';
-import { matchSketch, pairOutlines, rate, remarks, uprightOf } from '../src/views/country-sketch/compare.mjs';
+import { centroid, cutRing, signedArea } from '../src/views/country-sketch/curve.mjs';
+import { matchSketch, pairOutlines, rate, remarks } from '../src/views/country-sketch/compare.mjs';
 import {
   addStroke, canRemove, claimGap, closeDraft, deleteShape, drafts, emptySketch, findGap, insertNode, isJunction, outline, removeNode, segments, takeOtherSide,
 } from '../src/views/country-sketch/model.mjs';
@@ -192,6 +192,7 @@ test('deleting a country keeps the border its neighbour uses', () => {
 });
 
 const { center, countries } = JSON.parse(await readFile(new URL('../src/datasets/europe-shapes/files/countries.json', import.meta.url), 'utf8'));
+const projection = geoAzimuthalEqualArea().rotate([-center[0], -center[1]]).scale(6371).translate([0, 0]);
 /** @type {Map<string, import('../src/views/country-sketch/compare.mjs').Country>} */
 const byCode = new Map(countries.map(country => [country.code, country]));
 const country = code => /** @type {import('../src/views/country-sketch/compare.mjs').Country} */ (byCode.get(code));
@@ -199,12 +200,12 @@ const open = ring => ring.slice(0, -1);
 /** A country drawn as it is, through `change`. */
 const drawn = (code, change = point => point, order = country(code).parts.map((_, index) => index)) =>
   ({ country: country(code), rings: order.map(part => open(country(code).parts[part].ring).map(change)) });
-const among = { alone: false };
+const among = false;
 const canvas = ([x, y]) => [x / 4 + 300, y / 4 + 200];
 
 test('the fit undoes the place and scale of the canvas, and true outlines score full marks', () => {
   const codes = ['DEU', 'FRA', 'ITA', 'RUS', 'LUX', 'MCO', 'VAT'];
-  const { fit, drawn: matched } = matchSketch(codes.map(code => drawn(code, canvas)));
+  const { fit, drawn: matched } = matchSketch(codes.map(code => drawn(code, canvas)), projection);
   near(fit.scale, 4, 1e-6);
   near(-fit.x, 1200, 1e-6);
   near(-fit.y, 800, 1e-6);
@@ -216,20 +217,20 @@ test('the fit undoes the place and scale of the canvas, and true outlines score 
 });
 
 test('a lone country is rated by its shape', () => {
-  const { fit, drawn: [entry] } = matchSketch([drawn('POL', ([x, y]) => [x / 9 - 70, y / 9])]);
-  const result = rate(entry, fit, { alone: true });
+  const { fit, drawn: [entry] } = matchSketch([drawn('POL', ([x, y]) => [x / 9 - 70, y / 9])], projection);
+  const result = rate(entry, fit, true);
   assert.equal(result.score, 2);
   assert.match(remarks(result, { alone: true, radius: 300, direction: [0, 0] }), /^The shape is close\.$/);
 });
 
 test('parts match in any drawing order, and one part alone finds its place', () => {
   for (const order of [[0, 1, 2], [2, 0, 1], [1, 2, 0]]) {
-    const { drawn: [italy] } = matchSketch([drawn('ITA', canvas, order), drawn('FRA', canvas)]);
+    const { drawn: [italy] } = matchSketch([drawn('ITA', canvas, order), drawn('FRA', canvas)], projection);
     assert.deepEqual(italy.matches.map(({ part }) => part), order);
-    const { drawn: [lone] } = matchSketch([drawn('ITA', canvas, order)]);
+    const { drawn: [lone] } = matchSketch([drawn('ITA', canvas, order)], projection);
     assert.deepEqual(lone.matches.map(({ part }) => part), order);
   }
-  const { fit, drawn: [, , italy] } = matchSketch([drawn('FRA', canvas), drawn('DEU', canvas), drawn('ITA', canvas, [1])]);
+  const { fit, drawn: [, , italy] } = matchSketch([drawn('FRA', canvas), drawn('DEU', canvas), drawn('ITA', canvas, [1])], projection);
   assert.deepEqual(italy.matches.map(({ part }) => part), [1]);
   assert.equal(rate(italy, fit, among).missing, 2);
 });
@@ -242,7 +243,7 @@ test('distortion lowers the score', () => {
     const { fit, drawn: all } = matchSketch([...others, drawn('POL', ([x, y]) => {
       const [dx, dy] = change(x - cx, y - cy);
       return canvas([cx + dx, cy + dy]);
-    })]);
+    })], projection);
     return rate(/** @type {import('../src/views/country-sketch/compare.mjs').Drawn} */ (all.at(-1)), fit, among);
   };
   const wobbly = poland((x, y) => [x * (1 + 0.06 * Math.sin(y / 60)), y * (1 + 0.06 * Math.cos(x / 50))]);
@@ -259,22 +260,39 @@ test('distortion lowers the score', () => {
 test('one country in the wrong corner does not spoil the others', () => {
   const codes = ['FRA', 'DEU', 'POL', 'ESP', 'SWE'];
   for (const code of ['SMR', 'ITA']) {
-    const { fit, drawn: all } = matchSketch([...codes.map(other => drawn(other, canvas)), drawn(code, ([x, y]) => canvas([x + 2500, y - 1500]))]);
+    const { fit, drawn: all } = matchSketch([...codes.map(other => drawn(other, canvas)), drawn(code, ([x, y]) => canvas([x + 2500, y - 1500]))], projection);
     const results = all.map(entry => rate(entry, fit, among));
     assert.ok(results.slice(0, -1).every(({ match }) => match > 0.97), `${code}: ${results.map(({ match }) => match)}`);
     assert.ok(/** @type {number} */ (results.at(-1)?.score) < 0);
   }
 });
 
-test('Russia drawn with north up counts as well as turned along with the projection', () => {
+test('Russia counts west of the Urals, drawn whole or only that far, on any usual map', () => {
+  const russia = country('RUS');
+  assert.ok(russia.limit);
+  const west = cutRing(open(russia.parts[0].ring), russia.limit.line);
+  near(signedArea(west), 3.95e6, 0.01);
+  const ural = /** @type {Point} */ (projection([60.6, 56.8]));
+  assert.ok(pointInRing(/** @type {Point} */ (projection([56.2, 58])), west), 'Perm');
+  assert.ok(!pointInRing(ural, west), 'Yekaterinburg');
+
   const upright = geoAzimuthalEqualArea().rotate([-95, -62]).scale(6371).translate([0, 0]);
-  const projection = geoAzimuthalEqualArea().rotate([-center[0], -center[1]]).scale(6371).translate([0, 0]);
-  const { fit, drawn: [russia] } = matchSketch([drawn('RUS', point => /** @type {Point} */ (upright(projection.invert(point))), [0])]);
-  const turned = uprightOf(country('RUS'), projection);
-  assert.ok(turned && Math.abs(turned.turn) > 1);
-  assert.equal(uprightOf(country('DEU'), projection), undefined);
-  assert.ok(rate(russia, fit, { alone: true }).score < 0);
-  assert.equal(rate(russia, fit, { alone: true, upright: turned }).score, 2);
+  const conic = geoConicConformal().parallels([40, 60]).rotate([-20, 0]).scale(6371);
+  const neighbours = ['FRA', 'DEU', 'POL', 'UKR', 'SWE', 'FIN'];
+  for (const map of [projection, conic, upright]) {
+    const redrawn = point => /** @type {Point} */ (map(projection.invert(point)));
+    for (const ring of [open(russia.parts[0].ring), west]) {
+      const entry = { country: russia, rings: [ring.map(redrawn)] };
+      const alone = matchSketch([entry], projection);
+      const lone = rate(alone.drawn[0], alone.fit, true);
+      if (map !== conic) assert.equal(lone.score, 2, `alone ${lone.match}`);
+      if (map === upright) continue;
+      const { fit, drawn: all } = matchSketch([...neighbours.map(code => drawn(code, redrawn)), entry], projection);
+      const last = /** @type {import('../src/views/country-sketch/compare.mjs').Drawn} */ (all.at(-1));
+      const result = rate(last, fit, among);
+      assert.ok(result.match > (map === projection ? 0.97 : 0.75), `among others ${result.match}`);
+    }
+  }
 });
 
 test('a morph starts at the sketch, ends at the real outline and pairs matching places', () => {
@@ -312,7 +330,6 @@ test('the Europe dataset has the countries, shapes and colours the view expects'
     }
   }
   assert.ok(borders > 70, `${borders} borders`);
-  const projection = geoAzimuthalEqualArea().rotate([-center[0], -center[1]]).scale(6371).translate([0, 0]);
   const holds = (code, point) => country(code).parts.some(({ ring }) => pointInRing(/** @type {Point} */ (projection(point)), ring));
   assert.ok(holds('UKR', [34.2, 45.2]) && !holds('RUS', [34.2, 45.2]), 'Crimea');
   assert.ok(holds('CYP', [33.6, 35.3]), 'Northern Cyprus');

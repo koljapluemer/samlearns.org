@@ -3,16 +3,21 @@
 // to fit best. Real outlines are in kilometres in an equal-area projection.
 import { geoAzimuthalEqualArea } from 'd3';
 import { ringsOverlap } from 'theadoc/globe';
-import { centroid, distance, lengthOf, mix, signedArea } from './curve.mjs';
+import { centroid, cutRing, distance, lengthOf, mix, signedArea } from './curve.mjs';
 
 /**
  * @typedef {import('./curve.mjs').Point} Point
- * @typedef {{ code: string, name: string, wikidata: string, region: string, color: string, parts: { name: string, ring: Point[] }[] }} Country
+ * Only what lies right of the `limit` line, seen along it, is compared.
+ * @typedef {{
+ *   code: string, name: string, wikidata: string, region: string, color: string,
+ *   limit?: { name: string, line: [Point, Point] }, parts: { name: string, ring: Point[] }[],
+ * }} Country
  * Moves a drawn point onto the real map, turning it by `turn` radians first.
  * @typedef {{ scale: number, x: number, y: number, turn?: number }} Fit
  * A drawn outline and the index of the real part it stands for.
  * @typedef {{ ring: Point[], part: number }} Match
- * @typedef {{ country: Country, matches: Match[] }} Drawn
+ * `uprights` are maps of its own the country may be drawn as, too.
+ * @typedef {{ country: Country, matches: Match[], uprights: Upright[] }} Drawn
  * @typedef {{ match: number, score: -2 | -1 | 1 | 2, shape: number, size: number, offset: Point, missing: number, own: Fit }} Result
  * `own` lays the country by itself over its real outline.
  */
@@ -88,17 +93,15 @@ function mismatch(rings, country, parts, fit) {
   }));
 }
 
-/**
- * Finds which real part each outline stands for, whatever the drawing order,
- * and fits the whole sketch to the map.
- * @param {{ country: Country, rings: Point[][] }[]} sketch @returns {{ fit: Fit, drawn: Drawn[] }}
- */
-export function matchSketch(sketch) {
-  /** @param {(entry: { country: Country, rings: Point[][] }, parts: number[]) => number} cost @returns {Drawn[]} */
+/** @typedef {{ country: Country, rings: Point[][] }} Entry */
+
+/** @param {Entry[]} sketch @returns {{ fit: Fit, drawn: Drawn[] }} */
+function matchParts(sketch) {
+  /** @param {(entry: Entry, parts: number[]) => number} cost @returns {Drawn[]} */
   const assign = cost => sketch.map(entry => {
     const all = assignments(entry.rings.length, entry.country.parts.map((_, index) => index));
     const [best] = all.map(parts => ({ parts, cost: cost(entry, parts) })).sort((a, b) => a.cost - b.cost);
-    return { country: entry.country, matches: entry.rings.map((ring, index) => ({ ring, part: best.parts[index] })) };
+    return { country: entry.country, uprights: [], matches: entry.rings.map((ring, index) => ({ ring, part: best.parts[index] })) };
   });
   const pairs = (/** @type {Drawn[]} */ drawn) => drawn.flatMap(({ country, matches }) =>
     matches.map(({ ring, part }) => ({ drawn: ring, real: country.parts[part].ring })));
@@ -115,6 +118,52 @@ export function matchSketch(sketch) {
   return { fit, drawn };
 }
 
+/** The part of a country that is compared. @param {Country} country @returns {Country} */
+function withinLimit(country) {
+  const { limit, parts } = country;
+  return limit ? { ...country, parts: parts.map(({ name, ring }) => ({ name, ring: cutRing(ring, limit.line) })) } : country;
+}
+
+/** Cuts drawn outlines at a line on the map. One entirely beyond it stays, to be found in the wrong place. @param {Point[][]} rings @param {Fit} fit @param {[Point, Point]} line */
+const cutDrawn = (rings, fit, line) => rings.map(ring => {
+  const placed = ring.map(point => place(fit, point));
+  const cut = cutRing(placed, line);
+  // Only what is cut changes, so an outline that ends before the line stays as drawn.
+  if (cut.length < 3 || placed.every((point, index) => point === cut[index])) return ring;
+  return cut.map(([x, y]) => /** @type {Point} */ ([(x - fit.x) / fit.scale, (y - fit.y) / fit.scale]));
+});
+
+/**
+ * Finds which real part each outline stands for, whatever the drawing order,
+ * and fits the whole sketch to the map. Of a country with a limit, only the
+ * part within it remains, in the result's country as in its outlines. The
+ * learner may have drawn all of it or stopped there.
+ * @param {Entry[]} sketch @param {import('d3').GeoProjection} projection of the real outlines
+ * @returns {{ fit: Fit, drawn: Drawn[] }}
+ */
+export function matchSketch(sketch, projection) {
+  const others = sketch.filter(({ country }) => !country.limit);
+  // The other countries show where the limit is in the sketch.
+  const fit = others.length ? matchParts(others).fit : undefined;
+  const result = matchParts(sketch.map(({ country, rings }) => {
+    if (!country.limit) return { country, rings };
+    const within = withinLimit(country);
+    if (fit) return { country: within, rings: cutDrawn(rings, fit, country.limit.line) };
+    // Alone, it is whichever it looks like more: the whole country or the part within the limit.
+    const [{ matches }] = matchParts([{ country, rings }]).drawn;
+    const whole = uprightOf(country, projection, within.parts[0].ring);
+    const outlines = (/** @type {Country} */ { parts }) => parts.map(({ ring }) => ring);
+    const readings = [
+      { parts: outlines(within), line: undefined }, ...uprightsOf(country, projection).map(({ parts }) => ({ parts, line: undefined })),
+      { parts: outlines(country), line: country.limit.line }, ...(whole ? [whole] : []),
+    ].map(({ parts, line }) => ({ parts, line, likeness: likeness(matches, parts) }));
+    const { parts, line } = readings.reduce((best, reading) => reading.likeness > best.likeness ? reading : best);
+    return { country: within, rings: line ? cutDrawn(rings, ownFit(matches, parts), line) : rings };
+  }));
+  for (const [index, entry] of result.drawn.entries()) entry.uprights = uprightsOf(sketch[index].country, projection);
+  return result;
+}
+
 /** The fit that lays drawn outlines over their real ones, for the shape alone. @param {Match[]} matches @param {Point[][]} parts @param {number} turn @returns {Fit} */
 function ownFit(matches, parts, turn = 0) {
   const from = measure(matches.map(({ ring }) => ring));
@@ -127,28 +176,54 @@ function ownFit(matches, parts, turn = 0) {
 /** The share of an outline's area that a drawing laid over it gets right. @param {Match[]} matches @param {Point[][]} parts */
 function likeness(matches, parts) {
   const fit = ownFit(matches, parts);
-  const cells = ringsOverlap(matches.map(({ ring }) => ring.map(point => place(fit, point))), parts, 64);
+  // A few hundred points are plenty for the grid, and Russia has thousands.
+  const thin = (/** @type {Point[]} */ ring) => ring.filter((_, index) => index % Math.ceil(ring.length / 400) === 0);
+  const cells = ringsOverlap(matches.map(({ ring }) => thin(ring).map(point => place(fit, point))), parts.map(thin), 64);
   return cells.either ? cells.both / cells.either : 0;
 }
 
 /**
  * A country on a map of its own, with north up, and how far the sketch's map
  * turns it, clockwise in radians.
- * @typedef {{ parts: Point[][], turn: number }} Upright
+ * @typedef {{ parts: Point[][], turn: number, line?: [Point, Point] }} Upright
  */
 
 /** Turns smaller than this, in radians, nobody sees. */
 const LEAST_TURN = 0.15;
-/** @param {Country} country @param {import('d3').GeoProjection} projection of the real outlines @returns {Upright | undefined} if the map turns the country */
-export function uprightOf({ parts }, projection) {
+/** Where north points at a place on a map, clockwise from up in radians. @param {import('d3').GeoProjection} projection @param {Point} place */
+function northAt(projection, [lon, lat]) {
+  const [x, y] = /** @type {Point} */ (projection([lon, lat]));
+  const [nx, ny] = /** @type {Point} */ (projection([lon, lat + 0.1]));
+  return Math.atan2(nx - x, y - ny);
+}
+
+/**
+ * @param {Country} country @param {import('d3').GeoProjection} projection of the real outlines
+ * @param {Point[]} compared the outline whose turn matters @returns {Upright | undefined} if the map turns it
+ */
+function uprightOf({ parts, limit }, projection, compared) {
   const ground = (/** @type {Point} */ point) => /** @type {Point} */ (projection.invert?.(point));
-  const center = centroid(parts[0].ring);
-  const [lon, lat] = ground(center);
-  const [x, y] = /** @type {Point} */ (projection([lon, lat + 0.1]));
-  const turn = Math.atan2(x - center[0], center[1] - y);
-  if (Math.abs(turn) < LEAST_TURN) return;
+  const [lon, lat] = ground(centroid(parts[0].ring));
   const own = geoAzimuthalEqualArea().rotate([-lon, -lat]).scale(projection.scale()).translate([0, 0]);
-  return { turn, parts: parts.map(({ ring }) => ring.map(point => /** @type {Point} */ (own(ground(point))))) };
+  const at = ground(centroid(compared));
+  const turn = northAt(projection, at) - northAt(own, at);
+  if (Math.abs(turn) < LEAST_TURN) return;
+  const move = (/** @type {Point} */ point) => /** @type {Point} */ (own(ground(point)));
+  return { turn, parts: parts.map(({ ring }) => ring.map(move)), line: limit && [move(limit.line[0]), move(limit.line[1])] };
+}
+
+/**
+ * The maps a country may be drawn as instead of bent along with the sketch's:
+ * one centred on what is compared of it, and one on the whole country, which
+ * tilts a part of it differently.
+ * @param {Country} country @param {import('d3').GeoProjection} projection @returns {Upright[]}
+ */
+function uprightsOf(country, projection) {
+  const within = withinLimit(country);
+  const part = uprightOf({ ...within, limit: undefined }, projection, within.parts[0].ring);
+  const whole = country.limit && uprightOf(country, projection, within.parts[0].ring);
+  const line = whole?.line;
+  return [...(part ? [part] : []), ...(whole && line ? [{ turn: whole.turn, parts: whole.parts.map(ring => cutRing(ring, line)) }] : [])];
 }
 
 /** The share of the best match from which a country scores 2, 1 and -1. */
@@ -159,17 +234,16 @@ const THRESHOLDS = /** @type {const} */ ([[0.84, 2], [0.66, 1], [0.45, -1]]);
  * the others. Drawn alone it has neither, so only the shape counts.
  * The projection turns and bends countries far from its centre, Russia above
  * all. One drawn as on its own map is as right as one bent along.
- * @param {Drawn} drawn @param {Fit} fit @param {{ alone: boolean, upright?: Upright }} context
+ * @param {Drawn} drawn @param {Fit} fit @param {boolean} alone
  * @returns {Result}
  */
-export function rate({ country, matches }, fit, { alone, upright }) {
+export function rate({ country, matches, uprights }, fit, alone) {
   const parts = country.parts.map(({ ring }) => ring);
   const real = measure(matches.map(({ part }) => parts[part]));
   const placed = measure(matches.map(({ ring }) => ring.map(point => place(fit, point))));
-  const onMap = likeness(matches, parts);
-  const onItsOwn = upright ? likeness(matches, upright.parts) : 0;
-  const shape = Math.max(onMap, onItsOwn);
-  const own = ownFit(matches, parts, onItsOwn > onMap ? upright?.turn : 0);
+  const { shape, turn } = [{ parts, turn: 0 }, ...uprights].map(outline => ({ shape: likeness(matches, outline.parts), turn: outline.turn }))
+    .reduce((best, reading) => reading.shape > best.shape ? reading : best);
+  const own = ownFit(matches, parts, turn);
   const size = placed.area / real.area;
   const offset = /** @type {Point} */ ([placed.center[0] - real.center[0], placed.center[1] - real.center[1]]);
 

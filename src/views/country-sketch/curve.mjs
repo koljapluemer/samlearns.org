@@ -153,6 +153,20 @@ function cross(ring) {
 /** @param {Point[]} ring */
 export const signedArea = ring => cross(ring) / 2;
 
+/**
+ * The part of a ring to the right of a line, as seen when looking along it:
+ * west of one that runs south. The ring follows the line where it is cut.
+ * @param {Point[]} ring @param {[Point, Point]} line
+ */
+export function cutRing(ring, [[ax, ay], [bx, by]]) {
+  const side = (/** @type {Point} */ [x, y]) => (bx - ax) * (y - ay) - (by - ay) * (x - ax);
+  return ring.flatMap((point, index) => {
+    const next = ring[(index + 1) % ring.length];
+    const [here, there] = [side(point), side(next)];
+    return [...(here >= 0 ? [point] : []), ...(here * there < 0 ? [mix(point, next, here / (here - there))] : [])];
+  });
+}
+
 /** @param {Point[]} ring @returns {Point} */
 export function centroid(ring) {
   // Relative to the first point, which keeps tiny shapes far from the origin exact.

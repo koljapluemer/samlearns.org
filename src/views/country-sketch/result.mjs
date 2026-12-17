@@ -2,7 +2,7 @@
 // at a time can be laid over its real outline to compare the shape alone.
 import { easeCubicInOut, geoAzimuthalEqualArea, timer } from 'd3';
 import { centroid, distance, mix, signedArea } from './curve.mjs';
-import { matchSketch, pairOutlines, place, rate, remarks, uprightOf } from './compare.mjs';
+import { matchSketch, pairOutlines, place, rate, remarks } from './compare.mjs';
 import { reducedMotion } from './stage.mjs';
 
 /**
@@ -18,6 +18,9 @@ const MORPH_MS = 2600;
 const FOCUS_MS = 700;
 const pathThrough = (/** @type {Point[]} */ points) =>
   `M${points.map(([x, y]) => `${Math.round(x * 100) / 100} ${Math.round(y * 100) / 100}`).join('L')}Z`;
+
+/** Without the first point repeated at the end. @param {Point[]} ring */
+const openRing = ring => String(ring[0]) === String(ring.at(-1)) ? ring.slice(0, -1) : ring;
 
 /** @param {import('./stage.mjs').Stage} stage @param {{ blend: HTMLInputElement }} ui */
 export function createResult(stage, { blend }) {
@@ -105,18 +108,18 @@ export function createResult(stage, { blend }) {
      * @returns {Rated[]} best match first
      */
     show(sketch, countries, center) {
-      const { fit, drawn } = matchSketch(sketch);
-      const alone = drawn.length === 1;
       const projection = geoAzimuthalEqualArea().rotate([-center[0], -center[1]]).scale(6371).translate([0, 0]);
+      const { fit, drawn } = matchSketch(sketch, projection);
+      const alone = drawn.length === 1;
       /** A place and the ground direction there. North is not up everywhere on this projection. @param {Point} point */
       const ground = ([x, y]) => /** @type {Point} */ (projection.invert?.([x, y]) ?? [0, 0]);
-      const rated = drawn.map(entry => ({ entry, result: rate(entry, fit, { alone, upright: uprightOf(entry.country, projection) }) }));
+      const rated = drawn.map(entry => ({ entry, result: rate(entry, fit, alone) }));
       morphs = rated.flatMap(({ entry, result: { own } }) => entry.matches.map(({ ring, part }) => {
-        const [points, to] = pairOutlines(ring, entry.country.parts[part].ring.slice(0, -1));
+        const [points, to] = pairOutlines(ring, openRing(entry.country.parts[part].ring));
         return { country: entry.country, from: points.map(point => place(fit, point)), own: points.map(point => place(own, point)), to };
       }));
       const codes = new Set(drawn.map(({ country }) => country.code));
-      missingLayer.selectAll('path').data(countries.filter(({ code }) => !codes.has(code)).flatMap(({ parts }) => parts)).join('path')
+      missingLayer.selectAll('path').data(countries.filter(({ code, limit }) => limit || !codes.has(code)).flatMap(({ parts }) => parts)).join('path')
         .attr('class', 'missing').attr('d', ({ ring }) => pathThrough(ring));
       root.attr('display', null);
       focus = undefined;

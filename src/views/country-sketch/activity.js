@@ -150,8 +150,11 @@ function updateCountries() {
 }
 
 /** @param {Country} current */
-function instruction({ code, parts }) {
+function instruction({ code, parts, limit }) {
   const done = shapesOf(code).length;
+  if (limit && !done && !drafts(sketch, code).length) {
+    return `${parts.length} shapes: ${parts.map(({ name }) => name).join(', ')}. Only the part ${limit.name} is compared, so you can stop there.`;
+  }
   if (drafts(sketch, code).length) return 'Still open. Go on from either end, or close it with a straight line.';
   if (done >= parts.length) return matchMedia('(pointer: coarse)').matches
     ? 'Drawn. Tap a line to see its points. Drag one to move it, or tap the line again to add one.'
@@ -267,6 +270,7 @@ function finish() {
       span.textContent = text;
       return span;
     });
+    if (member.limit) parts[1].textContent += `, ${member.limit.name}`;
     parts[3].hidden = true;
     choice.append(...parts);
     choice.onclick = () => compareOne(choice.getAttribute('aria-pressed') === 'true' ? undefined : member.code);

@@ -12,7 +12,8 @@ Things to know before changing it:
 
 - While the selected country still has shapes to draw, only its own points can be edited. Other curves are there to attach to, and "start drawing here" must not become "move this point".
 - The fit moves and scales the sketch but never turns it. Countries far from their place lose their say in it, so one misplaced country does not spoil the others.
-- The map's projection bends countries far from Central Europe. Their shape may also match the outline on a map centred on the country itself, which matters for Russia. Place and size are always judged on the map.
+- Russia is compared only west of the Urals, the `limit` line in the dataset. The learner may stop there or draw all of it: the sketch is cut at that line once the other countries have shown where it is. The rest of Russia stays grey on the end screen.
+- The map's projection turns countries far from Central Europe. Their shape may also match the outline on a map centred on the country itself. Place and size are always judged on the map.
 - Finishing records one learning event per drawn country, once per sketch: after that the learner has seen the answer.
 
 The data comes from `scripts/country-shapes-data.mjs`. Another continent needs a dataset of the kind `country-shapes` with the same file layout, added to the `map` slot in `view.yml`.

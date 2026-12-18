@@ -2,6 +2,7 @@ import { geoCentroid, geoDistance, geoOrthographic, geoPath, select } from 'd3';
 import { datasetSession, history, learn, loadProblem, slot } from 'theadoc';
 import { captureStroke, createBaseMap, createGlobeCamera, regionScore } from 'theadoc/globe';
 import { isDue } from 'theadoc/srs';
+import { gradeOf, LEVELS, mapScore, remark, standings, thin } from './progress.mjs';
 import { chooseRound, introduce, replay } from './round.mjs';
 
 /**
@@ -11,7 +12,9 @@ import { chooseRound, introduce, replay } from './round.mjs';
  * the answer away. `hint` says what the topic's outlines cover.
  * @typedef {{ frame: [Coordinate, Coordinate], regions: Region[], languageAreas: boolean, hideBorders?: boolean, hint?: string }} Topic
  * @typedef {{ region: Region, position: Coordinate, color: string }} Outline
- * @typedef {'loading' | 'study' | 'draw' | 'feedback' | 'summary' | 'waiting'} Phase
+ * @typedef {{ region: Region, points: Coordinate[], match: number, before?: number, remark: string }} Result
+ * @typedef {{ region: Region, color: string, value?: string, change?: string, note: string }} Row
+ * @typedef {'loading' | 'study' | 'draw' | 'feedback' | 'summary' | 'overview'} Phase
  */
 
 /** @template {HTMLElement} T @param {string} id @returns {T} */
@@ -20,11 +23,13 @@ const map = node('map');
 const context = /** @type {CanvasRenderingContext2D} */ (/** @type {HTMLCanvasElement} */ (node('base')).getContext('2d'));
 const overlay = select(/** @type {SVGSVGElement} */ (document.querySelector('#overlay')));
 const regionsLayer = overlay.append('g');
+const dotsLayer = overlay.append('g');
 const sketchesLayer = overlay.append('g');
 const labelsLayer = overlay.append('g');
 const ui = {
   topic: /** @type {HTMLSelectElement} */ (node('topic')),
-  heading: node('heading'), step: node('step'), message: node('message'), list: node('study-list'),
+  heading: node('heading'), step: node('step'), message: node('message'), list: node('study-list'), overview: node('overview'),
+  standing: node('standing'), levelBar: node('level-bar'), levelKey: node('level-key'),
   actions: node('actions'), primary: /** @type {HTMLButtonElement} */ (node('primary')), redraw: node('redraw'),
   metrics: node('metrics'), legend: node('legend'), feedback: { overlap: node('overlap'), size: node('size'), shape: node('shape') },
   sources: /** @type {HTMLDetailsElement} */ (node('sources')), sourceList: node('source-list'), move: node('move'),
@@ -39,9 +44,14 @@ topicSlot.onChange(() => { ui.topic.value = topicSlot.current; });
 const PALETTE = { ocean: '#b6d8e2', land: '#f0eddd', coast: '#718e95', river: '#6b9eb1' };
 const STUDY_COLORS = ['#176b59', '#934624', '#4e4b98', '#9d385b'];
 const ANSWER_COLOR = '#226b59';
+/** @type {Record<import('./progress.mjs').Level, { label: string, color: string }>} */
+const LEVEL_STYLE = {
+  weak: { label: 'Needs work', color: 'var(--weak)' }, learning: { label: 'Learning', color: 'var(--learning)' },
+  known: { label: 'Known', color: 'var(--known)' }, new: { label: 'Not started', color: 'var(--new)' },
+};
+/** The colour of a sketch's result, by its score. @param {number} match */
+const resultColor = match => gradeOf(match).score > 0 ? 'var(--known)' : 'var(--weak)';
 const MAX_ZOOM = 42;
-/** The share of a region's outline a sketch must match to count as recalled. */
-const RECALLED = 0.5;
 const projection = geoOrthographic().clipAngle(90).precision(0.5);
 const path = geoPath(projection);
 const baseMap = createBaseMap(draw);
@@ -62,8 +72,14 @@ let outlines = [];
 let studied = [];
 /** @type {string[]} */
 let round = [];
-/** @type {number[]} */
+/** @type {Result[]} */
 let results = [];
+/** Regions shown only as a dot: not started yet. @type {Coordinate[]} */
+let dots = [];
+/** Sketches to compare: all of them at once, or in the overview only the selected one. @type {Map<string, Coordinate[]>} */
+let compared = new Map();
+/** Whether country borders would give an answer away. */
+let bordersHidden = false;
 let index = 0;
 let movingMap = false;
 let complete = false;
@@ -97,11 +113,11 @@ function fit(points, margin) {
 
 function resetMap() {
   if (!topic) return;
-  if (phase === 'study' && outlines.length) {
-    focus = '';
-    updateStudyFocus();
-    fit(outlines.flatMap(outline => outline.region.ring), 1.4);
-  } else {
+  focus = '';
+  updateFocus();
+  if (phase === 'study' && outlines.length) fit(outlines.flatMap(outline => outline.region.ring), 1.4);
+  else if (phase === 'summary') fit(results.flatMap(({ region, points }) => [...region.ring, ...near(region, points)]), 1.25);
+  else {
     const [[west, south], [east, north]] = topic.frame;
     fit([[west, south], [west, north], [east, south], [east, north]], 1.16);
   }
@@ -158,21 +174,38 @@ const polygon = region => ({ type: 'Polygon', coordinates: [region.ring] });
 function draw() {
   if (!width || !height) return;
   baseMap.draw(context, projection, { width, height, moving: camera.moving, palette: PALETTE,
-    overLand: phase === 'draw' && topic?.hideBorders ? undefined : drawBorders });
+    overLand: bordersHidden ? undefined : drawBorders });
   regionsLayer.selectAll('path').data(outlines).join('path')
     .attr('class', ({ region }) => region.id === focus ? 'region focused' : 'region')
-    .attr('fill', entry => entry.color).attr('stroke', entry => entry.color)
+    .style('fill', entry => entry.color).style('stroke', entry => entry.color)
     .attr('d', ({ region }) => path(polygon(region)));
-  const strokes = sketch.points.length > 1 ? [sketch] : [];
+  dotsLayer.selectAll('circle').data(dots.filter(onFront).map(at => /** @type {Coordinate} */ (projection(at)))).join('circle')
+    .attr('r', 4).attr('cx', at => at[0]).attr('cy', at => at[1]);
+  const strokes = [sketch.points, ...shownSketches()].filter(points => points.length > 1);
   sketchesLayer.selectAll('path').data(strokes).join('path')
     .attr('class', 'sketch')
-    .attr('d', ({ points }) => path({ type: 'LineString', coordinates: [...points, points[0]] }));
+    .attr('d', points => path({ type: 'LineString', coordinates: [...points, points[0]] }));
+  /** @type {{ x: number, y: number, half: number }[]} */
+  const taken = [];
+  const focused = outlines.some(({ region }) => region.id === focus);
   const labels = outlines
-    .filter(entry => (!focus || entry.region.id === focus) && onFront(entry.position))
+    .filter(entry => (!focused || entry.region.id === focus) && onFront(entry.position))
     .map(entry => ({ name: entry.region.name, at: /** @type {Coordinate} */ (projection(entry.position)) }))
-    .filter(({ at: [x, y] }) => x > 16 && x < width - 16 && y > 18 && y < height - 12);
+    .filter(({ at: [x, y] }) => x > 16 && x < width - 16 && y > 18 && y < height - 12)
+    // Where many regions crowd, a name that would cover another one is left out.
+    .filter(({ name, at: [x, y] }) => {
+      const half = name.length * 3.6;
+      if (taken.some(other => Math.abs(other.x - x) < other.half + half && Math.abs(other.y - y) < 14)) return false;
+      taken.push({ x, y, half });
+      return true;
+    });
   labelsLayer.selectAll('text').data(labels).join('text')
     .attr('x', ({ at }) => at[0]).attr('y', ({ at }) => at[1]).text(label => label.name);
+}
+
+function shownSketches() {
+  if (phase === 'overview' && !focus) return [];
+  return [...compared].filter(([id]) => !focus || id === focus).map(([, points]) => points);
 }
 
 const stroke = captureStroke(map, {
@@ -215,39 +248,73 @@ function sourcesFor(items) {
   }));
 }
 
-function updateStudyFocus() {
+function updateFocus() {
   for (const button of ui.list.querySelectorAll('button')) {
     const selected = button.dataset.region === focus;
     button.setAttribute('aria-pressed', String(selected));
     const note = /** @type {HTMLElement} */ (button.querySelector('.note'));
     note.hidden = !selected;
   }
+  if (phase === 'overview') ui.legend.hidden = !shownSketches().length;
 }
 
-/** @param {Outline} outline */
-function studyItem({ region, color }) {
+/** The part of a sketch near its region, so that a stray one does not zoom the map out. @param {Region} region @param {Coordinate[]} points */
+function near(region, points) {
+  const center = geoCentroid(polygon(region));
+  return points.filter(point => geoDistance(point, center) < Math.PI / 4);
+}
+
+/** @param {string} id */
+function focusOn(id) {
+  if (focus === id) { resetMap(); return; }
+  // A region that is not on the map is due: going there would give its place away.
+  const outline = outlines.find(({ region }) => region.id === id);
+  if (!outline) resetMap();
+  focus = id;
+  updateFocus();
+  if (outline) fit([...outline.region.ring, ...near(outline.region, compared.get(id) ?? [])], 1.55);
+  else draw();
+}
+
+/** @param {string} tag @param {string} className @param {string} [text] */
+function element(tag, className, text = '') {
+  const made = document.createElement(tag);
+  made.className = className;
+  made.textContent = text;
+  return made;
+}
+
+/** @param {string} color */
+function swatchOf(color) {
+  const swatch = element('span', 'swatch');
+  swatch.style.setProperty('--swatch', color);
+  return swatch;
+}
+
+/** @param {Row} row */
+function listItem({ region, color, value, change, note }) {
   const item = document.createElement('li');
   const button = document.createElement('button');
   button.type = 'button';
   button.dataset.region = region.id;
-  const name = document.createElement('strong');
-  name.textContent = region.name;
-  const swatch = document.createElement('span');
-  swatch.className = 'swatch';
-  swatch.style.setProperty('--swatch', color);
-  const note = document.createElement('span');
-  note.className = 'note';
-  note.textContent = region.note;
-  note.hidden = true;
-  button.append(swatch, name, note);
-  button.onclick = () => {
-    if (focus === region.id) { resetMap(); return; }
-    focus = region.id;
-    updateStudyFocus();
-    fit(region.ring, 1.55);
-  };
+  button.append(swatchOf(color), element('strong', '', region.name));
+  if (value !== undefined) {
+    const shown = element('span', 'value', value);
+    if (change) shown.append(' ', element('span', 'change', change));
+    button.append(shown);
+  }
+  button.append(element('span', 'note', note));
+  button.onclick = () => focusOn(region.id);
   item.append(button);
   return item;
+}
+
+/** Lists regions to pick; the picked one shows its note. @param {Row[]} rows */
+function listRegions(rows) {
+  ui.list.classList.toggle('rows', rows.some(({ value }) => value !== undefined));
+  ui.list.replaceChildren(...rows.map(listItem));
+  ui.list.hidden = !rows.length;
+  updateFocus();
 }
 
 /** @param {string} text */
@@ -261,84 +328,173 @@ function setPhase(next) {
   ui.step.hidden = true;
   ui.list.hidden = true;
   ui.list.replaceChildren();
+  ui.standing.hidden = true;
   ui.metrics.hidden = true;
   ui.legend.hidden = true;
   ui.redraw.hidden = true;
-  ui.actions.hidden = next === 'loading' || next === 'waiting';
+  ui.actions.hidden = next === 'loading';
+  ui.overview.hidden = next === 'loading' || next === 'overview';
+  ui.primary.hidden = false;
   ui.primary.disabled = false;
   ui.message.replaceChildren();
   sourcesFor([]);
   moveMap(false);
   focus = '';
   outlines = [];
+  dots = [];
+  compared = new Map();
+  bordersHidden = next === 'draw' && Boolean(topic?.hideBorders);
   if (next !== 'feedback') {
     sketch = { points: [], closed: true };
     complete = false;
   }
 }
 
+const percent = (/** @type {number} */ value) => `${Math.round(value * 100)}%`;
+const plural = (/** @type {number} */ count, /** @type {string} */ noun) => `${count} ${noun}${count === 1 ? '' : 's'}`;
+
+/** When a date comes, in words. @param {Date} date */
+function until(date) {
+  const minutes = Math.max(1, Math.ceil((date.getTime() - Date.now()) / 60_000));
+  const words = new Intl.RelativeTimeFormat('en', { numeric: 'auto' });
+  if (minutes < 60) return words.format(minutes, 'minute');
+  if (minutes < 24 * 60) return words.format(Math.round(minutes / 60), 'hour');
+  return words.format(Math.round(minutes / 60 / 24), 'day');
+}
+
+/** What can be practised now. */
+function available() {
+  const all = standings([...regions.keys()], history(), topicId);
+  return { all, due: all.filter(({ due }) => due), fresh: introduce([...regions.keys()], replay(history(), topicId)) };
+}
+
+/** @param {import('./progress.mjs').Standing} standing */
+function standingNote({ level, due, next, attempts, best }) {
+  if (level === 'new') return 'Not drawn yet.';
+  const matches = attempts.flatMap(({ match }) => match ?? []).slice(-4);
+  return [
+    due ? 'Due now, so it stays off the map until you draw it.' : `${LEVEL_STYLE[level].label}.`,
+    matches.length > 1 ? `Latest sketches: ${matches.map(percent).join(', ')}.` : '',
+    best !== undefined && matches.length > 1 ? `Best: ${percent(best)}.` : '',
+    `Drawn ${attempts.length === 1 ? 'once' : `${attempts.length} times`}.`,
+    !due && next ? `Review ${until(next)}.` : '',
+  ].filter(Boolean).join(' ');
+}
+
+/**
+ * The topic at a glance: how much of its map the learner draws right, and how
+ * well each region is known. Regions that are due are listed but not shown.
+ * @param {boolean} [focusHeading]
+ */
+function overview(focusHeading = false) {
+  if (!topic) return;
+  setPhase('overview');
+  const { all, due, fresh } = available();
+  const drawn = all.filter(({ level }) => level !== 'new');
+  ui.heading.textContent = `You draw ${percent(mapScore(all))} right`;
+  const next = Math.min(...all.map(entry => entry.due ? Infinity : entry.next?.getTime() ?? Infinity));
+  ui.message.textContent = [
+    `${drawn.length} of ${plural(all.length, 'region')} drawn.`,
+    due.length ? `${due.length} due for review.` : fresh.length ? '' : `You’re caught up. Next review ${until(new Date(next))}.`,
+  ].filter(Boolean).join(' ');
+
+  const counts = LEVELS.map(level => ({ ...LEVEL_STYLE[level], level, count: all.filter(entry => entry.level === level).length }));
+  // The bar fills from the left with what is known best.
+  ui.levelBar.replaceChildren(...['known', 'learning', 'weak', 'new'].flatMap(level => {
+    const { count, color } = /** @type {typeof counts[number]} */ (counts.find(entry => entry.level === level));
+    if (!count) return [];
+    const part = document.createElement('span');
+    part.style.flex = String(count);
+    part.style.setProperty('--swatch', color);
+    return [part];
+  }));
+  ui.levelKey.replaceChildren(...['known', 'learning', 'weak', 'new'].map(level => {
+    const { count, color, label } = /** @type {typeof counts[number]} */ (counts.find(entry => entry.level === level));
+    const item = document.createElement('li');
+    item.append(swatchOf(color), `${label} `, element('b', '', String(count)));
+    return item;
+  }));
+  ui.standing.hidden = false;
+
+  const regionOf = (/** @type {string} */ id) => /** @type {Region} */ (regions.get(id));
+  const shown = drawn.filter(entry => !entry.due);
+  outlines = shown.map(({ id, level }) => outlineOf(regionOf(id), LEVEL_STYLE[level].color));
+  dots = all.filter(({ level }) => level === 'new').map(({ id }) => geoCentroid(polygon(regionOf(id))));
+  compared = new Map(shown.flatMap(({ id, attempts }) => {
+    const points = attempts.at(-1)?.sketch;
+    return points ? [[id, points]] : [];
+  }));
+  bordersHidden = Boolean(topic.hideBorders && due.length);
+  const rank = (/** @type {typeof all[number]} */ entry) => entry.due ? -1 : LEVELS.indexOf(entry.level);
+  listRegions([...all].sort((a, b) => rank(a) - rank(b)).map(entry => ({
+    region: regionOf(entry.id), color: LEVEL_STYLE[entry.level].color,
+    value: entry.latest === undefined ? '' : percent(entry.latest), change: entry.due ? 'due' : '',
+    note: standingNote(entry),
+  })));
+
+  ui.primary.hidden = !due.length && !fresh.length;
+  ui.actions.hidden = ui.primary.hidden;
+  ui.primary.textContent = fresh.length ? drawn.length ? 'Continue' : 'Start' : 'Start review';
+  if (Number.isFinite(next)) reviewTimer = window.setTimeout(refreshOverview, Math.max(1000, Math.min(next - Date.now() + 50, 2_147_483_647)));
+  resetMap();
+  if (focusHeading) ui.heading.focus();
+}
+
+/** A region came due while the overview was open. It keeps the keyboard's place and the map's view. */
+function refreshOverview() {
+  const { view } = camera;
+  const at = { ...view };
+  const selected = focus;
+  const active = document.activeElement instanceof HTMLElement ? document.activeElement.dataset.region : undefined;
+  overview();
+  if (selected && outlines.some(({ region }) => region.id === selected)) {
+    focus = selected;
+    updateFocus();
+  }
+  // Staying zoomed in on a region that just came due would give its place away.
+  if (!selected || focus) camera.jumpTo(at);
+  if (active) /** @type {HTMLElement | null} */ (ui.list.querySelector(`[data-region="${CSS.escape(active)}"]`))?.focus({ preventScroll: true });
+}
+
 /** @param {boolean} [focusHeading] */
 function study(focusHeading = false) {
   if (!topic) return;
-  const ids = [...regions.keys()];
-  const cards = replay(history(), topicId);
-  const now = new Date();
-  studied = introduce(ids, cards);
-  const due = ids.some(id => isDue(cards.get(id), now));
-  if (!studied.length && !due) {
-    setPhase('waiting');
-    ui.heading.textContent = 'You’re caught up';
-    const next = Math.min(...ids.map(id => cards.get(id)?.due.getTime() ?? Infinity));
-    if (Number.isFinite(next)) {
-      ui.message.textContent = `Next review ${new Intl.DateTimeFormat(undefined, { dateStyle: 'medium', timeStyle: 'short' }).format(next)}.`;
-      reviewTimer = window.setTimeout(study, Math.max(100, Math.min(next - Date.now(), 2_147_483_647)));
-    }
-  } else {
-    setPhase('study');
-    if (studied.length) {
-      ui.heading.textContent = 'Study these regions';
-      ui.message.textContent = topic.languageAreas
-        ? 'Approximate traditional language areas. Select a language to zoom in.'
-        : withHint('Select a region to take a closer look.');
-      outlines = studied.map((id, i) => outlineOf(/** @type {Region} */ (regions.get(id)), STUDY_COLORS[i]));
-      ui.list.replaceChildren(...outlines.map(studyItem));
-      ui.list.hidden = false;
-      sourcesFor(outlines.map(entry => entry.region));
-      updateStudyFocus();
-    } else {
-      ui.heading.textContent = 'Review due regions';
-      ui.message.textContent = 'Draw regions you’ve practiced before.';
-    }
-    ui.primary.textContent = studied.length ? 'Got it, Practice' : 'Start review';
-  }
+  const { due, fresh } = available();
+  if (!fresh.length && !due.length) { overview(focusHeading); return; }
+  studied = fresh;
+  // Without new regions there is nothing to look at first.
+  if (!studied.length) { beginRound(); return; }
+  setPhase('study');
+  ui.heading.textContent = 'Study these regions';
+  ui.message.textContent = topic.languageAreas
+    ? 'Approximate traditional language areas. Select a language to zoom in.'
+    : withHint('Select a region to take a closer look.');
+  outlines = studied.map((id, i) => outlineOf(/** @type {Region} */ (regions.get(id)), STUDY_COLORS[i]));
+  listRegions(outlines.map(({ region, color }) => ({ region, color, note: region.note })));
+  sourcesFor(outlines.map(entry => entry.region));
+  ui.primary.textContent = 'Got it, Practice';
   resetMap();
   if (focusHeading) ui.heading.focus();
 }
 
 function beginRound() {
   round = chooseRound([...regions.keys()], studied, replay(history(), topicId));
-  if (!round.length) { study(true); return; }
+  if (!round.length) { overview(true); return; }
   index = 0;
   results = [];
   exercise();
 }
 
 function exercise() {
-  if (index >= round.length) {
-    setPhase('summary');
-    ui.heading.textContent = 'Round complete';
-    ui.message.textContent = `${results.filter(score => score > 0).length} of ${round.length} sketches recalled.`;
-    ui.primary.textContent = 'Next round';
-  } else {
-    setPhase('draw');
-    const region = /** @type {Region} */ (regions.get(round[index]));
-    ui.heading.textContent = topic?.languageAreas ? `Draw the area for ${region.name}` : `Draw ${region.name}`;
-    ui.message.textContent = withHint('Draw the outline in one stroke.');
-    ui.step.textContent = `Exercise ${index + 1} of ${round.length}`;
-    ui.step.hidden = false;
-    ui.primary.textContent = 'Check sketch';
-    ui.primary.disabled = true;
-  }
+  if (index >= round.length) { summary(); return; }
+  setPhase('draw');
+  const region = /** @type {Region} */ (regions.get(round[index]));
+  ui.heading.textContent = topic?.languageAreas ? `Draw the area for ${region.name}` : `Draw ${region.name}`;
+  ui.message.textContent = withHint('Draw the outline in one stroke.');
+  ui.step.textContent = `Exercise ${index + 1} of ${round.length}`;
+  ui.step.hidden = false;
+  ui.primary.textContent = 'Check sketch';
+  ui.primary.disabled = true;
   resetMap();
   ui.heading.focus();
 }
@@ -346,34 +502,73 @@ function exercise() {
 function check() {
   if (!complete) return;
   const region = /** @type {Region} */ (regions.get(round[index]));
-  const result = regionScore(sketch.points, [region.ring]);
-  const score = result.score >= RECALLED ? 1 : -2;
-  learn({ score, data: { topic: topicId, region: region.id } });
-  results.push(score);
+  const { score, iou, size, shape } = regionScore(sketch.points, [region.ring]);
+  // Graded as shown, so that 50% is never below half.
+  const match = Math.round(score * 100) / 100;
+  const grade = gradeOf(match);
+  const before = standings([region.id], history(), topicId)[0].latest;
+  const points = thin(sketch.points);
+  learn({ score: grade.score, data: { topic: topicId, region: region.id, match, sketch: points } });
+  const said = remark(sketch.points, region.ring, shape);
+  results.push({ region, points: sketch.points, match, before, remark: said });
 
   setPhase('feedback');
   outlines = [outlineOf(region, ANSWER_COLOR)];
+  ui.step.textContent = `${region.name}, ${index + 1} of ${round.length}`;
   ui.step.hidden = false;
-  ui.heading.textContent = region.name;
-  ui.message.textContent = result.score >= RECALLED ? 'Good recall.' : 'Compare your sketch with the reference.';
-  ui.feedback.overlap.textContent = Math.round(result.iou * 100) + '%';
-  ui.feedback.size.textContent = Math.round(result.size * 100) + '%';
-  ui.feedback.shape.textContent = Math.round(result.shape * 100) + '%';
+  ui.heading.textContent = `${grade.label}: ${percent(match)} match`;
+  ui.message.textContent = said;
+  ui.feedback.overlap.textContent = percent(iou);
+  ui.feedback.size.textContent = percent(size);
+  ui.feedback.shape.textContent = percent(shape);
   ui.metrics.hidden = false;
   ui.legend.hidden = false;
   sourcesFor([region]);
   ui.primary.textContent = index + 1 === round.length ? 'Finish round' : 'Next exercise';
-  const nearby = sketch.points.filter(point => geoDistance(point, outlines[0].position) < Math.PI / 4);
-  fit([...region.ring, ...nearby], 1.35);
+  fit([...region.ring, ...near(region, sketch.points)], 1.35);
   ui.primary.focus();
+}
+
+/** The change since the last sketch of a region, in points. @param {Result} result */
+function changeOf({ match, before }) {
+  if (before === undefined) return '';
+  const change = Math.round(match * 100) - Math.round(before * 100);
+  return change > 0 ? `+${change}` : change < 0 ? `−${-change}` : '±0';
+}
+
+/** The round's sketches together on the map, and what each was worth. */
+function summary() {
+  setPhase('summary');
+  const { all, due, fresh } = available();
+  const mean = results.reduce((total, { match }) => total + match, 0) / results.length;
+  const recalled = results.filter(({ match }) => gradeOf(match).score > 0).length;
+  ui.step.textContent = 'Round complete';
+  ui.step.hidden = false;
+  ui.heading.textContent = `${percent(mean)} match`;
+  ui.message.textContent = `${recalled} of ${results.length} recalled. You now draw ${percent(mapScore(all))} of the map right.`;
+  outlines = results.map(({ region, match }) => outlineOf(region, resultColor(match)));
+  compared = new Map(results.map(({ region, points }) => [region.id, points]));
+  ui.legend.hidden = false;
+  listRegions(results.map(result => {
+    const next = all.find(({ id }) => id === result.region.id)?.next;
+    return {
+      region: result.region, color: resultColor(result.match), value: percent(result.match), change: changeOf(result),
+      note: `${gradeOf(result.match).label}. ${result.remark}${next ? ` Review ${until(next)}.` : ''}`,
+    };
+  }));
+  ui.primary.textContent = due.length || fresh.length ? 'Next round' : 'See overview';
+  resetMap();
+  ui.heading.focus();
 }
 
 ui.primary.onclick = () => {
   if (phase === 'study') beginRound();
   else if (phase === 'draw') check();
   else if (phase === 'feedback') { index++; exercise(); }
-  else if (phase === 'summary') study(true);
+  else if (phase === 'summary' || phase === 'overview') study(true);
 };
+
+ui.overview.onclick = () => overview(true);
 
 ui.redraw.onclick = () => {
   sketch.points = [];
@@ -402,7 +597,9 @@ datasetSession({
     topicId = id;
     regions = new Map(topic.regions.map(region => [region.id, region]));
     borders = countries ? countryLines(countries) : undefined;
-    study();
+    // A newcomer starts with the first regions, everyone else with where they stand.
+    if (replay(history(), topicId).size) overview();
+    else study();
   },
   onStatus(status) {
     if (status.state === 'loading') {

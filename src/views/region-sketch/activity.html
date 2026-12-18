@@ -12,11 +12,18 @@
     </div>
   </div>
   <section id="panel" aria-labelledby="heading">
-    <label class="topic-choice">Topic <select id="topic"></select></label>
+    <div id="topic-bar">
+      <label class="topic-choice">Topic <select id="topic"></select></label>
+      <button id="overview" type="button" hidden>Overview</button>
+    </div>
     <div id="content">
       <p id="step" hidden></p>
       <h1 id="heading" tabindex="-1">Loading map…</h1>
       <p id="message" aria-live="polite"></p>
+      <div id="standing" hidden>
+        <div id="level-bar" aria-hidden="true"></div>
+        <ul id="level-key" aria-label="Regions by level"></ul>
+      </div>
       <ul id="study-list" hidden></ul>
       <dl id="metrics" aria-label="Sketch feedback" hidden>
         <div><dt>Overlap</dt><dd id="overlap"></dd></div>

@@ -5,7 +5,10 @@
   --line: #cfdbd4;
   --accent: #14594d;
   --sketch: #292a3c;
-  --answer: #226b59;
+  --known: #14594d;
+  --learning: #2f7fa8;
+  --weak: #b4512c;
+  --new: #b9c4be;
   color: var(--ink);
   background: #d7e5df;
 }
@@ -28,6 +31,7 @@ body { padding: 0; margin: 0; font: 15px/1.45 system-ui, sans-serif; }
 #overlay .region { fill-opacity: .31; stroke-width: 2; stroke-linejoin: round; }
 #overlay .region.focused { fill-opacity: .45; stroke-width: 3; }
 #overlay .sketch { fill: none; stroke: var(--sketch); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 6 4; }
+#overlay circle { fill: var(--panel); stroke: #66776f; stroke-width: 1.5; }
 #overlay text { text-anchor: middle; paint-order: stroke; stroke: var(--panel); stroke-width: 3px; stroke-linejoin: round; fill: var(--ink); font-size: 12px; font-weight: 750; }
 
 #panel {
@@ -36,7 +40,8 @@ body { padding: 0; margin: 0; font: 15px/1.45 system-ui, sans-serif; }
   padding-bottom: max(.85rem, var(--theadoc-notice-clearance, 0px));
 }
 #content { min-height: 0; overflow: auto; padding: 2px 3px 4px; margin: -2px -3px -4px; }
-.topic-choice { display: grid; gap: .2rem; font-size: .78rem; font-weight: 700; color: var(--muted); }
+#topic-bar { display: flex; align-items: end; gap: .45rem; }
+.topic-choice { flex: 1; min-width: 0; display: grid; gap: .2rem; font-size: .78rem; font-weight: 700; color: var(--muted); }
 h1 { margin: 0; font-size: clamp(1.25rem, 2.75vw, 1.75rem); line-height: 1.1; letter-spacing: -.025em; }
 #step { margin: 0 0 .35rem; color: var(--muted); font-size: .8rem; font-weight: 700; }
 #message { margin: .45rem 0 .65rem; color: var(--muted); }
@@ -57,12 +62,25 @@ button:disabled { background: #e9eee9; color: #53645b; border-color: var(--line)
 .note { grid-column: 2; font-size: .8rem; color: var(--muted); }
 #study-list button:has(.note:not([hidden])) .swatch { align-self: baseline; }
 
+.value { font-weight: 700; font-variant-numeric: tabular-nums; }
+.value .change { font-size: .8rem; font-weight: 600; color: var(--muted); }
+#study-list.rows button { grid-template-columns: .55rem 1fr auto; }
+#study-list.rows .note { grid-column: 2 / -1; }
+#study-list.rows strong { font-weight: 650; }
+
+#standing { margin: .2rem 0 .8rem; }
+#level-bar { display: flex; gap: 2px; height: .7rem; border-radius: .35rem; overflow: hidden; }
+#level-bar span { background: var(--swatch); }
+#level-key { list-style: none; padding: 0; margin: .4rem 0 0; display: flex; flex-wrap: wrap; gap: .15rem .8rem; font-size: .8rem; color: var(--muted); }
+#level-key li { display: flex; align-items: center; gap: .3rem; }
+#level-key b { color: var(--ink); font-variant-numeric: tabular-nums; }
+
 #metrics { display: grid; grid-template-columns: repeat(3, 1fr); gap: .35rem; margin: .8rem 0; }
 #metrics div { border: 1px solid var(--line); border-radius: .45rem; padding: .4rem; text-align: center; }
 #metrics dt { font-size: .8rem; color: var(--muted); }
 #metrics dd { margin: 0; font-size: 1.08rem; font-weight: 750; font-variant-numeric: tabular-nums; }
-#legend { display: flex; flex-wrap: wrap; gap: .75rem; font-size: .8rem; color: var(--muted); }
-#legend li::before { content: ''; vertical-align: middle; display: inline-block; width: 1rem; margin-right: .25rem; border-top: 2px solid var(--answer); }
+#legend { margin-top: .6rem; display: flex; flex-wrap: wrap; gap: .75rem; font-size: .8rem; color: var(--muted); }
+#legend li::before { content: ''; vertical-align: middle; display: inline-block; width: 1rem; margin-right: .25rem; border-top: 2px solid #66776f; }
 #legend .sketch-key::before { border-top: 2px dashed var(--sketch); }
 #sources { margin-top: .55rem; font-size: .8rem; color: var(--muted); }
 #sources summary { cursor: pointer; }
@@ -75,8 +93,11 @@ button:disabled { background: #e9eee9; color: #53645b; border-color: var(--line)
 @media (max-width: 620px), (max-height: 390px) and (max-width: 745px) {
   #app { grid-template-columns: 1fr; grid-template-rows: minmax(9rem, 1.35fr) minmax(0, 1fr); }
   #panel { border: 0; border-top: 1px solid var(--line); gap: .45rem; padding: .55rem .75rem; }
+  #topic-bar { align-items: center; }
   .topic-choice { display: flex; align-items: center; gap: .55rem; }
+  #standing { margin-bottom: .5rem; }
   #study-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  #study-list.rows { grid-template-columns: 1fr; }
   #study-list button { padding: .22rem .45rem; min-height: 2.4rem; }
   #map-controls { right: .45rem; bottom: .45rem; }
 }

@@ -1,6 +1,6 @@
 order: 11
 title: Region Sketch
-description: Study a few regions on the map, then sketch them from memory. Earlier sketches return for spaced review.
+description: Study a few regions on the map, then sketch them from memory. Earlier sketches return for spaced review, and an overview shows how much of the map you know.
 tags: [geography, maps, languages]
 sizing: viewport
 libraries: [d3, theadoc/globe, theadoc/srs]
@@ -25,4 +25,4 @@ previewReady: "#study-list button"
 signals:
   emits:
     - ns: topic
-      when: a sketch is checked; score 1 if it matches at least half the region's outline, else -2
+      when: a sketch is checked; score by how well it matches the region's outline, 2 from three quarters, 1 from half, else -2

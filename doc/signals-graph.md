@@ -77,7 +77,7 @@ Values: A view's manifest tag, reported through the runtime's `topics`
 - Emitted by **country-sketch**: a sketch is finished, scored the same way for each country drawn
 - Emitted by **world-map**: a country is found; score 1 if found at first try without a reveal, else -1
 - Emitted by **history-map**: an answer to an exercise; score 1 if at least half of it was right, else -2
-- Emitted by **region-sketch**: a sketch is checked; score 1 if it matches at least half the region's outline, else -2
+- Emitted by **region-sketch**: a sketch is checked; score by how well it matches the region's outline, 2 from three quarters, 1 from half, else -2
 - Emitted by **brain-atlas**: the first pick for a region; score 1 if correct, else -1
 - Emitted by **city-map**: a round is finished; score by its share of the maximum points, 2 from three quarters, 1 from half, -1 from a quarter, else -2
 - Emitted by **minimal-pairs-practice**: the first answer of a round; score 1 if correct, else -1

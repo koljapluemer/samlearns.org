@@ -1,5 +1,9 @@
 # samlearns.org
 
+[![Region Sketch: three regions of India sketched from memory, laid over the real outlines, 6% match with a score for each region](doc/media/region-sketch.webp)](doc/media/region-sketch.mp4)
+
+[Watch Region Sketch](doc/media/region-sketch.mp4): sketching regions of India from memory, graded one by one (27 seconds, no sound)
+
 [![Country Sketch: Europe drawn from memory, fitted to the real map, 56% match with a score for each country](doc/media/country-sketch.webp)](doc/media/country-sketch.mp4)
 
 [Watch Country Sketch](doc/media/country-sketch.mp4): drawing Europe from memory, then comparing it with the map (30 seconds, no sound)

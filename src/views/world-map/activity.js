@@ -23,13 +23,17 @@ import { activityFor, dailyRound, nextExercise, replay } from './scheduler.mjs';
 /** @param {string} id */
 const node = id => /** @type {HTMLElement} */ (document.getElementById(id));
 const map = node('map');
+const task = node('task');
 const prompt = node('prompt');
+const miss = node('miss');
 const answers = node('answers');
 const svg = select(map).append('svg').attr('aria-label', 'Interactive world map');
 const land = svg.append('g');
 const ocean = svg.insert('circle', 'g').attr('fill', '#dcefff');
-const ring = svg.append('circle').attr('r', MARKER_RADIUS).attr('fill', 'none').attr('stroke-width', 2)
+const addRing = () => svg.append('circle').attr('r', MARKER_RADIUS).attr('fill', 'none').attr('stroke-width', 2)
   .attr('pointer-events', 'none').attr('display', 'none');
+const ring = addRing();
+const missRing = addRing();
 const cue = svg.append('g').attr('class', 'cue').attr('pointer-events', 'none').attr('display', 'none');
 cue.append('g').html('<circle r="17"></circle><path d="M-8 0H8M1.5-6.5 8 0 1.5 6.5"></path>');
 const zoomButtons = /** @type {HTMLElement} */ (document.querySelector('.zoom'));
@@ -40,6 +44,7 @@ const controls = {
 };
 const highlight = '#3b82f6';
 const success = '#22c55e';
+const mistake = '#dc2626';
 
 const dailyButton = Object.assign(document.createElement('button'), { type: 'button', id: 'daily', textContent: "Today's challenge" });
 node('toolbar').append(dailyButton, datasetPicker('map', { selectable: false }));
@@ -109,6 +114,9 @@ const countryName = code => features.get(code)?.properties.name ?? code;
 const focalLength = () => Math.min(drawnWidth, drawnHeight) * 0.46;
 const path = geoPath(projection);
 
+/** The wrong country the learner just clicked on the map, if any. */
+const missed = () => feedback === 'wrong' && question && !question.options ? selected : undefined;
+
 /** Whether the question's country is marked on the map. */
 const targetShown = () => Boolean(question?.options || revealed || feedback === 'correct');
 
@@ -130,9 +138,16 @@ function drawMarkers() {
   const anchor = target && anchors.get(target);
   if (status && !status.visible && anchor) drawCue(anchor, color);
   else cue.attr('display', 'none');
-  ring.attr('display', status?.marker ? null : 'none').attr('stroke', color);
-  if (status?.marker) ring.attr('cx', status.marker[0]).attr('cy', status.marker[1]);
+  drawRing(ring, status?.marker, color);
+  const wrong = missed();
+  drawRing(missRing, wrong ? countryVisibility(projection, parts.get(wrong) ?? []).marker : undefined, mistake);
   hoverable = question && !question.options && !locked && !gesturing && !flight ? smallCountries() : [];
+}
+
+/** @param {typeof ring} circle @param {[number, number] | undefined} at @param {string} color */
+function drawRing(circle, at, color) {
+  circle.attr('display', at ? null : 'none').attr('stroke', color);
+  if (at) circle.attr('cx', at[0]).attr('cy', at[1]);
 }
 
 /**
@@ -153,7 +168,7 @@ function drawCue(anchor, color) {
   const margin = 28;
   const right = zoomButtons.offsetWidth ? zoomButtons.offsetLeft : drawnWidth;
   const across = (u > 0 ? right - x : x) - margin;
-  const along = (v > 0 ? answers.offsetTop - y : y - prompt.offsetTop - prompt.offsetHeight) - margin;
+  const along = (v > 0 ? answers.offsetTop - y : y - task.offsetTop - task.offsetHeight) - margin;
   const reach = Math.max(0, Math.min(projection.scale() - margin, across / Math.abs(u), along / Math.abs(v)));
   cue.attr('display', null).attr('color', color)
     .attr('transform', `translate(${x + reach * u},${y + reach * v}) rotate(${bearing * 180 / Math.PI})`);
@@ -275,9 +290,13 @@ controls.out.onclick = () => flyTo({ ...camera, k: Math.max(1, camera.k / 1.5) }
 controls.reset.onclick = () => flyTo(initial);
 
 function fills() {
-  land.selectAll('path').attr('fill', /** @param {any} feature */ feature => feature.properties.code === question?.country
-    && (question?.options || revealed || feedback === 'correct')
-    ? feedback === 'correct' && !question?.options ? success : highlight : '#e6e6e6')
+  const wrong = missed();
+  miss.textContent = wrong ? `You clicked ${countryName(wrong)}` : '';
+  land.selectAll('path').attr('fill', /** @param {any} feature */ ({ properties: { code } }) => {
+    if (code === wrong) return mistake;
+    if (code !== question?.country || !targetShown()) return '#e6e6e6';
+    return feedback === 'correct' && !question?.options ? success : highlight;
+  })
     .attr('data-pickable', question && !question.options && !locked ? '' : null);
   requestRender();
 }

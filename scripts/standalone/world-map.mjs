@@ -49,6 +49,29 @@ await check('world-map: illustrated setup fits mobile and supports arrow-key sel
   await page.locator('#answers button').first().waitFor();
 });
 
+await check('world-map: a wrong click names and marks the clicked country', async page => {
+  await page.setViewportSize({ width: 320, height: 640 });
+  await page.goto(`${origin}world-map/view.html#map=africa-countries`);
+  await page.locator('#answers button').first().waitFor();
+  await page.locator('#daily').click();
+  const prompt = await page.locator('#prompt').textContent();
+  const name = await page.locator('#map svg').evaluate((svg, text) => {
+    const path = [...svg.querySelectorAll('path')].find(({ __data__: country }) =>
+      ['Algeria', 'Sudan'].includes(country?.properties?.name) && !text.includes(country.properties.name));
+    path.dispatchEvent(new MouseEvent('click', { bubbles: true }));
+    return path.__data__.properties.name;
+  }, prompt);
+  assert.equal(await page.locator('#miss').textContent(), `You clicked ${name}`);
+  assert.equal(await page.locator('path[fill="#dc2626"]').evaluate(path => path.__data__.properties.name), name);
+  const instruction = await page.locator('#prompt').boundingBox();
+  const banner = await page.locator('#miss').boundingBox();
+  assert.ok(banner.y >= instruction.y + instruction.height, 'the banner is under the instruction');
+  await page.locator('path[fill="#3b82f6"]').dispatchEvent('click');
+  await page.locator('path[fill="#22c55e"]').waitFor();
+  assert.equal(await page.locator('#miss').textContent(), '');
+  assert.equal(await page.locator('path[fill="#dc2626"]').count(), 0);
+});
+
 await check('world-map: a copied view.html works offline on its inline dataset', async (page, { requests }) => {
   await page.goto(`${await copyOf('world-map')}#map=africa-countries`);
   await page.locator('#answers button').first().waitFor();

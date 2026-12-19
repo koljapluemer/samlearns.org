@@ -1,0 +1,13 @@
+runtime.loading: Lädt …
+runtime.retry: Erneut versuchen
+runtime.resume: Weiter mit {$title}
+runtime.loadFailed: Die Auswahl konnte nicht geladen werden.
+runtime.openFile: Datei „{$title}“ öffnen
+runtime.problem.needsFile: Die Daten „{$title}“ sind hier nicht verfügbar.
+runtime.problem.wrongFile: Diese Datei ist nicht der erwartete Datensatz.
+runtime.problem.notPack: Diese Datei ist kein Datensatz-Paket.
+runtime.problem.unavailable: Die Daten konnten nicht geladen werden.
+daily.share: Ergebnis teilen
+daily.copied: Kopiert
+daily.copy: Diesen Text kopieren
+daily.resultToCopy: Ergebnis zum Kopieren

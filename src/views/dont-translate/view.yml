@@ -24,3 +24,7 @@ signals:
       when: a one-word card is memorized, without a score, or rated; score -2, -1, 1 or 2 for again, hard, good or easy
     - ns: topic
       when: a card is memorized, without a score, or rated; score -2, -1, 1 or 2 for again, hard, good or easy
+translations:
+  de:
+    title: "Nicht übersetzen"
+    description: "Lerne Wörter mit Bildern statt mit Übersetzungen, in beide Richtungen und mit verteilter Wiederholung."

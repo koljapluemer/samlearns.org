@@ -20,3 +20,7 @@ signals:
       when: a word is rated; score 1 for each letter of a word read well without its picture, -1 for each letter the learner marked as a stumble
     - ns: topic
       when: a word is rated; score -2, -1, 1 or 2 for again, hard, good or easy
+translations:
+  de:
+    title: "Schrift lesen"
+    description: "Lies Wörter in einer ungewohnten Schrift laut vor und vergleiche dich dann mit der Aufnahme."

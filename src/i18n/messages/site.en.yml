@@ -1,0 +1,70 @@
+# The site's own text (pages, menus, search), in Unicode MessageFormat 2.
+# English is the source; other languages may leave keys out. See doc/i18n.md.
+site.description: Interactive visualizations and practice across a wide range of fields.
+site.shortDescription: Interactive visualizations and practice.
+site.cardAlt: "samlearns.org: interactive learning activities"
+site.home: samlearns.org home
+site.nav: Main
+site.language: Language
+
+search.placeholder: Search activities
+search.label: Search learning material
+search.submit: Search
+search.suggestions: Suggestions
+search.loading: Loading…
+search.unavailable: Suggestions are unavailable. Press Enter to search.
+search.unavailableShort: Suggestions are unavailable.
+search.seeAll: See all {$count} results
+search.open: Open in search
+search.none: No matching learning material.
+search.status: |-
+  .input {$count :number}
+  .match $count
+  one {{{$count} result, {$shown} suggested. Use the arrow keys to choose.}}
+  * {{{$count} results, {$shown} suggested. Use the arrow keys to choose.}}
+
+learn.title: Find learning material
+learn.description: Search interactive visualizations and practice activities by title or topic.
+learn.placeholder: Search by title or topic
+learn.browse: Browse all activities
+learn.noscript: Enable JavaScript to search.
+learn.failed: Search is temporarily unavailable. Try again.
+learn.results: |-
+  .input {$count :number}
+  .match $count
+  one {{{$count} result}}
+  * {{{$count} results}}
+
+home.heading: "samlearns.org: interactive visualizations and practice"
+home.recent: Continue where you left off
+home.added: New
+home.updated: Recently updated
+home.seeAll: See all
+home.scrollBack: Scroll {$title} back
+home.scrollForward: Scroll {$title} forward
+
+tag.count: |-
+  .input {$count :number}
+  .match $count
+  one {{{$count} activity}}
+  * {{{$count} activities}}
+tag.description: "Interactive visualizations and practice on {$tag}: {$views}."
+tag.related: Probably related
+tag.relatedNote: Activities not tagged {$tag}, whose other tags are much like these.
+tag.goesWith: Goes with
+
+view.all: All activities
+view.screenshotAlt: A screenshot of the {$title} activity
+view.noscript: Enable JavaScript to use this activity.
+view.menu: Menu
+view.closeMenu: Close menu
+view.tags: Tags
+view.tagsLabel: Activity tags
+view.credits: Credits
+view.fullscreen: Browser fullscreen
+view.exitFullscreen: Exit fullscreen
+view.saved: Progress is kept on this device.
+view.retry: Retry
+view.fullscreenFailed: Could not change fullscreen mode.
+view.saveFailed: Could not save your progress.
+view.loadFailed: Could not load your earlier progress.

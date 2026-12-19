@@ -30,3 +30,8 @@ signals:
   reads:
     - ns: wikidata
       use: bold the modern capitals whose city or country was practised elsewhere
+translations:
+  de:
+    title: "Geschichtskarte"
+    description: "Gehe eine Geschichte Schritt für Schritt auf dem Globus durch und übe sie dann: Ereignisse ordnen, dich erinnern, was wann geschah, und sie auf der Karte verorten. In der Tagesaufgabe verortest oder skizzierst du fünf Ereignisse aus allen Geschichten."
+    source: "Basiskarte von Natural Earth. Die Lektionstexte zitieren feste Wikipedia-Versionen und für umstrittene Zahlen wissenschaftliche Werke."

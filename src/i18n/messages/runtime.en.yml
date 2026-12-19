@@ -1,0 +1,15 @@
+# The view runtime's and the shared libraries' own text, in Unicode
+# MessageFormat 2. Every view carries these. See doc/i18n.md.
+runtime.loading: Loading…
+runtime.retry: Retry
+runtime.resume: Resume {$title}
+runtime.loadFailed: Could not load the selection.
+runtime.openFile: Open the {$title} file
+runtime.problem.needsFile: The {$title} data is not available here.
+runtime.problem.wrongFile: This file is not the expected dataset.
+runtime.problem.notPack: This file is not a dataset pack.
+runtime.problem.unavailable: The data could not be loaded.
+daily.share: Share result
+daily.copied: Copied
+daily.copy: Copy this text
+daily.resultToCopy: Result to copy

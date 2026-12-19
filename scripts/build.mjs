@@ -8,9 +8,11 @@ import { validateInteractionMarkup } from '../src/view-interactions.mjs';
 import { writeLearningPages } from './learning-pages.mjs';
 import { loadHomeRows } from './home-rows.mjs';
 import { cardHTML, escapeHTML } from '../src/shared/card.mjs';
-import { tagTitle } from '../src/shared/tags.mjs';
 import { relatedTags, relatedViews, tagIndex } from './tags.mjs';
-import { hasSiteCard, homeRow, page, publicOrigin, siteCard, siteDescription, siteImage, viewPage } from './pages.mjs';
+import { hasSiteCard, homeRow, page, pageContext, publicOrigin, siteCard, siteImage, viewCard, viewPage } from './pages.mjs';
+import { build as bundle } from 'esbuild';
+import { buildLocales, localized, siteCatalogs, viewI18n } from './i18n.mjs';
+import { localePath, locales, pseudoLocale, sourceLocale } from '../src/lib/i18n/locales.mjs';
 import { writePwa } from './pwa.mjs';
 
 const root = new URL('../', import.meta.url);
@@ -26,7 +28,19 @@ await cp(new URL('src/shared/', root), output, { recursive: true });
 await cp(new URL('LICENSE', lucide), new URL('lucide-license.txt', output));
 for (const file of brandFiles) await cp(new URL(`brand/out/${file}`, root), new URL(file, output));
 if (hasSiteCard()) await cp(new URL(siteCard.source, root), new URL(siteCard.file, output));
-await writeLearningPages({ output, page, entries, siteImage });
+
+// The site's scripts get `t` from i18n.mjs, which loads the page language's
+// messages; English goes along as the fallback. See src/i18n/client.mjs.
+await bundle({
+  entryPoints: [fileURLToPath(new URL('src/i18n/client.mjs', root))], outfile: fileURLToPath(new URL('i18n.mjs', output)),
+  bundle: true, format: 'esm', target: 'es2022', minify: true, legalComments: 'inline', logLevel: 'silent',
+});
+await mkdir(new URL('i18n/', output));
+for (const locale of buildLocales) {
+  const catalogs = Object.fromEntries([...new Set([locale, sourceLocale])].filter(tag => siteCatalogs[tag]).map(tag => [tag, siteCatalogs[tag]]));
+  await writeFile(new URL(`i18n/site.${locale}.mjs`, output),
+    `export default ${JSON.stringify(catalogs)};\nexport const mark = ${locale === pseudoLocale};\n`);
+}
 
 // Every pack is published once under its hash. Small ones also travel inside
 // the views that use them, up to a per-view budget.
@@ -85,7 +99,8 @@ for (const entry of entries) {
   const styles = await read(`src/views/${slug}/activity.css`);
   const common = await read('src/frame.css');
   const data = await viewDatasets(entry);
-  const context = { slug, tags: entry.tags ?? [], datasets: data.slots };
+  const context = { slug, tags: entry.tags ?? [], datasets: data.slots, ...viewI18n(slug) };
+  entry.locales = context.locales;
   const connect = data.remote ? ["'self'", ...(publicOrigin ? [new URL(publicOrigin).origin] : [])] : [];
   const path = new URL(`${slug}/`, output);
   await mkdir(path, { recursive: true });
@@ -96,59 +111,84 @@ for (const entry of entries) {
   }));
   if (entry.preview) await cp(new URL(`src/views/${slug}/preview.png`, root), new URL('preview.png', path));
   if (entry.og) await cp(new URL(`src/views/${slug}/og.png`, root), new URL('og.png', path));
-  await writeFile(new URL('index.html', path), viewPage(entry));
 }
 
-// The front page: rows of cards that scroll sideways. See src/home.yml.
-const homeRows = loadHomeRows(entries, root);
-// A page per tag: its views, then views that are probably related though they
-// do not carry it, and the tags that go with it. See scripts/tags.mjs.
+// The pages, once per language: English at the root, the others in a folder
+// each. Views, previews, datasets and scripts above are shared by all.
 const tags = tagIndex(entries);
-const gridCards = views => `<ul class="tag-grid mt-4">${views.map(({ slug, title, description, preview }) =>
-  cardHTML({ path: `../../${slug}/`, title, description, preview: preview ? `../../${slug}/preview.png` : undefined })).join('')}</ul>`;
-await mkdir(new URL('tags/', output), { recursive: true });
-for (const tag of tags.values()) {
-  const related = relatedViews(tags, entries, tag.key);
-  const others = relatedTags(tags, tag.key);
-  const count = `${tag.views.length} ${tag.views.length === 1 ? 'activity' : 'activities'}`;
-  const description = `Interactive visualizations and practice on ${tag.name}: ${tag.views.map(view => view.title).join(', ')}.`;
-  const folder = new URL(`tags/${tag.slug}/`, output);
-  await mkdir(folder);
-  await writeFile(new URL('index.html', folder), page(`${tagTitle(tag.name)} | samlearns.org`, '../../', `
-    <p class="text-sm"><a class="link link-hover" href="../../">All activities</a></p>
-    <h1 class="mt-2 text-3xl font-semibold tracking-tight sm:text-5xl">${escapeHTML(tagTitle(tag.name))}</h1>
-    <p class="mt-2 text-base-content/75">${count}</p>
+const sitemapPaths = [];
+for (const locale of buildLocales) {
+  const folder = new URL(localePath(locale), output);
+  const views = entries.map(entry => localized(entry, locale));
+  const site = path => pageContext(locale, path);
+  const write = async (path, html) => {
+    await mkdir(new URL(path, folder), { recursive: true });
+    await writeFile(new URL(`${path}index.html`, folder), html);
+    if (locales.includes(locale)) sitemapPaths.push(localePath(locale) + path);
+  };
+
+  for (const entry of views) await write(`${entry.slug}/`, viewPage(site(`${entry.slug}/`), entry));
+  await writeLearningPages({ folder, site: site('learn/'), page, entries: views, siteImage });
+
+  // The front page: rows of cards that scroll sideways. See src/home.yml.
+  const home = site('');
+  const { t } = home;
+  await write('', page(home, {
+    title: 'samlearns.org', width: 'max-w-7xl',
+    body: `
+  <h1 class="sr-only">${escapeHTML(t('home.heading'))}</h1>
+  <div class="grid gap-10">${loadHomeRows(views, root).map((row, index) => homeRow(home, row, index)).join('')}</div>`,
+    script: `<script type="module" src="${home.root}home.mjs"></script>`,
+    meta: {
+      description: t('site.description'), ...siteImage(home),
+      jsonLD: url => ({
+        '@type': 'WebSite', name: 'samlearns.org', url, description: t('site.description'), inLanguage: locale,
+        potentialAction: {
+          '@type': 'SearchAction',
+          target: { '@type': 'EntryPoint', urlTemplate: `${new URL('learn/', url).href}?q={search_term_string}` },
+          'query-input': 'required name=search_term_string',
+        },
+      }),
+    },
+  }));
+  sitemapPaths.push(...(locales.includes(locale) ? [localePath(locale) + 'learn/'] : []));
+
+  // A page per tag: its views, then views that are probably related though they
+  // do not carry it, and the tags that go with it. See scripts/tags.mjs.
+  const localTags = tagIndex(views);
+  for (const tag of localTags.values()) {
+    const page_ = site(`tags/${tag.slug}/`);
+    const gridCards = list => `<ul class="tag-grid mt-4">${list.map(view => cardHTML(viewCard(page_, view))).join('')}</ul>`;
+    const related = relatedViews(localTags, views, tag.key);
+    const others = relatedTags(localTags, tag.key);
+    const heading = page_.tagHeading(tag.name);
+    await write(`tags/${tag.slug}/`, page(page_, {
+      title: `${heading} | samlearns.org`, width: 'max-w-7xl',
+      body: `
+    <p class="text-sm"><a class="link link-hover" href="${page_.base}">${escapeHTML(t('view.all'))}</a></p>
+    <h1 class="mt-2 text-3xl font-semibold tracking-tight sm:text-5xl">${escapeHTML(heading)}</h1>
+    <p class="mt-2 text-base-content/75">${escapeHTML(t('tag.count', { count: tag.views.length }))}</p>
     ${gridCards(tag.views)}
     ${related.length ? `<section class="mt-12" aria-labelledby="related-views">
-      <h2 id="related-views" class="text-xl font-semibold">Probably related</h2>
-      <p class="text-sm text-base-content/75">Activities not tagged ${escapeHTML(tag.name)}, whose other tags are much like these.</p>
+      <h2 id="related-views" class="text-xl font-semibold">${escapeHTML(t('tag.related'))}</h2>
+      <p class="text-sm text-base-content/75">${escapeHTML(t('tag.relatedNote', { tag: page_.tag(tag.name) }))}</p>
       ${gridCards(related)}
     </section>` : ''}
     ${others.length ? `<section class="mt-12" aria-labelledby="related-tags">
-      <h2 id="related-tags" class="text-xl font-semibold">Goes with</h2>
+      <h2 id="related-tags" class="text-xl font-semibold">${escapeHTML(t('tag.goesWith'))}</h2>
       <ul class="mt-3 flex flex-wrap gap-2">${others.map(({ tag: other, shared }) =>
-        `<li><a class="badge badge-outline h-8 hover:border-base-content" href="../${other.slug}/">${escapeHTML(other.name)} <span class="text-base-content/60">${shared}</span></a></li>`).join('')}</ul>
-    </section>` : ''}`, '', { description, path: `tags/${tag.slug}/`, ...siteImage() }, 'max-w-7xl'));
+        `<li><a class="badge badge-outline h-8 hover:border-base-content" href="../${other.slug}/">${escapeHTML(page_.tag(other.name))} <span class="text-base-content/60">${shared}</span></a></li>`).join('')}</ul>
+    </section>` : ''}`,
+      meta: {
+        description: t('tag.description', { tag: page_.tag(tag.name), views: tag.views.map(view => view.title).join(', ') }),
+        ...siteImage(page_),
+      },
+    }));
+  }
 }
-
-await writeFile(new URL('index.html', output), page('samlearns.org', '', `
-  <h1 class="sr-only">samlearns.org: interactive visualizations and practice</h1>
-  <div class="grid gap-10">${homeRows.map(homeRow).join('')}</div>`,
-  '<script type="module" src="./home.mjs"></script>', {
-  description: siteDescription, path: '', ...siteImage(),
-  jsonLD: url => ({
-    '@type': 'WebSite', name: 'samlearns.org', url, description: siteDescription,
-    potentialAction: {
-      '@type': 'SearchAction',
-      target: { '@type': 'EntryPoint', urlTemplate: `${new URL('learn/', url).href}?q={search_term_string}` },
-      'query-input': 'required name=search_term_string',
-    },
-  }),
-}, 'max-w-7xl'));
 
 // Crawlers: everything may be crawled; frames carry noindex
 // themselves. The sitemap needs absolute URLs.
-const sitemapPaths = ['', 'learn/', ...entries.map(({ slug }) => `${slug}/`), ...[...tags.values()].map(({ slug }) => `tags/${slug}/`)];
 await writeFile(new URL('robots.txt', output), `User-agent: *\nAllow: /\n${publicOrigin ? `\nSitemap: ${new URL('sitemap.xml', publicOrigin).href}\n` : ''}`);
 if (publicOrigin) {
   await writeFile(new URL('sitemap.xml', output), `<?xml version="1.0" encoding="UTF-8"?>
@@ -160,4 +200,4 @@ ${sitemapPaths.map(path => `  <url><loc>${escapeHTML(new URL(path, publicOrigin)
 
 await writePwa(output);
 
-console.log(`Built ${entries.length} views and ${tags.size} tag pages.`);
+console.log(`Built ${entries.length} views and ${tags.size} tag pages in ${buildLocales.length} languages.`);

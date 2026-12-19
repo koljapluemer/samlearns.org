@@ -6,6 +6,7 @@ import { DatasetError, Pack, blobSource, bytesSource, httpSource, openPack } fro
 import { illustratedChoice } from './illustrated-choice.js';
 import { datasetChoice } from './choice-drawings.js';
 import { context, linkSelection, state } from './view.js';
+import { t } from '../lib/i18n/index.mjs';
 
 /**
  * @typedef {import('./view.js').DatasetOption} DatasetOption
@@ -121,7 +122,7 @@ export class DatasetSlot {
         failures.push(asDatasetError(error));
       }
     }
-    const error = new DatasetError('needs-file', `The ${option.title} data is not available here.`);
+    const error = new DatasetError('needs-file', t('runtime.problem.needsFile', { title: option.title }));
     error.cause = failures;
     throw error;
   }
@@ -134,7 +135,7 @@ export class DatasetSlot {
   async loadFile(file, draftId) {
     const pack = await openPack(blobSource(file));
     const option = this.options.find(item => item.hash === pack.hash);
-    if (!option || (draftId && option.id !== draftId)) throw new DatasetError('integrity', `This file is not one of the ${this.label} datasets.`);
+    if (!option || (draftId && option.id !== draftId)) throw new DatasetError('integrity', t('runtime.problem.wrongFile'));
     this.#packs.set(option.id, Promise.resolve(pack));
     if (draftId) return pack;
     if (option.id !== this.current) {
@@ -145,6 +146,19 @@ export class DatasetSlot {
     }
     return pack;
   }
+}
+
+/**
+ * What to tell the learner about a failed load. The errors' own messages are
+ * for the console; only a `needs-file` error is written for the learner.
+ * @param {unknown} error
+ */
+export function problemText(error) {
+  const code = error instanceof DatasetError ? error.code : '';
+  return code === 'needs-file' ? /** @type {Error} */ (error).message
+    : code === 'integrity' ? t('runtime.problem.wrongFile')
+    : code === 'format' ? t('runtime.problem.notPack')
+    : t('runtime.problem.unavailable');
 }
 
 /** @param {unknown} error */
@@ -207,8 +221,8 @@ export function datasetPicker(name, { selectable = true } = {}) {
     if (choices) choices.value = target.current;
     source.replaceChildren(credit(option.source, option.sourceUrl), ' · ', credit(option.license, option.licenseUrl));
     root.dataset.state = target.status.state;
-    status.textContent = target.status.state === 'loading' ? 'Loading…'
-      : target.status.state === 'error' ? target.status.error.message : '';
+    status.textContent = target.status.state === 'loading' ? t('runtime.loading')
+      : target.status.state === 'error' ? problemText(target.status.error) : '';
   };
   target.onChange(render);
   target.onStatus(render);

@@ -3,15 +3,20 @@
 // data already lives in IndexedDB; the worker only has to serve the pages.
 import { createHash } from 'node:crypto';
 import { readdir, readFile, writeFile } from 'node:fs/promises';
+import { localePath, locales } from '../src/lib/i18n/locales.mjs';
+import { siteTranslator } from './i18n.mjs';
 
-const shellPages = ['./', 'learn/'];
+// Home and search in every language; `./` is the front page.
+const shellPages = locales.flatMap(locale => [localePath(locale) || './', `${localePath(locale)}learn/`]);
 
 /** @param {URL} output */
 export async function writePwa(output) {
+  // One manifest for the whole site, in English.
+  const t = siteTranslator('en');
   await writeFile(new URL('manifest.webmanifest', output), JSON.stringify({
     name: 'samlearns.org',
     short_name: 'samlearns',
-    description: 'Interactive visualizations and practice.',
+    description: t('site.shortDescription'),
     start_url: './',
     scope: './',
     display: 'standalone',
@@ -27,10 +32,11 @@ export async function writePwa(output) {
   // as they are visited instead.
   const top = (await readdir(output, { withFileTypes: true }))
     .filter(entry => entry.isFile() && entry.name !== 'sw.js' && /\.(mjs|js|svg|png)$/u.test(entry.name)).map(entry => entry.name);
-  const shell = [...shellPages, 'site.css', 'manifest.webmanifest', ...top].sort();
+  const messages = locales.map(locale => `i18n/site.${locale}.mjs`);
+  const shell = [...shellPages, 'site.css', 'manifest.webmanifest', ...top, ...messages].sort();
 
   const hash = createHash('sha256');
-  for (const path of top) hash.update(path).update(await readFile(new URL(path, output)));
+  for (const path of [...top, ...messages]) hash.update(path).update(await readFile(new URL(path, output)));
   const version = hash.digest('hex').slice(0, 12);
 
   const worker = (await readFile(new URL('../src/sw.js', import.meta.url), 'utf8'))

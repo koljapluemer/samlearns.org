@@ -1,0 +1,68 @@
+site.description: Interaktive Visualisierungen und Übungen aus ganz verschiedenen Fachgebieten.
+site.shortDescription: Interaktive Visualisierungen und Übungen.
+site.cardAlt: "samlearns.org: interaktive Lernaktivitäten"
+site.home: Startseite von samlearns.org
+site.nav: Hauptnavigation
+site.language: Sprache
+
+search.placeholder: Aktivitäten suchen
+search.label: Lernmaterial suchen
+search.submit: Suchen
+search.suggestions: Vorschläge
+search.loading: Lädt …
+search.unavailable: Vorschläge sind nicht verfügbar. Mit der Eingabetaste suchen.
+search.unavailableShort: Vorschläge sind nicht verfügbar.
+search.seeAll: Alle {$count} Ergebnisse ansehen
+search.open: In der Suche öffnen
+search.none: Kein passendes Lernmaterial.
+search.status: |-
+  .input {$count :number}
+  .match $count
+  one {{{$count} Ergebnis, {$shown} vorgeschlagen. Mit den Pfeiltasten auswählen.}}
+  * {{{$count} Ergebnisse, {$shown} vorgeschlagen. Mit den Pfeiltasten auswählen.}}
+
+learn.title: Lernmaterial finden
+learn.description: Interaktive Visualisierungen und Übungen nach Titel oder Thema durchsuchen.
+learn.placeholder: Nach Titel oder Thema suchen
+learn.browse: Alle Aktivitäten durchstöbern
+learn.noscript: Zum Suchen bitte JavaScript aktivieren.
+learn.failed: Die Suche ist gerade nicht verfügbar. Bitte noch einmal versuchen.
+learn.results: |-
+  .input {$count :number}
+  .match $count
+  one {{{$count} Ergebnis}}
+  * {{{$count} Ergebnisse}}
+
+home.heading: "samlearns.org: interaktive Visualisierungen und Übungen"
+home.recent: Weitermachen, wo du aufgehört hast
+home.added: Neu
+home.updated: Kürzlich aktualisiert
+home.seeAll: Alle ansehen
+home.scrollBack: "{$title}: zurückblättern"
+home.scrollForward: "{$title}: weiterblättern"
+
+tag.count: |-
+  .input {$count :number}
+  .match $count
+  one {{{$count} Aktivität}}
+  * {{{$count} Aktivitäten}}
+tag.description: "Interaktive Visualisierungen und Übungen zum Thema {$tag}: {$views}."
+tag.related: Wahrscheinlich verwandt
+tag.relatedNote: Aktivitäten ohne das Schlagwort {$tag}, deren übrige Schlagwörter diesen sehr ähneln.
+tag.goesWith: Passt dazu
+
+view.all: Alle Aktivitäten
+view.screenshotAlt: Ein Screenshot der Aktivität {$title}
+view.noscript: Für diese Aktivität bitte JavaScript aktivieren.
+view.menu: Menü
+view.closeMenu: Menü schließen
+view.tags: Schlagwörter
+view.tagsLabel: Schlagwörter der Aktivität
+view.credits: Quellen
+view.fullscreen: Browser-Vollbild
+view.exitFullscreen: Vollbild beenden
+view.saved: Dein Fortschritt bleibt auf diesem Gerät.
+view.retry: Erneut versuchen
+view.fullscreenFailed: Der Vollbildmodus ließ sich nicht umschalten.
+view.saveFailed: Dein Fortschritt konnte nicht gespeichert werden.
+view.loadFailed: Dein früherer Fortschritt konnte nicht geladen werden.

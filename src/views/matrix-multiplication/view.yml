@@ -10,3 +10,8 @@ signals:
   emits:
     - ns: topic
       when: a result matrix is complete; score 1 with no wrong entry, -1 with wrong entries in up to a quarter of the fields, else -2
+translations:
+  de:
+    title: "Matrizenmultiplikation"
+    description: "Lerne mit einer farbig markierten Anleitung, Matrizen von Hand zu multiplizieren, und übe dann an Matrizen, die schwieriger werden."
+    source: "Portiert von Kolja Sams Matrix Multiplication Mentor für 3Blue1Browns Summer of Math Exposition 2021."

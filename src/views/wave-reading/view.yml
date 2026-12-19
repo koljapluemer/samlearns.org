@@ -8,3 +8,7 @@ signals:
   emits:
     - ns: topic
       when: a question is answered; score 1 on the first try, else -1
+translations:
+  de:
+    title: "Eine Sinuswelle lesen"
+    description: "Übe, Amplitude, Frequenz und Phase an zufälligen Sinuswellen abzulesen."

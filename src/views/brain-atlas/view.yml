@@ -22,3 +22,8 @@ signals:
   emits:
     - ns: topic
       when: the first pick for a region; score 1 if correct, else -1
+translations:
+  de:
+    title: "Gehirnatlas"
+    description: "Lerne, wo die Strukturen des Gehirns liegen, von den Ventrikeln bis zu den kleinsten Kernen, mit einem 3D-Modell und Schnittbildern."
+    source: "3D-Modell von Brain Project (Z-Anatomy/BodyParts3D, CIT168, Najdenovska 2018, Neudorfer 2020, HCP1065), CC BY-SA 4.0. Die Fakten nennen ihre Quellen."

@@ -14,3 +14,8 @@ signals:
   reads:
     - ns: vie-word
       use: start lines with words other views saw the learner struggle with
+translations:
+  de:
+    title: "Vietnamesisch tippen"
+    description: "Tippe vietnamesische Wörter und Wendungen mit sofortiger Rückmeldung und wahlweise Hinweisen zu TELEX und VNI."
+    source: "Nach sam-learns-things und dessen vietnamesischer Tippübung aus linguanodon."

@@ -28,3 +28,8 @@ signals:
       when: each city of a finished round; score by distance, 2 under 75 km, 1 under 250 km, -1 under 750 km, else -2
     - ns: topic
       when: a round is finished; score by its share of the maximum points, 2 from three quarters, 1 from half, -1 from a quarter, else -2
+translations:
+  de:
+    title: "Städtekarte"
+    description: "Ziehe zehn Städte so schnell du kannst auf den Globus und sieh dann, wie weit du jeweils danebenlagst. Verfehlte Städte kommen früher wieder. Die Tagesaufgabe mit fünf Städten ist für alle gleich."
+    source: "Städte, Basiskarte und Grenzen von Natural Earth."

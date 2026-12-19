@@ -31,6 +31,7 @@ libraries: [d3, theadoc/srs]
 - A library that rebuilds learner state from history, like `theadoc/srs`, changes every learner's schedule when it changes. Pin its behaviour with tests on fixed histories, as `scripts/replay.test.mjs` does.
 
 - `theadoc/globe`: `distanceKm`, `angle` and `EARTH_KM` for great circles; `createBaseMap` draws a `physical-map` dataset's land, lakes and rivers on an orthographic globe in a canvas: `use(pack)` loads the coarse layer (await it while loading, so the first paint shows land; without it the globe stays plain ocean), and finer layers follow the zoom. `createGlobeCamera(element, projection, { view, maxZoom, onChange, filter })` turns and zooms that globe: d3 zoom about the pointer or pinch centre, drag to pan short of the poles, `jumpTo`, `flyTo` along a great circle (instant under reduced motion; its `frame` callback moves other things along, such as a year), `zoomBy` for buttons, `panBy` for keys, `lonLatAt` for client positions, `onFront`, and `moving`/`flying` for drawing coarser while it moves. `filter` keeps gestures for the view, such as sketching.
+- `theadoc/i18n`: the view's language and messages (`t`, `locale`, `languages`, `localize`, `negotiate`), which views get from the `theadoc` runtime; libraries that show text import it by this name. See [Languages](i18n.md).
 - `theadoc/srs`: `review` updates FSRS cards from learning event scores (-2, -1, 1, 2 as Again, Hard, Good, Easy), `isDue` and `retrievability` read them.
 - `theadoc/daily`: a daily challenge, one short round per calendar day that is the same for everyone, so friends can compare. `today()` gives the day's number and key, `seeded(key)` a deterministic random to build the round from (never from the learner's history), `shareButton(shareText(...))` shares the result with a link that opens the daily (`#daily`, plus the datasets it depends on). Per-item learning events stay as usual with `daily: number` added to their `data`, so a daily counts as practice. A finished daily records one event with `data: { daily: { number, score, max, seconds, cells } }`, which `playedDaily` finds to allow one attempt per day.
 
@@ -55,6 +56,10 @@ tags: [mathematics, arithmetic, rounding]
 Use `order` to place a view among others in catalog order, as in the front page's tag rows, `media: true` for audio and video from blob URLs, `modelTextures: true` for views that decode embedded glTF textures from blob URLs, and `embeds: [youtube]` for views that embed YouTube's player (from youtube-nocookie.com). The view's Content-Security-Policy allows exactly these.
 
 The front page's rows come from the views. `src/home.yml` only orders the kinds of row: tag rows, and the New and Recently updated rows from git history (see `scripts/home-rows.mjs`). Every tag has a page at `tags/<slug>/` with its views, views that are probably related by their other tags, and the tags that go with it (see `scripts/tags.mjs`). A tag carried by at least three views gets a front-page row unless its views nearly repeat a larger tag's; the front page shows the six largest. Tags are therefore the only way to group views: tag a view with what it is about, so that it lands on the right pages, and not to place it on the front page.
+
+## Languages
+
+Give a view's title, description and source in other languages under `translations` in the manifest. A view with `messages/en.yml` is localized: it takes its text from `t()` and `localize()`, and other languages go in `messages/<locale>.yml`. See [Languages](i18n.md).
 
 ## Datasets
 

@@ -20,3 +20,7 @@ signals:
       when: the first answer of a Hebrew round, about the letter that was heard; score 1 if correct, else -1
     - ns: topic
       when: the first answer of a round; score 1 if correct, else -1
+translations:
+  de:
+    title: "Minimalpaare üben"
+    description: "Höre vietnamesische, chinesische oder hebräische Aufnahmen und wähle die Schreibung, die du gehört hast."

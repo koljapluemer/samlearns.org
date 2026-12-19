@@ -24,3 +24,8 @@ signals:
   reads:
     - ns: ita-word
       use: move the guess of which words the learner knows towards how they went in other views, to pick clips they can mostly follow
+translations:
+  de:
+    title: "Hörclips"
+    description: "Sieh ein paar Sekunden eines italienischen Videos, in dem jemand faltet, gießt oder schneidet, und schätze ein, wie viel du nach Gehör verstanden hast."
+    source: "Die Clips laufen im Player von YouTube; jeder nennt sein Video und seinen Kanal."

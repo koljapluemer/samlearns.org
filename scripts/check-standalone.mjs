@@ -12,7 +12,8 @@ import { entries } from '../src/catalog.mjs';
 const args = process.argv.slice(2);
 const wanted = args.filter(arg => !arg.startsWith('-'));
 if (!args.includes('--no-build')) {
-  execFileSync('npm', ['run', 'build'], { cwd: new URL('../', import.meta.url), stdio: 'inherit' });
+  // With the pseudo language, whose pages scripts/standalone/i18n.mjs walks.
+  execFileSync('npm', ['run', 'build'], { cwd: new URL('../', import.meta.url), stdio: 'inherit', env: { ...process.env, VIZINT_PSEUDO: '1' } });
 }
 const suites = (await readdir(new URL('standalone/', import.meta.url))).filter(name => name !== 'bench.mjs')
   .map(name => name.replace('.mjs', ''));

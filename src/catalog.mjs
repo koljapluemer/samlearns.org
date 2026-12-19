@@ -5,8 +5,9 @@ import { embedOrigins } from '../scripts/activity-frame.mjs';
 import { validateLibraries } from '../scripts/activity-libraries.mjs';
 import { datasets } from '../scripts/datasets.mjs';
 import { validateSignals } from '../scripts/signal-manifest.mjs';
+import { locales, pseudoLocale, sourceLocale } from './lib/i18n/locales.mjs';
 
-const fields = 'order title description tags sizing source libraries previewReady previewHash media modelTextures images embeds datasets setup settings signals'.split(' ');
+const fields = 'order title description tags sizing source libraries previewReady previewHash media modelTextures images embeds datasets setup settings signals translations'.split(' ');
 const segment = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 
 function exactFields(value, allowed, what) {
@@ -19,6 +20,18 @@ function exactFields(value, allowed, what) {
 export function validateTags(tags) {
   if (!Array.isArray(tags) || tags.length > 32 || tags.some(tag =>
     typeof tag !== 'string' || !tag.trim() || tag.length > 160)) throw new Error('Expected flat text tags');
+}
+
+// A view's title, description and source in other languages; English is in the manifest itself.
+function validateTranslations(value) {
+  if (!value || typeof value !== 'object' || Array.isArray(value)) throw new Error('Expected a translations mapping');
+  for (const [locale, texts] of Object.entries(value)) {
+    if (locale === sourceLocale || !locales.includes(locale)) throw new Error(`Unknown translation language ${locale}`);
+    exactFields(texts, ['title', 'description', 'source'], 'translation');
+    for (const [field, text] of Object.entries(texts)) {
+      if (typeof text !== 'string' || !text.trim()) throw new Error(`Expected a nonempty ${field} in ${locale}`);
+    }
+  }
 }
 
 // A slot names the datasets a view can show; the first option is the default.
@@ -59,6 +72,8 @@ export async function loadCatalog(root = new URL('views/', import.meta.url)) {
       for (const field of ['title', 'description']) {
         if (typeof data[field] !== 'string' || !data[field].trim()) throw new Error(`Expected a nonempty ${field}`);
       }
+      if ([...locales, pseudoLocale].some(locale => locale.toLowerCase() === slug)) throw new Error('The folder name is a language code, which names that language\'s pages');
+      if ('translations' in data) validateTranslations(data.translations);
       validateInteractions(data);
       if ('tags' in data) validateTags(data.tags);
       if ('signals' in data) validateSignals(data.signals);

@@ -6,9 +6,11 @@
 #   tags:    a row for every tag carried by at least `min` views (default 3),
 #            leaving out one that nearly repeats a larger tag's views; the
 #            `show` largest are shown (default 6), and every tag has a page
+# Row headings are messages (home.recent, home.added, home.updated in
+# src/i18n/messages/site.*.yml); tag rows are headed by their tag.
 limit: 20                     # most cards in a row; a row may set its own
 rows:
-  - { kind: recent, title: Continue where you left off }
-  - { kind: added, title: New, limit: 8 }
-  - { kind: updated, title: Recently updated, limit: 8 }
+  - { kind: recent }
+  - { kind: added, limit: 8 }
+  - { kind: updated, limit: 8 }
   - { kind: tags, min: 3, show: 6 }

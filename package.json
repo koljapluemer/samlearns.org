@@ -5,12 +5,13 @@
   "exports": {
     "./daily": "./src/lib/daily/index.mjs",
     "./globe": "./src/lib/globe/index.mjs",
+    "./i18n": "./src/lib/i18n/index.mjs",
     "./srs": "./src/lib/srs/index.mjs"
   },
   "scripts": {
     "build": "node scripts/build.mjs && tailwindcss -i src/site.css -o dist/site.css --minify",
     "previews": "node scripts/capture-previews.mjs",
-    "check:views": "node scripts/check-views.mjs",
+    "check:views": "node scripts/check-views.mjs && node scripts/check-i18n.mjs",
     "check:standalone": "node scripts/check-standalone.mjs",
     "start": "node scripts/serve.mjs",
     "signals:graph": "node scripts/signals-graph.mjs",
@@ -27,6 +28,7 @@
     "esbuild": "0.28.2",
     "lucide-static": "^1.80.0",
     "mapshaper": "^0.8.18",
+    "messageformat": "4.1.0",
     "playwright-core": "1.65.1",
     "tailwindcss": "^4.3.5",
     "three": "0.187.0",

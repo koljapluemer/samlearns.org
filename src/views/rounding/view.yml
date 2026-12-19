@@ -10,3 +10,8 @@ signals:
   emits:
     - ns: topic
       when: an answer is chosen; score 1 if correct, else -1
+translations:
+  de:
+    title: "Auf Zehntel runden"
+    description: "Entscheide anhand der Hundertstelstelle, welcher Wert auf eine Nachkommastelle gerundet richtig ist."
+    source: "Übungsformat nach den Rundungsübungen von Stembridge (CC BY 4.0)."

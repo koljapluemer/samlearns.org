@@ -6,7 +6,6 @@
 import { execFileSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 import { parse } from 'yaml';
-import { tagTitle } from '../src/shared/tags.mjs';
 import { rowTags, tagIndex } from './tags.mjs';
 
 const kinds = ['recent', 'added', 'updated', 'tags'];
@@ -26,13 +25,12 @@ export function validateHome(config) {
   for (const row of rows) {
     if (!row || !kinds.includes(row.kind)) throw new Error(`Unknown row kind ${row?.kind}`);
     if ('limit' in row && (!Number.isSafeInteger(row.limit) || row.limit < 1)) throw new Error('Expected a positive whole limit');
+    if ('title' in row) throw new Error('Row titles come from the site\'s messages (home.recent, home.added, home.updated) and from the tags');
     if (row.kind === 'tags') {
-      if ('title' in row) throw new Error('A tags row takes its titles from the tags');
       if ('min' in row && (!Number.isSafeInteger(row.min) || row.min < 2)) throw new Error('Expected a whole min of at least 2');
       if ('show' in row && (!Number.isSafeInteger(row.show) || row.show < 1)) throw new Error('Expected a positive whole show');
       continue;
     }
-    if (typeof row.title !== 'string' || !row.title.trim()) throw new Error(`Expected a title for a ${row.kind} row`);
   }
   return { limit, rows };
 }
@@ -79,7 +77,8 @@ function viewDates(root) {
 
 /**
  * @typedef {{ slug: string, title: string, tags?: string[] }} Entry
- * @typedef {{ kind: string, title: string, views: Entry[], more?: string, limit?: number }} Row
+ * @typedef {{ kind: string, tag?: string, views: Entry[], more?: string, limit?: number }} Row
+ *   A row's heading comes from its kind, or from its `tag`, in the page's language.
  */
 
 /**
@@ -96,25 +95,25 @@ export function homeRows({ limit, rows }, entries, dates, now = Date.now()) {
   const out = [];
   // Views shown as new are left out of the updated row.
   const shownNew = new Set();
-  const add = (kind, title, views, most) => {
-    if (views.length) out.push({ kind, title, views: views.slice(0, most) });
+  const add = (kind, views, most) => {
+    if (views.length) out.push({ kind, views: views.slice(0, most) });
   };
   const newest = (time) => entries.map(entry => ({ entry, at: time(entry.slug) }))
     .filter(({ at }) => at !== undefined).sort((a, b) => b.at - a.at).map(({ entry }) => entry);
   for (const row of rows) {
     const most = row.limit ?? limit;
-    if (row.kind === 'recent') out.push({ kind: 'recent', title: row.title, views: [], limit: most });
+    if (row.kind === 'recent') out.push({ kind: 'recent', views: [], limit: most });
     if (row.kind === 'added' && dates) {
       const views = newest(slug => dates.get(slug)?.added ?? now).slice(0, most);
       for (const { slug } of views) shownNew.add(slug);
-      add('added', row.title, views, most);
+      add('added', views, most);
     }
     if (row.kind === 'updated' && dates) {
-      add('updated', row.title, newest(slug => (shownNew.has(slug) ? undefined : dates.get(slug)?.updated)), most);
+      add('updated', newest(slug => (shownNew.has(slug) ? undefined : dates.get(slug)?.updated)), most);
     }
     if (row.kind === 'tags') {
       for (const tag of rowTags(tagIndex(entries), row.min ?? 3).slice(0, row.show ?? 6)) {
-        out.push({ kind: 'tag', title: tagTitle(tag.name), views: tag.views.slice(0, most), more: `tags/${tag.slug}/` });
+        out.push({ kind: 'tag', tag: tag.name, views: tag.views.slice(0, most), more: `tags/${tag.slug}/` });
       }
     }
   }

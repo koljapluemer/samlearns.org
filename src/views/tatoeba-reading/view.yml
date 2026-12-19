@@ -2,7 +2,7 @@ order: 30
 tags: [languages, reading, vocabulary]
 title: Sentence reading
 description: Read Tatoeba sentences, rate how much you understood, and meet new words again in later sentences.
-libraries: [theadoc/srs]
+libraries: [theadoc/srs, theadoc/i18n]
 datasets:
   target:
     kind: tatoeba-target
@@ -42,3 +42,8 @@ signals:
       use: nudge up sentences with words other views saw the learner struggle with
     - ns: arz-word
       use: nudge up sentences with words other views saw the learner struggle with
+translations:
+  de:
+    title: "Sätze lesen"
+    description: "Lies Sätze von Tatoeba, schätze ein, wie viel du verstanden hast, und begegne neuen Wörtern in späteren Sätzen wieder."
+    source: "Sätze und Übersetzungen von Tatoeba (CC BY 2.0 FR), pro Satz genannt."

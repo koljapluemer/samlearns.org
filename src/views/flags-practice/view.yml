@@ -17,3 +17,7 @@ signals:
       when: the first answer to a flag, about the flag's country; score 1 if correct, else -1
     - ns: topic
       when: the first answer to a flag; score 1 if correct, else -1
+translations:
+  de:
+    title: "Flaggen üben"
+    description: "Erkenne die Flaggen der Welt und wiederhole die, die du nicht wusstest."

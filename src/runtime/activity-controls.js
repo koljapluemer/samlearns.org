@@ -3,6 +3,7 @@ import { illustratedChoice } from './illustrated-choice.js';
 import { datasetChoice } from './choice-drawings.js';
 import { slot } from './datasets.js';
 import { loadProblem } from './session.js';
+import { t } from '../lib/i18n/index.mjs';
 
 /**
  * The setup dialog of a view: the learner picks a dataset for the slot `name`,
@@ -47,7 +48,7 @@ export async function datasetSetup(name, start, { again, update, also = () => []
     let failed = requested[0];
     pending = true;
     for (const control of controls) control.setAttribute('disabled', '');
-    status.textContent = 'Loading…';
+    status.textContent = t('runtime.loading');
     try {
       for (const entry of requested) {
         failed = entry;
@@ -67,7 +68,7 @@ export async function datasetSetup(name, start, { again, update, also = () => []
       status.replaceChildren(loadProblem({
         state: 'error', error: problem instanceof Error ? problem : new Error(String(problem)),
         slot: failed.slot, id: failed.id, retry: () => { if (request === revision) void apply(mode); },
-      }, 'Could not load the selection.'));
+      }, t('runtime.loadFailed')));
     } finally {
       if (request === revision) {
         pending = false;
@@ -127,7 +128,7 @@ export async function datasetSetup(name, start, { again, update, also = () => []
   if ((valid(linked) || (location.hash.length > 1 && valid(saved))) && linkCompatible && validForm()) apply();
   else {
     form.hidden = resume.hidden = change.hidden = false;
-    if (!linked && valid(saved) && validForm()) { form.hidden = true; resume.textContent = 'Resume ' + datasetChoice(target.option(picker.value)).title; }
+    if (!linked && valid(saved) && validForm()) { form.hidden = true; resume.textContent = t('runtime.resume', { title: datasetChoice(target.option(picker.value)).title }); }
     else resume.hidden = change.hidden = true;
     cancel.hidden = true;
     dialog.showModal();

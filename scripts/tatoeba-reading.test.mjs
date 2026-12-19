@@ -109,6 +109,10 @@ test('translation choices preserve a compatible preference when two packs are av
   assert.deepEqual(translationChoices(['fra'], [english, german], []), {
     options: [], selected: undefined,
   });
+  // With no choice made yet, the site's language decides, before the slot's default.
+  assert.equal(translationChoices(['eng', 'deu'], [english, german], ['', ''], ['de-AT', 'en'], [english.id]).selected, german.id);
+  assert.equal(translationChoices(['eng', 'deu'], [english, german], [english.id], ['de'], [english.id]).selected, english.id);
+  assert.equal(translationChoices(['eng'], [english, german], [], ['de', 'fr'], []).selected, english.id);
 });
 
 test('the count of unknown words follows the word probabilities', () => {

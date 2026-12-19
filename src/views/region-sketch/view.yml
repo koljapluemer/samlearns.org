@@ -26,3 +26,8 @@ signals:
   emits:
     - ns: topic
       when: a sketch is checked; score by how well it matches the region's outline, 2 from three quarters, 1 from half, else -2
+translations:
+  de:
+    title: "Regionen skizzieren"
+    description: "Präge dir ein paar Regionen auf der Karte ein und skizziere sie dann aus dem Gedächtnis. Frühere Skizzen kehren in wachsenden Abständen wieder, und eine Übersicht zeigt, wie viel von der Karte du kennst."
+    source: "Geometrie von Natural Earth. Jede Sprache nennt ihre eigene Quelle."

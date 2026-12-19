@@ -43,3 +43,8 @@ signals:
       use: prefer photos whose sentences have words other views saw the learner struggle with
     - ns: apc-word
       use: prefer photos whose sentences have words other views saw the learner struggle with
+translations:
+  de:
+    title: "Lesen mit Fotos"
+    description: "Lies einfache Sätze zu einem Foto und schätze ein, wie viel du verstanden hast. Deine einzige Hilfe ist das Bild."
+    source: "Fotos von Unsplash; die Sätze hat Claude geschrieben, sie wurden nicht geprüft."

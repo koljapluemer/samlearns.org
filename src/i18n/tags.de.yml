@@ -1,0 +1,33 @@
+# German labels for tags. The tags themselves (slugs, `topic:` refs) stay English.
+Vietnamese: Vietnamesisch
+alphabet: Alphabet
+amplitude: Amplitude
+anatomy: Anatomie
+arithmetic: Rechnen
+cities: Städte
+countries: Länder
+decimal place value: Dezimalstellen
+flags: Flaggen
+frequency: Frequenz
+geography: Geografie
+history: Geschichte
+languages: Sprachen
+linear algebra: Lineare Algebra
+listening: Hörverstehen
+maps: Karten
+mathematics: Mathematik
+matrices: Matrizen
+matrix multiplication: Matrizenmultiplikation
+mental arithmetic: Kopfrechnen
+neuroanatomy: Neuroanatomie
+neuroscience: Neurowissenschaft
+phase: Phase
+phonetics: Phonetik
+physics: Physik
+pronunciation: Aussprache
+reading: Lesen
+rounding: Runden
+trigonometry: Trigonometrie
+typing: Tippen
+vocabulary: Wortschatz
+waves: Wellen

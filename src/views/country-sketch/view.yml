@@ -20,3 +20,8 @@ signals:
       when: a sketch is finished, once for each country drawn; score 2, 1, -1 or -2 by how well its shape, size and place match
     - ns: topic
       when: a sketch is finished, scored the same way for each country drawn
+translations:
+  de:
+    title: "Länder skizzieren"
+    description: "Zeichne die Länder Europas auf eine leere Fläche und sieh zu, wie aus deiner Skizze die echte Karte wird."
+    source: "Länderumrisse von Natural Earth, mit den Grenzen aus deutscher Sicht."

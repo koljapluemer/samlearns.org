@@ -3,6 +3,7 @@
 // search button, opens the full search page. Without JavaScript the form
 // still submits to the search page.
 import { findMatches, loadIndex } from './search-core.mjs';
+import { t } from './i18n.mjs';
 
 const SHOWN = 3;
 
@@ -18,6 +19,7 @@ function setup(form) {
   const status = /** @type {HTMLElement} */ (form.querySelector('[role="status"]'));
   const indexURL = new URL(/** @type {string} */ (form.dataset.index), location.href);
   const siteRoot = new URL(/** @type {string} */ (form.dataset.root), location.href);
+  const home = new URL(/** @type {string} */ (form.dataset.base), location.href);
   const searchPage = new URL(form.getAttribute('action') ?? 'learn/', location.href);
 
   /** @type {HTMLAnchorElement[]} */
@@ -99,26 +101,26 @@ function setup(form) {
     let index;
     try {
       // Show a placeholder only if the index takes a moment.
-      const pending = setTimeout(() => current === version && show([], 'Loading…'), 150);
+      const pending = setTimeout(() => current === version && show([], t('search.loading')), 150);
       index = await loadIndex(indexURL).finally(() => clearTimeout(pending));
     } catch {
       if (current !== version) return;
-      show([], 'Suggestions are unavailable. Press Enter to search.');
-      status.textContent = 'Suggestions are unavailable.';
+      show([], t('search.unavailable'));
+      status.textContent = t('search.unavailableShort');
       return;
     }
     if (current !== version || input.value.trim() !== text) return;
     const matches = findMatches(index, text);
     const shown = matches.slice(0, SHOWN).map((item, i) =>
-      option(`site-search-option-${i}`, new URL(item.path, siteRoot).href, item.label, item.preview));
+      option(`site-search-option-${i}`, new URL(item.path, home).href, item.label, item.preview));
     if (matches.length) {
       shown.push(option('site-search-option-all', searchURL(text),
-        matches.length > SHOWN ? `See all ${matches.length} results` : 'Open in search'));
+        matches.length > SHOWN ? t('search.seeAll', { count: matches.length }) : t('search.open')));
     }
-    show(shown, matches.length ? '' : 'No matching learning material.');
+    show(shown, matches.length ? '' : t('search.none'));
     status.textContent = matches.length
-      ? `${matches.length} ${matches.length === 1 ? 'result' : 'results'}, ${Math.min(matches.length, SHOWN)} suggested. Use the arrow keys to choose.`
-      : 'No matching learning material.';
+      ? t('search.status', { count: matches.length, shown: Math.min(matches.length, SHOWN) })
+      : t('search.none');
   }
 
   /** @param {number} step */

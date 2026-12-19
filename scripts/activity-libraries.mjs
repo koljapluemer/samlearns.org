@@ -10,8 +10,9 @@ const manifest = JSON.parse(await readFile(new URL('package.json', root), 'utf8'
 // as `theadoc/<name>` and bundled into each view that declares them. Each may
 // import the runtime, files in its own folder and the packages it requires.
 export const sharedLibraries = Object.fromEntries(Object.entries({
-  daily: { requires: [] },
+  daily: { requires: ['theadoc/i18n'] },
   globe: { requires: ['d3'] },
+  i18n: { requires: ['messageformat'] },
   srs: { requires: ['ts-fsrs'] },
 }).map(([name, entry]) => {
   const target = manifest.exports?.[`./${name}`];

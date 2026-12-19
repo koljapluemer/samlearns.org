@@ -3,6 +3,7 @@
 // notices, the address bar and the record of opened views.
 import { markOpened } from './storage.mjs';
 import { LINK_KEY, withSelection } from './link.mjs';
+import { t } from './i18n.mjs';
 
 const mount = document.querySelector('#activity');
 const slug = mount.dataset.entry;
@@ -42,7 +43,7 @@ toggle.addEventListener('click', async () => {
       await document.documentElement.requestFullscreen();
     }
   } catch {
-    notify('Could not change fullscreen mode.');
+    notify(t('view.fullscreenFailed'));
   }
 });
 
@@ -76,8 +77,8 @@ function notify(text) {
 }
 
 const problems = {
-  save: 'Could not save your progress.',
-  load: 'Could not load your earlier progress.',
+  save: t('view.saveFailed'),
+  load: t('view.loadFailed'),
 };
 
 window.addEventListener('message', ({ source, origin, data }) => {
@@ -105,7 +106,10 @@ addEventListener('hashchange', () => {
 
 retry.addEventListener('click', () => send({ type: 'save' }));
 // A link to the page, such as `city-map/#daily` or `world-map/#map=africa-countries`, goes on to the view.
-frame.src = 'view.html' + location.hash;
+// One view.html serves every language; `lang` tells it this page's.
+const view = new URL(`${document.documentElement.dataset.root}${slug}/view.html`, location.href);
+view.searchParams.set('lang', document.documentElement.lang);
+frame.src = view.href + location.hash;
 frame.addEventListener('load', () => {
   const loading = mount.querySelector('.view-loading');
   loading?.addEventListener('transitionend', () => loading.remove(), { once: true });

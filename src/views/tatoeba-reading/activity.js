@@ -1,6 +1,7 @@
 import { translationChoices } from './languages.mjs';
 import {
-  datasetChoice, datasetPicker, datasetSession, datasetSetup, history, illustratedChoice, learn, loadProblem, normalizeRef, query, slot, state, topics,
+  datasetChoice, datasetPicker, datasetSession, datasetSetup, fromIso3, history, illustratedChoice, languages, learn, loadProblem, normalizeRef, query,
+  slot, state, topics,
 } from 'theadoc';
 import { Model, SCORES, blame, replay } from './learner.mjs';
 import { flemmasOf, pick } from './scheduler.mjs';
@@ -133,7 +134,7 @@ const begin = () => datasetSession({
   async start(language, _scoped, signal) {
     data = language;
     node('language-pair').textContent = `${language.meta.name} → ${VIA[language.learner] ?? glosses.option().title}`;
-    node('translations').lang = language.learner === 'deu' ? 'de' : 'en';
+    node('translations').lang = fromIso3(language.learner);
     sentenceNode.dir = language.meta.dir;
     sentenceNode.lang = language.meta.language;
     const previous = pendingCard;
@@ -351,7 +352,7 @@ void datasetSetup('target', () => {
     const requested = origin === 'link' ? new URLSearchParams(location.hash.slice(1)).get('gloss') : null;
     const previous = origin === 'choice' ? translation.value : state.get('gloss-for:' + id);
     const learners = slot('target').option(id).learners ?? [];
-    const { options, selected } = translationChoices(learners, glosses.options, [requested ?? '', previous ?? '', glosses.current]);
+    const { options, selected } = translationChoices(learners, glosses.options, [requested ?? '', previous ?? ''], languages, [glosses.current]);
     translation.setOptions(options.map(datasetChoice));
     if (selected) translation.value = selected;
     const compatible = !requested || options.some(option => option.id === requested);

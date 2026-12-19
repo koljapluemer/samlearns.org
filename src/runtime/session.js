@@ -4,7 +4,8 @@
 // changes, it starts over. Only the latest load ever starts the view.
 
 import { DatasetError } from './pack.js';
-import { slot } from './datasets.js';
+import { problemText, slot } from './datasets.js';
+import { t } from '../lib/i18n/index.mjs';
 import { historyReady, state } from './view.js';
 
 /**
@@ -107,7 +108,7 @@ export function loadProblem({ error, slot: failed, id, retry }, fallback) {
   message.textContent = error instanceof DatasetError && error.code === 'needs-file' ? error.message : fallback;
   const again = document.createElement('button');
   again.type = 'button';
-  again.textContent = 'Retry';
+  again.textContent = t('runtime.retry');
   again.onclick = retry;
   root.append(message, again);
   if (error instanceof DatasetError && error.code === 'needs-file') {
@@ -119,10 +120,10 @@ export function loadProblem({ error, slot: failed, id, retry }, fallback) {
       const file = input.files?.[0];
       if (!file) return;
       failed.loadFile(file, id).then(() => { if (id) retry(); }).catch(problem => {
-        message.textContent = problem instanceof Error ? problem.message : String(problem);
+        message.textContent = problemText(problem);
       });
     };
-    label.append(`Open the ${failed.option(id).title} file `, input);
+    label.append(t('runtime.openFile', { title: failed.option(id).title }) + ' ', input);
     root.append(label);
   }
   return root;

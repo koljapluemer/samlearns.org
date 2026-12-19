@@ -7,6 +7,8 @@
 // `daily: number`, so a daily counts as practice. A finished daily appends one
 // summary entry `{ daily: { number, score, max, seconds, cells } }`.
 
+import { t } from 'theadoc/i18n';
+
 /** The first daily: number 1. */
 const LAUNCH = Date.UTC(2026, 11, 8);
 const DAY = 86400000;
@@ -103,11 +105,11 @@ export function playedDaily(entries, number) {
 export function shareButton(text) {
   const wrap = document.createElement('div');
   wrap.className = 'daily-share';
-  const button = Object.assign(document.createElement('button'), { type: 'button', textContent: 'Share result' });
+  const button = Object.assign(document.createElement('button'), { type: 'button', textContent: t('daily.share') });
   const note = Object.assign(document.createElement('span'), { className: 'daily-share-note' });
   note.setAttribute('role', 'status');
   const fallback = Object.assign(document.createElement('textarea'), { readOnly: true, value: text, rows: 3, hidden: true });
-  fallback.setAttribute('aria-label', 'Result to copy');
+  fallback.setAttribute('aria-label', t('daily.resultToCopy'));
   button.addEventListener('click', async () => {
     try {
       if (navigator.share) { await navigator.share({ text }); return; }
@@ -116,7 +118,7 @@ export function shareButton(text) {
     }
     try {
       await navigator.clipboard.writeText(text);
-      note.textContent = 'Copied';
+      note.textContent = t('daily.copied');
       return;
     } catch {
       // Clipboard blocked: show the text instead.
@@ -124,7 +126,7 @@ export function shareButton(text) {
     fallback.hidden = false;
     fallback.focus();
     fallback.select();
-    note.textContent = 'Copy this text';
+    note.textContent = t('daily.copy');
   });
   wrap.append(button, note, fallback);
   return wrap;

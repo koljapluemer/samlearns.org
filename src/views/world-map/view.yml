@@ -23,3 +23,8 @@ signals:
       when: a country is found; score 1 if found at first try without a reveal, else -1
     - ns: topic
       when: a country is found; score 1 if found at first try without a reveal, else -1
+translations:
+  de:
+    title: "Weltkarte"
+    description: "Finde und erkenne Länder oder tritt zur Tagesaufgabe an: dieselben acht Länder für alle."
+    source: "Kartengeometrie von Natural Earth."

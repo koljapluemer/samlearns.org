@@ -28,18 +28,18 @@ const titles = row => row.views.map(view => view.slug);
 
 test('rows come from the config in its order', () => {
   const home = validateHome({ limit: 2, rows: [
-    { kind: 'recent', title: 'Recent' },
-    { kind: 'added', title: 'New' },
-    { kind: 'updated', title: 'Updated' },
+    { kind: 'recent' },
+    { kind: 'added' },
+    { kind: 'updated' },
     { kind: 'tags', min: 2, show: 1 },
   ] });
   const rows = homeRows(home, entries, parseViewLog(log), 999_000);
-  assert.deepEqual(rows.map(row => [row.title, titles(row), row.more]), [
-    ['Recent', [], undefined],
+  assert.deepEqual(rows.map(row => [row.tag ?? row.kind, titles(row), row.more]), [
+    ['recent', [], undefined],
     // c is not committed yet, so it counts as added now; the row is cut at the limit.
-    ['New', ['c', 'b'], undefined],
+    ['added', ['c', 'b'], undefined],
     // a is the only view with a code change after it was added.
-    ['Updated', ['a'], undefined],
+    ['updated', ['a'], undefined],
     // A tag row links to its page; only the first `show` are built.
     ['Mathematics', ['a', 'b'], 'tags/mathematics/'],
   ]);
@@ -47,36 +47,36 @@ test('rows come from the config in its order', () => {
 
 test('a tag row is cut at the limit', () => {
   const home = validateHome({ limit: 1, rows: [{ kind: 'tags', min: 2 }] });
-  assert.deepEqual(homeRows(home, entries, undefined).map(row => [row.title, titles(row)]), [
+  assert.deepEqual(homeRows(home, entries, undefined).map(row => [row.tag ?? row.kind, titles(row)]), [
     ['Mathematics', ['a']],
-    ['Physics', ['b']],
+    ['physics', ['b']],
   ]);
 });
 
 test('rows may set their own limit, and views shown as new are not also shown as updated', () => {
   const home = validateHome({ rows: [
-    { kind: 'recent', title: 'Recent', limit: 5 },
-    { kind: 'added', title: 'New', limit: 1 },
-    { kind: 'updated', title: 'Updated' },
+    { kind: 'recent', limit: 5 },
+    { kind: 'added', limit: 1 },
+    { kind: 'updated' },
   ] });
   const dates = new Map([['a', { added: 300, updated: 400 }], ['b', { added: 100, updated: 200 }], ['c', { added: 0 }]]);
-  assert.deepEqual(homeRows(home, entries, dates).map(row => [row.title, titles(row), row.limit]), [
-    ['Recent', [], 5],
-    ['New', ['a'], undefined],
-    ['Updated', ['b'], undefined],
+  assert.deepEqual(homeRows(home, entries, dates).map(row => [row.tag ?? row.kind, titles(row), row.limit]), [
+    ['recent', [], 5],
+    ['added', ['a'], undefined],
+    ['updated', ['b'], undefined],
   ]);
   assert.throws(() => validateHome({ rows: [{ kind: 'tags', limit: 0 }] }), /positive whole limit/);
 });
 
 test('without git history the date rows are left out', () => {
-  const home = validateHome({ rows: [{ kind: 'added', title: 'New' }, { kind: 'updated', title: 'Updated' }] });
+  const home = validateHome({ rows: [{ kind: 'added' }, { kind: 'updated' }] });
   assert.deepEqual(homeRows(home, entries, undefined), []);
 });
 
 test('the config is checked', () => {
   assert.throws(() => validateHome({ rows: [{ kind: 'popular', title: 'Hot' }] }), /Unknown row kind popular/);
-  assert.throws(() => validateHome({ rows: [{ kind: 'added' }] }), /Expected a title/);
-  assert.throws(() => validateHome({ rows: [{ kind: 'tags', title: 'Topics' }] }), /titles from the tags/);
+  assert.throws(() => validateHome({ rows: [{ kind: 'added', title: 'New' }] }), /titles come from/);
+  assert.throws(() => validateHome({ rows: [{ kind: 'tags', title: 'Topics' }] }), /titles come from/);
   assert.throws(() => validateHome({ rows: [{ kind: 'tags', show: 0 }] }), /positive whole show/);
   assert.throws(() => validateHome({ rows: [{ kind: 'tags', min: 1 }] }), /min of at least 2/);
   assert.throws(() => validateHome({ limit: 0, rows: [] }), /positive whole limit/);

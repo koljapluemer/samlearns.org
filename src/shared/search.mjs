@@ -1,4 +1,7 @@
 import { findMatches, loadIndex } from './search-core.mjs';
+import { t } from './i18n.mjs';
+
+const { root = '../', base = '../' } = document.documentElement.dataset;
 
 const form = document.querySelector('#learning-search');
 const query = form.elements.namedItem('q');
@@ -15,12 +18,12 @@ function renderItem({ label, path, preview }) {
   if (preview) {
     const image = document.createElement('img');
     image.className = 'w-20 h-auto shrink-0 rounded-md border border-base-300 bg-base-200 object-cover';
-    Object.assign(image, { src: '../' + preview, width: 768, height: 464, alt: '', loading: 'lazy', decoding: 'async' });
+    Object.assign(image, { src: root + preview, width: 768, height: 464, alt: '', loading: 'lazy', decoding: 'async' });
     item.append(image);
   }
   const link = document.createElement('a');
   link.className = 'link  link-primary font-medium';
-  link.href = '../' + path;
+  link.href = base + path;
   link.textContent = label;
   item.append(link);
   return item;
@@ -39,12 +42,10 @@ async function search() {
     if (version !== searchVersion) return;
     const matches = findMatches(index, text, selectedTag);
     results.replaceChildren(...matches.map(renderItem));
-    status.textContent = matches.length
-      ? matches.length + (matches.length === 1 ? ' result' : ' results')
-      : 'No matching learning material.';
+    status.textContent = matches.length ? t('learn.results', { count: matches.length }) : t('search.none');
   } catch {
     if (version === searchVersion) {
-      status.textContent = 'Search is temporarily unavailable. Try again.';
+      status.textContent = t('learn.failed');
       browse.hidden = false;
     }
   }

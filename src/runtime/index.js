@@ -4,6 +4,7 @@ export {
   history, historyReady, learn, query, state, topics,
 } from './view.js';
 export { normalizeRef } from '../shared/signals.mjs';
+export { fromIso3, languages, locale, localize, negotiate, preferredOf, t, toIso3 } from '../lib/i18n/index.mjs';
 /** @typedef {import('./view.js').LearningEvent} LearningEvent */
 /** @typedef {import('./view.js').SignalSummary} SignalSummary */
 /** @typedef {import('./view.js').About} About */

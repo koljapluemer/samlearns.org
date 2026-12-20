@@ -101,6 +101,8 @@ function pageHead(site, title, script = '', meta = {}) {
   <script src="${prefix}locale.js" data-path="${escapeHTML(site.path)}" data-locales="${escapeHTML(JSON.stringify(Object.fromEntries(locales.map(locale => [locale, localePath(locale)]))))}"></script>
   <script type="module" src="${prefix}pwa.mjs"></script>
   ${script}
+  <script>window.goatcounter = {path: function (p) { return location.host + p }}</script>
+  <script data-goatcounter="https://koljasam.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </head>`;
 }
 

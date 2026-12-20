@@ -7,6 +7,7 @@ The 20 amino acids in one mixed, endless session with spaced repetition. A card 
 - `scheduler.mjs` replays the view's events and picks what comes next: an introduction, a question, or a round over several due cards.
 - `questions.mjs` turns a card into a question, with its wrong options, and reads typed answers.
 - `activity.js` shows it and records the events.
+- `motion.mjs` animates changes of layout. Anything that adds, removes or moves content in `#stage` goes through `morph` (or `reveal`, after an answer).
 
 Things to know before changing it:
 

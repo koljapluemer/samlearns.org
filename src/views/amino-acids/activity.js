@@ -1,6 +1,7 @@
 import { history, historyReady, learn, locale, localize, state, t, topics } from 'theadoc';
 import { retrievability } from 'theadoc/srs';
 import { AMINO_ACIDS, BY_ID, FACTS, SETS } from './data.mjs';
+import { fadeIn, morph, scrollBehavior, smoothDetails } from './motion.mjs';
 import { categories, category, peptideOptions, question, readCode, readName } from './questions.mjs';
 import { FACETS, next, parts, replay } from './scheduler.mjs';
 import { build, draw } from './structure.mjs';
@@ -11,6 +12,7 @@ import { build, draw } from './structure.mjs';
 /** @typedef {import('./questions.mjs').Form} Form */
 
 const $ = (/** @type {string} */ selector) => /** @type {HTMLElement} */ (document.querySelector(selector));
+const stage = $('#stage');
 const prompt = $('#prompt');
 const exercise = $('#exercise');
 const feedback = $('#feedback');
@@ -95,12 +97,15 @@ function written(id, form, turned) {
   return element('span', { className: 'code', text: form === 'code3' ? id : acidOf(id).letter });
 }
 
+/** The name and codes of an amino acid. @param {string} id */
+const names = id => element('span', { className: 'names' }, element('strong', { text: nameOf(id) }),
+  element('span', { className: 'codes', text: `${id} · ${acidOf(id).letter}` }));
+
 /** Everything that names an amino acid, with a heading. @param {string} id @param {string} [heading] @param {string} [more] */
 function profile(id, heading, more) {
   const card = element('div', { className: 'acid' });
   if (heading) card.append(element('h2', { text: heading }));
-  card.append(structure(id), element('div', {}, element('strong', { text: nameOf(id) }),
-    element('div', { className: 'codes', text: `${id} · ${acidOf(id).letter}` })));
+  card.append(structure(id), names(id));
   if (more) card.append(element('p', { text: more }));
   return card;
 }
@@ -134,7 +139,8 @@ function record(card, about, right, data, fast = false) {
 function advance() {
   clearTimeout(timer);
   present(next(progress(), current));
-  prompt.focus();
+  prompt.focus({ preventScroll: true });
+  prompt.scrollIntoView({ block: 'nearest', behavior: scrollBehavior() });
 }
 nextButton.onclick = advance;
 
@@ -147,8 +153,15 @@ function settle(wait) {
     return;
   }
   nextButton.hidden = false;
-  nextButton.focus();
-  nextButton.scrollIntoView({ block: 'nearest' });
+  nextButton.focus({ preventScroll: true });
+  fadeIn(nextButton);
+}
+
+/** Shows the outcome of an answer, with room for it opening up. @param {() => void} change */
+function reveal(change) {
+  morph(stage, () => { change(); fadeIn(feedback); }, () => {
+    if (!nextButton.hidden) nextButton.scrollIntoView({ block: 'nearest', behavior: scrollBehavior() });
+  });
 }
 
 /** @param {boolean} right */
@@ -157,16 +170,24 @@ const verdict = right => element('p', { className: 'verdict', text: right ? t('f
 /** @param {Item} item */
 function present(item) {
   clearTimeout(timer);
+  const first = !current;
   current = item;
   answered = false;
-  nextButton.hidden = true;
-  nextButton.classList.add('primary');
-  feedback.replaceChildren();
-  exercise.replaceChildren();
-  if (item.kind === 'intro') introduce(parts(item.cards[0]).first);
-  else if (item.kind === 'ask') ask(question(item.cards[0], progress(), scheme));
-  else if (item.kind === 'sort') sort(item.facet, item.cards.map(card => parts(card).first));
-  else peptide(item.facet, item.cards.map(card => parts(card).first));
+  const show = () => {
+    nextButton.hidden = true;
+    nextButton.classList.add('primary');
+    feedback.replaceChildren();
+    exercise.replaceChildren();
+    if (item.kind === 'intro') introduce(parts(item.cards[0]).first);
+    else if (item.kind === 'ask') ask(question(item.cards[0], progress(), scheme));
+    else if (item.kind === 'sort') sort(item.facet, item.cards.map(card => parts(card).first));
+    else peptide(item.facet, item.cards.map(card => parts(card).first));
+  };
+  if (first) show();
+  else {
+    morph(stage, show);
+    fadeIn(prompt, exercise);
+  }
   shownAt = performance.now();
 }
 
@@ -226,7 +247,8 @@ function ask(asked) {
     } else if (isCategory) {
       // Asked by name alone, the structure helps to see why.
       if (shows === 'name') feedback.append(element('div', { className: 'compare' }, profile(about, t('feedback.answer'), categoryName(wants, right))));
-    } else {
+    } else if (wants !== 'structure') {
+      // Structures to choose from are named where they are.
       const compare = element('div', { className: 'compare' }, profile(right, t('feedback.answer')));
       if (picked) compare.append(profile(picked, t('feedback.picked')));
       feedback.append(compare);
@@ -247,7 +269,7 @@ function ask(asked) {
     const submit = element('button', { className: 'primary', text: t('check') });
     const read = () => (wants === 'code3' || wants === 'code1' ? readCode(input.value, wants) : readName(input.value, NAMES));
     const finish = (/** @type {string | undefined} */ picked) => {
-      grade(picked, input.value);
+      reveal(() => grade(picked, input.value));
       for (const control of form.elements) /** @type {HTMLButtonElement} */ (control).disabled = true;
       input.classList.add(picked === right ? 'correct' : 'wrong');
     };
@@ -258,16 +280,25 @@ function ask(asked) {
     form.append(input, submit, button(t('type.giveUp'), () => finish(undefined)));
     exercise.append(form);
     // After the prompt took the focus.
-    queueMicrotask(() => { if (document.hasFocus()) input.focus(); });
+    queueMicrotask(() => { if (document.hasFocus()) input.focus({ preventScroll: true }); });
     return;
   }
 
-  const options = element('div', { id: 'options', className: isCategory ? 'categories' : '' });
+  const options = element('div', { id: 'options', className: isCategory ? 'categories' : wants === 'structure' ? 'structures' : '' });
   options.setAttribute('role', 'group');
   options.setAttribute('aria-labelledby', 'prompt');
   const buttons = asked.options.map(option => {
     const node = button('', () => {
-      grade(option);
+      reveal(() => {
+        grade(option);
+        if (wants !== 'structure' || option === right) return;
+        asked.options.forEach((other, index) => {
+          if (other !== right && other !== option) return;
+          const label = names(other);
+          buttons[index].append(label);
+          fadeIn(label);
+        });
+      });
       buttons.forEach((other, index) => {
         other.disabled = true;
         if (asked.options[index] === right) other.classList.add('correct');
@@ -310,11 +341,13 @@ function peptide(facet, ids) {
         if (isRight(choices[index])) other.classList.add('correct');
         else if (other === node) other.classList.add('wrong');
       });
-      feedback.append(verdict(isRight(option)));
-      ids.forEach((id, index) => {
-        if (option[index] !== id) feedback.append(element('div', { className: 'compare' }, profile(id, t('feedback.answer')), profile(option[index], t('feedback.picked'))));
+      reveal(() => {
+        feedback.append(verdict(isRight(option)));
+        ids.forEach((id, index) => {
+          if (option[index] !== id) feedback.append(element('div', { className: 'compare' }, profile(id, t('feedback.answer')), profile(option[index], t('feedback.picked'))));
+        });
+        settle(!isRight(option));
       });
-      settle(!isRight(option));
     });
     return node;
   });
@@ -332,7 +365,7 @@ function sort(facet, ids) {
   const tray = element('ul', { id: 'tray' });
   tray.setAttribute('aria-label', t('sort.tray'));
   const bins = element('div', { id: 'bins' });
-  const check = button(t('check'), finish, 'primary');
+  const check = button(t('check'), () => { if (!answered) reveal(finish); }, 'primary');
 
   const cards = new Map(ids.map(id => {
     const node = button(nameOf(id), () => {
@@ -364,7 +397,7 @@ function sort(facet, ids) {
     if (answered || selected === undefined) return;
     placed.set(selected, value);
     selected = ids.find(id => !placed.has(id));
-    update();
+    morph(stage, update);
   }
   function update() {
     for (const [id, node] of cards) {
@@ -376,7 +409,6 @@ function sort(facet, ids) {
     check.disabled = placed.size < ids.length;
   }
   function finish() {
-    if (answered) return;
     let right = 0;
     for (const id of ids) {
       const value = category(id, facet, scheme);
@@ -387,7 +419,11 @@ function sort(facet, ids) {
       const node = /** @type {HTMLElement} */ (cards.get(id));
       node.classList.add(correct ? 'correct' : 'wrong');
       node.setAttribute('aria-pressed', 'false');
-      if (!correct) node.append(element('small', { text: t('sort.belongs', { group: categoryName(facet, value) }) }));
+      if (!correct) {
+        const belongs = element('small', { text: t('sort.belongs', { group: categoryName(facet, value) }) });
+        node.append(belongs);
+        fadeIn(belongs);
+      }
     }
     check.hidden = true;
     feedback.append(element('p', { className: 'verdict', text: t('sort.result', { right, total: ids.length }) }));
@@ -436,5 +472,7 @@ function drawOverview() {
   $('#grid').replaceChildren(acids, more);
 }
 overview.ontoggle = drawOverview;
+smoothDetails(overview, drawOverview);
+smoothDetails(/** @type {HTMLDetailsElement} */ ($('#settings')));
 
 void historyReady().then(() => present(next(progress(), undefined)));

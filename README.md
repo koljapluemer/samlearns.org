@@ -1,5 +1,9 @@
 # samlearns.org
 
+[![Amino Acids: six amino acids sorted by side chain, five of them right](doc/media/amino-acids.webp)](doc/media/amino-acids.mp4)
+
+[Watch Amino Acids](doc/media/amino-acids.mp4): sorting by side chain, meeting new amino acids and recognizing a structure (22 seconds, no sound)
+
 [![Region Sketch: three regions of India sketched from memory, laid over the real outlines, 6% match with a score for each region](doc/media/region-sketch.webp)](doc/media/region-sketch.mp4)
 
 [Watch Region Sketch](doc/media/region-sketch.mp4): sketching regions of India from memory, graded one by one (27 seconds, no sound)

@@ -13,9 +13,9 @@ add a new one only for a new kind of thing. See [signals.md](signals.md).
 | `deu-word` | German words | German lemma, case-folded with Unicode full case folding, as in the photo-deu dataset | photo-reading, dont-translate | photo-reading | photo-deu, picture-words-deu |
 | `ita-word` | Italian words | Italian flemma (a lemma, part of speech ignored), as in the tatoeba-ita dataset | tatoeba-reading, photo-reading, listening-clips | tatoeba-reading, photo-reading, listening-clips | listening-clips-ita, photo-ita, tatoeba-ita |
 | `letter` | Letters | A base letter of a non-Latin script, lower case, without accents or points, positional forms merged (ς as σ, ך as כ) | minimal-pairs-practice, script-reading | — | script-words-grc |
-| `topic` | Topics | A view's manifest tag, reported through the runtime's `topics` | country-sketch, world-map, history-map, region-sketch, brain-atlas, city-map, minimal-pairs-practice, tatoeba-reading, photo-reading, listening-clips, rounding, matrix-multiplication, dont-translate, flags-practice, script-reading, tprboard, typing-practice, wave-reading | — | — |
+| `topic` | Topics | A view's manifest tag, reported through the runtime's `topics` | country-sketch, world-map, history-map, region-sketch, brain-atlas, city-map, minimal-pairs-practice, tatoeba-reading, photo-reading, listening-clips, rounding, matrix-multiplication, amino-acids, dont-translate, flags-practice, script-reading, tprboard, typing-practice, wave-reading | — | — |
 | `vie-word` | Vietnamese words | Vietnamese flemma (a lemma, part of speech ignored), as in the tatoeba-vie dataset | tatoeba-reading, photo-reading, dont-translate, typing-practice | tatoeba-reading, photo-reading, typing-practice | photo-vie, picture-words-vie, tatoeba-vie |
-| `wikidata` | Places | Wikidata item ID of a place (country, city or capital), e.g. Q36 for Poland | country-sketch, world-map, city-map, flags-practice | history-map | europe-shapes, world-capitals, world-cities, world-countries, world-flags |
+| `wikidata` | Places | Wikidata item ID of a place (country, city or capital), e.g. Q36 for Poland | country-sketch, world-map, city-map, amino-acids, flags-practice | history-map | europe-shapes, world-capitals, world-cities, world-countries, world-flags |
 
 ## `apc-word`
 
@@ -86,6 +86,7 @@ Values: A view's manifest tag, reported through the runtime's `topics`
 - Emitted by **listening-clips**: a clip's gist is rated; score -2, -1 or 1 for missed it, caught part of it or understood
 - Emitted by **rounding**: an answer is chosen; score 1 if correct, else -1
 - Emitted by **matrix-multiplication**: a result matrix is complete; score 1 with no wrong entry, -1 with wrong entries in up to a quarter of the fields, else -2
+- Emitted by **amino-acids**: a question is answered, scored the same way; unscored when a new amino acid is introduced
 - Emitted by **dont-translate**: a card is memorized, without a score, or rated; score -2, -1, 1 or 2 for again, hard, good or easy
 - Emitted by **flags-practice**: the first answer to a flag; score 1 if correct, else -1
 - Emitted by **script-reading**: a word is rated; score -2, -1, 1 or 2 for again, hard, good or easy
@@ -119,6 +120,7 @@ Values: Wikidata item ID of a place (country, city or capital), e.g. Q36 for Pol
 - Emitted by **country-sketch**: a sketch is finished, once for each country drawn; score 2, 1, -1 or -2 by how well its shape, size and place match
 - Emitted by **world-map**: a country is found; score 1 if found at first try without a reveal, else -1
 - Emitted by **city-map**: each city of a finished round; score by distance, 2 under 75 km, 1 under 250 km, -1 under 750 km, else -2
+- Emitted by **amino-acids**: a question about an amino acid is answered; score 2 if right and fast, 1 if right, -2 if wrong
 - Emitted by **flags-practice**: the first answer to a flag, about the flag's country; score 1 if correct, else -1
 - Read by **history-map**: bold the modern capitals whose city or country was practised elsewhere
 - Dataset **europe-shapes** holds 47 values (`countries.json` `countries[].wikidata`), e.g. `Q35`, `Q191`, `Q33`, `Q189`, `Q211`

@@ -1,0 +1,124 @@
+aa.Gly: Glycine
+aa.Ala: Alanine
+aa.Val: Valine
+aa.Leu: Leucine
+aa.Ile: Isoleucine
+aa.Ser: Serine
+aa.Thr: Threonine
+aa.Cys: Cysteine
+aa.Met: Methionine
+aa.Asp: Aspartic acid
+aa.Glu: Glutamic acid
+aa.Asn: Asparagine
+aa.Gln: Glutamine
+aa.Lys: Lysine
+aa.Arg: Arginine
+aa.His: Histidine
+aa.Phe: Phenylalanine
+aa.Tyr: Tyrosine
+aa.Trp: Tryptophan
+aa.Pro: Proline
+# Other names, separated by commas; accepted in typed answers.
+aa.Asp.also: Aspartate
+aa.Glu.also: Glutamate
+
+class.nonpolar: Nonpolar
+class.aromatic: Aromatic
+class.polar: Polar, uncharged
+class.basic: Basic
+class.acidic: Acidic
+essential.essential: Essential
+essential.conditional: Conditionally essential
+essential.nonessential: Nonessential
+fate.glucogenic: Only glucogenic
+fate.ketogenic: Only ketogenic
+fate.both: Both
+
+fact.serotonin: Which amino acid does the body make serotonin from?
+fact.serotonin.note: Tryptophan becomes 5-hydroxytryptophan, then serotonin. Melatonin is made from serotonin in turn.
+fact.niacin: From which amino acid can the body make some of its own niacin (vitamin B3)?
+fact.niacin.note: About 60 mg of tryptophan give 1 mg of niacin. A diet short of both can lead to pellagra.
+fact.catecholamines: Which amino acid is the direct starting point for dopamine, noradrenaline and adrenaline?
+fact.catecholamines.note: Tyrosine becomes L-DOPA, then dopamine, noradrenaline and adrenaline.
+fact.thyroid: Thyroid hormones are built from iodine and which amino acid?
+fact.thyroid.note: Tyrosines in the protein thyroglobulin take up iodine and are joined in pairs to form T4 and T3.
+fact.histamine: Which amino acid does histamine come from?
+fact.histamine.note: Histidine loses its carboxyl group as CO₂. Bacteria do the same in spoiled fish.
+fact.pku: Which amino acid can people with phenylketonuria (PKU) hardly break down?
+fact.pku.note: The enzyme that turns phenylalanine into tyrosine does not work properly. The sweetener aspartame contains phenylalanine, so it carries a warning.
+fact.gaba: Which amino acid is turned directly into the neurotransmitter GABA?
+fact.gaba.note: Glutamate, the main excitatory transmitter in the brain, loses a carboxyl group and becomes GABA, the main inhibitory one.
+fact.nitricOxide: From which amino acid does the body make nitric oxide, which widens blood vessels?
+fact.nitricOxide.note: Nitric oxide synthase turns arginine into citrulline and nitric oxide.
+fact.cereals: Which essential amino acid is usually the limiting one in cereals?
+fact.cereals.note: "Limiting means shortest in supply for what the body needs. Legumes are rich in lysine, so the two go well together: rice and beans, bread and lentils."
+fact.legumes: Which essential amino acid is usually the limiting one in legumes?
+fact.legumes.note: Legumes are short of methionine, and of sulfur-containing amino acids in general. Cereals make up for it.
+fact.startCodon: Which amino acid does the start codon AUG stand for?
+fact.startCodon.note: Protein synthesis starts with methionine, which is often cut off again later.
+fact.collagen: Which amino acid is every third one in the triple helix of collagen?
+fact.collagen.note: Only glycine, whose side chain is a single hydrogen, fits into the middle of the helix.
+
+set.bcaa: Which of these is a branched-chain amino acid (BCAA)?
+set.sulfur: Which of these contains sulfur?
+set.ketogenicOnly: Which of these is only ketogenic?
+set-members: "All of them: {$members}."
+
+intro.title: A new amino acid
+intro.next: Continue
+ask.name: Which amino acid is this?
+ask.structure: Which structure belongs to it?
+ask.code3: What is its three-letter code?
+ask.code1: What is its one-letter code?
+ask.class: What kind of side chain does it have?
+ask.essential: Is it essential?
+ask.fate: What can the body turn it into?
+hint.fate: "Glucogenic: into glucose. Ketogenic: into ketone bodies or fatty acids."
+hint.essential3: "Essential: must come from food. Conditionally essential: only in some situations, such as illness or growth."
+hint.essential2: "Essential: must come from food."
+type.name: Type its name
+type.code3: Type its three-letter code
+type.code1: Type its one-letter code
+type.giveUp: Show the answer
+check: Check
+next: Next
+structure: "Structural formula, {$formula}"
+sideChain: "Side chain {$number}"
+
+sort.class: Sort by side chain
+sort.essential: Sort by essentiality
+sort.fate: Sort by what the body can turn them into
+sort.help: Pick an amino acid, then a group.
+sort.tray: To sort
+sort.place: "Put into {$group}"
+sort.belongs: "belongs to {$group}"
+sort.result: "{$right} of {$total} right"
+
+peptide.code1: Which amino acids are in this peptide?
+peptide.name: Which peptide has these side chains?
+peptide.help: The dot marks the α-carbon.
+
+feedback.right: Right.
+feedback.wrong: Not quite.
+feedback.answer: Right answer
+feedback.picked: Your answer
+
+overview.title: Overview
+overview.help: How likely you are to remember each item now, in percent. An empty box has not come up yet.
+overview.acid: Amino acid
+overview.name: Structure
+overview.code3: 3 letters
+overview.code1: 1 letter
+overview.class: Side chain
+overview.essential: Essential
+overview.fate: Metabolism
+overview.more: Facts and groups
+overview.unseen: not yet asked
+
+settings.title: Settings
+settings.scheme: Essentiality
+settings.three: "Three groups: essential, conditionally essential, nonessential"
+settings.two: "Two groups: essential, nonessential"
+settings.drawing: Structures
+settings.skeletal: Skeletal formulas
+settings.fischer: With carbons and hydrogens written out

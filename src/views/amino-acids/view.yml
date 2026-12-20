@@ -1,0 +1,17 @@
+title: Amino Acids
+description: Learn the 20 amino acids by structure, name, codes, side chain, essentiality and metabolism, with spaced repetition.
+tags: [chemistry, biochemistry, nutrition]
+libraries: [theadoc/srs, ts-fsrs]
+setup: none
+settings: inline
+previewReady: "#stage .structure"
+signals:
+  emits:
+    - ns: wikidata
+      when: a question about an amino acid is answered; score 2 if right and fast, 1 if right, -2 if wrong
+    - ns: topic
+      when: a question is answered, scored the same way; unscored when a new amino acid is introduced
+translations:
+  de:
+    title: "Aminosäuren"
+    description: "Lerne die 20 Aminosäuren mit Struktur, Namen, Codes, Seitenkette, Essentialität und Stoffwechsel, mit verteilter Wiederholung."

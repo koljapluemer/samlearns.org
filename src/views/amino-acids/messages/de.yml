@@ -1,0 +1,123 @@
+aa.Gly: Glycin
+aa.Ala: Alanin
+aa.Val: Valin
+aa.Leu: Leucin
+aa.Ile: Isoleucin
+aa.Ser: Serin
+aa.Thr: Threonin
+aa.Cys: Cystein
+aa.Met: Methionin
+aa.Asp: Asparaginsäure
+aa.Glu: Glutaminsäure
+aa.Asn: Asparagin
+aa.Gln: Glutamin
+aa.Lys: Lysin
+aa.Arg: Arginin
+aa.His: Histidin
+aa.Phe: Phenylalanin
+aa.Tyr: Tyrosin
+aa.Trp: Tryptophan
+aa.Pro: Prolin
+aa.Asp.also: Aspartat
+aa.Glu.also: Glutamat
+
+class.nonpolar: Unpolar
+class.aromatic: Aromatisch
+class.polar: Polar, ungeladen
+class.basic: Basisch
+class.acidic: Sauer
+essential.essential: Essentiell
+essential.conditional: Bedingt essentiell
+essential.nonessential: Nicht essentiell
+fate.glucogenic: Nur glucogen
+fate.ketogenic: Nur ketogen
+fate.both: Beides
+
+fact.serotonin: Aus welcher Aminosäure bildet der Körper Serotonin?
+fact.serotonin.note: Tryptophan wird zu 5-Hydroxytryptophan und dann zu Serotonin. Aus Serotonin entsteht wiederum Melatonin.
+fact.niacin: Aus welcher Aminosäure kann der Körper einen Teil seines Niacins (Vitamin B3) selbst herstellen?
+fact.niacin.note: Etwa 60 mg Tryptophan ergeben 1 mg Niacin. Fehlt beides in der Nahrung, kann Pellagra entstehen.
+fact.catecholamines: Welche Aminosäure ist der direkte Ausgangsstoff für Dopamin, Noradrenalin und Adrenalin?
+fact.catecholamines.note: Tyrosin wird zu L-DOPA, dann zu Dopamin, Noradrenalin und Adrenalin.
+fact.thyroid: Schilddrüsenhormone bestehen aus Iod und welcher Aminosäure?
+fact.thyroid.note: Tyrosine im Protein Thyreoglobulin nehmen Iod auf und werden paarweise zu T4 und T3 verknüpft.
+fact.histamine: Aus welcher Aminosäure entsteht Histamin?
+fact.histamine.note: Histidin verliert seine Carboxygruppe als CO₂. Dasselbe tun Bakterien in verdorbenem Fisch.
+fact.pku: Welche Aminosäure können Menschen mit Phenylketonurie (PKU) kaum abbauen?
+fact.pku.note: Das Enzym, das Phenylalanin in Tyrosin umwandelt, arbeitet nicht richtig. Der Süßstoff Aspartam enthält Phenylalanin und trägt deshalb einen Warnhinweis.
+fact.gaba: Welche Aminosäure wird direkt in den Neurotransmitter GABA umgewandelt?
+fact.gaba.note: Glutamat, der wichtigste erregende Botenstoff im Gehirn, verliert eine Carboxygruppe und wird zu GABA, dem wichtigsten hemmenden.
+fact.nitricOxide: Aus welcher Aminosäure bildet der Körper Stickstoffmonoxid, das die Blutgefäße weitet?
+fact.nitricOxide.note: Die Stickstoffmonoxid-Synthase wandelt Arginin in Citrullin und Stickstoffmonoxid um.
+fact.cereals: Welche essentielle Aminosäure ist in Getreide meist die limitierende?
+fact.cereals.note: "Limitierend heißt: gemessen am Bedarf am knappsten. Hülsenfrüchte sind reich an Lysin, deshalb ergänzen sich beide gut, etwa Reis und Bohnen oder Brot und Linsen."
+fact.legumes: Welche essentielle Aminosäure ist in Hülsenfrüchten meist die limitierende?
+fact.legumes.note: Hülsenfrüchte enthalten wenig Methionin und allgemein wenig schwefelhaltige Aminosäuren. Getreide gleicht das aus.
+fact.startCodon: Für welche Aminosäure steht das Startcodon AUG?
+fact.startCodon.note: Die Proteinsynthese beginnt mit Methionin, das später oft wieder abgespalten wird.
+fact.collagen: Welche Aminosäure steht in der Tripelhelix des Kollagens an jeder dritten Stelle?
+fact.collagen.note: Nur Glycin, dessen Seitenkette ein einzelnes Wasserstoffatom ist, passt in die Mitte der Helix.
+
+set.bcaa: Welche davon ist eine verzweigtkettige Aminosäure (BCAA)?
+set.sulfur: Welche davon enthält Schwefel?
+set.ketogenicOnly: Welche davon ist nur ketogen?
+set-members: "Alle zusammen: {$members}."
+
+intro.title: Eine neue Aminosäure
+intro.next: Weiter
+ask.name: Welche Aminosäure ist das?
+ask.structure: Welche Struktur gehört dazu?
+ask.code3: Wie lautet der Dreibuchstabencode?
+ask.code1: Wie lautet der Einbuchstabencode?
+ask.class: Was für eine Seitenkette hat sie?
+ask.essential: Ist sie essentiell?
+ask.fate: In was kann der Körper sie umwandeln?
+hint.fate: "Glucogen: in Glucose. Ketogen: in Ketonkörper oder Fettsäuren."
+hint.essential3: "Essentiell: muss aus der Nahrung kommen. Bedingt essentiell: nur in manchen Situationen, etwa bei Krankheit oder im Wachstum."
+hint.essential2: "Essentiell: muss aus der Nahrung kommen."
+type.name: Schreibe den Namen
+type.code3: Schreibe den Dreibuchstabencode
+type.code1: Schreibe den Einbuchstabencode
+type.giveUp: Antwort zeigen
+check: Prüfen
+next: Weiter
+structure: "Strukturformel, {$formula}"
+sideChain: "Seitenkette {$number}"
+
+sort.class: Sortiere nach Seitenkette
+sort.essential: Sortiere nach Essentialität
+sort.fate: Sortiere danach, in was der Körper sie umwandeln kann
+sort.help: Wähle eine Aminosäure, dann eine Gruppe.
+sort.tray: Zu sortieren
+sort.place: "In {$group} legen"
+sort.belongs: "gehört zu: {$group}"
+sort.result: "{$right} von {$total} richtig"
+
+peptide.code1: Welche Aminosäuren stecken in diesem Peptid?
+peptide.name: Welches Peptid hat diese Seitenketten?
+peptide.help: Der Punkt ist das α-Kohlenstoffatom.
+
+feedback.right: Richtig.
+feedback.wrong: Nicht ganz.
+feedback.answer: Richtige Antwort
+feedback.picked: Deine Antwort
+
+overview.title: Übersicht
+overview.help: Wie wahrscheinlich du dich jetzt an etwas erinnerst, in Prozent. Leere Felder kamen noch nicht vor.
+overview.acid: Aminosäure
+overview.name: Struktur
+overview.code3: 3 Buchst.
+overview.code1: 1 Buchst.
+overview.class: Seitenkette
+overview.essential: Essentiell
+overview.fate: Stoffwechsel
+overview.more: Fakten und Gruppen
+overview.unseen: noch nicht gefragt
+
+settings.title: Einstellungen
+settings.scheme: Essentialität
+settings.three: "Drei Gruppen: essentiell, bedingt essentiell, nicht essentiell"
+settings.two: "Zwei Gruppen: essentiell, nicht essentiell"
+settings.drawing: Strukturen
+settings.skeletal: Skelettformeln
+settings.fischer: Mit ausgeschriebenen Kohlenstoff- und Wasserstoffatomen

@@ -1,0 +1,8 @@
+title: Egyptian Arabic numbers
+kind: number-words
+source: Number words from 0 to 100 compiled for samlearns.org, checked against Omniglot
+sourceUrl: https://omniglot.com/language/numbers/arabic_egyptian.htm
+license: CC0 1.0
+licenseUrl: https://creativecommons.org/publicdomain/zero/1.0/
+notice: Built by scripts/number-words/build.mjs.
+meta: { language: arz, name: Egyptian Arabic, lang: arz, dir: rtl }

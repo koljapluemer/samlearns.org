@@ -5,4 +5,4 @@ sourceUrl: https://omniglot.com/language/numbers/arabic_egyptian.htm
 license: CC0 1.0
 licenseUrl: https://creativecommons.org/publicdomain/zero/1.0/
 notice: Built by scripts/number-words/build.mjs.
-meta: { language: arz, name: Egyptian Arabic, lang: arz, dir: rtl }
+meta: { language: arz, name: Egyptian Arabic, lang: arz, dir: rtl, digits: "٠١٢٣٤٥٦٧٨٩" }

@@ -5,10 +5,9 @@
 // tokens in spoken order, and its rule if it has one. All quirks of a
 // language belong here: what reads the data knows only parts and numbers.
 
-/** @typedef {{ id: string, text: string, value?: number, like?: string, rule?: true, hint?: string }} Part */
-/** @typedef {{ part: string, text: string }} Token */
-/** @typedef {{ n: number, text: string, tokens: Token[], rule?: string, also?: { text: string, tokens: Token[] }[], hint?: string }} Entry */
-/** @typedef {{ parts: Part[], numbers: Entry[] }} NumberWords */
+/** @typedef {import('../../src/views/number-words/model.mjs').Part} Part */
+/** @typedef {import('../../src/views/number-words/model.mjs').Token} Token */
+/** @typedef {import('../../src/views/number-words/model.mjs').NumberWords} NumberWords */
 /** @typedef {{ tokens: Token[], rule?: string, text?: string, also?: { text: string, tokens: Token[] }[] }} Built */
 
 const TENS = [20, 30, 40, 50, 60, 70, 80, 90];

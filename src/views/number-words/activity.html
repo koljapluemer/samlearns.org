@@ -1,0 +1,54 @@
+<main>
+  <section id="stage" aria-labelledby="prompt">
+    <h1 id="prompt" tabindex="-1"></h1>
+    <div id="exercise"></div>
+    <div id="feedback" role="status"></div>
+    <button type="button" id="next" class="primary" data-i18n="next" hidden></button>
+  </section>
+  <section id="overview" aria-labelledby="overview-title" hidden>
+    <h2 id="overview-title"></h2>
+    <p id="summary"></p>
+    <div id="grid"></div>
+    <ul id="legend">
+      <li class="high" data-i18n="legend.known"></li>
+      <li class="high unseen" data-i18n="legend.unseen"></li>
+      <li class="middle" data-i18n="legend.learning"></li>
+      <li data-i18n="legend.closed"></li>
+    </ul>
+    <div id="looked-up" role="status"></div>
+  </section>
+  <details id="settings" data-vizint-settings-inline>
+    <summary data-i18n="settings.title"></summary>
+    <fieldset>
+      <legend data-i18n="settings.practise"></legend>
+      <label><input type="radio" name="tasks" value="both"> <span data-i18n="settings.both"></span></label>
+      <label><input type="radio" name="tasks" value="read"> <span data-i18n="settings.read"></span></label>
+      <label><input type="radio" name="tasks" value="say"> <span data-i18n="settings.say"></span></label>
+    </fieldset>
+    <fieldset id="script" hidden>
+      <legend data-i18n="settings.script"></legend>
+      <label><input type="checkbox" name="hints"> <span data-i18n="settings.hints"></span></label>
+      <label><input type="checkbox" name="digits"> <span id="digits-label"></span></label>
+    </fieldset>
+  </details>
+  <footer>
+    <button type="button" data-vizint-open-setup aria-controls="theadoc-setup" data-i18n="setup.open"></button>
+    <div id="credits"></div>
+  </footer>
+</main>
+
+<dialog id="theadoc-setup" data-vizint-setup aria-labelledby="theadoc-setup-title">
+  <h2 id="theadoc-setup-title" data-i18n="setup.title"></h2>
+  <p data-i18n="setup.help"></p>
+  <div class="theadoc-setup-actions">
+    <button type="button" data-vizint-resume hidden></button>
+    <button type="button" data-vizint-change data-i18n="setup.change" hidden></button>
+  </div>
+  <form>
+    <fieldset data-vizint-choices><legend data-i18n="setup.language"></legend></fieldset>
+    <div class="theadoc-setup-actions">
+      <button type="submit" data-i18n="setup.start"></button>
+    </div>
+  </form>
+  <button type="button" data-vizint-close data-i18n="setup.cancel" hidden></button>
+</dialog>

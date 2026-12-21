@@ -1,0 +1,56 @@
+loading: Loading the numbers…
+load.failed: Could not load the numbers.
+next: Next
+
+setup.title: Numbers in which language?
+setup.help: You learn the words and rules the numbers are made of. The rest you can work out, even numbers you have never seen.
+setup.language: Language
+setup.start: Start
+setup.change: Change
+setup.cancel: Cancel
+setup.open: Change language
+
+intro.word: A new word
+intro.form: The same number, another form
+intro.rule: How these numbers are put together
+intro.digit: A new digit
+intro.like: Compare {$word} ({$value})
+intro.done: Got it
+
+ask.read: Which number is this?
+ask.say: Build this number
+ask.digit: Which digit is this?
+typed: Your number
+key.delete: Delete the last digit
+check: Check
+unknown: I don’t know
+built: Your answer
+tiles: Words to choose from
+tile.remove: Remove {$word}
+
+right: Right
+wrong: Not quite
+answer: The answer
+answer.typed: You typed {$n}
+answer.joined: You have the right words, but they go together differently.
+
+overview.read: What you can understand
+overview.say: What you can build
+overview.count: |-
+  .input {$count :number}
+  .input {$unseen :number}
+  {{{$count} of 101 numbers, {$unseen} of them without having seen them}}
+overview.help: Pick a number to look it up.
+legend.known: known
+legend.unseen: never shown, but you can work it out
+legend.learning: still learning
+legend.closed: not yet
+
+settings.title: Settings
+settings.practise: Practise
+settings.both: Understanding and building
+settings.read: Only understanding
+settings.say: Only building
+settings.script: Arabic script
+settings.hints: Show the pronunciation with each word
+settings.digits: Learn the digits {$digits} too

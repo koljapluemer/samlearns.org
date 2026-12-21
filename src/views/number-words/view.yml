@@ -1,0 +1,21 @@
+title: Number words
+description: Understand and build the numbers from 0 to 100 in another language, from the few words and rules they are made of.
+tags: [languages, vocabulary, numbers]
+libraries: [theadoc/srs, ts-fsrs]
+datasets:
+  words:
+    kind: number-words
+    label: Language
+    options: [number-words-vie, number-words-arz, number-words-arb, number-words-ita]
+setup: screen
+settings: inline
+previewReady: "#exercise .breakdown"
+previewHash: "#words=number-words-arz"
+signals:
+  emits:
+    - ns: topic
+      when: a number is understood or built; score 2 if right and fast, 1 if right, -2 if wrong
+translations:
+  de:
+    title: "Zahlwörter"
+    description: "Verstehe und bilde die Zahlen von 0 bis 100 in einer anderen Sprache, aus den wenigen Wörtern und Regeln, aus denen sie bestehen."

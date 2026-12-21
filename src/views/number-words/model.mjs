@@ -1,24 +1,22 @@
 // The learner model for number words. What is scheduled is not numbers but the
 // parts they are built from: words, other forms of words, and the rules that
 // join them. So whoever knows 30, 4 and how to join them knows 34, seen or not.
-// Nothing here depends on the language; see languages.mjs for the data.
+// Nothing here depends on the language; the data comes from scripts/number-words/.
 //
 // Events keep only the raw answer. What it says about which part is worked
 // out in `replay`, so that this can change and old histories still count.
-//
-// This moves into the view's folder once there is a view.
 import { State } from 'ts-fsrs';
 import { isDue, retrievability, review } from 'theadoc/srs';
 
-/** @typedef {import('./languages.mjs').NumberWords} NumberWords */
-/** @typedef {import('./languages.mjs').Entry} Entry */
-/** @typedef {import('./languages.mjs').Part} Part */
-/** @typedef {import('./languages.mjs').Token} Token */
+/** A word, another form of a word, or a rule. `like` names a part it resembles. @typedef {{ id: string, text: string, value?: number, like?: string, rule?: true, hint?: string }} Part */
+/** @typedef {{ part: string, text: string }} Token */
+/** `tokens` in spoken order; `also` holds other accepted forms. @typedef {{ n: number, text: string, tokens: Token[], rule?: string, also?: { text: string, tokens: Token[] }[], hint?: string }} Entry */
+/** @typedef {{ parts: Part[], numbers: Entry[] }} NumberWords */
 /** @typedef {import('theadoc/srs').Card} Card */
 /** @typedef {import('theadoc/srs').Score} Score */
 /** `read`: from the word to the digits. `say`: from the digits to the word. @typedef {'read' | 'say'} Task */
 /** The number typed, the tiles laid in order, or null for "don't know". @typedef {number | Token[] | null} Answer */
-/** @typedef {{ at: string, data?: Record<string, any> }} Event `data` is `{ dataset, task, n, answer, fast }` */
+/** `data` is `{ dataset, task, n, answer, fast }`. @typedef {{ at: number | string, data?: Record<string, any> }} Event */
 /** @typedef {{ parts: Map<string, Part>, numbers: Map<number, Entry>, partsOf: Map<number, string[]>, withPart: Map<string, number[]> }} Deck */
 /**
  * Cards are keyed `task/part`, or `task/=n` for a number that has its own.
@@ -173,6 +171,13 @@ export function replay(events, deck, dataset) {
     seen.add(`${task}/${n}`);
   }
   return progress;
+}
+
+/** Whether something is due, may have been a slip, or was never met. @param {Deck} deck @param {Progress} progress @param {Task} task @param {Date} now */
+export function isWaiting(deck, { cards, strikes }, task, now) {
+  return [...deck.parts.keys()].some(id => !cards.has(`${task}/${id}`))
+    || [...cards].some(([key, card]) => key.startsWith(`${task}/`) && isDue(card, now))
+    || [...strikes.keys()].some(key => key.startsWith(`${task}/`));
 }
 
 /**

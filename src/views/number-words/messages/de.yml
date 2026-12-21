@@ -1,0 +1,56 @@
+loading: Zahlen werden geladen …
+load.failed: Die Zahlen konnten nicht geladen werden.
+next: Weiter
+
+setup.title: Zahlen in welcher Sprache?
+setup.help: Du lernst die Wörter und Regeln, aus denen die Zahlen bestehen. Den Rest kannst du dir erschließen, auch Zahlen, die du noch nie gesehen hast.
+setup.language: Sprache
+setup.start: Start
+setup.change: Ändern
+setup.cancel: Abbrechen
+setup.open: Sprache ändern
+
+intro.word: Ein neues Wort
+intro.form: Dieselbe Zahl in anderer Form
+intro.rule: So werden diese Zahlen zusammengesetzt
+intro.digit: Eine neue Ziffer
+intro.like: Vergleiche {$word} ({$value})
+intro.done: Verstanden
+
+ask.read: Welche Zahl ist das?
+ask.say: Bilde diese Zahl
+ask.digit: Welche Ziffer ist das?
+typed: Deine Zahl
+key.delete: Letzte Ziffer löschen
+check: Prüfen
+unknown: Weiß ich nicht
+built: Deine Antwort
+tiles: Wörter zur Auswahl
+tile.remove: "{$word} entfernen"
+
+right: Richtig
+wrong: Nicht ganz
+answer: Die Lösung
+answer.typed: Du hast {$n} eingegeben
+answer.joined: Die Wörter stimmen, aber sie werden anders zusammengesetzt.
+
+overview.read: Was du verstehen kannst
+overview.say: Was du bilden kannst
+overview.count: |-
+  .input {$count :number}
+  .input {$unseen :number}
+  {{{$count} von 101 Zahlen, davon {$unseen}, ohne sie gesehen zu haben}}
+overview.help: Wähle eine Zahl, um sie nachzuschlagen.
+legend.known: bekannt
+legend.unseen: nie gezeigt, aber für dich erschließbar
+legend.learning: noch am Lernen
+legend.closed: noch nicht
+
+settings.title: Einstellungen
+settings.practise: Üben
+settings.both: Verstehen und Bilden
+settings.read: Nur Verstehen
+settings.say: Nur Bilden
+settings.script: Arabische Schrift
+settings.hints: Aussprache bei jedem Wort anzeigen
+settings.digits: Auch die Ziffern {$digits} lernen

@@ -41,7 +41,7 @@ export async function check(name, run, { expectedErrors } = {}) {
   page.on('request', request => requests.push(request.url()));
   try {
     await run(page, { errors, requests });
-    assert.deepEqual(errors.filter(error => !expectedErrors?.test(error) && !/^Permissions policy violation: focus-without-user-activation is not allowed in this document\. .*\/(history-map|world-map|tatoeba-reading|minimal-pairs-practice)\/view\.html$/.test(error)), []);
+    assert.deepEqual(errors.filter(error => !expectedErrors?.test(error) && !/^Permissions policy violation: focus-without-user-activation is not allowed in this document\. .*\/(history-map|world-map|tatoeba-reading|minimal-pairs-practice|number-words)\/view\.html(?:\?lang=[\w-]+)?$/.test(error)), []);
     console.log(`✔ ${name}`);
   } catch (error) {
     failures++;

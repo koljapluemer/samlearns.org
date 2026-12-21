@@ -3,7 +3,8 @@ import { readFileSync } from 'node:fs';
 import test from 'node:test';
 import { fileOf, serialize } from './number-words/build.mjs';
 import { languages, samples } from './number-words/languages.mjs';
-import { KNOWN, deckOf, evidence, isRight, isSettled, next, numberKnown, replay } from './number-words/model.mjs';
+import { KNOWN, deckOf, evidence, isRight, isSettled, next, numberKnown, replay } from '../src/views/number-words/model.mjs';
+import { tilesFor } from '../src/views/number-words/tiles.mjs';
 
 /** @type {Record<string, string[]>} */
 const cldr = JSON.parse(readFileSync(new URL('number-words/cldr.json', import.meta.url), 'utf8'));
@@ -11,7 +12,7 @@ const all = { ...languages, fra: samples.fra, hin: () => samples.hin(cldr.hin) }
 const decks = Object.fromEntries(Object.entries(all).map(([code, build]) => [code, deckOf(build())]));
 const start = Date.UTC(2026, 0, 1);
 const MINUTE = 60_000, DAY = 1440 * MINUTE;
-/** @param {number} n @param {import('./number-words/model.mjs').Answer} answer @param {number} at ms after the start @param {'read' | 'say'} [task] */
+/** @param {number} n @param {import('../src/views/number-words/model.mjs').Answer} answer @param {number} at ms after the start @param {'read' | 'say'} [task] */
 const event = (n, answer, at, task = 'read') => ({ at: new Date(start + at).toISOString(), data: { dataset: 'd', task, n, answer } });
 /** @param {string} code @param {number} n */
 const tokens = (code, n) => decks[code].numbers.get(n)?.tokens ?? [];
@@ -132,7 +133,7 @@ function course(code, days) {
   const random = () => (seed = seed * 16807 % 2147483647) / 2147483647;
   /** @type {ReturnType<typeof event>[]} */
   const events = [];
-  /** @type {import('./number-words/model.mjs').Choice[]} */
+  /** @type {import('../src/views/number-words/model.mjs').Choice[]} */
   const choices = [];
   for (let day = 0; day < days; day++) {
     for (let i = 0; i < 40; i++) {
@@ -180,4 +181,25 @@ test('an irregular language is learned number by number', () => {
   const { deck, progress } = course('hin', 7);
   assert.deepEqual([...progress.cards.keys()].filter(key => key.startsWith('read/')).length, [...progress.seen].filter(key => key.startsWith('read/')).length);
   assert.ok(progress.cards.size > 20 && deck.parts.size === 101);
+});
+
+test('tiles hold the number, repeats included, and close mistakes', () => {
+  for (const [code, deck] of Object.entries(decks)) {
+    for (const [n, { tokens: own }] of deck.numbers) {
+      const tiles = tilesFor(deck, n);
+      const left = [...tiles];
+      for (const token of own) {
+        const index = left.findIndex(({ part, text }) => part === token.part && text === token.text);
+        assert.ok(index >= 0, `${code} ${n}`);
+        left.splice(index, 1);
+      }
+      assert.equal(left.length, 4);
+      assert.equal(new Set([...own, ...left].map(({ text }) => text)).size, new Set(own.map(({ text }) => text)).size + 4, `${code} ${n}: no tile looks like another`);
+    }
+  }
+  const texts = (/** @type {string} */ code, /** @type {number} */ n) => tilesFor(decks[code], n).map(({ text }) => text);
+  assert.equal(texts('vie', 33).filter(text => text === 'ba').length, 2);
+  assert.ok(texts('vie', 25).includes('năm'));
+  assert.ok(texts('ita', 21).includes('venti'));
+  assert.ok(texts('arz', 3).includes('تلاتين'));
 });

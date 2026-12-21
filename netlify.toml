@@ -18,7 +18,7 @@
     Content-Type = "application/manifest+json"
 
 # Addresses of the sam-learns app that had this domain before. What has no
-# counterpart here opens there; drop a redirect once its view exists.
+# counterpart here goes to the homepage.
 [[redirects]]
   from = "/learn-flags/*"
   to = "/flags-practice/"
@@ -31,75 +31,75 @@
 
 [[redirects]]
   from = "/20-words/*"
-  to = "https://samlearns-old.netlify.app/20-words/:splat"
+  to = "/"
   status = 302
 
 [[redirects]]
   from = "/al-kutshina/*"
-  to = "https://samlearns-old.netlify.app/al-kutshina/:splat"
+  to = "/"
   status = 302
 
 [[redirects]]
   from = "/ancient-greek-alphabet/*"
-  to = "https://samlearns-old.netlify.app/ancient-greek-alphabet/:splat"
+  to = "/"
   status = 302
 
 [[redirects]]
   from = "/arabicnumbers/*"
-  to = "https://samlearns-old.netlify.app/arabicnumbers/:splat"
+  to = "/"
   status = 302
 
 [[redirects]]
   from = "/currency-conversion-practice/*"
-  to = "https://samlearns-old.netlify.app/currency-conversion-practice/:splat"
+  to = "/"
   status = 302
 
 [[redirects]]
   from = "/egyptiansentences/*"
-  to = "https://samlearns-old.netlify.app/egyptiansentences/:splat"
+  to = "/"
   status = 302
 
 [[redirects]]
   from = "/hebrewscript/*"
-  to = "https://samlearns-old.netlify.app/hebrewscript/:splat"
+  to = "/"
   status = 302
 
 [[redirects]]
   from = "/infinitesentences/*"
-  to = "https://samlearns-old.netlify.app/infinitesentences/:splat"
+  to = "/"
   status = 302
 
 [[redirects]]
   from = "/just-flashcards/*"
-  to = "https://samlearns-old.netlify.app/just-flashcards/:splat"
+  to = "/"
   status = 302
 
 [[redirects]]
   from = "/quotes/*"
-  to = "https://samlearns-old.netlify.app/quotes/:splat"
+  to = "/"
   status = 302
 
 [[redirects]]
   from = "/saetze/*"
-  to = "https://samlearns-old.netlify.app/saetze/:splat"
+  to = "/"
   status = 302
 
 [[redirects]]
   from = "/simplify-expressions/*"
-  to = "https://samlearns-old.netlify.app/simplify-expressions/:splat"
+  to = "/"
   status = 302
 
 [[redirects]]
   from = "/top-vocab/*"
-  to = "https://samlearns-old.netlify.app/top-vocab/:splat"
+  to = "/"
   status = 302
 
 [[redirects]]
   from = "/triangle-congruence/*"
-  to = "https://samlearns-old.netlify.app/triangle-congruence/:splat"
+  to = "/"
   status = 302
 
 [[redirects]]
   from = "/with-videos/*"
-  to = "https://samlearns-old.netlify.app/with-videos/:splat"
+  to = "/"
   status = 302

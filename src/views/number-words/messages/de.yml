@@ -18,12 +18,18 @@ intro.like: Vergleiche {$word} ({$value})
 intro.done: Verstanden
 
 ask.read: Welche Zahl ist das?
+ask.hear: Welche Zahl hörst du?
 ask.say: Bilde diese Zahl
 ask.digit: Welche Ziffer ist das?
 typed: Deine Zahl
 key.delete: Letzte Ziffer löschen
 check: Prüfen
 unknown: Weiß ich nicht
+play: Abspielen
+listen: "{$n} anhören"
+audio.start: Drücke auf Abspielen, um die Zahl zu hören.
+audio.failed: Die Aufnahme konnte nicht abgespielt werden. Drücke auf Abspielen, um es noch einmal zu versuchen.
+audio.none: Die Aufnahmen sind gerade nicht verfügbar, deshalb gibt es keine Hörfragen.
 built: Deine Antwort
 tiles: Wörter zur Auswahl
 tile.remove: "{$word} entfernen"
@@ -34,23 +40,22 @@ answer: Die Lösung
 answer.typed: Du hast {$n} eingegeben
 answer.joined: Die Wörter stimmen, aber sie werden anders zusammengesetzt.
 
-overview.read: Was du verstehen kannst
-overview.say: Was du bilden kannst
+overview.title: Was du kannst
+skill.read: Lesen
+skill.hear: Hören
+skill.say: Bilden
 overview.count: |-
   .input {$count :number}
   .input {$unseen :number}
-  {{{$count} von 101 Zahlen, davon {$unseen}, ohne sie gesehen zu haben}}
+  {{{$count} von 101 Zahlen, davon {$unseen} nie geübt}}
 overview.help: Wähle eine Zahl, um sie nachzuschlagen.
 legend.known: bekannt
-legend.unseen: nie gezeigt, aber für dich erschließbar
+legend.unseen: nie geübt, aber für dich erschließbar
 legend.learning: noch am Lernen
 legend.closed: noch nicht
 
 settings.title: Einstellungen
 settings.practise: Üben
-settings.both: Verstehen und Bilden
-settings.read: Nur Verstehen
-settings.say: Nur Bilden
 settings.script: Arabische Schrift
 settings.hints: Aussprache bei jedem Wort anzeigen
 settings.digits: Auch die Ziffern {$digits} lernen

@@ -1,0 +1,8 @@
+title: Italian numbers, spoken
+kind: number-audio
+source: Recordings by XANA000, Lingua Libre
+sourceUrl: https://commons.wikimedia.org/wiki/Category:Lingua_Libre_pronunciation-ita
+license: CC0 1.0
+licenseUrl: https://creativecommons.org/publicdomain/zero/1.0/
+notice: Recorded by XANA000 for Lingua Libre, from Wikimedia Commons; trimmed and evened out by scripts/number-words/audio.mjs.
+meta: { language: ita }

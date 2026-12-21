@@ -1,8 +1,10 @@
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { readFileSync, readdirSync } from 'node:fs';
 import test from 'node:test';
+import { sources } from './number-words/audio.mjs';
 import { fileOf, serialize } from './number-words/build.mjs';
 import { languages, samples } from './number-words/languages.mjs';
+import { spoken } from './number-words/spoken.mjs';
 import { KNOWN, deckOf, evidence, isRight, isSettled, next, numberKnown, replay } from '../src/views/number-words/model.mjs';
 import { tilesFor } from '../src/views/number-words/tiles.mjs';
 
@@ -12,7 +14,7 @@ const all = { ...languages, fra: samples.fra, hin: () => samples.hin(cldr.hin) }
 const decks = Object.fromEntries(Object.entries(all).map(([code, build]) => [code, deckOf(build())]));
 const start = Date.UTC(2026, 0, 1);
 const MINUTE = 60_000, DAY = 1440 * MINUTE;
-/** @param {number} n @param {import('../src/views/number-words/model.mjs').Answer} answer @param {number} at ms after the start @param {'read' | 'say'} [task] */
+/** @param {number} n @param {import('../src/views/number-words/model.mjs').Answer} answer @param {number} at ms after the start @param {import('../src/views/number-words/model.mjs').Task} [task] */
 const event = (n, answer, at, task = 'read') => ({ at: new Date(start + at).toISOString(), data: { dataset: 'd', task, n, answer } });
 /** @param {string} code @param {number} n */
 const tokens = (code, n) => decks[code].numbers.get(n)?.tokens ?? [];
@@ -145,7 +147,7 @@ function course(code, days) {
       assert.ok(choice.fresh.length <= 1, 'one new part at a time');
       choices.push(choice);
       const wrong = random() < 0.1;
-      events.push(event(choice.n, wrong ? null : choice.task === 'read' ? choice.n : tokens(code, choice.n), at, choice.task));
+      events.push(event(choice.n, wrong ? null : choice.task === 'say' ? tokens(code, choice.n) : choice.n, at, choice.task));
     }
   }
   return { deck, choices, progress: replay(events, deck, 'd'), now: new Date(start + (days - 1) * DAY + 10 * MINUTE) };
@@ -202,4 +204,25 @@ test('tiles hold the number, repeats included, and close mistakes', () => {
   assert.ok(texts('vie', 25).includes('năm'));
   assert.ok(texts('ita', 21).includes('venti'));
   assert.ok(texts('arz', 3).includes('تلاتين'));
+});
+
+test('every voice says every number', () => {
+  for (const [code, { voices }] of Object.entries(sources)) {
+    const files = new URL(`../src/datasets/number-audio-${code}/files/`, import.meta.url);
+    assert.deepEqual(JSON.parse(readFileSync(new URL('voices.json', files), 'utf8')), { voices: Object.keys(voices) });
+    for (const voice of Object.keys(voices)) {
+      assert.deepEqual(readdirSync(new URL(`audio/${voice}/`, files)).sort(), Array.from({ length: 101 }, (_, n) => `${n}.mp3`).sort(), `${code} ${voice}`);
+    }
+  }
+});
+
+test('Arabic is spoken with its vowels, and is otherwise the written word', () => {
+  // Doubled and vowelled spellings aside, Egyptian 13 is said with a shorter first vowel than it is written.
+  const bare = (/** @type {string} */ text) => text.replace(/[\u064b-\u0652 ]/gu, '');
+  for (const code of ['arz', 'arb']) {
+    for (const entry of decks[code].numbers.values()) {
+      if (code === 'arz' && entry.n === 13) continue;
+      assert.equal(bare(spoken(code, entry)), bare(entry.text), `${code} ${entry.n}`);
+    }
+  }
 });

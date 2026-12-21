@@ -26,6 +26,11 @@ button.primary:disabled { opacity: .5; }
 .shown strong { font-size: clamp(2rem, 9vw, 3.25rem); line-height: 1.35; font-weight: 600; }
 .actions { display: flex; flex-wrap: wrap; justify-content: center; gap: .6rem; }
 
+#play { min-height: 3.5rem; padding-inline: 1.5rem; font-size: 1.15rem; justify-self: center; }
+.listen { min-height: 2.25rem; padding: 0 .7rem; font-size: .9rem; }
+#skills { display: flex; flex-wrap: wrap; gap: .4rem; }
+#skills button { min-height: 2.25rem; padding: .2rem .8rem; }
+#skills button[aria-pressed="true"] { background: #254c86; border-color: transparent; color: white; }
 #typed { min-width: 6rem; min-height: 3.25rem; padding: .1rem .75rem; border-bottom: 3px solid #a3b4d4; font-size: 2rem; font-variant-numeric: tabular-nums; }
 #keypad { display: grid; grid-template-columns: repeat(3, minmax(4rem, 5.5rem)); gap: .4rem; }
 #keypad button { min-height: 3rem; font-size: 1.25rem; touch-action: manipulation; }

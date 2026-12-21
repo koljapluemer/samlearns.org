@@ -14,7 +14,7 @@ import { isDue, retrievability, review } from 'theadoc/srs';
 /** @typedef {{ parts: Part[], numbers: Entry[] }} NumberWords */
 /** @typedef {import('theadoc/srs').Card} Card */
 /** @typedef {import('theadoc/srs').Score} Score */
-/** `read`: from the word to the digits. `say`: from the digits to the word. @typedef {'read' | 'say'} Task */
+/** `read` and `hear`: from the written or spoken word to the digits. `say`: from the digits to the word. @typedef {'read' | 'hear' | 'say'} Task */
 /** The number typed, the tiles laid in order, or null for "don't know". @typedef {number | Token[] | null} Answer */
 /** `data` is `{ dataset, task, n, answer, fast }`. @typedef {{ at: number | string, data?: Record<string, any> }} Event */
 /** @typedef {{ parts: Map<string, Part>, numbers: Map<number, Entry>, partsOf: Map<number, string[]>, withPart: Map<string, number[]> }} Deck */
@@ -26,7 +26,7 @@ import { isDue, retrievability, review } from 'theadoc/srs';
  */
 /** @typedef {{ task: Task, n: number, fresh: string[] }} Choice `fresh`: parts to introduce first */
 
-export const TASKS = /** @type {const} */ (['read', 'say']);
+export const TASKS = /** @type {const} */ (['read', 'hear', 'say']);
 const DAY = 24 * 3600 * 1000;
 /** Numbers a rule must work on at first sight before it counts as learned. */
 const PROOF = 3;
@@ -39,8 +39,8 @@ const LEARNING = 0.6;
 /** Parts being learned at once, and how many are taken in the data's order before their use decides. */
 const MAX_UNSETTLED = 6;
 const WARM_UP = 5;
-/** Whether the learner has met less of one task than this share of the other. */
-const SAY_SHARE = 0.5;
+/** Hearing and building follow reading: each comes first while it has met less than this share of the parts read. */
+const FOLLOW = 0.5;
 
 /** @param {NumberWords} data @returns {Deck} */
 export function deckOf({ parts, numbers }) {
@@ -116,9 +116,9 @@ export function isSettled(deck, { cards, proof }, task, id) {
 export function partKnown(deck, progress, task, id, now) {
   const card = progress.cards.get(`${task}/${id}`);
   if (card) return isSettled(deck, progress, task, id) ? retrievability(card, now) : Math.min(LEARNING, retrievability(card, now));
-  // A part never met is easier when it resembles a known one, or was understood before it is said.
+  // A part never met is easier when it resembles a known one, or was read before it is heard or said.
   const like = deck.parts.get(id)?.like;
-  return Math.max(0.1, like && progress.cards.has(`${task}/${like}`) ? 0.4 : 0, task === 'say' && progress.cards.has(`read/${id}`) ? 0.3 : 0);
+  return Math.max(0.1, like && progress.cards.has(`${task}/${like}`) ? 0.4 : 0, task !== 'read' && progress.cards.has(`read/${id}`) ? 0.3 : 0);
 }
 
 /** The probability that a number is known now, whether or not it was ever shown. @param {Deck} deck @param {Progress} progress @param {Task} task @param {number} n @param {Date} now */
@@ -238,10 +238,14 @@ export function next(deck, progress, { recent = [], tasks = TASKS, now = new Dat
   const unsettled = mine.filter(({ task, id, card }) => id.startsWith('=') ? card.state !== State.Review : !isSettled(deck, progress, task, id)).length;
   if (unsettled < MAX_UNSETTLED) {
     const count = (/** @type {Task} */ task) => mine.filter(card => card.task === task && !card.id.startsWith('=')).length;
-    const order = tasks.length > 1 && count('say') < SAY_SHARE * count('read') ? ['say', 'read'] : ['read', 'say'];
-    for (const task of /** @type {Task[]} */ (order).filter(task => tasks.includes(task))) {
+    const reads = tasks.includes('read');
+    const others = tasks.filter(task => task !== 'read').sort((a, b) => count(a) - count(b));
+    const behind = reads ? others.filter(task => count(task) < FOLLOW * count('read')) : others;
+    /** @type {Task[]} */
+    const order = [...behind, ...reads ? /** @type {Task[]} */ (['read']) : [], ...others.filter(task => !behind.includes(task))];
+    for (const task of order) {
       const open = [...deck.parts.values()].filter(({ id, like }) => !started(task, id) && (!like || started(task, like))
-        && (task === 'read' || !tasks.includes('read') || isSettled(deck, progress, 'read', id)));
+        && (task === 'read' || !reads || isSettled(deck, progress, 'read', id)));
       // A rule not met yet does not hold a number back: it is about to come.
       const opens = (/** @type {string} */ id) => (deck.withPart.get(id) ?? [])
         .filter(n => freshOf(task, n).every(other => other === id || deck.parts.get(other)?.rule)).length;

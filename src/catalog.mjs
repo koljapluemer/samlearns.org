@@ -39,7 +39,8 @@ function datasetSlots(value) {
   if (!value || typeof value !== 'object' || Array.isArray(value)) throw new Error('Expected a datasets mapping');
   return Object.fromEntries(Object.entries(value).map(([name, slot]) => {
     if (!segment.test(name)) throw new Error(`Invalid dataset slot name ${name}`);
-    exactFields(slot, ['kind', 'label', 'options'], 'dataset slot');
+    exactFields(slot, ['kind', 'label', 'options', 'inline'], 'dataset slot');
+    if (slot.inline !== undefined && slot.inline !== false) throw new Error(`Expected inline: false, or no inline, for dataset slot ${name}`);
     if (typeof slot.label !== 'string' || !slot.label.trim()) throw new Error(`Expected a label for dataset slot ${name}`);
     if (!Array.isArray(slot.options) || !slot.options.length || new Set(slot.options).size !== slot.options.length) {
       throw new Error(`Expected unique options for dataset slot ${name}`);
@@ -49,7 +50,7 @@ function datasetSlots(value) {
       if (!dataset) throw new Error(`Unknown dataset ${id} in slot ${name}`);
       if (dataset.kind !== slot.kind) throw new Error(`Dataset ${id} is a ${dataset.kind}, not a ${slot.kind}`);
     }
-    return [name, { kind: slot.kind, label: slot.label, options: slot.options }];
+    return [name, { kind: slot.kind, label: slot.label, options: slot.options, inline: slot.inline !== false }];
   }));
 }
 

@@ -1,0 +1,8 @@
+title: Standard Arabic numbers, spoken
+kind: number-audio
+source: Synthetic speech by ElevenLabs
+sourceUrl: https://elevenlabs.io/
+license: ElevenLabs terms
+licenseUrl: https://elevenlabs.io/terms-of-use
+notice: Synthetic, spoken by the ElevenLabs voices Asmaa and Rawi. Made by scripts/number-words/audio.mjs.
+meta: { language: arb }

@@ -26,10 +26,12 @@ async function practised(page, code, numbers, ago = 0, task = 'read') {
     await storeEvent(page, { source, at: Date.now() - (back + ago) * DAY + step++ * 1000, about: [], score: 1, data: { dataset: `number-words-${code}`, task, n, answer } });
   }
 }
-/** Chooses what is practised, in the settings. */
-async function only(page, task) {
+/** Chooses the one skill that is practised, in the settings, without the digits in between. */
+async function only(page, task, digits = false) {
   await page.locator('#settings summary').click();
+  if (!digits && await page.locator('input[name="digits"]').isVisible()) await page.locator('input[name="digits"]').uncheck();
   await page.locator(`input[value="${task}"]`).check();
+  for (const other of ['read', 'hear', 'say']) if (other !== task) await page.locator(`input[value="${other}"]`).uncheck();
 }
 /** The number asked for by its word. */
 const asked = async (page, code) => {
@@ -64,7 +66,7 @@ await check('number-words: numbers never shown count as known, and a wrong part 
   await page.locator('#grid button').nth(100).waitFor();
   const cell = n => page.locator('#grid button').nth(n);
   assert.match(await cell(34).getAttribute('aria-label'), /known$/);
-  assert.match(await cell(44).getAttribute('aria-label'), /never shown/);
+  assert.match(await cell(44).getAttribute('aria-label'), /never practised/);
   assert.match(await cell(13).getAttribute('aria-label'), /not yet$/, 'resembling 3 is not enough');
   assert.match(await cell(75).getAttribute('aria-label'), /not yet$/);
   assert.match(await page.locator('#summary').textContent(), /^19 of 101 numbers, 15 of them/);
@@ -130,7 +132,7 @@ await check('number-words: Arabic digits are drilled, shared, and then used', as
     await storeEvent(page, { source, at: Date.now() - back * DAY + n * 1000, about: [], score: 1, data: { dataset: `digits/${digits}`, task: 'read', n, answer: n } });
   }
   await page.goto(url('arb'));
-  await only(page, 'say');
+  await only(page, 'say', true);
   await page.locator('#exercise .primary, #number').first().waitFor();
   if (!await page.locator('#number').count()) await page.locator('#exercise .primary').click();
   assert.match(await page.locator('#number').textContent(), /^[٠-٩]+$/);
@@ -155,4 +157,48 @@ await check('number-words: a new learner meets digits and words, on a phone and 
   }
   assert.ok(titles.has('A new word') && titles.has('A new digit'), [...titles].join());
   assert.deepEqual(requests.filter(request => /^https?:/.test(request)), []);
+  // The recordings are not in the copy.
+}, { expectedErrors: /number-audio-arz|net::ERR_FAILED/ });
+
+await check('number-words: a heard number is typed, and played again on request', async page => {
+  await page.addInitScript(() => {
+    window.played = [];
+    const play = HTMLMediaElement.prototype.play;
+    HTMLMediaElement.prototype.play = function () { window.played.push(this.src); return play.call(this); };
+  });
+  await practised(page, 'arz', [31, 42, 53, 34], 0, 'hear');
+  const before = (await own(page)).length;
+  await page.goto(url('arz'));
+  await page.locator('#grid button').nth(100).waitFor();
+  await only(page, 'hear');
+  assert.equal(await page.locator('input[value="hear"]').isChecked(), true);
+  // One skill has to stay.
+  await page.locator('input[value="hear"]').click();
+  assert.equal(await page.locator('input[value="hear"]').isChecked(), true);
+  for (let tries = 0; tries < 6 && !await page.locator('#play').count(); tries++) await page.locator('#exercise .primary').click();
+  assert.equal(await page.locator('#prompt').textContent(), 'Which number do you hear?');
+  assert.equal(await page.locator('#word').count(), 0, 'the word is not given away');
+  await page.waitForFunction(() => window.played.length > 0);
+  const [first] = await page.evaluate(() => window.played.slice(-1));
+  const count = await page.evaluate(() => window.played.length);
+  await page.locator('#play').click();
+  await page.waitForFunction(count => window.played.length > count, count);
+  assert.equal(await page.evaluate(() => window.played.at(-1)), first, 'the same voice again');
+  await page.locator('.actions button').first().click();
+  const event = (await stored(page, before + 1)).at(-1);
+  assert.equal(event.data.task, 'hear');
+  assert.equal(await page.locator('#feedback .listen').count(), 1);
+  await page.locator('#skills button[data-task="hear"]').click();
+  assert.match(await page.locator('#grid button').nth(44).getAttribute('aria-label'), /never practised|learning/);
 });
+
+await check('number-words: without the recordings there are no listening questions', async page => {
+  await page.route(/number-audio/, route => route.abort());
+  await practised(page, 'arz', [31, 42], 60, 'hear');
+  await page.goto(url('arz'));
+  await page.locator('#grid button').nth(100).waitFor();
+  await only(page, 'hear');
+  await page.locator('#audio-status', { hasText: 'not available' }).waitFor();
+  await page.locator('#exercise .primary').first().waitFor();
+  assert.equal(await page.locator('#play').count(), 0);
+}, { expectedErrors: /ERR_FAILED/ });

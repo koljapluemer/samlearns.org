@@ -63,8 +63,10 @@ async function viewDatasets(entry) {
   const ids = [...new Set(Object.values(entry.datasets).flatMap(slot => slot.options))];
   const packs = new Map(await Promise.all(ids.map(async id => [id, await publishPack(id)])));
   const inline = new Set();
+  // A slot can keep its packs out, such as recordings that few visitors need at once.
+  const separate = new Set(Object.values(entry.datasets).filter(slot => !slot.inline).flatMap(slot => slot.options));
   let remaining = inlineBudget;
-  for (const id of [...ids].sort((a, b) => packs.get(a).size - packs.get(b).size)) {
+  for (const id of ids.filter(id => !separate.has(id)).sort((a, b) => packs.get(a).size - packs.get(b).size)) {
     if (packs.get(id).size > remaining) break;
     inline.add(id);
     remaining -= packs.get(id).size;

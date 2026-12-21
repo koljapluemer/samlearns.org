@@ -52,7 +52,7 @@ For each option of each slot, the build gives the view:
 - the dataset's title and credits,
 - its sources: the site-relative URL, plus an absolute one when `VIZINT_PUBLIC_ORIGIN` is set.
 
-Small packs are also inlined into `view.html`, smallest first, up to `VIZINT_INLINE_BUDGET` bytes per view (default 1 MiB). An inlined pack is decoded only when it is selected, but it is downloaded with the page.
+Small packs are also inlined into `view.html`, smallest first, up to `VIZINT_INLINE_BUDGET` bytes per view (default 1 MiB). An inlined pack is decoded only when it is selected, but it is downloaded with the page. A slot with `inline: false` keeps its packs out, for data such as recordings that would weigh the page down for everyone.
 
 The runtime looks for a pack in this order:
 

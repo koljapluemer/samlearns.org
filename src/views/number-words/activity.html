@@ -6,7 +6,12 @@
     <button type="button" id="next" class="primary" data-i18n="next" hidden></button>
   </section>
   <section id="overview" aria-labelledby="overview-title" hidden>
-    <h2 id="overview-title"></h2>
+    <h2 id="overview-title" data-i18n="overview.title"></h2>
+    <div id="skills" role="group" aria-labelledby="overview-title">
+      <button type="button" data-task="read" data-i18n="skill.read"></button>
+      <button type="button" data-task="hear" data-i18n="skill.hear"></button>
+      <button type="button" data-task="say" data-i18n="skill.say"></button>
+    </div>
     <p id="summary"></p>
     <div id="grid"></div>
     <ul id="legend">
@@ -21,9 +26,10 @@
     <summary data-i18n="settings.title"></summary>
     <fieldset>
       <legend data-i18n="settings.practise"></legend>
-      <label><input type="radio" name="tasks" value="both"> <span data-i18n="settings.both"></span></label>
-      <label><input type="radio" name="tasks" value="read"> <span data-i18n="settings.read"></span></label>
-      <label><input type="radio" name="tasks" value="say"> <span data-i18n="settings.say"></span></label>
+      <label><input type="checkbox" name="tasks" value="read"> <span data-i18n="skill.read"></span></label>
+      <label><input type="checkbox" name="tasks" value="hear"> <span data-i18n="skill.hear"></span></label>
+      <label><input type="checkbox" name="tasks" value="say"> <span data-i18n="skill.say"></span></label>
+      <p id="audio-status" class="note" role="status"></p>
     </fieldset>
     <fieldset id="script" hidden>
       <legend data-i18n="settings.script"></legend>

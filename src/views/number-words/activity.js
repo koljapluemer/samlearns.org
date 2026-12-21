@@ -1,4 +1,4 @@
-import { datasetPicker, datasetSession, datasetSetup, history, learn, loadProblem, localize, state, t, topics } from 'theadoc';
+import { datasetPicker, datasetSession, datasetSetup, history, learn, loadProblem, localize, slot, state, t, topics } from 'theadoc';
 import { TASKS, deckOf, evidence, isRight, isSettled, isWaiting, next, numberKnown, replay } from './model.mjs';
 import { tilesFor } from './tiles.mjs';
 
@@ -9,7 +9,8 @@ import { tilesFor } from './tiles.mjs';
 /** @typedef {import('./model.mjs').Task} Task */
 /** @typedef {import('./model.mjs').Token} Token */
 /** A deck with the name its answers are stored under, and the numbers asked last. @typedef {{ deck: Deck, id: string, digits: boolean, recent: number[] }} Material */
-/** @typedef {{ lang: string, dir: string, digits?: string }} Meta */
+/** @typedef {{ language: string, lang: string, dir: string, digits?: string }} Meta */
+/** Recordings: `play` a number in one of the voices. @typedef {{ voices: string[], url: (voice: string, n: number) => Promise<string> }} Recordings */
 
 const $ = (/** @type {string} */ selector) => /** @type {HTMLElement} */ (document.querySelector(selector));
 const prompt = $('#prompt');
@@ -20,10 +21,12 @@ const overview = $('#overview');
 const lookedUp = $('#looked-up');
 
 localize();
-$('#credits').append(datasetPicker('words', { selectable: false }));
+const recordings = slot('audio');
+$('#credits').append(datasetPicker('words', { selectable: false }), datasetPicker(recordings, { selectable: false }));
+const player = new Audio();
 
 /** Right answers quicker than this (ms) count as easy. */
-const FAST = { read: 4000, say: 7000 };
+const FAST = { read: 4000, hear: 4000, say: 7000 };
 /** How long a right answer stays (ms). */
 const STAY = 1300;
 /** From here a number counts as known in the overview: three parts of it at about 90% each. */
@@ -54,18 +57,24 @@ function button(text, onclick, className) {
 
 const settings = {
   tasks: () => {
-    const only = TASKS.find(task => task === state.get('tasks'));
-    return only ? [only] : TASKS;
+    const saved = state.get('tasks');
+    const chosen = Array.isArray(saved) ? TASKS.filter(task => saved.includes(task)) : [];
+    return chosen.length ? chosen : TASKS;
   },
   hints: () => state.get('hints') === true,
   digits: () => state.get('digits') !== false,
 };
 
-/** @param {{ meta: Meta, words: Material, digits: Material | undefined }} data @param {AbortSignal} signal */
-function run({ meta, words, digits }, signal) {
+/** @param {{ meta: Meta, words: Material, digits: Material | undefined, opening: Promise<Recordings | undefined> }} data @param {AbortSignal} signal */
+function run({ meta, words, digits, opening }, signal) {
   const replayed = (/** @type {Material} */ { deck, id }) => replay(history(), deck, id);
   /** @type {{ from: Material, choice: Choice } | undefined} */
   let current;
+  /** @type {Recordings | undefined} */
+  let audio;
+  let opened = false;
+  /** The skill the overview shows. @type {Task} */
+  let skill = settings.tasks()[0];
   let phase = /** @type {'intro' | 'asking' | 'answered'} */ ('intro');
   let shownAt = 0;
   let asked = 0;
@@ -83,12 +92,41 @@ function run({ meta, words, digits }, signal) {
 
   const entryOf = (/** @type {Deck} */ deck, /** @type {number} */ n) => /** @type {Entry} */ (deck.numbers.get(n));
 
+  /**
+   * Plays a number. Resolves once it has ended, or to why it did not play.
+   * @param {number} n @param {string} [voice] @returns {Promise<'ended' | 'blocked' | 'failed' | 'stopped'>}
+   */
+  async function play(n, voice) {
+    if (!audio) return 'failed';
+    const { voices, url } = audio;
+    try {
+      const source = await url(voice ?? voices[Math.floor(Math.random() * voices.length)], n);
+      if (signal.aborted) return 'stopped';
+      player.src = source;
+      const ended = new Promise(resolve => {
+        player.onended = () => resolve('ended');
+        player.onemptied = player.onpause = () => { if (!player.ended) resolve('stopped'); };
+      });
+      await player.play();
+      return /** @type {'ended' | 'stopped'} */ (await ended);
+    } catch (error) {
+      const { name } = /** @type {Error} */ (error);
+      return name === 'NotAllowedError' ? 'blocked' : name === 'AbortError' ? 'stopped' : 'failed';
+    }
+  }
+
   /** A number with the pieces it is made of. @param {Material} from @param {number} n @param {{ heading?: string, missed?: string[] }} [options] */
   function breakdown({ deck }, n, { heading, missed = [] } = {}) {
     const entry = entryOf(deck, n);
     const card = element('div', { className: 'breakdown' });
     if (heading) card.append(element('h3', { text: heading }));
-    card.append(element('div', { className: 'whole' }, element('b', { text: String(n) }), foreign(element('span', { text: entry.text }))));
+    const whole = element('div', { className: 'whole' }, element('b', { text: String(n) }), foreign(element('span', { text: entry.text })));
+    if (audio && deck === words.deck) {
+      const listen = button('▶', () => void play(n), 'listen');
+      listen.setAttribute('aria-label', t('listen', { n: String(n) }));
+      whole.append(listen);
+    }
+    card.append(whole);
     if (entry.hint) card.append(element('span', { className: 'hint', text: entry.hint }));
     if (entry.tokens.length > 1) {
       card.append(foreign(element('ul', { className: 'pieces' }, ...entry.tokens.map(({ part, text }) => {
@@ -114,7 +152,13 @@ function run({ meta, words, digits }, signal) {
     const drill = digits && settings.digits() && asked % DIGIT_EVERY === 0 && isWaiting(digits.deck, replayed(digits), 'read', now) ? digits : undefined;
     const from = drill ?? words;
     const progress = replayed(from);
-    const choice = next(from.deck, progress, { recent: from.recent, tasks: drill ? ['read'] : settings.tasks(), now });
+    const possible = settings.tasks().filter(task => task !== 'hear' || audio);
+    if (!drill && !possible.length && !opened) {
+      show(t('loading'));
+      void opening.then(() => { if (!signal.aborted) advance(); });
+      return;
+    }
+    const choice = next(from.deck, progress, { recent: from.recent, tasks: drill || !possible.length ? ['read'] : possible, now });
     from.recent = [...from.recent, choice.n].slice(-2);
     current = { from, choice };
     drawOverview();
@@ -128,6 +172,7 @@ function run({ meta, words, digits }, signal) {
 
   /** @param {string} title @param {Node[]} content */
   function show(title, ...content) {
+    player.pause();
     prompt.textContent = title;
     exercise.replaceChildren(...content);
     feedback.replaceChildren();
@@ -152,17 +197,40 @@ function run({ meta, words, digits }, signal) {
     if (!current) return;
     phase = 'asking';
     shownAt = performance.now();
-    if (current.choice.task === 'read') askRead();
-    else askSay();
+    if (current.choice.task === 'say') askSay();
+    else askNumber();
     focus(prompt);
   }
 
-  function askRead() {
+  /** The spoken number, played at once and again on request. @param {number} n */
+  function spoken(n) {
+    const asking = current;
+    const voice = audio?.voices[Math.floor(Math.random() * audio.voices.length)];
+    const note = element('p', { className: 'note' });
+    note.setAttribute('role', 'status');
+    let heard = false;
+    const start = async () => {
+      note.textContent = '';
+      const result = await play(n, voice);
+      if (current !== asking || phase !== 'asking') return;
+      // The time to answer counts from the end of the first hearing.
+      if (result === 'ended' && !heard) { heard = true; shownAt = performance.now(); }
+      else if (result === 'blocked') note.textContent = t('audio.start');
+      else if (result === 'failed') note.textContent = t('audio.failed');
+    };
+    const node = button(`▶ ${t('play')}`, () => void start());
+    node.id = 'play';
+    return { node: element('div', { className: 'shown' }, node, note), start };
+  }
+
+  /** From the written or spoken word to the digits. */
+  function askNumber() {
     if (!current) return;
-    const { from, choice: { n } } = current;
+    const { from, choice: { n, task } } = current;
     const entry = entryOf(from.deck, n);
-    const word = element('div', { className: 'shown' }, foreign(element('strong', { id: 'word', text: entry.text })));
-    if (settings.hints() && entry.hint) word.append(element('span', { className: 'hint', text: entry.hint }));
+    const sound = task === 'hear' ? spoken(n) : undefined;
+    const word = sound?.node ?? element('div', { className: 'shown' }, foreign(element('strong', { id: 'word', text: entry.text })));
+    if (!sound && settings.hints() && entry.hint) word.append(element('span', { className: 'hint', text: entry.hint }));
     const typed = element('output', { id: 'typed' });
     typed.setAttribute('aria-label', t('typed'));
     let value = '';
@@ -180,15 +248,17 @@ function run({ meta, words, digits }, signal) {
     const keypad = element('div', { id: 'keypad' }, ...[...'123456789'].map(digit), erase, digit('0'));
     // The mouse leaves the focus where it is, so that Enter checks the answer rather than typing again.
     keypad.onmousedown = event => event.preventDefault();
-    show(from.digits ? t('ask.digit') : t('ask.read'), word, typed, keypad,
+    show(from.digits ? t('ask.digit') : sound ? t('ask.hear') : t('ask.read'), word, typed, keypad,
       element('div', { className: 'actions' }, button(t('unknown'), () => answer(null)), check));
     onKey = key => {
       if (/^[0-9]$/u.test(key)) press(key);
       else if (key === 'Backspace') set(value.slice(0, -1));
       else if (key === 'Enter' && value) answer(Number(value));
+      else if (key === ' ' && sound) void sound.start();
       else return false;
       return true;
     };
+    if (sound) void sound.start();
   }
 
   function askSay() {
@@ -259,6 +329,8 @@ function run({ meta, words, digits }, signal) {
     for (const node of exercise.querySelectorAll('button')) node.disabled = true;
     exercise.querySelector('.actions')?.remove();
     exercise.querySelector('#keypad, #pool')?.remove();
+    // The answer has a button of its own.
+    exercise.querySelector('.shown:has(#play)')?.remove();
     if (given !== null) exercise.querySelector('#typed, #tray')?.classList.add(right ? 'correct' : 'wrong');
     else exercise.querySelector('#typed, #tray')?.remove();
 
@@ -282,7 +354,11 @@ function run({ meta, words, digits }, signal) {
     const { deck } = words;
     const progress = replayed(words);
     const now = new Date();
-    const [task] = settings.tasks();
+    const task = skill;
+    for (const node of /** @type {NodeListOf<HTMLButtonElement>} */ (document.querySelectorAll('#skills button'))) {
+      node.setAttribute('aria-pressed', String(node.dataset.task === task));
+      node.onclick = () => { skill = /** @type {Task} */ (node.dataset.task); drawOverview(); };
+    }
     let count = 0, unseen = 0;
     const cells = [...deck.numbers.keys()].map(n => {
       const p = numberKnown(deck, progress, task, n, now);
@@ -299,7 +375,6 @@ function run({ meta, words, digits }, signal) {
     const focused = [...$('#grid').children].indexOf(/** @type {Element} */ (document.activeElement));
     $('#grid').replaceChildren(...cells);
     if (focused >= 0) cells[focused].focus({ preventScroll: true });
-    $('#overview-title').textContent = task === 'read' ? t('overview.read') : t('overview.say');
     $('#summary').textContent = `${t('overview.count', { count, unseen })}. ${t('overview.help')}`;
     overview.hidden = false;
   }
@@ -309,20 +384,27 @@ function run({ meta, words, digits }, signal) {
     if (!onKey || event.altKey || event.ctrlKey || event.metaKey || document.querySelector('dialog[open]')) return;
     const target = /** @type {Element | null} */ (event.target);
     if (target?.closest?.('input, select, summary, a')) return;
-    // Enter on a button presses that button.
-    if (event.key === 'Enter' && target?.closest?.('button')) return;
+    // Enter and space on a button press that button.
+    if ((event.key === 'Enter' || event.key === ' ') && target?.closest?.('button')) return;
     if (onKey(event.key)) event.preventDefault();
   }, { signal });
-  signal.addEventListener('abort', () => clearTimeout(timer));
+  signal.addEventListener('abort', () => { clearTimeout(timer); player.pause(); });
 
   $('#script').hidden = !digits;
   if (meta.digits) $('#digits-label').textContent = t('settings.digits', { digits: `${meta.digits[0]}–${meta.digits.at(-1)}` });
   for (const input of /** @type {NodeListOf<HTMLInputElement>} */ (document.querySelectorAll('#settings input'))) {
-    if (input.type === 'radio') input.checked = input.value === (settings.tasks().length > 1 ? 'both' : settings.tasks()[0]);
-    else input.checked = input.name === 'hints' ? settings.hints() : settings.digits();
+    const task = /** @type {Task} */ (input.value);
+    input.checked = input.name === 'tasks' ? settings.tasks().includes(task) : input.name === 'hints' ? settings.hints() : settings.digits();
     input.onchange = () => {
-      state.set(input.name, input.type === 'radio' ? input.value : input.checked);
-      if (phase === 'answered') drawOverview();
+      if (input.name === 'tasks') {
+        const chosen = TASKS.filter(other => other === task ? input.checked : settings.tasks().includes(other));
+        // One has to stay.
+        if (!chosen.length) { input.checked = true; return; }
+        state.set('tasks', chosen);
+        if (!chosen.includes(skill)) skill = chosen[0];
+      } else state.set(input.name, input.checked);
+      const stays = input.name === 'tasks' && current && (current.from.digits || settings.tasks().includes(current.choice.task));
+      if (phase === 'answered' || stays) drawOverview();
       else if (input.name === 'hints') { if (phase === 'asking') ask(); }
       else advance();
       input.focus({ preventScroll: true });
@@ -330,6 +412,13 @@ function run({ meta, words, digits }, signal) {
   }
 
   lookedUp.replaceChildren();
+  $('#audio-status').textContent = '';
+  void opening.then(found => {
+    if (signal.aborted) return;
+    audio = found;
+    opened = true;
+    if (!found) $('#audio-status').textContent = t('audio.none');
+  });
   advance();
 }
 
@@ -350,7 +439,14 @@ void datasetSetup('words', () => datasetSession({
       }),
       id: `digits/${meta.digits}`, digits: true, recent: [],
     } : undefined;
-    return { meta, words, digits };
+    // The recordings are large and not needed to begin.
+    const id = `number-audio-${meta.language}`;
+    recordings.select(id);
+    const opening = recordings.load(id).then(async pack => {
+      const { voices } = /** @type {{ voices: string[] }} */ (await pack.json('voices.json'));
+      return { voices, url: (/** @type {string} */ voice, /** @type {number} */ n) => pack.blobUrl(`audio/${voice}/${n}.mp3`) };
+    }).catch(() => undefined);
+    return { meta, words, digits, opening };
   },
   start(data, _state, signal) {
     run(data, signal);

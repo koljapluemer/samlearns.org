@@ -1,0 +1,8 @@
+title: Egyptian Arabic numbers, spoken
+kind: number-audio
+source: Synthetic speech by ElevenLabs
+sourceUrl: https://elevenlabs.io/
+license: ElevenLabs terms
+licenseUrl: https://elevenlabs.io/terms-of-use
+notice: Synthetic, spoken by the ElevenLabs voices Ghozlan and Hanafi. Made by scripts/number-words/audio.mjs.
+meta: { language: arz }

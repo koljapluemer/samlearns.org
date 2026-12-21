@@ -8,3 +8,5 @@
 /scripts/tatoeba/**/.venv/
 /scripts/tatoeba/**/__pycache__/
 /wireframes/
+
+.env

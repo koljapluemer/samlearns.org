@@ -65,9 +65,10 @@ export function standings(regions, entries, topic, now = new Date()) {
 }
 
 /**
- * The share of the topic's map the learner draws right: the mean of every
- * region's latest match, 0 for those not drawn yet. An old sketch without a
- * match counts with the least its score stands for.
+ * The average match across the topic's practice regions: the mean of every
+ * region's latest match, 0 for those not drawn yet. Not a share of the map: a
+ * topic may leave regions out, and large and small ones count the same. An old
+ * sketch without a match counts with the least its score stands for.
  * @param {Standing[]} all
  */
 export function mapScore(all) {

@@ -1,6 +1,6 @@
 order: 11
 title: Region Sketch
-description: Study a few regions on the map, then sketch them from memory. Earlier sketches return for spaced review, and an overview shows how much of the map you know.
+description: Study a few regions on the map, then sketch them from memory. Earlier sketches return for spaced review, and an overview shows how well you know each region.
 tags: [geography, maps, languages]
 sizing: viewport
 libraries: [d3, theadoc/globe, theadoc/srs]
@@ -29,5 +29,5 @@ signals:
 translations:
   de:
     title: "Regionen skizzieren"
-    description: "Präge dir ein paar Regionen auf der Karte ein und skizziere sie dann aus dem Gedächtnis. Frühere Skizzen kehren in wachsenden Abständen wieder, und eine Übersicht zeigt, wie viel von der Karte du kennst."
+    description: "Präge dir ein paar Regionen auf der Karte ein und skizziere sie dann aus dem Gedächtnis. Frühere Skizzen kehren in wachsenden Abständen wieder, und eine Übersicht zeigt, wie gut du jede Region kennst."
     source: "Geometrie von Natural Earth. Jede Sprache nennt ihre eigene Quelle."

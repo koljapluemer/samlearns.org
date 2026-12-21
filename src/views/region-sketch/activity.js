@@ -382,8 +382,8 @@ function standingNote({ level, due, next, attempts, best }) {
 }
 
 /**
- * The topic at a glance: how much of its map the learner draws right, and how
- * well each region is known. Regions that are due are listed but not shown.
+ * The topic at a glance: the average match across its practice regions, and how
+ * well each one is known. Regions that are due are listed but not shown.
  * @param {boolean} [focusHeading]
  */
 function overview(focusHeading = false) {
@@ -391,10 +391,11 @@ function overview(focusHeading = false) {
   setPhase('overview');
   const { all, due, fresh } = available();
   const drawn = all.filter(({ level }) => level !== 'new');
-  ui.heading.textContent = `You draw ${percent(mapScore(all))} right`;
+  ui.heading.textContent = `${percent(mapScore(all))} average match`;
   const next = Math.min(...all.map(entry => entry.due ? Infinity : entry.next?.getTime() ?? Infinity));
   ui.message.textContent = [
-    `${drawn.length} of ${plural(all.length, 'region')} drawn.`,
+    `${drawn.length} of ${plural(all.length, 'practice region')} drawn.`,
+    drawn.length < all.length ? 'Regions not drawn yet count as 0%.' : '',
     due.length ? `${due.length} due for review.` : fresh.length ? '' : `You’re caught up. Next review ${until(new Date(next))}.`,
   ].filter(Boolean).join(' ');
 
@@ -544,8 +545,9 @@ function summary() {
   const recalled = results.filter(({ match }) => gradeOf(match).score > 0).length;
   ui.step.textContent = 'Round complete';
   ui.step.hidden = false;
-  ui.heading.textContent = `${percent(mean)} match`;
-  ui.message.textContent = `${recalled} of ${results.length} recalled. You now draw ${percent(mapScore(all))} of the map right.`;
+  ui.heading.textContent = `This round: ${percent(mean)} match`;
+  const drawn = all.filter(({ level }) => level !== 'new').length;
+  ui.message.textContent = `${recalled} of ${results.length} recalled. Across all ${plural(all.length, 'practice region')}: ${percent(mapScore(all))} average match, ${drawn} of ${all.length} drawn so far.`;
   outlines = results.map(({ region, match }) => outlineOf(region, resultColor(match)));
   compared = new Map(results.map(({ region, points }) => [region.id, points]));
   ui.legend.hidden = false;

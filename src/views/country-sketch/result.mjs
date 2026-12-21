@@ -91,7 +91,8 @@ export function createResult(stage, { blend }) {
       // Where a country was placed shows only if it is near: from far off, its outline would be a dot.
       const near = (/** @type {Morph} */ { from, to }) =>
         !focus || distance(centroid(from), centroid(to)) < 3 * Math.sqrt(Math.abs(signedArea(to)));
-      stage.fit(visible.flatMap(morph => [...(near(morph) ? morph.from : []), ...(focus ? morph.own : []), ...morph.to]), { animate: animated });
+      // All parts of a country, so that one left out is in view as well.
+      stage.fit(visible.flatMap(morph => [...(near(morph) ? morph.from : []), ...(focus ? morph.own : []), ...morph.country.parts.flatMap(({ ring }) => ring)]), { animate: animated });
     },
     /** Shows one country alone, or all again. @param {string | undefined} code */
     focusOn(code) {
@@ -118,9 +119,12 @@ export function createResult(stage, { blend }) {
         const [points, to] = pairOutlines(ring, openRing(entry.country.parts[part].ring));
         return { country: entry.country, from: points.map(point => place(fit, point)), own: points.map(point => place(own, point)), to };
       }));
-      const codes = new Set(drawn.map(({ country }) => country.code));
-      missingLayer.selectAll('path').data(countries.filter(({ code, limit }) => limit || !codes.has(code)).flatMap(({ parts }) => parts)).join('path')
-        .attr('class', 'missing').attr('d', ({ ring }) => pathThrough(ring));
+      // Undrawn parts of a drawn country count as missing, too. Of a country with a limit, all lies below, for the rest beyond it.
+      const matched = new Map(drawn.map(({ country, matches }) => [country.code, matches.map(({ part }) => part)]));
+      const missing = countries.flatMap(({ code, limit, parts }) =>
+        parts.filter((_, index) => limit || !matched.get(code)?.includes(index)).map(({ ring }) => ({ code, ring })));
+      missingLayer.selectAll('path').data(missing).join('path')
+        .attr('class', 'missing').attr('data-country', ({ code }) => code).attr('d', ({ ring }) => pathThrough(ring));
       root.attr('display', null);
       focus = undefined;
       t = 0;

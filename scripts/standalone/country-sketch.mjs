@@ -110,3 +110,16 @@ await check('country-sketch: the end screen compares and records once', async pa
   assert.equal(await page.locator('#stage .line').count(), 0);
   assert.ok(await page.locator('#finish').isDisabled());
 });
+
+await check('country-sketch: parts left out of a drawn country are grey on the map', async page => {
+  await page.goto(`${origin}country-sketch/view.html`);
+  await page.locator('#countries button').first().waitFor();
+  await pick(page, 'ITA');
+  // The mainland only, without Sicily and Sardinia.
+  await draw(page, [150, 150], [300, 130], [320, 260], [450, 420], [400, 480], [250, 300], [150, 220], [150, 153]);
+  await page.locator('#finish').click();
+  await page.locator('#blend').press('End');
+  assert.equal(await page.locator('#stage .morphing[data-country=ITA]').count(), 1);
+  assert.equal(await page.locator('#stage .missing[data-country=ITA]').count(), 2);
+  assert.equal(await page.locator('#stage g:has(> .missing)').getAttribute('opacity'), '1');
+});

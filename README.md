@@ -1,5 +1,9 @@
 # samlearns.org
 
+[![Number words: a grid of the numbers 0 to 100 in Italian, with 25 never practised but marked as workable from known parts; 43 opens as quaranta and tré](doc/media/number-words.webp)](doc/media/number-words.mp4)
+
+[Watch Number words](doc/media/number-words.mp4): five Italian numbers practised, and the numbers that can be worked out from their parts (14 seconds, no sound)
+
 [![Amino Acids: six amino acids sorted by side chain, five of them right](doc/media/amino-acids.webp)](doc/media/amino-acids.mp4)
 
 [Watch Amino Acids](doc/media/amino-acids.mp4): sorting by side chain, meeting new amino acids and recognizing a structure (22 seconds, no sound)

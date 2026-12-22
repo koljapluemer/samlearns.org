@@ -54,23 +54,36 @@ for (const [path, title, names] of [['', 'A new amino acid', ['Glycine', 'Alanin
   });
 }
 
-await check('amino-acids: a wrong pick is named beside the right answer and waits', async page => {
-  await page.goto(`${origin}amino-acids/view.html`);
-  await page.locator('#exercise .primary').click();
-  await page.locator('#exercise .primary').click();
-  await page.locator('#options button').nth(3).waitFor();
-  const options = page.locator('#options button');
-  const isGlycine = text => /^Glycine$|C2H5NO2/.test(text);
-  const labels = await options.evaluateAll(nodes => nodes.map(node => node.textContent.trim().length > 4 && !node.querySelector('svg') ? node.textContent : node.querySelector('svg').getAttribute('aria-label')));
-  await options.nth(labels.findIndex(text => !isGlycine(text))).click();
-  assert.equal(await page.locator('.compare .acid').count(), 2);
-  assert.match(await page.locator('.compare .acid').first().textContent(), /Glycine/);
-  const last = (await stored(page, 3))[2];
-  assert.equal(last.score, -2);
-  assert.ok(AMINO_ACIDS.some(({ id }) => id === last.data.picked));
-  await page.locator('#next').click();
-  assert.equal(await page.locator('#feedback').textContent(), '');
-});
+// Glycine is asked either way at random; the lower half of the numbers picks names to choose from, the upper structures.
+for (const [wants, from] of [['name', 0], ['structure', .5]]) {
+  await check(`amino-acids: a wrong ${wants} is named beside the right one and waits`, async page => {
+    await page.addInitScript(from => {
+      const random = Math.random;
+      Math.random = () => from + random() / 2;
+    }, from);
+    await page.goto(`${origin}amino-acids/view.html`);
+    await page.locator('#exercise .primary').click();
+    await page.locator('#exercise .primary').click();
+    const options = page.locator('#options button');
+    await options.nth(3).waitFor();
+    assert.equal(await page.locator('#options.structures').count(), wants === 'structure' ? 1 : 0);
+    const labels = await options.evaluateAll(nodes => nodes.map(node => node.querySelector('svg')?.getAttribute('aria-label') ?? node.textContent));
+    await options.nth(labels.findIndex(text => !/^Glycine$|C2H5NO2/.test(text))).click();
+    const last = (await stored(page, 3))[2];
+    assert.equal(last.score, -2);
+    const picked = AMINO_ACIDS.find(({ id }) => id === last.data.picked);
+    assert.ok(picked);
+    // Names are compared below the options; structures are named where they are.
+    const [right, wrong] = wants === 'name'
+      ? [page.locator('.compare .acid').first(), page.locator('.compare .acid').nth(1)]
+      : [page.locator('#options .correct'), page.locator('#options .wrong')];
+    assert.match(await right.locator('.names').textContent(), /Gly · G/);
+    assert.ok((await wrong.locator('.names').textContent()).includes(`${picked.id} · ${picked.letter}`));
+    assert.equal(await page.locator('.compare .acid').count(), wants === 'name' ? 2 : 0);
+    await page.locator('#next').click();
+    assert.equal(await page.locator('#feedback').textContent(), '');
+  });
+}
 
 await check('amino-acids: a sort round scores each card on its own', async page => {
   const ids = ['Gly', 'Ala', 'Val', 'Leu', 'Ser'];

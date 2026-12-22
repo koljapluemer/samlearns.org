@@ -47,7 +47,7 @@ await check('tprboard: hosted setup selects and remembers a language on mobile',
   await frame.locator('#replay:enabled').waitFor();
 }, {
   // Chrome can block the dialog's initial autofocus in the sandboxed iframe.
-  expectedErrors: /^Permissions policy violation: focus-without-user-activation is not allowed in this document\. .*\/tprboard\/view\.html$/,
+  expectedErrors: /^Permissions policy violation: focus-without-user-activation is not allowed in this document\. .*\/tprboard\/view\.html(?:\?lang=[\w-]+)?$/,
 });
 
 await check('tprboard: a real drag completes a round and updates the streak', async page => {

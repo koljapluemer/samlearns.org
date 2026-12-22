@@ -115,9 +115,13 @@ A view with a source credit gets a thin credit line under its frame, so the fram
 
 ## Setup, settings, and instructions
 
-Declare both fields in every view manifest. Use `setup: screen` when learners choose the material or complete a prerequisite before entry. Use `settings: inline` for preferences learners can change during an activity. Declare `none` for each surface the view does not need.
+Declare both fields in every view manifest. Use `setup: screen` when learners choose the material or complete a prerequisite before entry. Use `settings: sidebar` for preferences learners change now and then, and `settings: inline` for those that belong in the activity. Declare `none` for each surface the view does not need.
 
-Mark inline settings with `data-vizint-settings-inline`. Mark the setup dialog with `data-vizint-setup` and the buttons that open it with `data-vizint-open-setup`. They reference the dialog ID through `aria-controls`. Provide a submit action in setup. Use `datasetSetup` for a staged dataset picker.
+Mark inline settings with `data-vizint-settings-inline`.
+
+Mark sidebar settings with `data-vizint-settings-sidebar` on one element, a direct child of the body, with a `<fieldset>` and `<legend>` per group. On the site, the host moves this element into the site's menu once the view has loaded; elsewhere the runtime puts it in a drawer of the view's own. Both style it, so the view does not. Listeners keep working after the move, but the element is no longer in the view's `document`: look up everything in it once, when the script starts, and use no ids the site's page has. The buttons that open setup and dataset credits may go there too.
+
+Mark the setup dialog with `data-vizint-setup` and the buttons that open it with `data-vizint-open-setup`. They reference the dialog ID through `aria-controls`. Provide a submit action in setup. Use `datasetSetup` for a staged dataset picker.
 
 Instructions are the view's own: write them where, when and how the view needs them, or leave them out when the activity explains itself.
 

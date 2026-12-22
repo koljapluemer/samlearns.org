@@ -9,6 +9,8 @@ runtime.problem.needsFile: The {$title} data is not available here.
 runtime.problem.wrongFile: This file is not the expected dataset.
 runtime.problem.notPack: This file is not a dataset pack.
 runtime.problem.unavailable: The data could not be loaded.
+runtime.settings: Settings
+runtime.settings.close: Close settings
 daily.share: Share result
 daily.copied: Copied
 daily.copy: Copy this text

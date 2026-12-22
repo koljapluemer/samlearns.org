@@ -17,20 +17,22 @@ const prompt = $('#prompt');
 const exercise = $('#exercise');
 const feedback = $('#feedback');
 const nextButton = /** @type {HTMLButtonElement} */ ($('#next'));
-const overview = $('#overview');
-const lookedUp = $('#looked-up');
+// The settings may move into the site's menu, out of this document: hold on to them.
+const panel = $('[data-vizint-settings-sidebar]');
+const scriptSettings = $('#script-settings');
+const digitsLabel = $('#digits-label');
+const audioStatus = $('#audio-status');
+const inputs = /** @type {NodeListOf<HTMLInputElement>} */ (panel.querySelectorAll('input'));
 
 localize();
 const recordings = slot('audio');
-$('#credits').append(datasetPicker('words', { selectable: false }), datasetPicker(recordings, { selectable: false }));
+$('#recording-credits').append(datasetPicker('words', { selectable: false }), datasetPicker(recordings, { selectable: false }));
 const player = new Audio();
 
 /** Right answers quicker than this (ms) count as easy. */
 const FAST = { read: 4000, hear: 4000, say: 7000 };
 /** How long a right answer stays (ms). */
 const STAY = 1300;
-/** From here a number counts as known in the overview: three parts of it at about 90% each. */
-const KNOWN = 0.7;
 /** One question in this many is about a digit, while there are digits to learn. */
 const DIGIT_EVERY = 3;
 
@@ -65,6 +67,14 @@ const settings = {
   digits: () => state.get('digits') !== false,
 };
 
+/** The background: a cell for each number from 0 to 99, ten to a row. */
+const cells = Array.from({ length: 100 }, (_, n) => {
+  const cell = element('i');
+  cell.style.setProperty('--place', String((Math.floor(n / 10) + n % 10) / 18));
+  return cell;
+});
+$('#grid').append(...cells);
+
 /** @param {{ meta: Meta, words: Material, digits: Material | undefined, opening: Promise<Recordings | undefined> }} data @param {AbortSignal} signal */
 function run({ meta, words, digits, opening }, signal) {
   const replayed = (/** @type {Material} */ { deck, id }) => replay(history(), deck, id);
@@ -73,8 +83,6 @@ function run({ meta, words, digits, opening }, signal) {
   /** @type {Recordings | undefined} */
   let audio;
   let opened = false;
-  /** The skill the overview shows. @type {Task} */
-  let skill = settings.tasks()[0];
   let phase = /** @type {'intro' | 'asking' | 'answered'} */ ('intro');
   let shownAt = 0;
   let asked = 0;
@@ -161,7 +169,7 @@ function run({ meta, words, digits, opening }, signal) {
     const choice = next(from.deck, progress, { recent: from.recent, tasks: drill || !possible.length ? ['read'] : possible, now });
     from.recent = [...from.recent, choice.n].slice(-2);
     current = { from, choice };
-    drawOverview();
+    drawGrid();
     // What can be understood already needs no introduction before it is built.
     if (choice.fresh.some(id => !progress.cards.has(`read/${id}`))) introduce();
     else ask();
@@ -345,38 +353,20 @@ function run({ meta, words, digits, opening }, signal) {
     );
     nextButton.hidden = false;
     nextButton.focus({ preventScroll: true });
-    drawOverview();
+    drawGrid();
     if (right) timer = setTimeout(advance, STAY);
   }
 
-  /** What the learner can do by now, whether it was ever shown or not. */
-  function drawOverview() {
-    const { deck } = words;
+  /** Colours the background by how well each number is known by now, shown or not, over the skills practised. */
+  function drawGrid() {
     const progress = replayed(words);
     const now = new Date();
-    const task = skill;
-    for (const node of /** @type {NodeListOf<HTMLButtonElement>} */ (document.querySelectorAll('#skills button'))) {
-      node.setAttribute('aria-pressed', String(node.dataset.task === task));
-      node.onclick = () => { skill = /** @type {Task} */ (node.dataset.task); drawOverview(); };
-    }
-    let count = 0, unseen = 0;
-    const cells = [...deck.numbers.keys()].map(n => {
-      const p = numberKnown(deck, progress, task, n, now);
-      const known = p >= KNOWN;
-      const never = known && !progress.seen.has(`${task}/${n}`);
-      count += Number(known);
-      unseen += Number(never);
-      const met = deck.partsOf.get(n)?.every(id => progress.cards.has(`${task}/${id}`));
-      const level = known ? 'high' : met ? 'middle' : '';
-      const node = button(String(n), () => lookedUp.replaceChildren(breakdown(words, n)), `${level}${never ? ' unseen' : ''}`);
-      node.setAttribute('aria-label', `${n}, ${never ? t('legend.unseen') : known ? t('legend.known') : level ? t('legend.learning') : t('legend.closed')}`);
-      return node;
+    const tasks = settings.tasks().filter(task => task !== 'hear' || audio || !opened);
+    cells.forEach((cell, n) => {
+      const known = tasks.reduce((sum, task) => sum + numberKnown(words.deck, progress, task, n, now), 0) / (tasks.length || 1);
+      // The model grants 0.1 to what was never met; here that is nothing.
+      cell.style.setProperty('--known', Math.max(0, (known - 0.1) / 0.9).toFixed(2));
     });
-    const focused = [...$('#grid').children].indexOf(/** @type {Element} */ (document.activeElement));
-    $('#grid').replaceChildren(...cells);
-    if (focused >= 0) cells[focused].focus({ preventScroll: true });
-    $('#summary').textContent = `${t('overview.count', { count, unseen })}. ${t('overview.help')}`;
-    overview.hidden = false;
   }
 
   nextButton.onclick = advance;
@@ -390,9 +380,9 @@ function run({ meta, words, digits, opening }, signal) {
   }, { signal });
   signal.addEventListener('abort', () => { clearTimeout(timer); player.pause(); });
 
-  $('#script').hidden = !digits;
-  if (meta.digits) $('#digits-label').textContent = t('settings.digits', { digits: `${meta.digits[0]}–${meta.digits.at(-1)}` });
-  for (const input of /** @type {NodeListOf<HTMLInputElement>} */ (document.querySelectorAll('#settings input'))) {
+  scriptSettings.hidden = !digits;
+  if (meta.digits) digitsLabel.textContent = t('settings.digits', { digits: `${meta.digits[0]}–${meta.digits.at(-1)}` });
+  for (const input of inputs) {
     const task = /** @type {Task} */ (input.value);
     input.checked = input.name === 'tasks' ? settings.tasks().includes(task) : input.name === 'hints' ? settings.hints() : settings.digits();
     input.onchange = () => {
@@ -401,23 +391,22 @@ function run({ meta, words, digits, opening }, signal) {
         // One has to stay.
         if (!chosen.length) { input.checked = true; return; }
         state.set('tasks', chosen);
-        if (!chosen.includes(skill)) skill = chosen[0];
       } else state.set(input.name, input.checked);
       const stays = input.name === 'tasks' && current && (current.from.digits || settings.tasks().includes(current.choice.task));
-      if (phase === 'answered' || stays) drawOverview();
+      if (phase === 'answered' || stays) drawGrid();
       else if (input.name === 'hints') { if (phase === 'asking') ask(); }
       else advance();
       input.focus({ preventScroll: true });
     };
   }
 
-  lookedUp.replaceChildren();
-  $('#audio-status').textContent = '';
+  audioStatus.textContent = '';
   void opening.then(found => {
     if (signal.aborted) return;
     audio = found;
     opened = true;
-    if (!found) $('#audio-status').textContent = t('audio.none');
+    if (!found) audioStatus.textContent = t('audio.none');
+    drawGrid();
   });
   advance();
 }
@@ -453,7 +442,7 @@ void datasetSetup('words', () => datasetSession({
   },
   onStatus(status) {
     if (status.state === 'ready') return;
-    overview.hidden = nextButton.hidden = true;
+    nextButton.hidden = true;
     feedback.replaceChildren();
     prompt.textContent = status.state === 'error' ? '' : t('loading');
     exercise.replaceChildren(...status.state === 'error' ? [loadProblem(status, t('load.failed'))] : []);

@@ -7,6 +7,8 @@ runtime.problem.needsFile: Die Daten „{$title}“ sind hier nicht verfügbar.
 runtime.problem.wrongFile: Diese Datei ist nicht der erwartete Datensatz.
 runtime.problem.notPack: Diese Datei ist kein Datensatz-Paket.
 runtime.problem.unavailable: Die Daten konnten nicht geladen werden.
+runtime.settings: Einstellungen
+runtime.settings.close: Einstellungen schließen
 daily.share: Ergebnis teilen
 daily.copied: Kopiert
 daily.copy: Diesen Text kopieren

@@ -1,23 +1,49 @@
 [hidden] { display: none !important; }
-html { scrollbar-gutter: stable; }
-main { width: min(100%, 36rem); margin-inline: auto; display: grid; gap: 1.5rem; }
+main { width: min(100%, 32rem); margin-inline: auto; }
+
+/* Behind everything, one cell for each number: from blue over amber to green as it gets known. */
+#grid { position: fixed; inset: 0; z-index: -1; display: grid; grid: repeat(10, 1fr) / repeat(10, 1fr); gap: 3px; pointer-events: none; }
+#grid i {
+  --blank: color-mix(in oklab, #b9c8ee calc(var(--place) * 100%), #e4eafa);
+  --begun: color-mix(in oklab, #f3cf6b calc(min(var(--known, 0) * 2, 1) * 100%), var(--blank));
+  background: color-mix(in oklab, #62bd8b calc(max(var(--known, 0) * 2 - 1, 0) * 100%), var(--begun));
+}
+@media (prefers-reduced-motion: no-preference) { #grid i { transition: background-color .8s; } }
+
 h1, h2, p { margin: 0; }
 h1 { font-size: 1.1rem; font-weight: 600; color: #44536a; }
 h1:focus { outline: none; }
-h2 { font-size: 1.05rem; }
-#stage { display: grid; gap: 1rem; justify-items: center; align-content: start; text-align: center; min-height: 25rem; }
+/* A pane of glass over the grid. It keeps its height from question to answer. */
+#stage {
+  display: grid;
+  gap: 1rem;
+  justify-items: center;
+  align-content: center;
+  text-align: center;
+  min-height: min(34rem, 100dvh - 2 * clamp(.75rem, 3vw, 1.4rem));
+  padding: clamp(1rem, 4vw, 2rem);
+  border: 1px solid rgb(255 255 255 / .75);
+  border-radius: 1.5rem;
+  background: rgb(255 255 255 / .62);
+  backdrop-filter: blur(22px) saturate(1.5);
+  box-shadow: 0 1.5rem 4rem rgb(23 37 60 / .22), inset 0 1px 0 rgb(255 255 255 / .9);
+}
+@media (max-width: 40rem) { #stage { min-height: min(34rem, 100dvh - 5rem); } }
+@media (prefers-reduced-transparency: reduce) { #stage { background: white; backdrop-filter: none; } }
+/* Nothing to show yet, behind the setup dialog. */
+#stage:has(#prompt:empty):has(#exercise:empty) { visibility: hidden; }
 #exercise { width: 100%; display: grid; gap: 1rem; justify-items: center; }
-.hint, .note, #summary { color: #44536a; font-size: .9rem; }
+.hint, .note { color: #44536a; font-size: .9rem; }
 
 button {
   min-height: 2.75rem;
   padding: .5rem .9rem;
-  border: 1px solid #a3b4d4;
-  border-radius: .5rem;
-  background: #f2f5ff;
+  border: 1px solid rgb(68 83 106 / .3);
+  border-radius: .75rem;
+  background: rgb(255 255 255 / .6);
   color: #17253c;
 }
-button:hover:not(:disabled) { background: #e1e8ff; }
+button:hover:not(:disabled) { background: rgb(255 255 255 / .95); }
 button.primary { border-color: transparent; background: #254c86; color: white; font-weight: 600; }
 button.primary:hover:not(:disabled) { background: #1d3d6c; }
 button.primary:disabled { opacity: .5; }
@@ -28,10 +54,7 @@ button.primary:disabled { opacity: .5; }
 
 #play { min-height: 3.5rem; padding-inline: 1.5rem; font-size: 1.15rem; justify-self: center; }
 .listen { min-height: 2.25rem; padding: 0 .7rem; font-size: .9rem; }
-#skills { display: flex; flex-wrap: wrap; gap: .4rem; }
-#skills button { min-height: 2.25rem; padding: .2rem .8rem; }
-#skills button[aria-pressed="true"] { background: #254c86; border-color: transparent; color: white; }
-#typed { min-width: 6rem; min-height: 3.25rem; padding: .1rem .75rem; border-bottom: 3px solid #a3b4d4; font-size: 2rem; font-variant-numeric: tabular-nums; }
+#typed { min-width: 6rem; min-height: 3.25rem; padding: .1rem .75rem; border-bottom: 3px solid #7f90ad; font-size: 2rem; font-variant-numeric: tabular-nums; }
 #keypad { display: grid; grid-template-columns: repeat(3, minmax(4rem, 5.5rem)); gap: .4rem; }
 #keypad button { min-height: 3rem; font-size: 1.25rem; touch-action: manipulation; }
 
@@ -47,31 +70,11 @@ button.primary:disabled { opacity: .5; }
 #feedback:empty { display: none; }
 .verdict { font-weight: 600; }
 .answers { display: flex; flex-wrap: wrap; justify-content: center; gap: .75rem; width: 100%; }
-.breakdown { display: grid; gap: .5rem; justify-items: center; align-content: start; min-width: min(100%, 13rem); padding: .75rem 1rem; border: 1px solid #d5def0; border-radius: .75rem; }
+.breakdown { display: grid; gap: .5rem; justify-items: center; align-content: start; min-width: min(100%, 13rem); padding: .75rem 1rem; border: 1px solid rgb(68 83 106 / .18); border-radius: .75rem; background: rgb(255 255 255 / .45); }
 .breakdown h3 { margin: 0; font-size: .85rem; font-weight: 600; color: #44536a; }
 .whole { display: flex; flex-wrap: wrap; justify-content: center; align-items: baseline; gap: .1rem .75rem; font-size: 1.5rem; }
 .whole b { font-variant-numeric: tabular-nums; }
 .pieces { display: flex; flex-wrap: wrap; justify-content: center; gap: .4rem; margin: 0; padding: 0; list-style: none; }
-.pieces li { display: grid; justify-items: center; padding: .25rem .6rem; border: 1px solid #d5def0; border-radius: .5rem; background: #f7f9ff; font-size: 1.15rem; }
+.pieces li { display: grid; justify-items: center; padding: .25rem .6rem; border: 1px solid rgb(68 83 106 / .18); border-radius: .5rem; background: rgb(255 255 255 / .6); font-size: 1.15rem; }
 .pieces small { color: #44536a; font-size: .8rem; }
 .pieces .missed { background: #fff2ee; border-color: #aa4d43; }
-
-#overview { display: grid; gap: .6rem; border-top: 1px solid #d5def0; padding-top: 1rem; }
-#grid { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 3px; }
-#grid button { min-height: 2.25rem; padding: 0; border: 2px solid transparent; border-radius: .3rem; background: #f1f3f7; color: #44536a; font-size: .85rem; font-variant-numeric: tabular-nums; }
-#grid button:hover { border-color: #254c86; }
-#grid .high, #legend .high::before { background: #bfe3cd; color: #17253c; }
-#grid .middle, #legend .middle::before { background: #f6e3a8; color: #17253c; }
-#grid .unseen, #legend .unseen::before { border: 2px dashed #3f8664; }
-#legend { display: flex; flex-wrap: wrap; gap: .3rem 1rem; margin: 0; padding: 0; list-style: none; font-size: .8rem; color: #44536a; }
-#legend li { display: flex; align-items: center; gap: .35rem; }
-#legend li::before { content: ""; width: 1rem; height: 1rem; border-radius: .2rem; background: #e3e7ee; }
-#looked-up { display: grid; justify-items: center; }
-#looked-up:empty { display: none; }
-
-details { border-top: 1px solid #d5def0; padding-top: .75rem; }
-summary { cursor: pointer; font-weight: 600; }
-#settings fieldset { margin: .75rem 0 0; padding: 0; border: 0; display: grid; gap: .35rem; }
-#settings legend { padding: 0; margin-bottom: .25rem; font-weight: 600; }
-#settings label { display: flex; gap: .5rem; align-items: baseline; }
-footer { display: grid; gap: .75rem; justify-items: start; }

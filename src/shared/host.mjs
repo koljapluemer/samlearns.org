@@ -22,6 +22,18 @@ menu.addEventListener('click', event => {
   if (event.target === menu) menu.close();
 });
 
+// A view with `settings: sidebar` marks a panel, which moves from its document
+// into the menu. Its listeners come along, so the view still handles it.
+function takeSettings() {
+  const panel = frame.contentDocument?.querySelector('[data-vizint-settings-sidebar]');
+  if (panel) document.querySelector('#view-settings').replaceChildren(panel);
+}
+// A button there that opens the view's setup dialog first closes the menu, so
+// that the focus ends up in the dialog.
+menu.addEventListener('click', event => {
+  if (event.target.closest('[data-vizint-open-setup]')) menu.close();
+}, { capture: true });
+
 // With a mouse, the menu button fades after a while without movement.
 let idleTimer;
 function wake() {
@@ -111,6 +123,7 @@ const view = new URL(`${document.documentElement.dataset.root}${slug}/view.html`
 view.searchParams.set('lang', document.documentElement.lang);
 frame.src = view.href + location.hash;
 frame.addEventListener('load', () => {
+  takeSettings();
   const loading = mount.querySelector('.view-loading');
   loading?.addEventListener('transitionend', () => loading.remove(), { once: true });
   loading?.classList.add('done');

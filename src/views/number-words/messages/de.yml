@@ -40,21 +40,10 @@ answer: Die Lösung
 answer.typed: Du hast {$n} eingegeben
 answer.joined: Die Wörter stimmen, aber sie werden anders zusammengesetzt.
 
-overview.title: Was du kannst
 skill.read: Lesen
 skill.hear: Hören
 skill.say: Bilden
-overview.count: |-
-  .input {$count :number}
-  .input {$unseen :number}
-  {{{$count} von 101 Zahlen, davon {$unseen} nie geübt}}
-overview.help: Wähle eine Zahl, um sie nachzuschlagen.
-legend.known: bekannt
-legend.unseen: nie geübt, aber für dich erschließbar
-legend.learning: noch am Lernen
-legend.closed: noch nicht
 
-settings.title: Einstellungen
 settings.practise: Üben
 settings.script: Arabische Schrift
 settings.hints: Aussprache bei jedem Wort anzeigen

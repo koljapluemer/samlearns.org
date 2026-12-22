@@ -22,6 +22,46 @@ select { font: inherit; }
 .theadoc-problem > span { flex-basis: 100%; color: #8b2231; }
 .theadoc-problem label { display: inline-flex; flex-wrap: wrap; align-items: center; gap: .4rem; font-size: .875rem; }
 
+/* The drawer for sidebar settings where no site around the view takes them. */
+.theadoc-settings-open {
+  position: fixed;
+  inset-block-start: .75rem;
+  inset-inline-start: .75rem;
+  z-index: 10;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  border: 1px solid #d5def0;
+  border-radius: 50%;
+  background: rgb(255 255 255 / .85);
+  color: inherit;
+}
+body:not(:has([data-vizint-settings-sidebar])) .theadoc-settings-open { display: none; }
+.theadoc-settings {
+  position: fixed;
+  inset: 0 auto 0 0;
+  width: min(22.5rem, 100% - 3rem);
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: Canvas;
+  color: CanvasText;
+  overflow-y: auto;
+}
+.theadoc-settings::backdrop { background: rgb(15 23 42 / .4); }
+.theadoc-settings > div { display: grid; align-content: start; gap: 1rem; min-height: 100%; padding: 1.25rem; }
+.theadoc-settings-close { justify-self: end; width: 2.25rem; height: 2.25rem; padding: 0; border: 0; border-radius: .5rem; background: transparent; }
+.theadoc-settings [data-vizint-settings-sidebar] { display: grid; gap: 1.25rem; }
+.theadoc-settings fieldset { display: grid; gap: .5rem; min-width: 0; margin: 0; padding: 0; border: 0; }
+.theadoc-settings legend { margin-bottom: .375rem; padding: 0; font-weight: 600; }
+.theadoc-settings label { display: flex; align-items: center; gap: .625rem; min-height: 1.75rem; cursor: pointer; }
+.theadoc-settings p { margin: 0; }
+.theadoc-settings p:empty { display: none; }
+.theadoc-settings [data-vizint-open-setup] { justify-self: start; min-height: 2.5rem; padding: 0 .875rem; border: 1px solid #a3b4d4; border-radius: .5rem; background: Canvas; color: inherit; }
+
 /* Content views sit centred in whatever space they get and scroll when taller.
    On narrow screens they leave room for the site's menu button. */
 html:has(body[data-vizint-content]) { display: grid; min-height: 100%; }

@@ -1,6 +1,6 @@
 const interactionModes = {
   setup: ['none', 'screen'],
-  settings: ['none', 'inline'],
+  settings: ['none', 'inline', 'sidebar'],
 };
 
 export function validateInteractions(view) {
@@ -29,7 +29,10 @@ export function validateInteractionMarkup(view, markup) {
   } else if (dialogs.length || triggers.length) {
     throw new Error('setup: markup must match the declared none mode');
   }
-  if ((view.settings === 'inline') !== Boolean(withMarker('settings-inline').length)) {
-    throw new Error(`settings: markup must match the declared ${view.settings} mode`);
+  for (const mode of ['inline', 'sidebar']) {
+    if ((view.settings === mode) !== Boolean(withMarker(`settings-${mode}`).length)) {
+      throw new Error(`settings: markup must match the declared ${view.settings} mode`);
+    }
   }
+  if (withMarker('settings-sidebar').length > 1) throw new Error('settings: expected one sidebar panel');
 }

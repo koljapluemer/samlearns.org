@@ -40,21 +40,10 @@ answer: The answer
 answer.typed: You typed {$n}
 answer.joined: You have the right words, but they go together differently.
 
-overview.title: What you can do
 skill.read: Reading
 skill.hear: Listening
 skill.say: Building
-overview.count: |-
-  .input {$count :number}
-  .input {$unseen :number}
-  {{{$count} of 101 numbers, {$unseen} of them never practised}}
-overview.help: Pick a number to look it up.
-legend.known: known
-legend.unseen: never practised, but you can work it out
-legend.learning: still learning
-legend.closed: not yet
 
-settings.title: Settings
 settings.practise: Practise
 settings.script: Arabic script
 settings.hints: Show the pronunciation with each word

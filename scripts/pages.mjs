@@ -207,6 +207,7 @@ export function viewPage(site, { slug, title, description, source, tags, preview
         <h2 id="view-menu-title" class="text-2xl leading-tight font-semibold tracking-tight">${escapeHTML(title)}</h2>
         <p class="text-sm leading-relaxed text-base-content/75">${escapeHTML(description)}</p>
       </div>
+      <div id="view-settings" class="view-settings"></div>
       ${tags?.length ? section(escapeHTML(t('view.tags')), tagLinks(site, tags)) : ''}
       ${source ? `<section id="credits" class="grid gap-2" tabindex="-1">
           <h3 class="text-sm font-semibold">${escapeHTML(t('view.credits'))}</h3>

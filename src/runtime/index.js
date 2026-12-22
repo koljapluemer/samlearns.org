@@ -17,6 +17,7 @@ export { datasetSession, loadProblem } from './session.js';
  */
 /** @typedef {import('./pack.js').Pack} Pack */
 /** @typedef {import('./datasets.js').DatasetSlot} DatasetSlot */
+import './settings-drawer.js';
 export { datasetSetup } from './activity-controls.js';
 export { illustratedChoice } from './illustrated-choice.js';
 export { datasetChoice } from './choice-drawings.js';

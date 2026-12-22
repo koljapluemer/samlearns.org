@@ -14,7 +14,7 @@ datasets:
     inline: false
     options: [number-audio-vie, number-audio-arz, number-audio-arb, number-audio-ita]
 setup: screen
-settings: inline
+settings: sidebar
 previewReady: "#exercise .breakdown"
 previewHash: "#words=number-words-arz"
 signals:

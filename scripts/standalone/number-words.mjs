@@ -28,11 +28,14 @@ async function practised(page, code, numbers, ago = 0, task = 'read') {
 }
 /** Chooses the one skill that is practised, in the settings, without the digits in between. */
 async function only(page, task, digits = false) {
-  await page.locator('#settings summary').click();
+  await page.locator('.theadoc-settings-open').click();
   if (!digits && await page.locator('input[name="digits"]').isVisible()) await page.locator('input[name="digits"]').uncheck();
   await page.locator(`input[value="${task}"]`).check();
   for (const other of ['read', 'hear', 'say']) if (other !== task) await page.locator(`input[value="${other}"]`).uncheck();
+  await page.locator('.theadoc-settings-close').click();
 }
+/** How well the background says a number is known. */
+const known = (page, n) => page.locator('#grid i').nth(n).evaluate(cell => Number(cell.style.getPropertyValue('--known')));
 /** The number asked for by its word. */
 const asked = async (page, code) => {
   const text = await page.locator('#word').textContent();
@@ -60,18 +63,16 @@ await check('number-words: setup, a first word, and progress that is kept', asyn
   await frame.locator('#exercise .breakdown', { hasText: 'uno' }).waitFor();
 });
 
-await check('number-words: numbers never shown count as known, and a wrong part is named', async page => {
+await check('number-words: numbers never shown count as known in the background', async page => {
   await practised(page, 'arz', [31, 42, 53, 34]);
   await page.goto(url('arz'));
-  await page.locator('#grid button').nth(100).waitFor();
-  const cell = n => page.locator('#grid button').nth(n);
-  assert.match(await cell(34).getAttribute('aria-label'), /known$/);
-  assert.match(await cell(44).getAttribute('aria-label'), /never practised/);
-  assert.match(await cell(13).getAttribute('aria-label'), /not yet$/, 'resembling 3 is not enough');
-  assert.match(await cell(75).getAttribute('aria-label'), /not yet$/);
-  assert.match(await page.locator('#summary').textContent(), /^19 of 101 numbers, 15 of them/);
-  await cell(44).click();
-  assert.equal(await page.locator('#looked-up .pieces li').count(), 3);
+  await page.locator('#exercise .primary, .actions').first().waitFor();
+  await only(page, 'read');
+  assert.ok(await known(page, 34) > .7);
+  assert.ok(await known(page, 44) > .7, 'never shown, but its parts were');
+  assert.ok(await known(page, 13) < .5, 'resembling 3 is not enough');
+  assert.ok(await known(page, 75) < .5);
+  assert.equal(await page.locator('#grid').textContent(), '');
 });
 
 await check('number-words: typing 43 for 34 is about the order', async page => {
@@ -136,7 +137,9 @@ await check('number-words: Arabic digits are drilled, shared, and then used', as
   await page.locator('#exercise .primary, #number').first().waitFor();
   if (!await page.locator('#number').count()) await page.locator('#exercise .primary').click();
   assert.match(await page.locator('#number').textContent(), /^[٠-٩]+$/);
+  await page.locator('.theadoc-settings-open').click();
   await page.locator('input[name="digits"]').uncheck();
+  await page.locator('.theadoc-settings-close').click();
   if (!await page.locator('#number').count()) await page.locator('#exercise .primary').click();
   assert.match(await page.locator('#number').textContent(), /^\d+$/);
 });
@@ -169,12 +172,14 @@ await check('number-words: a heard number is typed, and played again on request'
   await practised(page, 'arz', [31, 42, 53, 34], 0, 'hear');
   const before = (await own(page)).length;
   await page.goto(url('arz'));
-  await page.locator('#grid button').nth(100).waitFor();
+  await page.locator('#exercise .primary, .actions').first().waitFor();
   await only(page, 'hear');
   assert.equal(await page.locator('input[value="hear"]').isChecked(), true);
   // One skill has to stay.
+  await page.locator('.theadoc-settings-open').click();
   await page.locator('input[value="hear"]').click();
   assert.equal(await page.locator('input[value="hear"]').isChecked(), true);
+  await page.locator('.theadoc-settings-close').click();
   for (let tries = 0; tries < 6 && !await page.locator('#play').count(); tries++) await page.locator('#exercise .primary').click();
   assert.equal(await page.locator('#prompt').textContent(), 'Which number do you hear?');
   assert.equal(await page.locator('#word').count(), 0, 'the word is not given away');
@@ -188,17 +193,40 @@ await check('number-words: a heard number is typed, and played again on request'
   const event = (await stored(page, before + 1)).at(-1);
   assert.equal(event.data.task, 'hear');
   assert.equal(await page.locator('#feedback .listen').count(), 1);
-  await page.locator('#skills button[data-task="hear"]').click();
-  assert.match(await page.locator('#grid button').nth(44).getAttribute('aria-label'), /never practised|learning/);
 });
 
 await check('number-words: without the recordings there are no listening questions', async page => {
   await page.route(/number-audio/, route => route.abort());
   await practised(page, 'arz', [31, 42], 60, 'hear');
   await page.goto(url('arz'));
-  await page.locator('#grid button').nth(100).waitFor();
+  await page.locator('#exercise .primary, .actions').first().waitFor();
   await only(page, 'hear');
-  await page.locator('#audio-status', { hasText: 'not available' }).waitFor();
+  await page.locator('#audio-status', { hasText: 'not available' }).waitFor({ state: 'attached' });
   await page.locator('#exercise .primary').first().waitFor();
   assert.equal(await page.locator('#play').count(), 0);
 }, { expectedErrors: /ERR_FAILED/ });
+
+await check('number-words: on the site, the settings are in its menu', async page => {
+  await page.goto(`${origin}de/number-words/#words=number-words-ita`);
+  const frame = page.frameLocator('#activity iframe');
+  await frame.locator('#exercise .breakdown').waitFor();
+  const menu = page.locator('#view-menu');
+  await page.locator('#menu-open').click();
+  await menu.getByLabel('Lesen').waitFor();
+  assert.equal(await frame.locator('.theadoc-settings-open').isVisible(), false, 'one menu is enough');
+  assert.equal(await menu.locator('#script-settings').isVisible(), false);
+  await menu.getByLabel('Lesen').uncheck();
+  await menu.getByLabel('Hören').uncheck();
+  await menu.getByRole('button', { name: 'Sprache ändern' }).click();
+  await menu.waitFor({ state: 'hidden' });
+  const setup = frame.locator('#theadoc-setup');
+  await setup.waitFor();
+  await setup.locator('.theadoc-choice-list label').nth(1).click();
+  await setup.getByRole('button', { name: 'Start' }).click();
+  await setup.waitFor({ state: 'hidden' });
+  // The panel follows the view after its move: these numbers have a script of their own.
+  await page.locator('#menu-open').click();
+  await menu.locator('#script-settings').waitFor();
+  await menu.getByLabel('Bilden').click();
+  assert.equal(await menu.getByLabel('Bilden').isChecked(), true, 'one skill has to stay');
+});

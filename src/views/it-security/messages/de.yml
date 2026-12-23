@@ -1,0 +1,47 @@
+gcd: ggT
+hours: "{$count} Stunden"
+bits: "{$count} Bit"
+
+task.compute: Berechne
+task.congruent: Welche Zahl ist kongruent zu {$a} modulo {$n}?
+task.gcd-step: Was steht an der Stelle des Fragezeichens?
+task.inverse-exists: Welche Zahl hat ein Inverses modulo {$n}?
+task.inverse-read: Lies das Inverse von {$a} modulo {$n} ab
+task.solve: Bestimme x
+task.letter: "A = 0, B = 1 und so weiter. Welche Zahl ist das?"
+task.caesar-encrypt: Verschlüssele mit der Caesar-Chiffre, Schlüssel {$k}
+task.caesar-decrypt: Entschlüssele mit der Caesar-Chiffre, Schlüssel {$k}
+task.caesar-key: Wie lautet der Schlüssel dieser Caesar-Chiffre?
+task.caesar-frequency: Der häufigste Buchstabe in einem langen Caesar-Chiffrat ist {$letter}. Wie lautet der Schlüssel wahrscheinlich?
+task.affine-encrypt: Verschlüssele mit der affinen Chiffre, Schlüssel a = {$a}, b = {$b}
+task.affine-decrypt: Entschlüssele mit der affinen Chiffre, Schlüssel a = {$a}, b = {$b}
+task.affine-key-valid: Welches a taugt für einen Schlüssel der affinen Chiffre?
+task.affine-find-b: "Affine Chiffre, mit A = 0: Wie groß ist b?"
+task.affine-find-a: "Affine Chiffre: Wie groß ist a?"
+task.affine-break: "Affine Chiffre: Wie groß ist a?"
+task.key-count: Wie viele verschiedene Schlüssel mit {$n} Bit gibt es?
+task.key-longer: Alle Schlüssel mit {$n} Bit durchzuprobieren dauert eine Stunde. Wie lange dauert es bei {$more} Bit?
+task.security-level: Ein Verfahren hat so viele Schlüssel. Sein Sicherheitsniveau beträgt höchstens etwa …
+task.availability: Ein System hat eine Gesamtlaufzeit von {$total} Stunden und fällt davon {$down} Stunden aus. Wie hoch ist die Verfügbarkeit?
+
+answers: Antworten
+blank: Lücke
+right: Richtig
+wrong: Richtig ist {$answer}
+next: Weiter
+reveal: Aufdecken
+ratings: Wie gut wusstest du es?
+rate.again: Nochmal
+rate.hard: Schwer
+rate.good: Gut
+rate.easy: Leicht
+
+notes.open: Notizen
+notes.title: Notizen
+notes.current: Zu dieser Aufgabe
+notes.placeholder: Zu leicht, zu schwer, unklar …
+notes.save: Notiz speichern
+notes.saved: Deine Notizen
+notes.delete: Notiz löschen
+notes.download: Notizen und Lerndaten herunterladen
+notes.close: Schließen

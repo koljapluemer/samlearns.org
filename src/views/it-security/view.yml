@@ -1,0 +1,15 @@
+title: IT security
+description: Cryptography from the ground up, as one queue of short flashcards and mental arithmetic that keeps to what you are ready for.
+tags: [it security, cryptography, modular arithmetic, mental arithmetic]
+libraries: [theadoc/srs]
+previewReady: "#exercise button"
+setup: none
+settings: none
+signals:
+  emits:
+    - ns: topic
+      when: a card is rated, score -2, -1, 1 or 2 for again, hard, good or easy; or a calculation is answered, score 1 if right, else -1
+translations:
+  de:
+    title: "IT-Sicherheit"
+    description: "Kryptographie von Grund auf: kurze Lernkarten und Kopfrechenaufgaben in einer Folge, die sich danach richtet, wofür du bereit bist."

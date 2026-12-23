@@ -8,11 +8,13 @@ biochemistry: Biochemie
 chemistry: Chemie
 cities: Städte
 countries: Länder
+cryptography: Kryptographie
 decimal place value: Dezimalstellen
 flags: Flaggen
 frequency: Frequenz
 geography: Geografie
 history: Geschichte
+it security: IT-Sicherheit
 languages: Sprachen
 linear algebra: Lineare Algebra
 listening: Hörverstehen
@@ -21,6 +23,7 @@ mathematics: Mathematik
 matrices: Matrizen
 matrix multiplication: Matrizenmultiplikation
 mental arithmetic: Kopfrechnen
+modular arithmetic: Modulare Arithmetik
 neuroanatomy: Neuroanatomie
 neuroscience: Neurowissenschaft
 numbers: Zahlen

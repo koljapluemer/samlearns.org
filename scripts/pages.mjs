@@ -188,7 +188,7 @@ export function viewPage(site, { slug, title, description, source, tags, preview
   return `${pageHead(site, `${title} | samlearns.org`, `<script type="module" src="${root}host.mjs"></script>`, meta)}
 <body class="h-dvh overflow-hidden bg-base-100 text-base-content antialiased">
   <h1 class="sr-only">${escapeHTML(title)}</h1>
-  <template id="activity-template"><iframe title="${escapeHTML(title)}" allow="clipboard-write; web-share; autoplay; encrypted-media; fullscreen" sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox"></iframe></template>
+  <template id="activity-template"><iframe title="${escapeHTML(title)}" allow="clipboard-write; web-share; autoplay; encrypted-media; fullscreen" sandbox="allow-scripts allow-same-origin allow-downloads allow-popups allow-popups-to-escape-sandbox"></iframe></template>
   <main id="activity" data-entry="${slug}">
     <div class="view-loading" aria-hidden="true">${brand('wordmark-stacked.svg')}</div>
     <noscript><p class="alert alert-info m-4">${escapeHTML(t('view.noscript'))}</p></noscript>

@@ -1,5 +1,9 @@
 # samlearns.org
 
+[![IT security: which number is V, with 20 marked wrong and 21 right, because T is 19 and V comes two later](doc/media/it-security.webp)](doc/media/it-security.mp4)
+
+[Watch IT security](doc/media/it-security.mp4): explanations, a flashcard and mental arithmetic in one queue (22 seconds, no sound)
+
 [![Number words: a grid of the numbers 0 to 100 in Italian, with 25 never practised but marked as workable from known parts; 43 opens as quaranta and tré](doc/media/number-words.webp)](doc/media/number-words.mp4)
 
 [Watch Number words](doc/media/number-words.mp4): five Italian numbers practised, and the numbers that can be worked out from their parts (14 seconds, no sound)

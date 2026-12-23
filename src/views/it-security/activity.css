@@ -1,14 +1,15 @@
 [hidden] { display: none !important; }
-h2, h3, p, ul { margin: 0; }
+h2, p { margin: 0; }
 button { min-height: 2.75rem; padding: .5rem .9rem; border: 1px solid #c3cee3; border-radius: .6rem; background: white; color: inherit; }
 button:hover:not(:disabled) { border-color: #254c86; }
 button.primary { border-color: #254c86; background: #254c86; color: white; font-weight: 600; }
 button.primary:hover:not(:disabled) { background: #1d3d6c; }
 button.primary:disabled { opacity: .5; }
-sup { font-size: .65em; line-height: 0; }
+/* As large as the text around it, and breaking only where a formula may. */
+.katex { font-size: 1.08em; line-height: inherit; }
 
 /* The controls keep their place from question to answer. */
-#exercise { width: min(100%, 34rem); min-height: 24rem; margin-inline: auto; display: grid; grid-template-rows: minmax(11rem, auto) auto minmax(6.5rem, auto); gap: 1.25rem; text-align: center; }
+#exercise { width: min(100%, 34rem); min-height: 24rem; margin-inline: auto; display: grid; grid-template-rows: minmax(11rem, auto) auto minmax(6.5rem, auto) auto; gap: 1.25rem; text-align: center; }
 .question { display: grid; align-content: end; justify-items: center; gap: 1rem; }
 .question:focus { outline: none; }
 .task { color: #44536a; font-size: 1.1rem; text-wrap: balance; }
@@ -27,6 +28,10 @@ sup { font-size: .65em; line-height: 0; }
 
 .feedback { display: grid; align-content: start; justify-items: center; gap: .9rem; }
 .solution { color: #44536a; font-variant-numeric: tabular-nums; }
+.lesson { display: grid; gap: .75rem; font-size: 1.15rem; line-height: 1.6; text-align: start; text-wrap: pretty; }
+.explanation { width: 100%; color: #44536a; }
+.explanation summary { width: fit-content; margin-inline: auto; padding: .5rem .75rem; cursor: pointer; text-decoration: underline; text-underline-offset: .2em; }
+.explanation p { margin-block-start: .5rem; color: #17253c; text-align: start; text-wrap: pretty; }
 @media (max-width: 26rem) { #ratings { grid-auto-flow: row; grid-template-columns: 1fr 1fr; } }
 
 #open-notes { position: fixed; inset-block-start: .75rem; inset-inline-end: .75rem; display: grid; place-items: center; width: 2.75rem; padding: 0; border-radius: 50%; }
@@ -35,13 +40,8 @@ sup { font-size: .65em; line-height: 0; }
 #notes::backdrop { background: rgb(15 23 42 / .4); }
 #notes header { display: flex; align-items: center; justify-content: space-between; }
 #notes h2 { font-size: 1.25rem; }
-#notes h3, #notes label { font-size: 1rem; font-weight: 600; }
+#notes label { font-size: 1rem; font-weight: 600; }
 #close-notes { width: 2.75rem; padding: 0; border: 0; }
-#note-about, .about { color: #44536a; font-size: .9rem; }
+#note-about { color: #44536a; font-size: .9rem; }
 #note { width: 100%; padding: .6rem; border: 1px solid #7f90ad; border-radius: .6rem; font: inherit; resize: vertical; }
 #save-note { justify-self: start; }
-#saved { display: grid; gap: .5rem; }
-#note-list { display: grid; padding: 0; list-style: none; }
-#note-list li { display: grid; grid-template-columns: 1fr auto; align-items: start; gap: .5rem; padding-block: .5rem; border-top: 1px solid #dde4f0; }
-#note-list p { overflow-wrap: anywhere; white-space: pre-line; }
-#note-list button { width: 2.25rem; min-height: 2.25rem; padding: 0; border: 0; }

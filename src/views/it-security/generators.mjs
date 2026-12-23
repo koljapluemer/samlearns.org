@@ -3,10 +3,12 @@
 // ones come from typical slips where there are any, else from nearby numbers.
 // An id is what the learning history is stored under: never rename one.
 // `difficulty` runs from 1 (nearly everyone can do it) to 5; see learner.mjs.
+// Each has an explanation in explanations.mjs.
 
 /** @typedef {(key: string, values?: Record<string, string>) => string} Translate */
 /**
- * `formula` is what to work out, `solution` how; both may hold `^{…}`.
+ * `formula` is what to work out, `solution` how; both are formulas as a whole,
+ * while `task` is text that marks its formulas with `$…$`; see text.mjs.
  * @typedef {{ task: string, formula?: string, answer: string, wrong: [string, string], solution: string }} Question
  */
 /** @typedef {{ id: string, difficulty: number, make: (random: Random, t: Translate) => Question }} Generator */
@@ -211,9 +213,9 @@ export const generators = [
   } },
 
   // Letters and the Caesar cipher
-  { id: 'calc.letter', difficulty: 1, make(random, t) {
-    const value = random.int(3, 25);
-    return residue(random, 27, value, [value + 1, value - 1], { task: t('task.letter'), formula: letter(value), solution: `${letter(value - 1)} = ${value - 1}, ${letter(value)} = ${value}` });
+  { id: 'calc.letter', difficulty: 2, make(random, t) {
+    const value = random.until(() => random.int(3, 25), value => value % 5 !== 4), landmark = value - (value + 1) % 5;
+    return residue(random, 27, value, [value + 1, value - 1], { task: t('task.letter'), formula: letter(value), solution: value < 4 ? `A = 0, ${letter(value)} = ${value}` : `${letter(landmark)} = ${landmark}, ${letter(value)} = ${landmark} + ${value - landmark} = ${value}` });
   } },
   { id: 'calc.caesar-encrypt', difficulty: 2, make(random, t) {
     const m = random.int(0, 25), k = random.int(2, 9);
@@ -277,7 +279,7 @@ export const generators = [
   { id: 'calc.key-longer', difficulty: 3, make(random, t) {
     const n = random.of([32, 40, 48, 56]), more = random.int(3, 6), answer = 2 ** more;
     const [one, two] = wrongs(random, answer, [more, 2 * more, answer / 2], 1, 2 * answer);
-    return { task: t('task.key-longer', { n: String(n), more: String(n + more) }), answer: t('hours', { count: String(answer) }), wrong: [t('hours', { count: String(one) }), t('hours', { count: String(two) })], solution: `2^{${n + more}} : 2^{${n}} = 2^{${more}} = ${answer}` };
+    return { task: t('task.key-longer', { n: String(n), more: String(n + more) }), answer: t('hours', { count: String(answer) }), wrong: [t('hours', { count: String(one) }), t('hours', { count: String(two) })], solution: `${n + more} − ${n} = ${more} ⇒ ${Array(more).fill(2).join(' · ')} = 2^{${more}} = ${answer}` };
   } },
   { id: 'calc.security-level', difficulty: 4, make(random, t) {
     const [keys, exact, bits] = random.of(/** @type {[string, string, number][]} */ ([

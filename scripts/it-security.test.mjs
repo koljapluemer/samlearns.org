@@ -1,13 +1,15 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
+import katex from 'katex';
 import { parse } from 'yaml';
 import { translator } from '../src/lib/i18n/core.mjs';
 import { cards } from '../src/views/it-security/cards.mjs';
+import { explanations } from '../src/views/it-security/explanations.mjs';
 import { Random, gcd, generators, inverse, mod, power } from '../src/views/it-security/generators.mjs';
 import { graph, graphOf } from '../src/views/it-security/graph.mjs';
 import { beginner as newcomer, choose, replay, survey, take } from '../src/views/it-security/learner.mjs';
-import { parts } from '../src/views/it-security/text.mjs';
+import { blanks, tex } from '../src/views/it-security/text.mjs';
 
 const catalogs = Object.fromEntries(['en', 'de'].map(locale => [locale, parse(readFileSync(new URL(`../src/views/it-security/messages/${locale}.yml`, import.meta.url), 'utf8'))]));
 const t = translator('en', catalogs);
@@ -25,9 +27,47 @@ const status = (events, id, at = MINUTE) => survey(graph, replay(graph, events),
 
 test('every card has a blank in both languages, as many in each', () => {
   for (const { id, de, en } of cards) {
-    const blanks = [de, en].map(text => parts(text).filter(({ kind }) => kind === 'blank').length);
-    assert.ok(blanks[0] > 0 && blanks[0] === blanks[1], id);
+    const counts = [de, en].map(text => blanks(text).length);
+    assert.ok(counts[0] > 0 && counts[0] === counts[1], id);
   }
+});
+
+test('every calculation has an explanation, and no explanation is left over', () => {
+  for (const { id } of generators) assert.ok(explanations[id], id);
+  for (const [id, { de, en }] of Object.entries(explanations)) {
+    assert.ok(graph.nodes.has(id), id);
+    assert.equal(de.split('\n').length, en.split('\n').length, id);
+  }
+});
+
+test('KaTeX takes every formula without complaint', () => {
+  const set = (formula, where) => {
+    for (const revealed of [false, true]) assert.doesNotThrow(() => katex.renderToString(tex(formula, revealed), { strict: 'error' }), `${where}: ${formula}`);
+  };
+  const setAll = (text, where) => {
+    assert.equal(text.split('$').length % 2, 1, `${where}: a formula stays open`);
+    for (const [, formula] of text.matchAll(/\$(.+?)\$/gu)) set(formula, where);
+    // Whatever is raised has to be inside a formula.
+    assert.doesNotMatch(text.replace(/\$.+?\$/gu, ''), /[\^≡·]/u, where);
+  };
+  for (const { id, de, en } of cards) for (const text of [de, en]) setAll(text, id);
+  for (const [id, { de, en }] of Object.entries(explanations)) for (const text of [de, en]) setAll(text, id);
+  const random = new Random(seeded(5));
+  for (const locale of ['en', 'de']) for (const { id, make } of generators) for (let round = 0; round < 10; round++) {
+    const { task, formula, solution } = make(random, translator(locale, catalogs));
+    setAll(task, id);
+    if (formula) set(formula, id);
+    set(solution, id);
+  }
+});
+
+test('formulas become TeX', () => {
+  assert.equal(tex('(3 · 4) mod 5'), '(3 \\cdot  4) \\bmod 5');
+  assert.equal(tex('a ≡ b mod n'), 'a ≡ b\\pmod{n}');
+  assert.equal(tex('ggT(a, 26) = 1'), '\\operatorname{ggT}(a, 26) = 1');
+  assert.equal(tex('ggT(9, 6) = 3, x = 2'), '\\operatorname{ggT}(9, 6) = 3,\\quad x = 2');
+  assert.doesNotMatch(tex('c ≡ [[m + k]] mod 26'), /m \+ k/u);
+  assert.match(tex('c ≡ [[m + k]] mod 26', true), /m \+ k.*pmod\{26\}/u);
 });
 
 test('every calculation has one answer and two others, and its solution ends in the answer', () => {
@@ -106,6 +146,8 @@ test('an exercise is blocked until what blocks it is solid, and again when that 
   assert.equal(status([event('mod.definition', -2, 0)], 'calc.reduce'), 'blocked');
   const practised = [...known, ...[1, 2, 3].map(step => event('calc.reduce', 1, step * MINUTE))];
   assert.equal(status(practised.slice(0, 2), 'calc.negative'), 'blocked', 'once right may be a guess');
+  assert.equal(status(practised.slice(0, 3), 'calc.negative'), 'new', 'twice shows that it is understood');
+  assert.equal(status(practised.slice(0, 3), 'calc.reduce', 4 * MINUTE), 'resting', 'and it stops coming up');
   assert.equal(status(practised, 'calc.negative'), 'new');
   assert.equal(status([...practised, event('calc.reduce', -1, 4 * MINUTE)], 'calc.negative'), 'blocked');
 });
@@ -115,6 +157,8 @@ test('results change what is expected of an exercise and of its neighbours', () 
   const before = expected([], 'calc.subtract');
   assert.ok(expected([event('calc.negative', 1, 0)], 'calc.subtract') > before);
   assert.ok(expected([event('calc.negative', -1, 0)], 'calc.subtract') < before);
+  assert.ok(expected([event('mono.common', 1, 0)], 'mono.common') > expected([], 'mono.common') + 0.1, 'a term is hardest the first time');
+  assert.ok(expected([event('mono.common', -2, 0)], 'mono.common') > expected([], 'mono.common') - 0.2, 'whoever fails has seen the answer');
   assert.ok(expected([event('calc.subtract', -1, 0)], 'calc.negative') < expected([], 'calc.negative'), 'the cause may lie below');
 });
 

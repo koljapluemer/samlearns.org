@@ -11,7 +11,7 @@ The site embeds views with `allow-same-origin`, so a view runs on the site's ori
 `activity.js` may import:
 
 - the `theadoc` runtime,
-- the packages declared in `libraries` (`d3`, `three`, `ts-fsrs`); with `three`, also its addons under `three/examples/jsm/`,
+- the packages declared in `libraries` (`d3`, `katex`, `three`, `ts-fsrs`); `katex` brings its styles and the fonts for ordinary formulas along; with `three`, also its addons under `three/examples/jsm/`,
 - shared libraries declared in `libraries`, such as `theadoc/srs` (see [Shared libraries](#shared-libraries)),
 - modules inside its own folder, such as `./scheduler.mjs` or `./projection.ts`.
 

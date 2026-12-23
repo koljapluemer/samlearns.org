@@ -21,7 +21,21 @@ export const sharedLibraries = Object.fromEntries(Object.entries({
 }));
 
 /** What a view may declare in `libraries`: npm packages, and the shared libraries. */
-export const viewLibraries = ['d3', 'three', 'ts-fsrs', ...Object.keys(sharedLibraries)];
+export const viewLibraries = ['d3', 'katex', 'three', 'ts-fsrs', ...Object.keys(sharedLibraries)];
+
+/**
+ * The styles a view's libraries bring along. KaTeX's come with the two fonts
+ * that ordinary formulas need, inline, since a view is one file.
+ * @param {string[]} libraries
+ */
+export async function libraryStyles(libraries = []) {
+  if (!libraries.includes('katex')) return '';
+  const dist = new URL('node_modules/katex/dist/', root);
+  const css = await readFile(new URL('katex.min.css', dist), 'utf8');
+  const fonts = await Promise.all([['KaTeX_Main', 'normal', 'KaTeX_Main-Regular'], ['KaTeX_Math', 'italic', 'KaTeX_Math-Italic']].map(async ([family, style, file]) =>
+    `@font-face{font-family:${family};font-style:${style};font-weight:400;src:url(data:font/woff2;base64,${await readFile(new URL(`fonts/${file}.woff2`, dist), 'base64')}) format("woff2")}`));
+  return fonts.join('') + css.replace(/@font-face\{[^}]*\}/gu, '');
+}
 
 /** The shared library a file belongs to, if any. @param {string} file */
 export function sharedLibraryOf(file) {

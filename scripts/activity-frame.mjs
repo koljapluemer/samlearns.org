@@ -11,11 +11,12 @@ const scriptJSON = value => JSON.stringify(value).replace(/</g, '\\u003c');
  * apart from dataset packs it may fetch from `connect` origins.
  */
 export function activityFrame({
-  title, common, styles, markup, code, sizing, media, modelTextures, images, embeds = [], context, packs = [], connect = [],
+  title, common, styles, markup, code, sizing, media, modelTextures, images, fonts, embeds = [], context, packs = [], connect = [],
 }) {
   const imageSources = images || modelTextures ? ['blob:'] : [];
   const policy = [
     "default-src 'none'", "script-src 'unsafe-inline'", "style-src 'unsafe-inline'",
+    ...(fonts ? ['font-src data:'] : []),
     ...(media ? ['media-src blob:'] : []),
     ...(embeds.length ? [`frame-src ${embeds.map(name => embedOrigins[name]).join(' ')}`] : []),
     ...(imageSources.length ? [`img-src ${imageSources.join(' ')}`] : []),

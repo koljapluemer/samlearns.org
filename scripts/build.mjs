@@ -1,5 +1,5 @@
 import { activityFrame } from './activity-frame.mjs';
-import { bundleActivity } from './activity-libraries.mjs';
+import { bundleActivity, libraryStyles } from './activity-libraries.mjs';
 import { datasetStore } from './datasets.mjs';
 import { cp, mkdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
@@ -98,7 +98,8 @@ for (const entry of entries) {
   validateInteractionMarkup(entry, markup);
   const filename = fileURLToPath(new URL(`src/views/${slug}/activity.js`, root));
   const code = await bundleActivity({ filename, source: await readFile(filename, 'utf8'), libraries: entry.libraries ?? [] });
-  const styles = await read(`src/views/${slug}/activity.css`);
+  const brought = await libraryStyles(entry.libraries);
+  const styles = brought + await read(`src/views/${slug}/activity.css`);
   const common = await read('src/frame.css');
   const data = await viewDatasets(entry);
   const context = { slug, tags: entry.tags ?? [], datasets: data.slots, ...viewI18n(slug) };
@@ -108,7 +109,7 @@ for (const entry of entries) {
   await mkdir(path, { recursive: true });
   await writeFile(new URL('view.html', path), activityFrame({
     title, common, sizing, styles, markup, code, media: entry.media,
-    context, packs: data.packs, connect, images: entry.images === true, modelTextures: entry.modelTextures === true,
+    context, packs: data.packs, connect, images: entry.images === true, fonts: Boolean(brought), modelTextures: entry.modelTextures === true,
     embeds: entry.embeds ?? [],
   }));
   if (entry.preview) await cp(new URL(`src/views/${slug}/preview.png`, root), new URL('preview.png', path));

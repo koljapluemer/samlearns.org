@@ -26,9 +26,13 @@ const FOOTING = 0.75;
 /** How many started exercises may wait before new ones become less likely. */
 const JUGGLE = 5;
 /** How many exercises pass before one may return. */
-const GAP = 2;
+const GAP = 4;
 /** How many results are kept per exercise. */
 const MEMORY = 5;
+/** How much harder a card is the first time, when it may ask for a term never met before. */
+const UNMET = 1;
+/** How much of a card's failure counts: whoever fails sees the answer, and mostly has it the next time. */
+const TAUGHT = 0.5;
 
 const logistic = (/** @type {number} */ x) => 1 / (1 + Math.exp(-x));
 
@@ -53,8 +57,9 @@ export function expectation(graph, learner, now) {
     const footing = before.length ? before.reduce((sum, { from }) => sum + expected(from), 0) / before.length : FOOTING;
     const card = learner.cards.get(id);
     const memory = card ? retrievability(card, now) : 1;
-    const { difficulty } = /** @type {Node} */ (graph.nodes.get(id));
-    const chance = memory * logistic(2.6 - 0.8 * difficulty + 3 * (footing - FOOTING) + learner.general + (learner.skill.get(id) ?? 0));
+    const { difficulty, kind } = /** @type {Node} */ (graph.nodes.get(id));
+    const unmet = kind === 'card' && !card ? UNMET : 0;
+    const chance = memory * logistic(2.6 - 0.8 * difficulty - unmet + 3 * (footing - FOOTING) + learner.general + (learner.skill.get(id) ?? 0));
     found.set(id, chance);
     return chance;
   };
@@ -74,7 +79,7 @@ export function take(graph, learner, { at, data, score }) {
     ? ({ [-2]: 0, [-1]: 0.6, 1: 1, 2: 1.3 }[score] ?? 0) - expected
     : (score > 0 ? 1 : 0) - (GUESS + (1 - GUESS) * expected);
   const move = (/** @type {string} */ key, /** @type {number} */ by) => learner.skill.set(key, (learner.skill.get(key) ?? 0) + by);
-  const step = Math.max(0.6, 1.8 / (1 + 0.3 * count)) * surprise;
+  const step = Math.max(0.6, 1.8 / (1 + 0.3 * count)) * surprise * (kind === 'card' && surprise < 0 ? TAUGHT : 1);
   move(id, step);
   // Trouble may lie in what the exercise builds on, and success speaks for it.
   for (const { from } of graph.before.get(id) ?? []) move(from, 0.3 * step);
@@ -96,15 +101,16 @@ export function replay(graph, events) {
 
 /**
  * Whether what builds on an exercise may come. A card has to be remembered. A
- * calculation has to come out right three times in a row or in four of five
- * tries; twice will do where that was to be expected.
+ * calculation has to come out right twice in a row, which shows that its kind is
+ * understood. After a recent mistake it takes three in a row or four of five
+ * tries, or twice where that was to be expected.
  * @param {Node} node @param {Learner} learner @param {number} expected
  */
 export function isSolid({ id, kind }, learner, expected) {
   const answers = learner.answers.get(id) ?? [];
   if (kind === 'card') return answers.at(-1) === true;
   const streak = answers.length - 1 - answers.lastIndexOf(false);
-  return streak >= 3 || (streak >= 2 && expected >= 0.85) || answers.filter(Boolean).length >= 4;
+  return streak >= 3 || (streak >= 2 && (streak === answers.length || expected >= 0.85)) || answers.filter(Boolean).length >= 4;
 }
 
 /** Where every exercise stands. @param {Graph} graph @param {Learner} learner @param {Date} now */

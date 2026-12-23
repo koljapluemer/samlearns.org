@@ -12,6 +12,12 @@ async function stored(page, count) {
 /** Does the exercise in view, by keyboard, and gives its kind. @param root the page or the view's frame */
 async function doOne(page, root) {
   await root.locator('#exercise button').first().waitFor();
+  // A new kind of calculation is explained first.
+  if (await root.locator('.lesson').count()) {
+    await page.keyboard.press('Enter');
+    await root.locator('#answers').waitFor();
+  }
+  assert.equal(await root.locator('.katex-error').count(), 0);
   if (await root.locator('.reveal').count()) {
     await page.keyboard.press('Space');
     await root.locator('#ratings').waitFor();
@@ -47,21 +53,42 @@ await check('it-security: a note on the site is kept and downloaded with the lea
   await frame.getByRole('button', { name: 'Notizen', exact: true }).click();
   await frame.locator('#note').fill('Zu leicht 1 2 3');
   await frame.getByRole('button', { name: 'Notiz speichern' }).click();
+  assert.ok(!await frame.locator('#notes').isVisible(), 'saving closes the notes');
+  await frame.getByRole('button', { name: 'Notizen', exact: true }).click();
+  assert.equal(await frame.locator('#note').inputValue(), '');
   await frame.locator('#note').fill('Noch nicht gespeichert');
   assert.equal((await stored(page, 1)).length, 1, 'typing answers nothing');
   const [download] = await Promise.all([page.waitForEvent('download'), frame.locator('#download').click()]);
   assert.match(download.suggestedFilename(), /^it-security-\d{4}-\d\d-\d\d\.json$/u);
   const file = JSON.parse(await readFile(await download.path(), 'utf8'));
   assert.deepEqual(file.notes.map(({ text }) => text), ['Zu leicht 1 2 3', 'Noch nicht gespeichert']);
-  assert.ok(file.notes[0].question && file.notes[0].answer && file.exercises.some(({ id }) => id === file.notes[0].node));
+  assert.ok(file.notes[0].question && file.exercises.some(({ id }) => id === file.notes[0].node));
   assert.equal(file.events.length, 1);
   assert.ok(file.edges.length > 50);
   await revisit(page, `${origin}de/it-security/`);
   await frame.locator('#exercise button').first().waitFor();
   await frame.getByRole('button', { name: 'Notizen', exact: true }).click();
-  assert.equal(await frame.locator('#note-list li').count(), 2);
-  await frame.getByRole('button', { name: 'Notiz löschen' }).first().click();
-  assert.equal(await frame.locator('#note-list li').count(), 1);
+  const [again] = await Promise.all([page.waitForEvent('download'), frame.locator('#download').click()]);
+  assert.equal(JSON.parse(await readFile(await again.path(), 'utf8')).notes.length, 2, 'notes outlast a visit');
+});
+
+await check('it-security: an explanation comes once before a kind of calculation, and stays at hand', async page => {
+  await page.goto(`${origin}it-security/view.html?lang=en`);
+  const explained = new Set();
+  for (let step = 0; step < 25; step++) {
+    await page.locator('#exercise button').first().waitFor();
+    if (await page.locator('.lesson').count()) {
+      const text = await page.locator('.lesson').innerText();
+      assert.ok(!explained.has(text), 'explained twice');
+      explained.add(text);
+      await page.getByRole('button', { name: 'To the exercise' }).click();
+      assert.ok(!await page.locator('.explanation p').first().isVisible());
+      await page.locator('.explanation summary').click();
+      assert.ok(await page.locator('.explanation p').first().isVisible());
+    }
+    await doOne(page, page);
+  }
+  assert.ok(explained.size > 1);
 });
 
 await check('it-security: a copied file works, and nothing overflows on a phone', async page => {

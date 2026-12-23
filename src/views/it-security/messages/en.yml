@@ -3,22 +3,22 @@ hours: "{$count} hours"
 bits: "{$count} bits"
 
 task.compute: Work out
-task.congruent: Which number is congruent to {$a} modulo {$n}?
+task.congruent: Which number is congruent to ${$a}$ modulo ${$n}$?
 task.gcd-step: What replaces the question mark?
-task.inverse-exists: Which number has an inverse modulo {$n}?
-task.inverse-read: Read off the inverse of {$a} modulo {$n}
-task.solve: Find x
-task.letter: "A = 0, B = 1, and so on. Which number is this?"
+task.inverse-exists: Which number has an inverse modulo ${$n}$?
+task.inverse-read: Read off the inverse of ${$a}$ modulo ${$n}$
+task.solve: Find $x$
+task.letter: "$A = 0$, $B = 1$, and so on. Which number is this?"
 task.caesar-encrypt: Encrypt with the Caesar cipher, key {$k}
 task.caesar-decrypt: Decrypt with the Caesar cipher, key {$k}
 task.caesar-key: What is the key of this Caesar cipher?
 task.caesar-frequency: The most common letter in a long Caesar ciphertext is {$letter}. What is the key, most likely?
-task.affine-encrypt: Encrypt with the affine cipher, key a = {$a}, b = {$b}
-task.affine-decrypt: Decrypt with the affine cipher, key a = {$a}, b = {$b}
-task.affine-key-valid: Which value of a works in a key of the affine cipher?
-task.affine-find-b: "Affine cipher, with A = 0: what is b?"
-task.affine-find-a: "Affine cipher: what is a?"
-task.affine-break: "Affine cipher: what is a?"
+task.affine-encrypt: Encrypt with the affine cipher, key $a = {$a}$, $b = {$b}$
+task.affine-decrypt: Decrypt with the affine cipher, key $a = {$a}$, $b = {$b}$
+task.affine-key-valid: Which value of $a$ works in a key of the affine cipher?
+task.affine-find-b: "Affine cipher, with $A = 0$: what is $b$?"
+task.affine-find-a: "Affine cipher: what is $a$?"
+task.affine-break: "Affine cipher: what is $a$?"
 task.key-count: How many different keys of {$n} bits are there?
 task.key-longer: Trying every {$n}-bit key takes one hour. How long does it take for {$more} bits?
 task.security-level: A cipher has this many keys. Its security level is at most about …
@@ -28,6 +28,8 @@ answers: Answers
 blank: blank to fill in
 right: Right
 wrong: The answer is {$answer}
+explanation: Explanation
+start: To the exercise
 next: Next
 reveal: Reveal
 ratings: How well did you remember it?
@@ -41,7 +43,5 @@ notes.title: Notes
 notes.current: On this exercise
 notes.placeholder: Too easy, too hard, unclear …
 notes.save: Save note
-notes.saved: Your notes
-notes.delete: Delete note
 notes.download: Download notes and learning data
 notes.close: Close

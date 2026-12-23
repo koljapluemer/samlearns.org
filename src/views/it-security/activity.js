@@ -1,8 +1,9 @@
 import { history, historyReady, learn, locale, localize, state, t, topics } from 'theadoc';
+import { explanations } from './explanations.mjs';
 import { Random } from './generators.mjs';
 import { graph } from './graph.mjs';
-import { beginner, choose, replay, survey, take } from './learner.mjs';
-import { parts, raised } from './text.mjs';
+import { beginner, choose, isSolid, replay, survey, take } from './learner.mjs';
+import { blanks, math, plain, rich } from './text.mjs';
 
 /** @typedef {import('theadoc/srs').Score} Score */
 /** What is on the screen, in words, for a note to refer to. @typedef {{ node: string, question: string, options?: string[], answer: string, given?: string, expected: number }} Shown */
@@ -43,11 +44,14 @@ function element(tag, className, ...children) {
 
 /** @param {string} text @param {() => void} onclick @param {string} [className] */
 function button(text, onclick, className = '') {
-  const node = element('button', className, ...raised(text));
+  const node = element('button', className, text);
   node.type = 'button';
   node.onclick = onclick;
   return node;
 }
+
+/** An answer; numbers look as they do in formulas. @param {string} text @returns {Node} */
+const answerText = text => /^−?\d+$/u.test(text) ? math(text) : document.createTextNode(text);
 
 /** @param {string} id @param {string} label @param {HTMLButtonElement[]} buttons */
 function choices(id, label, buttons) {
@@ -70,7 +74,8 @@ function next() {
   const { node, expected } = choose(graph, learner, new Date());
   const moveFocus = stage.contains(document.activeElement);
   if (node.kind === 'card') showCard(node.card, expected);
-  else showCalculation(node.generator, expected);
+  else if (explained().includes(node.id) || isSolid(node, learner, expected)) showCalculation(node.generator, expected);
+  else showExplanation(node.generator, expected);
   since = performance.now();
   if (moveFocus) /** @type {HTMLElement} */ (stage.querySelector('.question')).focus({ preventScroll: true });
 }
@@ -82,28 +87,45 @@ function question(...content) {
   return node;
 }
 
+/** The calculations whose explanation was shown before them. @returns {string[]} */
+const explained = () => state.get('explained') ?? [];
+/** @param {string} id */
+const explanationOf = id => explanations[id]?.[locale === 'de' ? 'de' : 'en'];
+/** @param {string} source */
+const paragraphs = source => source.split('\n').map(text => element('p', '', ...rich(text)));
+
+/** An exercise's explanation, folded up. @param {string} id @returns {HTMLElement[]} */
+function explanation(id) {
+  const source = explanationOf(id);
+  return source ? [element('details', 'explanation', element('summary', '', t('explanation')), ...paragraphs(source))] : [];
+}
+
+/** Explains a kind of calculation before its first question. @param {import('./generators.mjs').Generator} generator @param {number} expected */
+function showExplanation(generator, expected) {
+  const source = explanationOf(generator.id);
+  shown = { node: generator.id, question: source.replaceAll('\n', ' '), answer: '', expected };
+  const start = () => {
+    state.set('explained', [...explained(), generator.id]);
+    const moveFocus = stage.contains(document.activeElement);
+    showCalculation(generator, expected);
+    since = performance.now();
+    if (moveFocus) /** @type {HTMLElement} */ (stage.querySelector('.question')).focus({ preventScroll: true });
+  };
+  stage.replaceChildren(question(element('div', 'lesson', ...paragraphs(source))), button(t('start'), start, 'primary reveal'));
+  keys = { ' ': start, Enter: start };
+}
+
 /** @param {import('./cards.mjs').Card} card @param {number} expected */
 function showCard(card, expected) {
   const source = locale === 'de' ? card.de : card.en;
-  const pieces = parts(source);
-  shown = { node: card.id, question: source, answer: pieces.filter(({ kind }) => kind === 'blank').map(({ text }) => text).join(', '), expected };
-  const text = element('p', 'card', ...pieces.flatMap(({ kind, text: piece }) => {
-    if (kind === 'text') return raised(piece);
-    const blank = element('span', 'blank', '\u00a0');
-    blank.setAttribute('role', 'img');
-    blank.setAttribute('aria-label', t('blank'));
-    return [blank];
-  }));
+  shown = { node: card.id, question: source, answer: blanks(source).join(', '), expected };
+  const text = element('p', 'card', ...rich(source, { blank: t('blank') }));
   const feedback = element('div', 'feedback');
   const reveal = button(t('reveal'), () => {
     // How long it took to recall, not how long to rate.
     const ms = Math.round(performance.now() - since);
-    const answers = pieces.filter(({ kind }) => kind === 'blank');
-    text.querySelectorAll('.blank').forEach((blank, index) => {
-      blank.removeAttribute('role');
-      blank.removeAttribute('aria-label');
-      blank.replaceChildren(...raised(answers[index].text));
-    });
+    text.replaceChildren(...rich(source, { revealed: true }));
+    feedback.append(...explanation(card.id));
     const buttons = RATINGS.map(({ score, label }) => button(label(), () => { record(score, { ms }); next(); }));
     reveal.replaceWith(choices('ratings', t('ratings'), buttons));
     keys = Object.fromEntries(buttons.map((node, index) => [String(index + 1), () => node.click()]));
@@ -121,32 +143,36 @@ function showCalculation(generator, expected) {
   shown = { node: generator.id, question: asked, options, answer, expected };
   const feedback = element('div', 'feedback');
   feedback.setAttribute('role', 'status');
-  const buttons = options.map(option => button(option, () => {
-    if (!shown || shown.given !== undefined) return;
-    shown.given = option;
-    const right = option === answer;
-    record(right ? 1 : -1, { question: asked, options, answer, given: option });
-    buttons.forEach((node, index) => {
-      node.disabled = true;
-      if (options[index] === answer) node.classList.add('correct');
-      else if (options[index] === option) node.classList.add('wrong');
+  const buttons = options.map(option => {
+    const node = button('', () => {
+      if (!shown || shown.given !== undefined) return;
+      shown.given = option;
+      const right = option === answer;
+      record(right ? 1 : -1, { question: asked, options, answer, given: option });
+      buttons.forEach((node, index) => {
+        node.disabled = true;
+        if (options[index] === answer) node.classList.add('correct');
+        else if (options[index] === option) node.classList.add('wrong');
+      });
+      const onward = button(t('next'), next, 'primary');
+      feedback.append(element('p', 'verdict', ...right ? [t('right')] : rich(t('wrong', { answer: /^−?\d+$/u.test(answer) ? `$${answer}$` : answer }))), element('p', 'solution', math(solution)), onward);
+      keys = { ' ': next, Enter: next };
+      onward.focus({ preventScroll: true });
     });
-    const onward = button(t('next'), next, 'primary');
-    feedback.append(element('p', 'verdict', ...raised(right ? t('right') : t('wrong', { answer }))), element('p', 'solution', ...raised(solution)), onward);
-    keys = { ' ': next, Enter: next };
-    onward.focus({ preventScroll: true });
-  }));
+    node.append(answerText(option));
+    return node;
+  });
   stage.replaceChildren(
-    question(element('p', 'task', task), ...formula ? [element('p', 'formula', ...raised(formula))] : []),
-    choices('answers', t('answers'), buttons), feedback,
+    question(element('p', 'task', ...rich(task)), ...formula ? [element('p', 'formula', math(formula))] : []),
+    choices('answers', t('answers'), buttons), feedback, ...explanation(generator.id),
   );
   keys = Object.fromEntries(buttons.map((node, index) => [String(index + 1), () => node.click()]));
 }
 
 addEventListener('keydown', event => {
   if (dialog.open || event.repeat || event.altKey || event.ctrlKey || event.metaKey) return;
-  // Enter and space on a button press that button.
-  if ((event.key === 'Enter' || event.key === ' ') && /** @type {Element | null} */ (event.target)?.closest?.('button')) return;
+  // Enter and space on a button press that button, or unfold the explanation.
+  if ((event.key === 'Enter' || event.key === ' ') && /** @type {Element | null} */ (event.target)?.closest?.('button, summary')) return;
   const act = Object.hasOwn(keys, event.key) ? keys[event.key] : undefined;
   if (!act) return;
   event.preventDefault();
@@ -157,30 +183,13 @@ addEventListener('keydown', event => {
 
 /** @returns {Note[]} */
 const notes = () => state.get('notes') ?? [];
-/** A card's blanks and superscripts as plain text. @param {string} source */
-const plain = source => source.replace(/\[\[(.+?)\]\]/gu, '…').replace(/\^\{(.+?)\}/gu, '^$1');
-
-function listNotes() {
-  $('#saved').hidden = !notes().length;
-  $('#note-list').replaceChildren(...[...notes()].reverse().map(note => {
-    const remove = button('✕', () => {
-      state.set('notes', notes().filter(({ id }) => id !== note.id));
-      listNotes();
-      noteField.focus();
-    });
-    remove.setAttribute('aria-label', t('notes.delete'));
-    remove.title = t('notes.delete');
-    return element('li', '', element('div', '', element('p', 'about', plain(note.question)), element('p', '', note.text)), remove);
-  }));
-}
 
 let openedAt = 0;
 $('#open-notes').onclick = () => {
   if (!shown) return;
   openedAt = performance.now();
-  $('#note-about').textContent = plain(shown.question);
+  $('#note-about').textContent = plain(shown.question, '…');
   saveNote.disabled = !noteField.value.trim();
-  listNotes();
   dialog.showModal();
   noteField.focus();
 };
@@ -200,11 +209,10 @@ function keepNote() {
   state.set('notes', [...notes(), { id: `${Date.now()}-${notes().length}`, at: new Date().toISOString(), text, ...shown }]);
   noteField.value = '';
   saveNote.disabled = true;
-  listNotes();
 }
 saveNote.onclick = () => {
   keepNote();
-  noteField.focus();
+  dialog.close();
 };
 
 $('#download').onclick = () => {

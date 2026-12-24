@@ -18,7 +18,8 @@ A learner can set their own rate for a pair instead, such as the one an exchange
 
 - **An answer is graded by how close it is**: within 3% of the exact value scores 2, within 10% scores 1, within 25% scores -1, else -2. An answer with the right digits at the wrong size (ten times too much) is named as that.
 - **Amounts are sized by what they are worth**, not by their digits: everyday amounts are worth 1 to 200 euros, large ones 200 to 20 000, in whatever currency. So lira come in hundreds and thousands, dinars in units.
-- **Amounts get harder to round**, for each direction of each pair on its own: one significant digit, then two, then three as on a price tag. Four close answers out of five at a level lead to the next; three misses out of four lead back. The level is replayed from the events, which keep `from`, `to`, `amount`, `rate`, `guess` and `level`.
+- **Amounts get harder to round**, for each direction of each pair on its own: one significant digit, then two, then three as on a price tag. Four close answers out of five at a level lead to the next; three misses out of four lead back. The level is replayed from the events, which keep `from`, `to`, `amount`, `rate`, `guess`, `level` and `peeked`.
+- **The rate is the learner's to remember.** It shows with each question until three answers in a row with the pair are close, then no longer. It can be looked up, which the event keeps as `peeked` and which counts neither way, and it comes with every answer. Two misses in a row without it bring it back. The settings can show it always.
 - **Both directions** come by chance, never four times the same in a row. The settings can keep to one.
 - **The rule of thumb** shown with each answer is the simplest number within 3% of the rate: one digit, a half step such as 1.5 or 55, or two digits.
 

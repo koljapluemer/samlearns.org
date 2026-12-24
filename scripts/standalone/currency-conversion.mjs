@@ -85,30 +85,56 @@ await check('currency-conversion: both directions, graded by how close, and hard
   for (const { data } of events) assert.equal(String(Number(data.amount.toPrecision(data.level))), String(data.amount));
 });
 
-await check('currency-conversion: one direction, the rate hidden, and the learner’s own rate', async page => {
+await check('currency-conversion: one direction at the learner’s own rate, which hides once it is known', async page => {
   await serve(page, snapshot.rates);
   await page.goto(`${origin}currency-conversion/view.html#pair=EUR-TRY`);
   await page.locator('#amount:not(:empty)').waitFor();
   await page.locator('.theadoc-settings-open').click();
   assert.equal(await page.locator('label', { hasText: 'TRY → EUR' }).count(), 1);
   await page.locator('input[name="direction"][value="away"]').check();
-  await page.locator('input[name="showRate"]').uncheck();
   assert.equal(await page.locator('[data-rate-status]').textContent(), 'Central banks’ rates of Jan 2, 2099, from Frankfurter.');
   await page.locator('input[name="custom"]').check();
   await page.locator('input[name="customRate"]').fill('50');
   await page.locator('input[name="customRate"]').blur();
   assert.equal(await page.locator('[data-rate-status]').textContent(), 'You practise with your own rate.');
   await page.locator('.theadoc-settings-close').click();
-  assert.equal(await page.locator('#rate').isVisible(), false);
-  for (let count = 1; count <= 4; count++) {
+  // The rate shows until three answers in a row are close.
+  for (let count = 1; count <= 3; count++) {
+    assert.equal(await page.locator('#rate').textContent(), '1 EUR = 50 TRY');
+    assert.equal(await page.locator('#rate').isVisible(), true);
     const event = await estimate(page, page, 50, 1, count);
-    assert.deepEqual([event.data.from, event.data.to, event.data.rate, event.score], ['EUR', 'TRY', 50, 2]);
+    assert.deepEqual([event.data.from, event.data.to, event.data.rate, event.score, event.data.peeked], ['EUR', 'TRY', 50, 2, undefined]);
     await page.locator('#next').click();
   }
+  assert.equal(await page.locator('#rate').isVisible(), false);
+  // It can be looked up, which the answer remembers, and it comes with every answer.
+  await page.getByRole('button', { name: 'Show the rate' }).click();
+  assert.equal(await page.locator('#rate').isVisible(), true);
+  assert.equal(await page.locator('#peek').isVisible(), false);
+  assert.equal((await estimate(page, page, 50, 1, 4)).data.peeked, true);
+  await page.locator('#next').click();
+  assert.equal(await page.locator('#rate').isVisible(), false);
+  assert.equal((await estimate(page, page, 50, 1, 5)).data.peeked, undefined);
+  assert.equal(await page.locator('#rate').isVisible(), true);
   await revisit(page, `${origin}currency-conversion/view.html#pair=EUR-TRY`);
   await page.locator('#amount:not(:empty)').waitFor();
   assert.match(await page.locator('#amount').textContent(), /EUR$/);
   assert.equal(await page.locator('#rate').isVisible(), false);
+  // Two misses without it bring it back.
+  for (const count of [6, 7]) {
+    await estimate(page, page, 50, 3, count);
+    await page.locator('#next').click();
+  }
+  assert.equal(await page.locator('#rate').isVisible(), true);
+  for (const count of [8, 9, 10]) {
+    await estimate(page, page, 50, 1, count);
+    await page.locator('#next').click();
+  }
+  assert.equal(await page.locator('#rate').isVisible(), false);
+  await page.locator('.theadoc-settings-open').click();
+  await page.locator('input[name="alwaysRate"]').check();
+  await page.locator('.theadoc-settings-close').click();
+  assert.equal(await page.locator('#rate').isVisible(), true);
 });
 
 await check('currency-conversion: today’s rates from the service, kept for later visits', async (page, { requests }) => {

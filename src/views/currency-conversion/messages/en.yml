@@ -4,6 +4,7 @@ prompt: Roughly how much is that in {$currency}?
 guess: Your estimate in {$currency}
 guess.invalid: Type a number, such as 40 or 2.5.
 rate: "1 {$one} = {$rate} {$many}"
+rate.peek: Show the rate
 
 setup.title: Which currencies?
 setup.help: You get an amount in one currency and estimate it in the other, in your head. Close is good enough.
@@ -45,7 +46,7 @@ size.everyday: Everyday, from a coffee to a hotel night
 size.large: Large, from a hotel night to a car
 size.both: Both
 settings.rate: Exchange rate
-settings.showRate: Show the rate with each question
+settings.alwaysRate: Always show the rate
 settings.custom: Use my own rate
 settings.customRate: "1 {$one} in {$many}"
 rates.live: Central banks’ rates of {$date}, from Frankfurter.

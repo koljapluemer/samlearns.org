@@ -3,7 +3,7 @@
 
 /** What one euro buys, by currency code. @typedef {Record<string, number>} Rates */
 /** @typedef {{ date: string, rates: Rates }} Snapshot */
-/** What an answer's event keeps. @typedef {{ from: string, to: string, amount: number, rate: number, guess: number, level: number }} Trial */
+/** What an answer's event keeps; `peeked` when the hidden rate was looked up. @typedef {{ from: string, to: string, amount: number, rate: number, guess: number, level: number, peeked?: boolean }} Trial */
 /** @typedef {{ score?: number, data?: unknown }} Event */
 /** @typedef {-2 | -1 | 1 | 2} Score */
 /** @typedef {'everyday' | 'large' | 'both'} Size */
@@ -166,6 +166,25 @@ export function levelOf(events, from, to) {
     else if (close.length >= 4 && close.slice(-4).filter(Boolean).length <= 1 && level > 1) { level -= 1; close = []; }
   }
   return level;
+}
+
+/**
+ * Whether the learner converts between two currencies without being told the rate. It is shown until three
+ * answers in a row are close, and again after two misses in a row without it. An answer for which the hidden
+ * rate was looked up says nothing either way.
+ * @param {Event[]} events @param {string} a @param {string} b
+ */
+export function rateKnown(events, a, b) {
+  let known = false;
+  let run = 0;
+  for (const { from, to, score, peeked } of answers(events)) {
+    if (!(from === a && to === b) && !(from === b && to === a)) continue;
+    if (peeked) { run = 0; continue; }
+    // A run of close answers while the rate shows, of misses once it is hidden.
+    run = score > 0 !== known ? run + 1 : 0;
+    if (run >= (known ? 2 : 3)) { known = !known; run = 0; }
+  }
+  return known;
 }
 
 /**

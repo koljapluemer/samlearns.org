@@ -7,6 +7,7 @@
       <span id="name"></span>
     </div>
     <p id="rate"></p>
+    <button type="button" id="peek" data-i18n="rate.peek" hidden></button>
     <div id="answer">
       <input type="text" id="guess" inputmode="decimal" autocomplete="off" enterkeyhint="done">
       <span id="unit"></span>
@@ -33,7 +34,7 @@
   </fieldset>
   <fieldset>
     <legend data-i18n="settings.rate"></legend>
-    <label><input type="checkbox" name="showRate"> <span data-i18n="settings.showRate"></span></label>
+    <label><input type="checkbox" name="alwaysRate"> <span data-i18n="settings.alwaysRate"></span></label>
     <label><input type="checkbox" name="custom"> <span data-i18n="settings.custom"></span></label>
     <label data-custom hidden><span data-custom-label></span> <input type="text" name="customRate" inputmode="decimal" autocomplete="off" size="8"></label>
     <p data-rate-status role="status"></p>

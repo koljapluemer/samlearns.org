@@ -43,6 +43,7 @@ h1:focus { outline: none; }
 #amount { font-size: clamp(2rem, 9vw, 3.25rem); line-height: 1.25; font-weight: 600; font-variant-numeric: tabular-nums; }
 #name, #rate, .note { color: #44536a; font-size: .9rem; }
 #rate { font-variant-numeric: tabular-nums; }
+#peek { min-height: 0; padding: .1rem .5rem; border: 0; background: none; color: #44536a; font-size: .9rem; text-decoration: underline; text-underline-offset: .2em; }
 
 button {
   min-height: 2.75rem;

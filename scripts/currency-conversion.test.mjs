@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
 import { serialize, snapshotOf } from './currency-conversion/rates.mjs';
-import { LEVELS, SIZES, amountFor, answers, errorOf, lean, levelOf, liveRates, magnitudeSlip, nextDirection, parseAmount, place, quote, ruleOfThumb, scoreOf } from '../src/views/currency-conversion/model.mjs';
+import { LEVELS, SIZES, amountFor, answers, errorOf, lean, levelOf, liveRates, magnitudeSlip, nextDirection, parseAmount, place, quote, rateKnown, ruleOfThumb, scoreOf } from '../src/views/currency-conversion/model.mjs';
 import { snapshot } from '../src/views/currency-conversion/rates.mjs';
 
 /** A random source that repeats the given numbers. @param {number[]} values */
@@ -149,4 +149,23 @@ test('the direction is the chosen one, or by chance without long runs', () => {
   assert.equal(nextDirection(() => 0.9, 'both', ['home', 'home']), 'away');
   assert.equal(nextDirection(() => 0.1, 'both', ['home', 'home', 'home']), 'away');
   assert.equal(nextDirection(() => 0.9, 'both', ['home', 'away', 'away', 'away']), 'home');
+});
+
+test('the rate is hidden after a run of close answers, and comes back after misses without it', () => {
+  const close = () => event(1.05), miss = () => event(2), other = () => event(1.05, 1, 'EUR', 'TRY');
+  const peeked = factor => ({ ...event(factor), data: { ...event(factor).data, peeked: true } });
+  const known = (...events) => rateKnown(events, 'EUR', 'TRY');
+  assert.equal(known(), false);
+  assert.equal(known(close(), close()), false);
+  assert.equal(known(close(), close(), close()), true);
+  assert.equal(known(close(), other(), close()), true, 'both directions count');
+  assert.equal(rateKnown([close(), close(), close()], 'TRY', 'EUR'), true, 'in either order');
+  assert.equal(rateKnown([close(), close(), close()], 'EUR', 'USD'), false, 'another pair starts on its own');
+  assert.equal(known(close(), close(), miss(), close(), close()), false, 'in a row');
+  assert.equal(known(close(), close(), close(), miss()), true, 'one miss is a slip');
+  assert.equal(known(close(), close(), close(), miss(), close(), miss()), true);
+  assert.equal(known(close(), close(), close(), miss(), miss()), false);
+  assert.equal(known(close(), close(), close(), miss(), miss(), close(), close(), close()), true, 'and is earned again');
+  assert.equal(known(close(), close(), close(), miss(), peeked(2), miss()), true, 'a looked-up rate says nothing');
+  assert.equal(known(close(), close(), peeked(1), close()), false);
 });

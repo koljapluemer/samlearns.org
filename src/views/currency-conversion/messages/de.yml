@@ -4,6 +4,7 @@ prompt: Wie viel ist das ungefähr in {$currency}?
 guess: Deine Schätzung in {$currency}
 guess.invalid: Gib eine Zahl ein, etwa 40 oder 2,5.
 rate: "1 {$one} = {$rate} {$many}"
+rate.peek: Kurs zeigen
 
 setup.title: Welche Währungen?
 setup.help: Du bekommst einen Betrag in der einen Währung und schätzt ihn im Kopf in der anderen. Ungefähr richtig genügt.
@@ -45,7 +46,7 @@ size.everyday: Alltäglich, vom Kaffee bis zur Hotelnacht
 size.large: Groß, von der Hotelnacht bis zum Auto
 size.both: Beides
 settings.rate: Wechselkurs
-settings.showRate: Den Kurs bei jeder Frage zeigen
+settings.alwaysRate: Den Kurs immer zeigen
 settings.custom: Meinen eigenen Kurs verwenden
 settings.customRate: "1 {$one} in {$many}"
 rates.live: Kurse der Zentralbanken vom {$date}, von Frankfurter.

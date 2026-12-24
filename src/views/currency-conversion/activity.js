@@ -1,18 +1,19 @@
 import { history, historyReady, learn, locale, localize, state, t, topics } from 'theadoc';
-import { CLOSE, ROUGH, SPOT_ON, amountFor, answers, errorOf, lean, levelOf, liveRates, magnitudeSlip, nextDirection, parseAmount, place, quote, ruleOfThumb, scoreOf } from './model.mjs';
+import { CLOSE, ROUGH, SPOT_ON, amountFor, answers, errorOf, lean, levelOf, liveRates, magnitudeSlip, nextDirection, parseAmount, place, quote, rateKnown, ruleOfThumb, scoreOf } from './model.mjs';
 import { snapshot } from './rates.mjs';
 
 /** @typedef {import('./model.mjs').Direction} Direction */
 /** @typedef {import('./model.mjs').Size} Size */
 /** @typedef {import('./model.mjs').Snapshot} Snapshot */
 /** The currency the learner thinks in, and the one to get used to. @typedef {{ home: string, foreign: string }} Pair */
-/** @typedef {{ from: string, to: string, amount: number, rate: number, level: number }} Question */
+/** `hidden`: asked without the rate in view; `peeked`: the learner looked it up. @typedef {{ from: string, to: string, amount: number, rate: number, level: number, hidden: boolean, peeked: boolean }} Question */
 
 const $ = (/** @type {string} */ selector) => /** @type {HTMLElement} */ (document.querySelector(selector));
 const prompt = $('#prompt');
 const amountText = $('#amount');
 const nameText = $('#name');
 const rateText = $('#rate');
+const peekButton = /** @type {HTMLButtonElement} */ ($('#peek'));
 const guessInput = /** @type {HTMLInputElement} */ ($('#guess'));
 const unit = $('#unit');
 const checkButton = /** @type {HTMLButtonElement} */ ($('#check'));
@@ -101,7 +102,7 @@ const settings = {
   direction: () => ['home', 'away'].includes(state.get('direction')) ? state.get('direction') : 'both',
   /** @returns {Size} */
   size: () => ['large', 'both'].includes(state.get('size')) ? state.get('size') : 'everyday',
-  showRate: () => state.get('showRate') !== false,
+  alwaysRate: () => state.get('alwaysRate') === true,
   /** The learner's own rates, by `one-many`. @returns {Record<string, number>} */
   custom: () => state.get('custom') ?? {},
 };
@@ -149,7 +150,10 @@ function showRateStatus() {
 function showRate() {
   const { one, many, rate } = quoted();
   rateText.textContent = t('rate', { one, many, rate: number(rate, { maximumSignificantDigits: 4 }) });
-  rateText.hidden = !settings.showRate();
+  // Once the learner converts well, the rate is theirs to remember: it shows on request, and with every answer.
+  const hidden = Boolean(current?.hidden && !current.peeked && phase === 'asking');
+  rateText.hidden = hidden;
+  peekButton.hidden = !hidden;
 }
 
 /** Moves the focus along, but not on arrival, when the page may be busy elsewhere. @param {HTMLElement} node */
@@ -164,7 +168,7 @@ function advance() {
   const [from, to] = way === 'home' ? [foreign, home] : [home, foreign];
   const level = levelOf(history(), from, to);
   const amount = amountFor(Math.random, { perEuro: market.rates[from], size: settings.size(), level, avoid: current?.amount });
-  current = { from, to, amount, rate: rateFrom(from), level };
+  current = { from, to, amount, rate: rateFrom(from), level, hidden: !settings.alwaysRate() && rateKnown(history(), home, foreign), peeked: false };
   phase = 'asking';
   prompt.textContent = t('prompt', { currency: to });
   amountText.textContent = money(amount, from);
@@ -213,13 +217,13 @@ function check() {
     return;
   }
   phase = 'answered';
-  const { from, to, amount, rate, level } = current;
+  const { from, to, amount, rate, level, peeked } = current;
   // The earlier answers in this direction, before this one joins them.
   const before = answers(history()).filter(trial => trial.from === from && trial.to === to).map(trial => trial.error);
   const exact = amount * rate;
   const error = errorOf(guess, exact);
   const score = scoreOf(error);
-  learn({ about: topics, score, data: { from, to, amount, rate: Number(rate.toPrecision(6)), guess, level } });
+  learn({ about: topics, score, data: { from, to, amount, rate: Number(rate.toPrecision(6)), guess, level, ...peeked && { peeked } } });
 
   const verdict = element('p', `verdict ${score > 0 ? 'good' : 'off'}`, t(score === 2 ? 'verdict.spot' : score === 1 ? 'verdict.close' : score === -1 ? 'verdict.rough' : 'verdict.far'));
   const said = { guess: money(guess, to), percent: percent(Math.abs(error)) };
@@ -239,6 +243,7 @@ function check() {
   checkButton.hidden = true;
   nextButton.hidden = false;
   nextButton.focus({ preventScroll: true });
+  showRate();
   drawCloud();
 }
 
@@ -264,7 +269,7 @@ function showSettings() {
   for (const node of inputs) {
     if (node.name === 'direction') node.checked = node.value === settings.direction();
     else if (node.name === 'size') node.checked = node.value === settings.size();
-    else if (node.name === 'showRate') node.checked = settings.showRate();
+    else if (node.name === 'alwaysRate') node.checked = settings.alwaysRate();
     else if (node.name === 'custom') node.checked = own;
     else if (node.name === 'customRate' && panel.ownerDocument.activeElement !== node) node.value = own ? number(rate, { maximumSignificantDigits: 6, useGrouping: false }) : '';
   }
@@ -284,7 +289,7 @@ for (const node of inputs) {
   node.onchange = () => {
     if (!pair) return;
     if (node.name === 'direction' || node.name === 'size') state.set(node.name, node.value);
-    else if (node.name === 'showRate') state.set('showRate', node.checked);
+    else if (node.name === 'alwaysRate') state.set('alwaysRate', node.checked);
     else if (node.name === 'custom') setCustom(node.checked ? Number(quoted().rate.toPrecision(4)) : undefined);
     else if (node.name === 'customRate') {
       const rate = parseAmount(node.value, decimal);
@@ -293,7 +298,10 @@ for (const node of inputs) {
     }
     showSettings();
     // The rate may show or hide at once; everything else belongs to the next question.
-    if (node.name === 'showRate') showRate();
+    if (node.name === 'alwaysRate') {
+      if (current && phase === 'asking') current.hidden = !node.checked && rateKnown(history(), pair.home, pair.foreign);
+      showRate();
+    }
     else if (phase === 'asking') advance();
     if (node.name === 'custom' && node.checked) input('customRate').focus({ preventScroll: true });
     else node.focus({ preventScroll: true });
@@ -301,6 +309,12 @@ for (const node of inputs) {
 }
 
 checkButton.onclick = check;
+peekButton.onclick = () => {
+  if (!current || phase !== 'asking') return;
+  current.peeked = true;
+  showRate();
+  guessInput.focus({ preventScroll: true });
+};
 nextButton.onclick = advance;
 guessInput.addEventListener('keydown', event => {
   if (event.key !== 'Enter' || event.isComposing) return;

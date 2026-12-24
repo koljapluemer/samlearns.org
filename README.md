@@ -1,5 +1,9 @@
 # samlearns.org
 
+[![Currency conversion: 40 euros estimated as 2,000 Turkish lira, 9% too low and marked close, on a scale from too low to too high](doc/media/currency-conversion.webp)](doc/media/currency-conversion.mp4)
+
+[Watch Currency conversion](doc/media/currency-conversion.mp4): estimating between euros and lira until the rate is known and hides (21 seconds, no sound)
+
 [![IT security: which number is V, with 20 marked wrong and 21 right, because T is 19 and V comes two later](doc/media/it-security.webp)](doc/media/it-security.mp4)
 
 [Watch IT security](doc/media/it-security.mp4): explanations, a flashcard and mental arithmetic in one queue (22 seconds, no sound)

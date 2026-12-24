@@ -1,0 +1,53 @@
+check: Prüfen
+next: Weiter
+prompt: Wie viel ist das ungefähr in {$currency}?
+guess: Deine Schätzung in {$currency}
+guess.invalid: Gib eine Zahl ein, etwa 40 oder 2,5.
+rate: "1 {$one} = {$rate} {$many}"
+
+setup.title: Welche Währungen?
+setup.help: Du bekommst einen Betrag in der einen Währung und schätzt ihn im Kopf in der anderen. Ungefähr richtig genügt.
+setup.home: Die Währung, in der du denkst
+setup.foreign: Die Währung, an die du dich gewöhnen willst
+setup.same: Wähle zwei verschiedene Währungen.
+setup.start: Start
+setup.change: Ändern
+setup.cancel: Abbrechen
+setup.open: Währungen ändern
+setup.resume: Weiter mit {$pair}
+setup.common: Häufig
+setup.all: Alle Währungen
+currency: "{$code}: {$name}"
+
+verdict.spot: Genau getroffen
+verdict.close: Nah dran
+verdict.rough: Etwas daneben
+verdict.far: Weit daneben
+said.exact: Du hast {$guess} gesagt.
+said.high: Du hast {$guess} gesagt, {$percent} zu viel.
+said.low: Du hast {$guess} gesagt, {$percent} zu wenig.
+exact: "{$amount} sind {$exact}."
+slip.high: Die Ziffern passen, aber das ist {$factor}-mal zu viel.
+slip.low: Die Ziffern passen, aber das ist {$factor}-mal zu wenig.
+lean.high: Zuletzt liegen deine Antworten in dieser Richtung etwa {$percent} zu hoch.
+lean.low: Zuletzt liegen deine Antworten in dieser Richtung etwa {$percent} zu niedrig.
+thumb.times: "Faustregel: mal {$factor}."
+thumb.divide: "Faustregel: geteilt durch {$factor}."
+thumb.same: "Faustregel: etwa dieselbe Zahl."
+scale.low: zu wenig
+scale.high: zu viel
+
+settings.direction: Richtung
+direction.both: Beide Richtungen
+direction.way: "{$from} → {$to}"
+settings.amounts: Beträge
+size.everyday: Alltäglich, vom Kaffee bis zur Hotelnacht
+size.large: Groß, von der Hotelnacht bis zum Auto
+size.both: Beides
+settings.rate: Wechselkurs
+settings.showRate: Den Kurs bei jeder Frage zeigen
+settings.custom: Meinen eigenen Kurs verwenden
+settings.customRate: "1 {$one} in {$many}"
+rates.live: Kurse der Zentralbanken vom {$date}, von Frankfurter.
+rates.kept: Kurse der Zentralbanken vom {$date}, von Frankfurter. Neuere ließen sich nicht abrufen.
+rates.custom: Du übst mit deinem eigenen Kurs.

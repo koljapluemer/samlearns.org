@@ -53,7 +53,9 @@ description: Use the hundredths digit to choose the value rounded to one decimal
 tags: [mathematics, arithmetic, rounding]
 ```
 
-Use `order` to place a view among others in catalog order, as in the front page's tag rows, `media: true` for audio and video from blob URLs, `modelTextures: true` for views that decode embedded glTF textures from blob URLs, and `embeds: [youtube]` for views that embed YouTube's player (from youtube-nocookie.com). The view's Content-Security-Policy allows exactly these.
+Use `order` to place a view among others in catalog order, as in the front page's tag rows, `media: true` for audio and video from blob URLs, `modelTextures: true` for views that decode embedded glTF textures from blob URLs, `embeds: [youtube]` for views that embed YouTube's player (from youtube-nocookie.com), and `connect: [frankfurter]` for views that ask a service for public data, as Currency conversion asks Frankfurter for exchange rates. The view's Content-Security-Policy allows exactly these.
+
+A service in `connect` (the names are in `scripts/activity-frame.mjs`) gets a request from the learner's browser, so it must need no key and learn nothing about the learner: ask it for the same public data for everyone. The view carries data to fall back on, since a copied file may be offline and the service may be gone. The browser checks answer such requests themselves (`scripts/standalone/bench.mjs`).
 
 The front page's rows come from the views. `src/home.yml` only orders the kinds of row: tag rows, and the New and Recently updated rows from git history (see `scripts/home-rows.mjs`). Every tag has a page at `tags/<slug>/` with its views, views that are probably related by their other tags, and the tags that go with it (see `scripts/tags.mjs`). A tag carried by at least three views gets a front-page row unless its views nearly repeat a larger tag's; the front page shows the six largest. Tags are therefore the only way to group views: tag a view with what it is about, so that it lands on the right pages, and not to place it on the front page.
 

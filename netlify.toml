@@ -51,7 +51,7 @@
 
 [[redirects]]
   from = "/currency-conversion-practice/*"
-  to = "/"
+  to = "/currency-conversion/"
   status = 302
 
 [[redirects]]

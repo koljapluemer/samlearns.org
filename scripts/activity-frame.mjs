@@ -2,13 +2,15 @@ import { escapeHTML } from '../src/shared/card.mjs';
 
 /** Players a view may embed, by the name its manifest's `embeds` gives them. */
 export const embedOrigins = { youtube: 'https://www.youtube-nocookie.com' };
+/** Services a view may ask for public data, by the name its manifest's `connect` gives them. */
+export const connectOrigins = { frankfurter: 'https://api.frankfurter.dev' };
 
 // JSON inside <script> must not close the element.
 const scriptJSON = value => JSON.stringify(value).replace(/</g, '\\u003c');
 
 /**
  * A view as one self-contained HTML document. Everything it needs is inline,
- * apart from dataset packs it may fetch from `connect` origins.
+ * apart from dataset packs and public data it may fetch from `connect` origins.
  */
 export function activityFrame({
   title, common, styles, markup, code, sizing, media, modelTextures, images, fonts, embeds = [], context, packs = [], connect = [],

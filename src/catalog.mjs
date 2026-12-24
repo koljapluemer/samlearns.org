@@ -1,13 +1,13 @@
 import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { parse } from 'yaml';
 import { validateInteractions } from './view-interactions.mjs';
-import { embedOrigins } from '../scripts/activity-frame.mjs';
+import { connectOrigins, embedOrigins } from '../scripts/activity-frame.mjs';
 import { validateLibraries } from '../scripts/activity-libraries.mjs';
 import { datasets } from '../scripts/datasets.mjs';
 import { validateSignals } from '../scripts/signal-manifest.mjs';
 import { locales, pseudoLocale, sourceLocale } from './lib/i18n/locales.mjs';
 
-const fields = 'order title description tags sizing source libraries previewReady previewHash media modelTextures images embeds datasets setup settings signals translations'.split(' ');
+const fields = 'order title description tags sizing source libraries previewReady previewHash media modelTextures images embeds connect datasets setup settings signals translations'.split(' ');
 const segment = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 
 function exactFields(value, allowed, what) {
@@ -86,6 +86,10 @@ export async function loadCatalog(root = new URL('views/', import.meta.url)) {
       if ('embeds' in data && (!Array.isArray(data.embeds) || !data.embeds.length || new Set(data.embeds).size !== data.embeds.length
         || data.embeds.some(name => !Object.hasOwn(embedOrigins, name)))) {
         throw new Error(`Expected embeds from ${Object.keys(embedOrigins).join(', ')}`);
+      }
+      if ('connect' in data && (!Array.isArray(data.connect) || !data.connect.length || new Set(data.connect).size !== data.connect.length
+        || data.connect.some(name => !Object.hasOwn(connectOrigins, name)))) {
+        throw new Error(`Expected connect from ${Object.keys(connectOrigins).join(', ')}`);
       }
       if ('libraries' in data) validateLibraries(data.libraries);
       const slots = 'datasets' in data ? datasetSlots(data.datasets) : {};

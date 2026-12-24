@@ -1,0 +1,59 @@
+<div id="cloud" aria-hidden="true"></div>
+<main>
+  <section id="stage" aria-labelledby="prompt">
+    <h1 id="prompt" tabindex="-1"></h1>
+    <div id="given">
+      <strong id="amount"></strong>
+      <span id="name"></span>
+    </div>
+    <p id="rate"></p>
+    <div id="answer">
+      <input type="text" id="guess" inputmode="decimal" autocomplete="off" enterkeyhint="done">
+      <span id="unit"></span>
+      <button type="button" id="check" class="primary" data-i18n="check"></button>
+    </div>
+    <div id="feedback" role="status"></div>
+    <button type="button" id="next" class="primary" data-i18n="next" hidden></button>
+  </section>
+</main>
+
+<div data-vizint-settings-sidebar>
+  <button type="button" data-vizint-open-setup aria-controls="theadoc-setup" data-i18n="setup.open"></button>
+  <fieldset>
+    <legend data-i18n="settings.direction"></legend>
+    <label><input type="radio" name="direction" value="both"> <span data-i18n="direction.both"></span></label>
+    <label><input type="radio" name="direction" value="home"> <span data-way="home"></span></label>
+    <label><input type="radio" name="direction" value="away"> <span data-way="away"></span></label>
+  </fieldset>
+  <fieldset>
+    <legend data-i18n="settings.amounts"></legend>
+    <label><input type="radio" name="size" value="everyday"> <span data-i18n="size.everyday"></span></label>
+    <label><input type="radio" name="size" value="large"> <span data-i18n="size.large"></span></label>
+    <label><input type="radio" name="size" value="both"> <span data-i18n="size.both"></span></label>
+  </fieldset>
+  <fieldset>
+    <legend data-i18n="settings.rate"></legend>
+    <label><input type="checkbox" name="showRate"> <span data-i18n="settings.showRate"></span></label>
+    <label><input type="checkbox" name="custom"> <span data-i18n="settings.custom"></span></label>
+    <label data-custom hidden><span data-custom-label></span> <input type="text" name="customRate" inputmode="decimal" autocomplete="off" size="8"></label>
+    <p data-rate-status role="status"></p>
+  </fieldset>
+</div>
+
+<dialog id="theadoc-setup" data-vizint-setup aria-labelledby="theadoc-setup-title">
+  <h2 id="theadoc-setup-title" data-i18n="setup.title"></h2>
+  <p data-i18n="setup.help"></p>
+  <div class="theadoc-setup-actions">
+    <button type="button" data-vizint-resume hidden></button>
+    <button type="button" data-vizint-change data-i18n="setup.change" hidden></button>
+  </div>
+  <form>
+    <label><span data-i18n="setup.home"></span> <select name="home"></select></label>
+    <label><span data-i18n="setup.foreign"></span> <select name="foreign"></select></label>
+    <p role="status"></p>
+    <div class="theadoc-setup-actions">
+      <button type="submit" data-i18n="setup.start"></button>
+    </div>
+  </form>
+  <button type="button" data-vizint-close data-i18n="setup.cancel" hidden></button>
+</dialog>

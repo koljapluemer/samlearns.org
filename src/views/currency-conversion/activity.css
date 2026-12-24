@@ -1,0 +1,86 @@
+[hidden] { display: none !important; }
+main { width: min(100%, 32rem); margin-inline: auto; }
+h1, p { margin: 0; }
+
+/* Behind everything, the learner's last answers from left to right: on the line when exact, above it when too
+   high, below when too low. The band around the line is where an answer counts as close. */
+#cloud {
+  position: fixed; inset: 0; z-index: -1; pointer-events: none; overflow: hidden;
+  background:
+    linear-gradient(#7fa58e, #7fa58e) 0 50% / 100% 1px no-repeat,
+    linear-gradient(#f6dfc4, #f3ecc9 26%, #d3ecd9 42%, #c3e6cf 50%, #d3ecd9 58%, #f3ecc9 74%, #f6dfc4);
+}
+#cloud i { position: absolute; width: .8rem; height: .8rem; margin: -.4rem; border-radius: 50%; opacity: .85; }
+#cloud .s2 { background: #3f8664; }
+#cloud .s1 { background: #7cbf98; }
+#cloud .sm1 { background: #e0a93c; }
+#cloud .sm2 { background: #c9685c; }
+#cloud i:last-child { outline: 2px solid white; }
+
+h1 { font-size: 1.1rem; font-weight: 600; color: #44536a; text-wrap: balance; }
+h1:focus { outline: none; }
+/* A pane of glass over the answers. It keeps its height from question to answer. */
+#stage {
+  display: grid;
+  gap: 1rem;
+  justify-items: center;
+  align-content: center;
+  text-align: center;
+  min-height: min(34rem, 100dvh - 2 * clamp(.75rem, 3vw, 1.4rem));
+  padding: clamp(1rem, 4vw, 2rem);
+  border: 1px solid rgb(255 255 255 / .75);
+  border-radius: 1.5rem;
+  background: rgb(255 255 255 / .66);
+  backdrop-filter: blur(22px) saturate(1.5);
+  box-shadow: 0 1.5rem 4rem rgb(23 37 60 / .22), inset 0 1px 0 rgb(255 255 255 / .9);
+}
+@media (max-width: 40rem) { #stage { min-height: min(34rem, 100dvh - 5rem); } }
+@media (prefers-reduced-transparency: reduce) { #stage { background: white; backdrop-filter: none; } }
+/* Nothing to show yet, behind the setup dialog. */
+#stage:has(#amount:empty) { visibility: hidden; }
+
+#given { display: grid; gap: .1rem; }
+#amount { font-size: clamp(2rem, 9vw, 3.25rem); line-height: 1.25; font-weight: 600; font-variant-numeric: tabular-nums; }
+#name, #rate, .note { color: #44536a; font-size: .9rem; }
+#rate { font-variant-numeric: tabular-nums; }
+
+button {
+  min-height: 2.75rem;
+  padding: .5rem .9rem;
+  border: 1px solid rgb(68 83 106 / .3);
+  border-radius: .75rem;
+  background: rgb(255 255 255 / .6);
+  color: #17253c;
+}
+button.primary { border-color: transparent; background: #254c86; color: white; font-weight: 600; }
+button.primary:hover:not(:disabled) { background: #1d3d6c; }
+#next { min-width: 10rem; }
+
+#answer { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: .6rem; }
+#guess {
+  width: 9rem; min-height: 3.25rem; padding: .1rem .5rem;
+  border: 0; border-bottom: 3px solid #7f90ad; border-radius: .4rem .4rem 0 0;
+  background: rgb(255 255 255 / .6); color: inherit;
+  font-size: 1.75rem; font-variant-numeric: tabular-nums; text-align: end;
+}
+#guess:disabled { border-color: transparent; background: transparent; opacity: 1; -webkit-text-fill-color: currentcolor; }
+#guess[aria-invalid="true"] { border-color: #aa4d43; background: #fff2ee; }
+#unit { font-size: 1.25rem; font-weight: 600; }
+
+#feedback { width: 100%; display: grid; gap: .6rem; justify-items: center; min-height: 11rem; align-content: start; }
+.verdict { font-size: 1.25rem; font-weight: 600; }
+.verdict.good { color: #2c6b4d; }
+.verdict.off { color: #93392f; }
+.told { text-wrap: pretty; font-variant-numeric: tabular-nums; }
+
+.scale { width: min(100%, 24rem); display: grid; gap: .2rem; color: #44536a; font-size: .75rem; }
+.ends { display: flex; justify-content: space-between; }
+.track { position: relative; height: 1.1rem; border-radius: .55rem; background: #f1d9cf; overflow: hidden; }
+.track i { position: absolute; inset-block: 0; }
+.track .rough { background: #f3e3b0; }
+.track .close { background: #c4e4d0; }
+.track .spot { background: #7cbf98; }
+.track b { position: absolute; inset-block: 0; width: 4px; margin-inline-start: -2px; border-radius: 2px; background: #17253c; box-shadow: 0 0 0 2px white; }
+.ticks { position: relative; height: 1.1rem; font-variant-numeric: tabular-nums; }
+.ticks span { position: absolute; translate: -50%; }
+[dir="rtl"] .ticks span { translate: 50%; }

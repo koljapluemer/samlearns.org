@@ -1,4 +1,4 @@
-import { activityFrame } from './activity-frame.mjs';
+import { activityFrame, connectOrigins } from './activity-frame.mjs';
 import { bundleActivity, libraryStyles } from './activity-libraries.mjs';
 import { datasetStore } from './datasets.mjs';
 import { cp, mkdir, readFile, rm, writeFile } from 'node:fs/promises';
@@ -104,7 +104,10 @@ for (const entry of entries) {
   const data = await viewDatasets(entry);
   const context = { slug, tags: entry.tags ?? [], datasets: data.slots, ...viewI18n(slug) };
   entry.locales = context.locales;
-  const connect = data.remote ? ["'self'", ...(publicOrigin ? [new URL(publicOrigin).origin] : [])] : [];
+  const connect = [
+    ...(data.remote ? ["'self'", ...(publicOrigin ? [new URL(publicOrigin).origin] : [])] : []),
+    ...(entry.connect ?? []).map(name => connectOrigins[name]),
+  ];
   const path = new URL(`${slug}/`, output);
   await mkdir(path, { recursive: true });
   await writeFile(new URL('view.html', path), activityFrame({

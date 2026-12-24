@@ -1,0 +1,19 @@
+title: Currency conversion
+description: Estimate prices in another currency in your head, in both directions, at today’s exchange rates.
+tags: [mathematics, arithmetic, mental arithmetic, estimation, currencies]
+source: Exchange rates from Frankfurter, which collects the reference rates of central banks.
+connect: [frankfurter]
+previewReady: "#amount:not(:empty)"
+previewHash: "#pair=EUR-TRY"
+setup: screen
+settings: sidebar
+signals:
+  emits:
+    - ns: topic
+      when: an estimate is checked; score 2 within 3% of the exact value, 1 within 10%, -1 within 25%, else -2
+translations:
+  de:
+    title: "Währungen umrechnen"
+    description: "Schätze Preise im Kopf in einer anderen Währung, in beide Richtungen, zu den Wechselkursen von heute."
+    source: "Wechselkurse von Frankfurter, das die Referenzkurse der Zentralbanken sammelt."
+order: 62

@@ -1,0 +1,53 @@
+check: Check
+next: Next
+prompt: Roughly how much is that in {$currency}?
+guess: Your estimate in {$currency}
+guess.invalid: Type a number, such as 40 or 2.5.
+rate: "1 {$one} = {$rate} {$many}"
+
+setup.title: Which currencies?
+setup.help: You get an amount in one currency and estimate it in the other, in your head. Close is good enough.
+setup.home: The currency you think in
+setup.foreign: The currency you want to get used to
+setup.same: Choose two different currencies.
+setup.start: Start
+setup.change: Change
+setup.cancel: Cancel
+setup.open: Change currencies
+setup.resume: Resume {$pair}
+setup.common: Common
+setup.all: All currencies
+currency: "{$code}: {$name}"
+
+verdict.spot: Spot on
+verdict.close: Close
+verdict.rough: A bit off
+verdict.far: Far off
+said.exact: You said {$guess}.
+said.high: You said {$guess}, {$percent} too high.
+said.low: You said {$guess}, {$percent} too low.
+exact: "{$amount} is {$exact}."
+slip.high: The digits fit, but that is {$factor} times too much.
+slip.low: The digits fit, but that is {$factor} times too little.
+lean.high: Lately your answers in this direction run about {$percent} high.
+lean.low: Lately your answers in this direction run about {$percent} low.
+thumb.times: "Rule of thumb: multiply by {$factor}."
+thumb.divide: "Rule of thumb: divide by {$factor}."
+thumb.same: "Rule of thumb: about the same number."
+scale.low: too low
+scale.high: too high
+
+settings.direction: Direction
+direction.both: Both directions
+direction.way: "{$from} → {$to}"
+settings.amounts: Amounts
+size.everyday: Everyday, from a coffee to a hotel night
+size.large: Large, from a hotel night to a car
+size.both: Both
+settings.rate: Exchange rate
+settings.showRate: Show the rate with each question
+settings.custom: Use my own rate
+settings.customRate: "1 {$one} in {$many}"
+rates.live: Central banks’ rates of {$date}, from Frankfurter.
+rates.kept: Central banks’ rates of {$date}, from Frankfurter. Newer ones could not be fetched.
+rates.custom: You practise with your own rate.

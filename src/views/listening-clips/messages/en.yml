@@ -1,0 +1,22 @@
+clips: Listening clips
+play: Play
+pause: Pause
+replay: Replay
+retry: Try again
+next: Next clip
+remove: Never play this clip again
+caption: Caption
+rate: How much did you understand?
+rate.understood: Understood
+rate.partly: Partly
+rate.missed: Missed
+problem.load: Could not load the clips.
+problem.offline: No connection
+problem.none: No clips left
+settings.clips: Clips
+settings.youtube: Real videos from YouTube
+settings.restore: |-
+  .input {$count :number}
+  .match $count
+  one {{Bring back {$count} removed clip}}
+  * {{Bring back {$count} removed clips}}

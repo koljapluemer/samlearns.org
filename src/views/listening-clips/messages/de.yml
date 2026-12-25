@@ -1,0 +1,22 @@
+clips: Hörclips
+play: Abspielen
+pause: Anhalten
+replay: Noch einmal
+retry: Erneut versuchen
+next: Nächster Clip
+remove: Diesen Clip nie wieder zeigen
+caption: Untertitel
+rate: Wie viel hast du verstanden?
+rate.understood: Verstanden
+rate.partly: Teilweise
+rate.missed: Nicht
+problem.load: Die Clips konnten nicht geladen werden.
+problem.offline: Keine Verbindung
+problem.none: Keine Clips mehr
+settings.clips: Clips
+settings.youtube: Echte Videos von YouTube
+settings.restore: |-
+  .input {$count :number}
+  .match $count
+  one {{{$count} entfernten Clip zurückholen}}
+  * {{{$count} entfernte Clips zurückholen}}

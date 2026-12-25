@@ -1,31 +1,32 @@
 order: 32
 tags: [languages, listening, vocabulary]
 title: Listening clips
-description: Watch a few seconds of an Italian video, someone folding, pouring or cutting, and rate how much you understood by ear.
+description: Pick up Italian by ear from short drawn scenes and real videos, one after the other.
 embeds: [youtube]
-libraries: [theadoc/srs]
+media: true
+images: true
 datasets:
   clips:
     kind: video-clips
     label: Clips
     options: [listening-clips-ita]
 sizing: viewport
-previewReady: "#panel:not([hidden])"
-previewHash: "#clips=listening-clips-ita"
-source: Clips play from YouTube in its player; each is credited to its video and channel.
-setup: screen
-settings: none
+previewReady: '#listening[data-phase="ready"]'
+previewHash: "#clip=drawn-storia-gatto-sb1"
+source: Drawn clips use Microsoft’s Fluent Emoji and Google’s Noto Emoji. The others play from YouTube, which then sees that you watch them.
+setup: none
+settings: sidebar
 signals:
   emits:
     - ns: topic
-      when: a clip's gist is rated; score -2, -1 or 1 for missed it, caught part of it or understood
+      when: a clip is rated; score -2, -1 or 1 for missed, partly or understood; unscored when it is skipped or removed
     - ns: ita-word
-      when: every word of a clip understood at first play without the caption, score 1; and the target word when the learner says whether they heard it, score 1 or -1
+      when: every word of a clip understood at first play without the caption, score 1
   reads:
     - ns: ita-word
-      use: move the guess of which words the learner knows towards how they went in other views, to pick clips they can mostly follow
+      use: move the guess of which words the learner knows towards how they went in other views, to prefer clips with familiar words
 translations:
   de:
     title: "Hörclips"
-    description: "Sieh ein paar Sekunden eines italienischen Videos, in dem jemand faltet, gießt oder schneidet, und schätze ein, wie viel du nach Gehör verstanden hast."
-    source: "Die Clips laufen im Player von YouTube; jeder nennt sein Video und seinen Kanal."
+    description: "Lerne Italienisch nach Gehör, mit kurzen gezeichneten Szenen und echten Videos, eines nach dem anderen."
+    source: "Gezeichnete Clips nutzen Fluent Emoji von Microsoft und Noto Emoji von Google. Die anderen laufen bei YouTube, das dann sieht, dass du sie ansiehst."

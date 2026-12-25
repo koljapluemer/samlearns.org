@@ -1,133 +1,228 @@
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import test from 'node:test';
-import { retrievability, review } from 'theadoc/srs';
 import {
-  CHECK_EVERY, DUE, RECENT, known, pick, predict, replay, reviewsFrom, shouldCheck,
+  GAP, IN_PLAY, PER_DAY, SCENE_EVERY, ease, familiar, isScene, levelFor, meet, nearest, pick, replay, reviewsFrom, sentence,
 } from '../src/views/listening-clips/scheduler.mjs';
 
-const DAY = 86400;
-const ranks = JSON.parse(readFileSync(new URL('../src/datasets/listening-clips-ita/files/ranks.json', import.meta.url), 'utf8'));
-const now = Date.UTC(2026, 11, 15);
+/**
+ * @typedef {import('../src/views/listening-clips/scheduler.mjs').Clip} Clip
+ * @typedef {import('../src/views/listening-clips/scheduler.mjs').Review} Review
+ * @typedef {import('../src/views/listening-clips/scheduler.mjs').Grade} Grade
+ */
 
-/** @param {string} id @param {string} group @param {string} visual */
-const clip = (id, group, visual) => ({
-  id, video: id, start: 0, end: 68 / 15, text: 'Pieghiamo il foglio a metà.', lemma: 'piegare', form: 'pieghiamo',
-  words: ['piegare', 'il', 'foglio', 'a', 'metà'], group, channel: id, visual,
+const files = new URL('../src/datasets/listening-clips-ita/files/', import.meta.url);
+const read = (/** @type {string} */ name) => JSON.parse(readFileSync(new URL(name, files), 'utf8'));
+const ranks = read('ranks.json');
+const NOW = Date.UTC(2026, 11, 25, 9);
+const HOUR = 3600_000;
+const DAY = 24 * HOUR;
+
+/** @param {string} id @param {string} lemma @param {boolean} scene @returns {Clip} */
+function clip(id, lemma, scene) {
+  /** @param {import('../src/views/listening-clips/scheduler.mjs').Level} level @param {number} end @param {string} words */
+  const passage = (level, end, words) => ({ level, start: 0, end, text: `${id} ${words}`, words: words.split(' ') });
+  const passages = [passage('none', 2, lemma)];
+  if (!scene) passages.push(passage('little', 6, `${lemma} e il casa`));
+  return { id, lemma, channel: id, passages, ...(scene ? { visual: 'direct' } : { clarity: 1 }) };
+}
+
+/** 8 expressions with 12 clips each, and 40 scenes of 20 actions. */
+const pool = () => [
+  ...Array.from({ length: 96 }, (_, i) => clip(`e${i}`, `detto${i % 8}`, false)),
+  ...Array.from({ length: 40 }, (_, i) => clip(`s${i}`, `fare${i % 20}`, true)),
+];
+
+/** Watches `count` clips from `start`, 12 s apart, and gives their indexes. */
+function watch(/** @type {Clip[]} */ clips, /** @type {Review[]} */ reviews, /** @type {number} */ start, /** @type {number} */ count, /** @type {Grade} */ grade) {
+  return Array.from({ length: count }, (_, step) => {
+    const at = start + step * 12_000;
+    const choice = pick(clips, reviews, { ranks, now: at });
+    assert.ok(choice);
+    const { id, lemma, passages } = clips[choice.clip];
+    reviews.push({ clip: id, target: lemma, at, grade, level: passages[choice.passage].level });
+    return choice.clip;
+  });
+}
+
+// The first tests are those of the prototype's scheduler.rs.
+test('no clip or sentence plays twice a day, then the one heard longest ago', () => {
+  const clips = pool();
+  clips[8].passages[0].text = clips[0].passages[0].text.toUpperCase() + '!';
+  /** @type {Review[]} */
+  const reviews = [];
+  const heard = watch(clips, reviews, NOW, clips.length - 1, 'partly');
+  assert.equal(new Set(heard.map(i => sentence(clips[i]))).size, clips.length - 1);
+  assert.equal(watch(clips, reviews, NOW + HOUR, 1, 'partly')[0], heard[0]);
 });
 
-// From the prototype's scheduler.rs.
-test('a small pool starts with the supported anchor, then moves to a different clip', () => {
-  const clips = [clip('anchor', 'fold', 'direct'), clip('variant', 'fold', 'partial')];
-  assert.equal(pick(clips, [], { ranks, now }), 0);
-  const reviews = [{ clip: 'anchor', target: 'piegare', at: now, grade: /** @type {const} */ (2), plays: 1, revealed: false, heard: true }];
-  assert.equal(pick(clips, reviews, { ranks, now }), 1);
+test('expressions recur in other clips, then rest', () => {
+  const clips = pool();
+  /** @type {Review[]} */
+  const reviews = [];
+  const heard = watch(clips, reviews, NOW, 32, 'partly');
+  /** @type {Map<string, number[]>} */
+  const places = new Map();
+  heard.forEach((i, step) => {
+    if (!isScene(clips[i])) places.set(clips[i].lemma, [...places.get(clips[i].lemma) ?? [], step]);
+  });
+  assert.ok(places.size <= IN_PLAY + 1);
+  assert.ok([...places.values()].some(steps => steps.length >= 4));
+  for (const steps of places.values()) {
+    assert.ok(steps.length <= PER_DAY);
+    assert.ok(steps.every((step, i) => !i || step - steps[i - 1] > GAP));
+  }
+  const following = watch(clips, reviews, NOW + DAY, 5, 'partly');
+  assert.ok(following.every(i => !heard.includes(i)));
+  assert.ok(following.filter(i => places.has(clips[i].lemma)).length >= 3);
 });
 
-/** @param {number} at ms @param {boolean} heard */
-const check = (at, heard) => ({ clip: 'a', target: 'piegare', at, grade: /** @type {const} */ (2), plays: 2, revealed: false, heard });
-
-test('target checks review the word as Good when heard and Again when not', () => {
-  const clips = [clip('a', 'fold', 'direct')];
-  const { memory } = replay(clips, [check(now, true), check(now + 10 * DAY * 1000, false)], { ranks });
-  /** @type {Map<string, import('theadoc/srs').Card>} */
-  const expected = new Map();
-  review(expected, 'piegare', new Date(now), 1);
-  review(expected, 'piegare', new Date(now + 10 * DAY * 1000), -2);
-  assert.deepEqual(memory.get('piegare'), expected.get('piegare'));
+test('scenes come between, and more often after misses', () => {
+  const clips = pool();
+  const count = (/** @type {Grade} */ grade) => watch(clips, [], NOW, 24, grade).filter(i => isScene(clips[i])).length;
+  assert.equal(count('partly'), 24 / SCENE_EVERY);
+  assert.ok([11, 12].includes(count('missed')));
 });
 
-test('a forgotten word loses stability, a heard one gains it after a day', () => {
-  const clips = [clip('a', 'fold', 'direct')];
-  const stability = (/** @type {ReturnType<typeof check>[]} */ reviews) =>
-    /** @type {import('theadoc/srs').Card} */ (replay(clips, reviews, { ranks }).memory.get('piegare')).stability;
-  const first = stability([check(now, true)]);
-  const later = now + 10 * DAY * 1000;
-  assert.ok(stability([check(now, true), check(later, true)]) > first);
-  assert.ok(stability([check(now, true), check(later, false)]) < first);
+test('waits grow with success, and the surroundings go', () => {
+  /** @type {ReturnType<typeof meet> | undefined} */
+  let target;
+  let now = NOW;
+  const intervals = [];
+  for (let index = 0; index < 4; index++) {
+    target = meet(target, index, now, 'understood');
+    intervals.push(target.interval);
+    now += target.interval * DAY;
+  }
+  assert.deepEqual(intervals, [1, 2.5, 6.25, 15.625]);
+  assert.equal(levelFor(target), 'none');
+  const missed = meet(target, 4, now, 'missed');
+  assert.equal(missed.interval, 3);
+  assert.equal(levelFor(missed), 'little');
+  // Meeting it again the same day says nothing about the next wait.
+  assert.equal(meet(missed, 5, now + 60_000, 'understood').interval, 3);
 });
 
-test('replay time never runs backwards, and a word heard lately is not due', () => {
-  const clips = [clip('a', 'fold', 'direct')];
-  const { memory, time } = replay(clips, [check(now, true), check(now - DAY * 1000, true)], { ranks });
-  assert.equal(time, now / 1000);
-  const card = /** @type {import('theadoc/srs').Card} */ (memory.get('piegare'));
-  assert.equal(card.reps, 2);
-  assert.ok(retrievability(card, new Date(now)) >= DUE);
-  assert.ok(retrievability(card, new Date(now + 100 * DAY * 1000)) < DUE);
+test('struggling does not bring the same few every day', () => {
+  const clips = pool();
+  /** @type {Review[]} */
+  const reviews = [];
+  const met = new Set();
+  for (let day = 0; day < 6; day++) {
+    for (const i of watch(clips, reviews, NOW + day * DAY, 30, 'missed')) if (!isScene(clips[i])) met.add(clips[i].lemma);
+  }
+  assert.equal(met.size, 8);
 });
 
-test('the frequency prior gives common words good odds and moves towards other views', () => {
-  const memory = new Map();
-  assert.ok(known('il', memory, 0, { ranks }) > 0.9);
-  assert.ok(known('scarpetta', memory, 0, { ranks }) < 0.1);
-  const hinted = known('scarpetta', memory, 0, { ranks, hints: new Map([['scarpetta', 1]]) });
-  assert.ok(hinted > 0.5);
+test('clear scenes introduce an expression', () => {
+  const clips = pool();
+  clips[43].clarity = 2;
+  const heard = watch(clips, [], NOW, 2, 'partly');
+  assert.ok(isScene(clips[heard[0]]));
+  assert.equal(heard[1], 43);
 });
 
-test('the picture lifts the prediction, and fast speech lowers it', () => {
-  const p = () => 0.6;
-  const [, audio, video] = predict(clip('a', 'fold', 'direct'), p, 0);
-  assert.ok(video > audio);
-  const fast = { ...clip('b', 'fold', 'direct'), end: 1 };
-  assert.ok(predict(fast, p, 0)[1] < audio);
+test('drawn clips lead up to the natural ones', () => {
+  const clips = pool();
+  for (const step of [1, 2, 3]) clips.push({ ...clip(`d${step}`, 'detto0', false), step });
+  const played = (/** @type {Grade} */ grade, /** @type {number} */ days) => {
+    /** @type {Review[]} */
+    const reviews = [];
+    for (let day = 0; day < days; day++) watch(clips, reviews, NOW + day * DAY, 30, grade);
+    return reviews.filter(review => review.target === 'detto0').map(review => review.clip);
+  };
+  const heard = played('partly', 1);
+  assert.deepEqual(heard.slice(0, 3), ['d1', 'd2', 'd3']);
+  assert.match(heard[3], /^e/u);
+  // A missed step comes back on another day, and after three misses the next one follows.
+  assert.deepEqual(played('missed', 4).slice(0, 4), ['d1', 'd1', 'd1', 'd2']);
 });
 
-test('first-play ratings calibrate listening; replays and reveals do not', () => {
-  const clips = [clip('a', 'fold', 'direct')];
-  const review = { clip: 'a', at: now, grade: /** @type {const} */ (0), plays: 1, revealed: false };
-  assert.ok(replay(clips, [review], { ranks }).listening < 0);
-  assert.equal(replay(clips, [{ ...review, plays: 2 }], { ranks }).listening, 0);
-  assert.equal(replay(clips, [{ ...review, revealed: true }], { ranks }).listening, 0);
+test('trashed clips never return, and hold no step up', () => {
+  const clips = pool();
+  clips[0].step = 1;
+  clips[8].step = 2;
+  /** @type {Review[]} */
+  const reviews = [{ clip: 'e0', target: 'detto0', at: NOW, grade: 'trashed' }];
+  assert.ok(!replay(clips, reviews, NOW).targets.has('detto0'));
+  const heard = [];
+  for (let day = 0; day < 6; day++) heard.push(...watch(clips, reviews, NOW + day * DAY, 30, 'partly'));
+  assert.ok(!heard.includes(0));
+  assert.ok(heard.includes(8));
+  const only = [clip('a', 'eccofatto', false)];
+  assert.equal(pick(only, [{ clip: 'a', at: NOW, grade: 'trashed' }], { ranks, now: NOW + DAY }), undefined);
 });
 
-test('clips that cannot play are skipped, and nothing is left when none can', () => {
-  const clips = [clip('anchor', 'fold', 'direct'), clip('variant', 'fold', 'partial')];
-  assert.equal(pick(clips, [], { ranks, now }, { skip: new Set(['anchor']) }), 1);
-  assert.equal(pick(clips, [], { ranks, now }, { skip: new Set(['anchor', 'variant']) }), undefined);
+test('there is always a next clip while one may play', () => {
+  assert.equal(pick([], [], { ranks, now: NOW }), undefined);
+  const clips = [clip('a', 'eccofatto', false)];
+  assert.ok(pick(clips, [{ clip: 'a', at: NOW, grade: 'skipped' }], { ranks, now: NOW }));
+  assert.equal(pick(clips, [], { ranks, now: NOW }, { skip: () => true }), undefined);
 });
 
-test('a clip does not return within RECENT ratings while another can play', () => {
-  const clips = [clip('anchor', 'fold', 'direct'), clip('b', 'fold', 'partial'), clip('c', 'cut', 'partial')];
-  /** @param {string} id @param {number} i */
-  const seen = (id, i) => ({ clip: id, at: now + i, grade: /** @type {const} */ (2), plays: 1, revealed: false });
-  assert.notEqual(pick(clips, [seen('anchor', 0), seen('b', 1)], { ranks, now }), 0);
-  // With every clip seen lately, the one seen longest ago may return, but not the last.
-  const all = [seen('anchor', 0), seen('b', 1), seen('c', 2)];
-  assert.notEqual(pick(clips, all, { ranks, now }), 2);
+test('a clip that cannot play does not hold up the next step', () => {
+  const clips = [{ ...clip('d1', 'detto', false), step: 1 }, { ...clip('d2', 'detto', false), step: 2 }];
+  assert.equal(pick(clips, [], { ranks, now: NOW }, { skip: item => item.id === 'd1' })?.clip, 1);
 });
 
-test('the only clip comes back when there is no other', () => {
-  const clips = [clip('a', 'fold', 'direct')];
-  assert.equal(pick(clips, [{ clip: 'a', at: now, grade: 2, plays: 1, revealed: false }], { ranks, now }), 0);
+test('familiar words, slow speech and hints from other views make a passage easier', () => {
+  const doubt = new Map();
+  const knowledge = { ranks, now: NOW };
+  assert.ok(familiar('il', doubt, knowledge) > 0.9);
+  assert.ok(familiar('scarpetta', doubt, knowledge) < 0.1);
+  assert.ok(familiar('scarpetta', doubt, { ...knowledge, hints: new Map([['scarpetta', 1]]) }) > 0.5);
+  const item = clip('a', 'detto', false);
+  const passage = { ...item.passages[1], words: ['il', 'casa'] };
+  assert.ok(ease(item, passage, doubt, knowledge) > ease(item, { ...passage, words: ['scarpetta'] }, doubt, knowledge));
+  assert.ok(ease(item, passage, doubt, knowledge) > ease(item, { ...passage, end: 0.5 }, doubt, knowledge));
+  assert.equal(nearest(item, 'more'), 1);
 });
 
-test('a target check follows every third clean first play', () => {
-  assert.equal(shouldCheck(CHECK_EVERY, { plays: 1, revealed: false }), true);
-  assert.equal(shouldCheck(CHECK_EVERY - 1, { plays: 1, revealed: false }), false);
-  assert.equal(shouldCheck(CHECK_EVERY, { plays: 2, revealed: false }), false);
-  assert.equal(shouldCheck(CHECK_EVERY, { plays: 1, revealed: true }), false);
-});
-
-test('reviews come from gist events, completed by the check that follows', () => {
+test('reviews come from the events, earlier ones included, and removed clips can come back', () => {
+  const data = { language: 'ita', target: 'piegare' };
   const events = [
-    { at: now, data: { kind: 'gist', language: 'ita', clip: 'a', grade: 2, plays: 1, revealed: false, target: 'piegare' } },
-    { at: now + 1000, data: { kind: 'check', language: 'ita', clip: 'a', heard: false } },
-    { at: now + 2000, data: { kind: 'gist', language: 'vie', clip: 'b', grade: 0, plays: 1, revealed: false } },
-    { at: now + 3000, data: { kind: 'gist', language: 'ita', clip: 'c', grade: 5, plays: 1, revealed: false } },
-    { at: now + 4000 },
+    { at: NOW, data: { ...data, kind: 'gist', clip: 'a', grade: 2, plays: 1, revealed: false } },
+    { at: NOW + 1, data: { ...data, kind: 'check', clip: 'a', heard: false } },
+    { at: NOW + 2, data: { ...data, kind: 'gist', language: 'vie', clip: 'b', grade: 0 } },
+    { at: NOW + 3, data: { ...data, kind: 'gist', clip: 'c', grade: 5 } },
+    { at: NOW + 4, data: { ...data, kind: 'skip', clip: 'd', level: 'little' } },
+    { at: NOW + 5, data: { ...data, kind: 'trash', clip: 'e' } },
+    { at: NOW + 6 },
   ];
-  assert.deepEqual(reviewsFrom(events, 'ita'), [
-    { clip: 'a', at: now, grade: 2, plays: 1, revealed: false, target: 'piegare', heard: false },
-  ]);
+  const reviews = [
+    { clip: 'a', at: NOW, grade: 'understood', target: 'piegare' },
+    { clip: 'd', at: NOW + 4, grade: 'skipped', target: 'piegare', level: 'little' },
+  ];
+  assert.deepEqual(reviewsFrom(events, 'ita'), [...reviews, { clip: 'e', at: NOW + 5, grade: 'trashed', target: 'piegare' }]);
+  assert.deepEqual(reviewsFrom([...events, { at: NOW + 7, data: { kind: 'restore', language: 'ita' } }], 'ita'), reviews);
 });
 
-test('every clip of the dataset has a cut, words and its target among them', () => {
-  const clips = JSON.parse(readFileSync(new URL('../src/datasets/listening-clips-ita/files/clips.json', import.meta.url), 'utf8'));
-  assert.equal(new Set(clips.map((/** @type {{ id: string }} */ item) => item.id)).size, clips.length);
+test('every clip of the dataset can play, and has a still', () => {
+  /** @type {(Clip & { video?: string, file?: string, title?: string, ratio: number })[]} */
+  const clips = read('clips.json');
+  const stills = read('stills.json');
+  assert.equal(new Set(clips.map(item => item.id)).size, clips.length);
   for (const item of clips) {
-    assert.ok(item.end > item.start && item.match >= item.start - 1 && item.match <= item.end, item.id);
-    assert.ok(item.words.length && item.words.includes(item.lemma), item.id);
-    assert.match(item.video, /^[\w-]{11}$/u, item.id);
+    assert.ok(item.lemma && item.ratio > 0.3 && item.ratio < 3 && stills[item.id], item.id);
+    assert.ok(item.passages.length, item.id);
+    for (const { start, end, text } of item.passages) assert.ok(start >= 0 && end > start && text, item.id);
+    if (item.file) {
+      assert.ok(existsSync(new URL(item.file, files)), item.id);
+      assert.ok(item.step, item.id);
+    } else {
+      assert.match(item.video ?? '', /^[\w-]{11}$/u, item.id);
+      assert.ok(item.title && item.channel, item.id);
+    }
+  }
+});
+
+test('two weeks with the real clips bring no repeat within a day', () => {
+  /** @type {Clip[]} */
+  const clips = read('clips.json');
+  /** @type {Review[]} */
+  const reviews = [];
+  for (let day = 0; day < 14; day++) {
+    const heard = watch(clips, reviews, NOW + day * DAY, 20, day % 3 ? 'partly' : 'missed');
+    assert.equal(new Set(heard.map(i => sentence(clips[i]))).size, heard.length);
   }
 });

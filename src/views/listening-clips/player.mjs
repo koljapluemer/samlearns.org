@@ -1,4 +1,5 @@
-// Plays a cut of a YouTube video in YouTube's embedded player, driven through
+// The two players behind one interface: a drawn clip in a video element, and a
+// cut of a YouTube video in YouTube's embedded player. The latter is driven through
 // the player's postMessage protocol (what YouTube's iframe_api script wraps),
 // so the view loads no script from YouTube. The view's manifest allows the
 // youtube-nocookie.com frame (`embeds: [youtube]`).
@@ -7,8 +8,8 @@
 // of the cut, each report sets a timer for the time that remains.
 
 const ORIGIN = 'https://www.youtube-nocookie.com';
-/** How long the player may take to answer before it counts as unreachable. */
-const READY_TIMEOUT = 12000;
+/** How long the player may take to answer, or to start playing, before it counts as unreachable. */
+const TIMEOUT = 12000;
 
 /** YouTube's player states. */
 const PLAYING = 1;
@@ -16,19 +17,63 @@ const PAUSED = 2;
 
 /**
  * @typedef {{ video: string, start: number, end: number }} Cut
- * @typedef {'ready' | 'playing' | 'ended' | 'unavailable' | 'unreachable'} PlayerEvent
+ * @typedef {'ready' | 'playing' | 'ended' | 'blocked' | 'unavailable' | 'unreachable'} PlayerEvent
+ *   blocked: the browser wants a tap before it plays sound
+ * @typedef {{
+ *   readonly ready: boolean, play(): void, pause(): void, resume(): void, destroy(): void,
+ * }} Player play starts over from the beginning; resume goes on after a pause
  */
 
 /**
+ * A drawn clip from the dataset.
+ * @param {HTMLElement} host @param {string} url @param {(event: PlayerEvent) => void} onEvent
+ * @returns {Player}
+ */
+export function createVideoPlayer(host, url, onEvent) {
+  const video = document.createElement('video');
+  video.playsInline = true;
+  video.preload = 'auto';
+  video.disablePictureInPicture = true;
+  let closed = false;
+  /** @param {PlayerEvent} event */
+  const tell = event => { if (!closed) onEvent(event); };
+  const start = () => {
+    tell('playing');
+    // A pause or a new clip also rejects the promise, with an AbortError.
+    video.play().catch(error => { if (error.name === 'NotAllowedError') tell('blocked'); });
+  };
+  video.addEventListener('loadeddata', () => tell('ready'), { once: true });
+  video.addEventListener('ended', () => tell('ended'));
+  video.addEventListener('error', () => tell('unavailable'));
+  video.src = url;
+  host.replaceChildren(video);
+  return {
+    get ready() { return video.readyState >= HTMLMediaElement.HAVE_CURRENT_DATA; },
+    play() {
+      video.currentTime = 0;
+      start();
+    },
+    pause() { video.pause(); },
+    resume: start,
+    destroy() {
+      closed = true;
+      video.pause();
+      video.remove();
+    },
+  };
+}
+
+/**
  * The player for one video, created in `host`. `onEvent` hears when it is
- * ready, when the cut starts and ends, and when the video cannot be played
+ * ready, when the cut starts to play and ends, and when the video cannot be played
  * (unavailable: removed, private or not embeddable; unreachable: no answer,
  * as when offline).
- * @param {HTMLElement} host @param {Cut} cut @param {(event: PlayerEvent, detail?: unknown) => void} onEvent
+ * @param {HTMLElement} host @param {Cut & { title: string }} cut @param {(event: PlayerEvent, detail?: unknown) => void} onEvent
+ * @returns {Player}
  */
-export function createPlayer(host, cut, onEvent) {
+export function createYouTubePlayer(host, cut, onEvent) {
   const frame = document.createElement('iframe');
-  frame.title = 'Video clip';
+  frame.title = cut.title;
   frame.allow = 'autoplay; encrypted-media';
   frame.referrerPolicy = 'strict-origin-when-cross-origin';
   const params = new URLSearchParams({
@@ -46,6 +91,13 @@ export function createPlayer(host, cut, onEvent) {
   let seeked = false;
   /** @type {ReturnType<typeof setTimeout> | undefined} */
   let stopTimer;
+  /** Runs from the wish to play until YouTube does. @type {ReturnType<typeof setTimeout> | undefined} */
+  let startTimer;
+  const start = () => {
+    clearTimeout(startTimer);
+    startTimer = setTimeout(() => finish('unreachable'), TIMEOUT);
+    send('playVideo');
+  };
   let stoppedAt = 0;
   let closed = false;
 
@@ -54,7 +106,7 @@ export function createPlayer(host, cut, onEvent) {
     JSON.stringify({ event: 'command', func, args, id: 1, channel: 'widget' }), ORIGIN);
   const listen = setInterval(() => frame.contentWindow?.postMessage(
     JSON.stringify({ event: 'listening', id: 1, channel: 'widget' }), ORIGIN), 250);
-  const giveUp = setTimeout(() => { if (!ready) finish('unreachable'); }, READY_TIMEOUT);
+  const giveUp = setTimeout(() => { if (!ready) finish('unreachable'); }, TIMEOUT);
 
   /** @param {PlayerEvent} event @param {unknown} [detail] */
   function finish(event, detail) {
@@ -106,6 +158,11 @@ export function createPlayer(host, cut, onEvent) {
         stoppedAt = 0;
       }
     }
+    if (playing && state === PLAYING && startTimer !== undefined) {
+      clearTimeout(startTimer);
+      startTimer = undefined;
+      onEvent('playing');
+    }
     if (!playing || !seeked || state !== PLAYING) return;
     clearTimeout(stopTimer);
     const left = cut.end - time;
@@ -119,6 +176,7 @@ export function createPlayer(host, cut, onEvent) {
     clearInterval(listen);
     clearTimeout(giveUp);
     clearTimeout(stopTimer);
+    clearTimeout(startTimer);
     removeEventListener('message', receive);
   }
 
@@ -132,8 +190,20 @@ export function createPlayer(host, cut, onEvent) {
       stoppedAt = 0;
       send('unMute');
       send('seekTo', [cut.start, true]);
-      send('playVideo');
-      onEvent('playing');
+      start();
+    },
+    pause() {
+      if (!playing) return;
+      playing = false;
+      clearTimeout(stopTimer);
+      clearTimeout(startTimer);
+      startTimer = undefined;
+      send('pauseVideo');
+    },
+    resume() {
+      if (!ready || closed) return;
+      playing = true;
+      start();
     },
     /** Stops and removes the player. */
     destroy() {

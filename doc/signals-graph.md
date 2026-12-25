@@ -50,15 +50,15 @@ Values: Italian flemma (a lemma, part of speech ignored), as in the tatoeba-ita 
 
 - Emitted by **tatoeba-reading**: every word of a graded sentence; score -1 if this word likely made the difference, else 1, or 2 when the sentence was easy
 - Emitted by **photo-reading**: every word of a graded sentence; score -2, -1, 1 or 2 for missed, partly, got it or easy
-- Emitted by **listening-clips**: every word of a clip understood at first play without the caption, score 1; and the target word when the learner says whether they heard it, score 1 or -1
+- Emitted by **listening-clips**: every word of a clip understood at first play without the caption, score 1
 - Read by **tatoeba-reading**: nudge up sentences with words other views saw the learner struggle with
 - Read by **photo-reading**: prefer photos whose sentences have words other views saw the learner struggle with
-- Read by **listening-clips**: move the guess of which words the learner knows towards how they went in other views, to pick clips they can mostly follow
-- Dataset **listening-clips-ita** holds 109 values (`clips.json` `[].words[]`), e.g. `piegare`, `il`, `foglio`, `a`, `metà`
+- Read by **listening-clips**: move the guess of which words the learner knows towards how they went in other views, to prefer clips with familiar words
+- Dataset **listening-clips-ita** holds 2721 values (`clips.json` `[].passages[].words[]`), e.g. `piegare`, `il`, `foglio`, `a`, `metà`
 - Dataset **photo-ita** holds 290 values (`sentences.json` `[].words[]`), e.g. `il`, `baita`, `di`, `legno`, `essere`
 - Dataset **tatoeba-ita** holds 10738 values (`flemmas.json` `[][0]`), e.g. `!a`, `$`, `-binario`, `-chi`, `-comunista`
-- listening-clips-ita and photo-ita share 28 values
-- listening-clips-ita and tatoeba-ita share 94 values
+- listening-clips-ita and photo-ita share 157 values
+- listening-clips-ita and tatoeba-ita share 1859 values
 - photo-ita and tatoeba-ita share 264 values
 
 ## `letter`
@@ -83,7 +83,7 @@ Values: A view's manifest tag, reported through the runtime's `topics`
 - Emitted by **minimal-pairs-practice**: the first answer of a round; score 1 if correct, else -1
 - Emitted by **tatoeba-reading**: a sentence is graded; score -2, -1, 1 or 2 for missed, partly, got it or easy
 - Emitted by **photo-reading**: a sentence is graded; score -2, -1, 1 or 2 for missed, partly, got it or easy
-- Emitted by **listening-clips**: a clip's gist is rated; score -2, -1 or 1 for missed it, caught part of it or understood
+- Emitted by **listening-clips**: a clip is rated; score -2, -1 or 1 for missed, partly or understood; unscored when it is skipped or removed
 - Emitted by **rounding**: an answer is chosen; score 1 if correct, else -1
 - Emitted by **matrix-multiplication**: a result matrix is complete; score 1 with no wrong entry, -1 with wrong entries in up to a quarter of the fields, else -2
 - Emitted by **currency-conversion**: an estimate is checked; score 2 within 3% of the exact value, 1 within 10%, -1 within 25%, else -2

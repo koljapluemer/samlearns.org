@@ -1,61 +1,37 @@
-<section id="listening" tabindex="-1" aria-label="Listening clips">
-  <header id="toolbar">
-    <p id="progress" aria-live="polite"></p>
-    <button type="button" data-vizint-open-setup aria-controls="theadoc-setup">Change clips</button>
-  </header>
-
-  <div id="stage">
-    <div id="screen">
-      <div id="player"></div>
-      <div id="cover">
-        <button type="button" id="start" hidden>Play</button>
-        <p id="notice" role="status" hidden></p>
-      </div>
+<main id="listening" data-phase="loading" data-i18n-attr="aria-label:clips" tabindex="-1">
+  <div id="backdrop" aria-hidden="true"></div>
+  <div id="screen">
+    <div id="player"></div>
+    <div id="poster" aria-hidden="true"></div>
+  </div>
+  <button type="button" id="middle">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path id="middle-icon"/></svg>
+  </button>
+  <button type="button" id="next" class="round" data-i18n-attr="aria-label:next title:next">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 4v16M6.029 4.285A2 2 0 0 0 3 6v12a2 2 0 0 0 3.029 1.715l9.997-5.998a2 2 0 0 0 .003-3.432z"/></svg>
+  </button>
+  <a id="credit" target="_blank" rel="noopener"></a>
+  <button type="button" id="remove" class="round" data-i18n-attr="aria-label:remove title:remove">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 11v6M14 11v6M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+  </button>
+  <div id="bottom">
+    <p id="caption" hidden></p>
+    <div id="rate" role="group" data-i18n-attr="aria-label:rate">
+      <button type="button" id="reveal" class="round" aria-controls="caption" data-i18n-attr="aria-label:caption title:caption">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2zM7 15h4M15 15h2M7 11h2M13 11h4"/></svg>
+      </button>
+      <button type="button" data-grade="2" data-i18n="rate.understood"></button>
+      <button type="button" data-grade="1" data-i18n="rate.partly"></button>
+      <button type="button" data-grade="0" data-i18n="rate.missed"></button>
     </div>
   </div>
+  <p id="status" role="status"></p>
+</main>
 
-  <div id="panel" hidden>
-    <p id="credit"></p>
-    <div id="tools">
-      <button type="button" id="replay" disabled title="Play again (R)">Replay</button>
-      <button type="button" id="reveal" disabled title="Show what is said (C)">Show caption</button>
-      <button type="button" id="skip" hidden>Next clip</button>
-    </div>
-    <p id="caption" lang="it" hidden></p>
-    <div id="rate" role="group" aria-labelledby="rate-question" hidden>
-      <p id="rate-question">How much did you understand?</p>
-      <div class="choices">
-        <button type="button" data-grade="2">Understood</button>
-        <button type="button" data-grade="1">Caught part of it</button>
-        <button type="button" data-grade="0">Missed it</button>
-      </div>
-    </div>
-    <div id="check" role="group" aria-labelledby="check-question" hidden>
-      <p id="check-question"></p>
-      <div class="choices">
-        <button type="button" data-heard="yes">Yes</button>
-        <button type="button" data-heard="no">No</button>
-        <button type="button" data-heard="skip">Not sure</button>
-      </div>
-    </div>
-  </div>
-
-  <p id="status" role="status" tabindex="-1">Loading…</p>
-</section>
-
-<dialog id="theadoc-setup" data-vizint-setup aria-labelledby="theadoc-setup-title">
-  <h2 id="theadoc-setup-title">Listen to short clips</h2>
-  <p>Each clip is a few seconds of someone saying what they are doing. Watch, listen, replay if you like, then rate how much you understood. The caption is there when you want it. Now and then you are asked whether you heard a word.</p>
-  <p>The clips play from YouTube, which then sees that you watch them.</p>
-  <div class="theadoc-setup-actions">
-    <button type="button" data-vizint-resume hidden>Resume</button>
-    <button type="button" data-vizint-change hidden>Change</button>
-  </div>
-  <form>
-    <fieldset data-vizint-choices><legend>Clips</legend></fieldset>
-    <div class="theadoc-setup-actions">
-      <button type="submit">Start</button>
-    </div>
-  </form>
-  <button type="button" data-vizint-close hidden>Cancel</button>
-</dialog>
+<div data-vizint-settings-sidebar>
+  <fieldset>
+    <legend data-i18n="settings.clips"></legend>
+    <label><input type="checkbox" name="youtube"> <span data-i18n="settings.youtube"></span></label>
+    <button type="button" data-restore hidden></button>
+  </fieldset>
+</div>

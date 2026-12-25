@@ -1,12 +1,11 @@
 title: "Italian clips"
 kind: "video-clips"
-source: "Short excerpts of Italian YouTube videos, played in YouTube's player. Cuts, transcripts and visual notes from the HTC One X+ listening prototype"
-sourceUrl: "https://www.youtube.com/"
-license: "Videos © their creators; clip list CC0 1.0; frequency ranks CC BY-SA 4.0"
-licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/"
-notice: "Each clip credits its video and channel in the view. Imported by scripts/listening-clips.mjs. Word keys and frequency ranks (ranks.json) are those of tatoeba-ita; the ranks derive from wordfreq by Robyn Speer et al., CC BY-SA 4.0."
+source: "Drawn clips with synthetic voices, from Fluent Emoji and Noto Emoji drawings, and short excerpts of Italian YouTube videos, played in YouTube's player. From the HTC One X+ listening prototype"
+sourceUrl: "https://github.com/microsoft/fluentui-emoji"
+license: "Fluent Emoji MIT © Microsoft Corporation; Noto Emoji Apache 2.0 © Google; YouTube videos © their creators; frequency ranks CC BY-SA 4.0"
+notice: "Each YouTube clip credits its video and channel in the view. Imported by scripts/listening-clips.mjs. Word keys and frequency ranks (ranks.json) are those of tatoeba-ita; the ranks derive from wordfreq by Robyn Speer et al., CC BY-SA 4.0."
 meta: {"language": "ita", "name": "Italian", "dir": "ltr"}
 refs:
   - ns: ita-word
     file: clips.json
-    path: "[].words[]"
+    path: "[].passages[].words[]"

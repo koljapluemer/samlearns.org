@@ -3,7 +3,7 @@ title: Country Sketch
 description: Draw the countries of Europe on a blank canvas, then watch your sketch turn into the real map.
 tags: [geography, countries, maps]
 sizing: viewport
-libraries: [d3, theadoc/globe]
+libraries: [d3, theadoc/globe, theadoc/sketch]
 datasets:
   map:
     kind: country-shapes

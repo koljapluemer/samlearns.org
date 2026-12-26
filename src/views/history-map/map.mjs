@@ -5,7 +5,7 @@
 
 import { geoArea, geoCircle, geoDistance, geoOrthographic, geoPath, select } from 'd3';
 import { createBaseMap, createGlobeCamera, EARTH_KM } from 'theadoc/globe';
-import { placeCallout, towards } from './callout.mjs';
+import { placeCallout, towards } from 'theadoc/callout';
 import { fadeIn, fadeOut, iconOf } from './elements.mjs';
 import { closedDashes, lerp, liveShape, resolvePath, shapeAt, shapeLabelPoint, smooth, visibleAt } from './geometry.mjs';
 import { formatYear } from './story.mjs';

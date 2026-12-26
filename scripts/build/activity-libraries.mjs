@@ -10,9 +10,11 @@ const manifest = JSON.parse(await readFile(new URL('package.json', root), 'utf8'
 // as `theadoc/<name>` and bundled into each view that declares them. Each may
 // import the runtime, files in its own folder and the packages it requires.
 export const sharedLibraries = Object.fromEntries(Object.entries({
+  callout: { requires: [] },
   daily: { requires: ['theadoc/i18n'] },
   globe: { requires: ['d3'] },
   i18n: { requires: ['messageformat'] },
+  sketch: { requires: ['d3', 'theadoc/i18n'] },
   srs: { requires: ['ts-fsrs'] },
 }).map(([name, entry]) => {
   const target = manifest.exports?.[`./${name}`];
@@ -21,7 +23,7 @@ export const sharedLibraries = Object.fromEntries(Object.entries({
 }));
 
 /** What a view may declare in `libraries`: npm packages, and the shared libraries. */
-export const viewLibraries = ['d3', 'katex', 'three', 'ts-fsrs', ...Object.keys(sharedLibraries)];
+export const viewLibraries = ['d3', 'katex', 'three', ...Object.keys(sharedLibraries)];
 
 /**
  * The styles a view's libraries bring along. KaTeX's come with the two fonts

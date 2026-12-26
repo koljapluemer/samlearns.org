@@ -2,8 +2,7 @@
 // (`Leu/code1`), a fact (`fact/gaba`) or a set (`set/bcaa`). The learner's
 // state is replayed from the view's events on every step, so a change here
 // changes every learner's schedule. src/views/amino-acids/amino-acids.test.mjs pins it.
-import { State } from 'ts-fsrs';
-import { isDue, retrievability, review } from 'theadoc/srs';
+import { isDue, isGraduated, retrievability, review } from 'theadoc/srs';
 import { AMINO_ACIDS, BY_ID, FACTS, GROUPS, SETS, essentiality } from './data.mjs';
 
 /** @typedef {import('theadoc/srs').Card} Card */
@@ -76,7 +75,7 @@ export function replay(events, scheme) {
 }
 
 /** Whether a card is past its first steps: about two right answers. @param {Progress} progress @param {string} key */
-export const isSettled = ({ cards }, key) => cards.get(key)?.state === State.Review;
+export const isSettled = ({ cards }, key) => isGraduated(cards.get(key));
 
 /** Cards that may be started now, in order. @param {Progress} progress */
 export function openCards(progress) {

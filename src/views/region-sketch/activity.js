@@ -1,6 +1,7 @@
 import { geoCentroid, geoDistance, geoOrthographic, geoPath, select } from 'd3';
 import { datasetSession, history, learn, loadProblem, slot } from 'theadoc';
-import { captureStroke, createBaseMap, createGlobeCamera, regionScore } from 'theadoc/globe';
+import { createBaseMap, createGlobeCamera } from 'theadoc/globe';
+import { captureStroke, regionScore } from 'theadoc/sketch';
 import { isDue } from 'theadoc/srs';
 import { gradeOf, LEVELS, mapScore, remark, standings, thin } from './progress.mjs';
 import { chooseRound, introduce, replay } from './round.mjs';

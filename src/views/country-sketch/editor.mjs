@@ -1,7 +1,7 @@
 // Drawing and editing on the stage. The pen draws while the selected country
 // still has shapes to draw; then only its own points can be edited, because
 // the other curves are there to attach to. Otherwise every curve is editable.
-import { captureStroke, pointInRing } from 'theadoc/globe';
+import { captureStroke, pointInRing } from 'theadoc/sketch';
 import { centroid, distance, nearestOnCurve, pathOf, signedArea } from './curve.mjs';
 import {
   addStroke, beziers, canRemove, claimGap, drafts, findGap, findHook, insertNode, isFreeEnd, isJunction, outline, removeNode, segments,

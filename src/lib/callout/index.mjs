@@ -1,7 +1,6 @@
-// Places a callout box next to an anchor point on the visual and gives the end
-// of its leader line, and keeps it there smoothly while the anchor moves. Pure
-// geometry, so tests can check it. Views are self-contained, so the history map
-// keeps its own copy of `placeCallout`.
+// Callouts, imported as `theadoc/callout`: a box placed next to an anchor point
+// on a visual, with the end of its leader line, and a follower that keeps the
+// box there smoothly while the anchor moves. Pure geometry, so tests can check it.
 
 /**
  * @typedef {{ left: number, top: number, right: number, bottom: number }} Rect

@@ -4,7 +4,6 @@ import { test } from 'node:test';
 import { parse } from 'yaml';
 import { decodeMesh, partOf } from './atlas.mjs';
 import { buildLesson, CORE_MAX } from './lesson.mjs';
-import { createFollower, damp } from './callout.mjs';
 import { addConfusion, indexAtlas, locationLine, makeQuestion, relation } from './questions.mjs';
 import {
   BATCH_SIZE, ladderLevel, pickStep, replay,
@@ -203,34 +202,6 @@ test('practice takes the most overdue region, skips the last ones asked, and nev
   const quiet = pickStep(all, [{ regions: [a, b, c] }], { ...flow, random: never, now: new Date(t0 + 1000), recent: [a] });
   assert.equal(quiet.kind, 'question');
   assert.notEqual(quiet.region, a);
-});
-
-test('the card keeps its spot while its anchor drifts and glides when it must move', () => {
-  const follower = createFollower({ tau: 0.1 });
-  const bounds = { left: 0, top: 0, right: 800, bottom: 600 };
-  const frame = (x, y, seconds) => follower.step({
-    anchor: [x, y], around: { left: x - 20, right: x + 20, top: y - 20, bottom: y + 20 }, w: 200, h: 80, bounds, seconds,
-  });
-  const first = frame(400, 300, 0);
-  const offset = [first.x - 400, first.y - 300];
-  // Small drift over many frames: the offset stays, no jump to another side.
-  let shown = first;
-  for (let i = 1; i <= 60; i++) shown = frame(400 + i, 300 + i / 2, 1 / 60);
-  const settled = [shown.x - 460, shown.y - 330];
-  assert.ok(Math.abs(settled[0] - offset[0]) < 0.5 && Math.abs(settled[1] - offset[1]) < 0.5, `${settled} vs ${offset}`);
-  // Drifting to the top edge forces a new spot below the anchor; the card glides there over several frames.
-  let prev = { box: frame(460, 330, 1 / 60), y: 330 };
-  let biggest = 0;
-  for (let y = 326; y >= 40; y -= 4) {
-    const box = frame(460, y, 1 / 60);
-    biggest = Math.max(biggest, Math.abs((box.y - y) - (prev.box.y - prev.y)));
-    assert.ok(box.y >= 0 && box.y + 80 <= 600);
-    prev = { box, y };
-  }
-  assert.ok(prev.box.y > 40, 'moved below the anchor');
-  assert.ok(biggest < 40, `largest jump ${biggest}px`);
-  assert.equal(damp(0, 10, 0, 0.1), 0);
-  assert.ok(Math.abs(damp(0, 10, 2, 0.1) - 10) < 1e-6);
 });
 
 test('questions follow the ladder: far distractors first, then family, then neighbours', () => {

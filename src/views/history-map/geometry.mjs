@@ -2,7 +2,8 @@
 // A smooth curve runs through the anchors as cubic Béziers (uniform
 // Catmull-Rom), and everything downstream works on flattened polylines.
 
-import { distanceKm, pointInRing, pointInRings, ringsOverlap } from 'theadoc/globe';
+import { distanceKm } from 'theadoc/globe';
+import { pointInRing, pointInRings, ringsOverlap } from 'theadoc/sketch';
 
 export const RING_POINTS = 128;
 export const SPLIT_YEARS = 5;

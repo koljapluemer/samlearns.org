@@ -9,6 +9,7 @@ runtime.problem.notPack: Diese Datei ist kein Datensatz-Paket.
 runtime.problem.unavailable: Die Daten konnten nicht geladen werden.
 runtime.settings: Einstellungen
 runtime.settings.close: Einstellungen schließen
+runtime.sketch.score: Überdeckung {$overlap} · Größe {$size} · Form {$shape}
 daily.share: Ergebnis teilen
 daily.copied: Kopiert
 daily.copy: Diesen Text kopieren

@@ -3,7 +3,7 @@ title: Region Sketch
 description: Study a few regions on the map, then sketch them from memory. Earlier sketches return for spaced review, and an overview shows how well you know each region.
 tags: [geography, maps, languages]
 sizing: viewport
-libraries: [d3, theadoc/globe, theadoc/srs]
+libraries: [d3, theadoc/globe, theadoc/sketch, theadoc/srs]
 datasets:
   topic:
     kind: region-sketch

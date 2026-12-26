@@ -1,5 +1,5 @@
 import { history, historyReady, learn, slot, state } from 'theadoc';
-import { createFollower } from './callout.mjs';
+import { createFollower } from 'theadoc/callout';
 import { decodeMesh } from './atlas.mjs';
 import { addConfusion, family, indexAtlas, locationLine, makeQuestion, nameOf } from './questions.mjs';
 import { ladderLevel, pickStep, replay } from './scheduler.mjs';

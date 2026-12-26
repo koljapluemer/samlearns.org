@@ -4,7 +4,8 @@
 // decides what follows the round.
 
 import { learn } from 'theadoc';
-import { captureStroke, distanceKm, regionScore, regionScoreText } from 'theadoc/globe';
+import { distanceKm } from 'theadoc/globe';
+import { captureStroke, regionScore, regionScoreText } from 'theadoc/sketch';
 import { fadeIn, fadeOut, iconOf, reducedMotion } from './elements.mjs';
 import { liveShape, resolvePath, routeScore, shapeAt, simplify, smooth, toleranceScore } from './geometry.mjs';
 import { whatOptions } from './practice.mjs';

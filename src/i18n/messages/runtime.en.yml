@@ -11,6 +11,7 @@ runtime.problem.notPack: This file is not a dataset pack.
 runtime.problem.unavailable: The data could not be loaded.
 runtime.settings: Settings
 runtime.settings.close: Close settings
+runtime.sketch.score: Overlap {$overlap} · Size {$size} · Shape {$shape}
 daily.share: Share result
 daily.copied: Copied
 daily.copy: Copy this text

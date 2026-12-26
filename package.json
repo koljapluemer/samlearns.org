@@ -3,9 +3,11 @@
   "private": true,
   "type": "module",
   "exports": {
+    "./callout": "./src/lib/callout/index.mjs",
     "./daily": "./src/lib/daily/index.mjs",
     "./globe": "./src/lib/globe/index.mjs",
     "./i18n": "./src/lib/i18n/index.mjs",
+    "./sketch": "./src/lib/sketch/index.mjs",
     "./srs": "./src/lib/srs/index.mjs"
   },
   "scripts": {

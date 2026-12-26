@@ -3,7 +3,7 @@
 // so a change here changes every learner's schedule everywhere.
 // src/lib/srs/replay.test.mjs pins the results on fixed histories.
 
-import { createEmptyCard, fsrs, Rating } from 'ts-fsrs';
+import { createEmptyCard, fsrs, Rating, State } from 'ts-fsrs';
 
 /** @typedef {import('ts-fsrs').Card} Card */
 /** @typedef {-2 | -1 | 1 | 2} Score */
@@ -31,6 +31,14 @@ export function review(cards, key, date, score) {
 
 /** Whether a card exists and is due. @param {Card | undefined} card @param {Date} now */
 export const isDue = (card, now) => Boolean(card && card.due.getTime() <= now.getTime());
+
+/**
+ * Whether a card has left learning and relearning: it was answered well
+ * enough to be scheduled days ahead, and is in review.
+ * @param {Card | undefined} card
+ * @returns {card is Card}
+ */
+export const isGraduated = card => card !== undefined && card.state === State.Review;
 
 /** The probability of recall now. @param {Card} card @param {Date} now */
 export const retrievability = (card, now) => scheduler.get_retrievability(card, now, false);

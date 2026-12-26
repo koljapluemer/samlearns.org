@@ -11,7 +11,7 @@ The site embeds views with `allow-same-origin`, so a view runs on the site's ori
 `activity.js` may import:
 
 - the `theadoc` runtime,
-- the packages declared in `libraries` (`d3`, `katex`, `three`, `ts-fsrs`); `katex` brings its styles and the fonts for ordinary formulas along; with `three`, also its addons under `three/examples/jsm/`,
+- the packages declared in `libraries` (`d3`, `katex`, `three`); `katex` brings its styles and the fonts for ordinary formulas along; with `three`, also its addons under `three/examples/jsm/`,
 - shared libraries declared in `libraries`, such as `theadoc/srs` (see [Shared libraries](#shared-libraries)),
 - modules inside its own folder, such as `./scheduler.mjs` or `./projection.ts`.
 
@@ -30,9 +30,11 @@ libraries: [d3, theadoc/srs]
 - Add a library only once two views need the same code. Keep the rest in the view.
 - A library that rebuilds learner state from history, like `theadoc/srs`, changes every learner's schedule when it changes. Pin its behaviour with tests on fixed histories, as `src/lib/srs/replay.test.mjs` does.
 
+- `theadoc/callout`: `placeCallout` puts a box next to an anchor point, inside bounds and clear of what it should avoid, with `towards` and `nearestTo` for its leader line; `createFollower` keeps the box beside a moving anchor without jumps.
 - `theadoc/globe`: `distanceKm`, `angle` and `EARTH_KM` for great circles; `createBaseMap` draws a `physical-map` dataset's land, lakes and rivers on an orthographic globe in a canvas: `use(pack)` loads the coarse layer (await it while loading, so the first paint shows land; without it the globe stays plain ocean), and finer layers follow the zoom. `createGlobeCamera(element, projection, { view, maxZoom, onChange, filter })` turns and zooms that globe: d3 zoom about the pointer or pinch centre, drag to pan short of the poles, `jumpTo`, `flyTo` along a great circle (instant under reduced motion; its `frame` callback moves other things along, such as a year), `zoomBy` for buttons, `panBy` for keys, `lonLatAt` for client positions, `onFront`, and `moving`/`flying` for drawing coarser while it moves. `filter` keeps gestures for the view, such as sketching.
 - `theadoc/i18n`: the view's language and messages (`t`, `locale`, `languages`, `localize`, `negotiate`), which views get from the `theadoc` runtime; libraries that show text import it by this name. See [Languages](i18n.md).
-- `theadoc/srs`: `review` updates FSRS cards from learning event scores (-2, -1, 1, 2 as Again, Hard, Good, Easy), `isDue` and `retrievability` read them.
+- `theadoc/sketch`: `captureStroke` records a stroke drawn on a map, `regionScore` grades a drawn region against the real outline (`regionScoreText` says it in words), and `pointInRing`, `pointInRings` and `ringsOverlap` test rings of `[lon, lat]` points.
+- `theadoc/srs`: `review` updates FSRS cards from learning event scores (-2, -1, 1, 2 as Again, Hard, Good, Easy), `isDue`, `isGraduated` and `retrievability` read them. It is the only way to FSRS: a view never imports `ts-fsrs` itself, so every view schedules by the same rules.
 - `theadoc/daily`: a daily challenge, one short round per calendar day that is the same for everyone, so friends can compare. `today()` gives the day's number and key, `seeded(key)` a deterministic random to build the round from (never from the learner's history), `shareButton(shareText(...))` shares the result with a link that opens the daily (`#daily`, plus the datasets it depends on). Per-item learning events stay as usual with `daily: number` added to their `data`, so a daily counts as practice. A finished daily records one event with `data: { daily: { number, score, max, seconds, cells } }`, which `playedDaily` finds to allow one attempt per day.
 
 ## Learning events

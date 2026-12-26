@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { test } from 'node:test';
 import { geoAzimuthalEqualArea, geoConicConformal } from 'd3';
-import { pointInRing } from 'theadoc/globe';
+import { pointInRing } from 'theadoc/sketch';
 import { centroid, cutRing, signedArea } from './curve.mjs';
 import { matchSketch, pairOutlines, rate, remarks } from './compare.mjs';
 import {

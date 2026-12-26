@@ -5,8 +5,7 @@
 //
 // Events keep only the raw answer. What it says about which part is worked
 // out in `replay`, so that this can change and old histories still count.
-import { State } from 'ts-fsrs';
-import { isDue, retrievability, review } from 'theadoc/srs';
+import { isDue, isGraduated, retrievability, review } from 'theadoc/srs';
 
 /** A word, another form of a word, or a rule. `like` names a part it resembles. @typedef {{ id: string, text: string, value?: number, like?: string, rule?: true, hint?: string }} Part */
 /** @typedef {{ part: string, text: string }} Token */
@@ -108,7 +107,7 @@ export function evidence(deck, n, answer) {
 /** Whether a part is past its first steps; a rule must also have worked on new numbers. @param {Deck} deck @param {Progress} progress @param {Task} task @param {string} id */
 export function isSettled(deck, { cards, proof }, task, id) {
   const key = `${task}/${id}`;
-  if (cards.get(key)?.state !== State.Review) return false;
+  if (!isGraduated(cards.get(key))) return false;
   return !deck.parts.get(id)?.rule || (proof.get(key)?.size ?? 0) >= Math.min(PROOF, deck.withPart.get(id)?.length ?? 0);
 }
 
@@ -124,7 +123,7 @@ export function partKnown(deck, progress, task, id, now) {
 /** The probability that a number is known now, whether or not it was ever shown. @param {Deck} deck @param {Progress} progress @param {Task} task @param {number} n @param {Date} now */
 export function numberKnown(deck, progress, task, n, now) {
   const own = progress.cards.get(`${task}/=${n}`);
-  if (own) return own.state === State.Review ? retrievability(own, now) : Math.min(LEARNING, retrievability(own, now));
+  if (own) return isGraduated(own) ? retrievability(own, now) : Math.min(LEARNING, retrievability(own, now));
   return (deck.partsOf.get(n) ?? []).reduce((product, id) => product * partKnown(deck, progress, task, id, now), 1);
 }
 
@@ -145,7 +144,7 @@ export function replay(events, deck, dataset) {
     const grade = (key, score) => {
       const card = cards.get(key);
       // 3 comes up in many numbers: repeats within a day of a review add nothing.
-      const repeat = card?.state === State.Review && date.getTime() - (card.last_review?.getTime() ?? 0) < DAY;
+      const repeat = isGraduated(card) && date.getTime() - (card.last_review?.getTime() ?? 0) < DAY;
       if (score < 0 || !repeat || isDue(card, date)) review(cards, key, date, score);
     };
     const good = data.fast === true ? 2 : 1;
@@ -229,13 +228,13 @@ export function next(deck, progress, { recent = [], tasks = TASKS, now = new Dat
 
   // 2. A rule that has not worked on enough new numbers yet.
   for (const { task, id, card } of mine) {
-    if (!deck.parts.get(id)?.rule || card.state !== State.Review || isSettled(deck, progress, task, id)) continue;
+    if (!deck.parts.get(id)?.rule || !isGraduated(card) || isSettled(deck, progress, task, id)) continue;
     const choice = numberFor(task, id);
     if (choice && !seen.has(`${task}/${choice.n}`)) return choice;
   }
 
   // 3. A new part: the one that opens the most numbers.
-  const unsettled = mine.filter(({ task, id, card }) => id.startsWith('=') ? card.state !== State.Review : !isSettled(deck, progress, task, id)).length;
+  const unsettled = mine.filter(({ task, id, card }) => id.startsWith('=') ? !isGraduated(card) : !isSettled(deck, progress, task, id)).length;
   if (unsettled < MAX_UNSETTLED) {
     const count = (/** @type {Task} */ task) => mine.filter(card => card.task === task && !card.id.startsWith('=')).length;
     const reads = tasks.includes('read');

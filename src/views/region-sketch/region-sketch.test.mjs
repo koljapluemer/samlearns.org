@@ -3,7 +3,7 @@ import { readFile } from 'node:fs/promises';
 import { test } from 'node:test';
 import { geoArea, geoAzimuthalEqualArea } from 'd3';
 import { seeded } from 'theadoc/daily';
-import { regionScore } from 'theadoc/globe';
+import { regionScore } from 'theadoc/sketch';
 import { gradeOf, mapScore, remark, standings, thin } from './progress.mjs';
 import { chooseRound, introduce, replay } from './round.mjs';
 

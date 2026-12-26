@@ -2,7 +2,7 @@
 // place, so the sketch as a whole is first moved and scaled, never rotated,
 // to fit best. Real outlines are in kilometres in an equal-area projection.
 import { geoAzimuthalEqualArea } from 'd3';
-import { ringsOverlap } from 'theadoc/globe';
+import { ringsOverlap } from 'theadoc/sketch';
 import { centroid, cutRing, distance, lengthOf, mix, signedArea } from './curve.mjs';
 
 /**

@@ -1,7 +1,7 @@
 title: Amino Acids
 description: Learn the 20 amino acids by structure, name, codes, side chain, essentiality and metabolism, with spaced repetition.
 tags: [chemistry, biochemistry, nutrition]
-libraries: [theadoc/srs, ts-fsrs]
+libraries: [theadoc/srs]
 setup: none
 settings: sidebar
 previewReady: "#stage .structure"

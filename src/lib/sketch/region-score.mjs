@@ -1,4 +1,5 @@
 import { geoAzimuthalEqualArea, geoCentroid } from 'd3';
+import { t } from 'theadoc/i18n';
 
 /** @typedef {number[]} Point */
 
@@ -110,5 +111,5 @@ export function regionScore(drawn, target) {
 /** @param {ReturnType<typeof regionScore>} result */
 export function regionScoreText({ iou, size, shape }) {
   const percent = (/** @type {number} */ value) => Math.round(value * 100) + '%';
-  return `Overlap ${percent(iou)} · Size ${percent(size)} · Shape ${percent(shape)}`;
+  return t('runtime.sketch.score', { overlap: percent(iou), size: percent(size), shape: percent(shape) });
 }

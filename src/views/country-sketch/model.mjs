@@ -2,7 +2,7 @@
 // between two countries exists once: both shapes name the same points, and
 // moving, adding or removing one changes both. Everything here is plain JSON
 // and free of the page; functions change the sketch they are given.
-import { pointInRing } from 'theadoc/globe';
+import { pointInRing } from 'theadoc/sketch';
 import {
   bezier, densify, distance, fitCurve, flatten, lengthOf, mix, nearestOnCurve, pointAt, reverse, signedArea,
 } from './curve.mjs';

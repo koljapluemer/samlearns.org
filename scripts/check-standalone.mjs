@@ -7,7 +7,7 @@
 // The checks are in scripts/standalone/; names such as `tprboard` run only those.
 import { execFileSync } from 'node:child_process';
 import { readdir } from 'node:fs/promises';
-import { entries } from '../src/catalog.mjs';
+import { entries } from './catalog.mjs';
 
 const args = process.argv.slice(2);
 const wanted = args.filter(arg => !arg.startsWith('-'));

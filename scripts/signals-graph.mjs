@@ -11,7 +11,7 @@
 import { readdir, readFile, writeFile } from 'node:fs/promises';
 import { extname } from 'node:path';
 import ts from 'typescript';
-import { entries } from '../src/catalog.mjs';
+import { entries } from './catalog.mjs';
 import { normalizeRef, topicRef } from '../src/shared/signals.mjs';
 import { datasets } from './datasets.mjs';
 import { valuesAt } from './signal-manifest.mjs';

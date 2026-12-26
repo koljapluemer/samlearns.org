@@ -55,7 +55,7 @@ def write(path, text):
 
 
 def catalog():
-    """The resolved catalog from src/catalog.mjs, the same loader the build uses."""
+    """The resolved catalog from scripts/catalog.mjs, the same loader the build uses."""
     script = Path(__file__).with_name("catalog_dump.mjs")
     env = {**os.environ, "CMS_SRC": str(src())}
     try:

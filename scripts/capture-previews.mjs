@@ -3,7 +3,7 @@ import { once } from 'node:events';
 import { readdir, writeFile } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
 import { chromium } from 'playwright-core';
-import { entries } from '../src/catalog.mjs';
+import { entries } from './catalog.mjs';
 import { server } from './serve.mjs';
 
 

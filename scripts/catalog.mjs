@@ -1,11 +1,11 @@
 import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { parse } from 'yaml';
 import { validateInteractions } from './view-interactions.mjs';
-import { connectOrigins, embedOrigins } from '../scripts/activity-frame.mjs';
-import { validateLibraries } from '../scripts/activity-libraries.mjs';
-import { datasets } from '../scripts/datasets.mjs';
-import { validateSignals } from '../scripts/signal-manifest.mjs';
-import { locales, pseudoLocale, sourceLocale } from './lib/i18n/locales.mjs';
+import { connectOrigins, embedOrigins } from './activity-frame.mjs';
+import { validateLibraries } from './activity-libraries.mjs';
+import { datasets } from './datasets.mjs';
+import { validateSignals } from './signal-manifest.mjs';
+import { locales, pseudoLocale, sourceLocale } from '../src/lib/i18n/locales.mjs';
 
 const fields = 'order title description tags sizing source libraries previewReady previewHash media modelTextures images embeds connect datasets setup settings signals translations'.split(' ');
 const segment = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
@@ -54,7 +54,7 @@ function datasetSlots(value) {
   }));
 }
 
-export async function loadCatalog(root = new URL('views/', import.meta.url)) {
+export async function loadCatalog(root = new URL('../src/views/', import.meta.url)) {
   const loaded = await Promise.all(readdirSync(root, { withFileTypes: true }).filter(item => item.isDirectory()).map(async ({ name: slug }) => {
     const folder = new URL(slug + '/', root);
     const manifest = new URL('view.yml', folder);

@@ -1,11 +1,11 @@
 import { readFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
-import { validateInteractionMarkup } from '../src/view-interactions.mjs';
+import { validateInteractionMarkup } from './view-interactions.mjs';
 import { activityProgram } from './activity-program.mjs';
 import { bundleActivity } from './activity-libraries.mjs';
 import { Script } from 'node:vm';
 import ts from 'typescript';
-import { entries } from '../src/catalog.mjs';
+import { entries } from './catalog.mjs';
 import { buildGraph, renderMarkdown } from './signals-graph.mjs';
 
 const diagnostics = [];

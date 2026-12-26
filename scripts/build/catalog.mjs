@@ -1,3 +1,4 @@
+import { tagKey } from '../../src/shared/tags.mjs';
 import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { parse } from 'yaml';
 import { validateInteractions } from './view-interactions.mjs';
@@ -20,6 +21,13 @@ function exactFields(value, allowed, what) {
 export function validateTags(tags) {
   if (!Array.isArray(tags) || tags.length > 32 || tags.some(tag =>
     typeof tag !== 'string' || !tag.trim() || tag.length > 160)) throw new Error('Expected flat text tags');
+  // One tag is one identity: a second spelling of it adds nothing.
+  const seen = new Map();
+  for (const tag of tags) {
+    const first = seen.get(tagKey(tag));
+    if (first !== undefined) throw new Error(`The tags ${first} and ${tag} are the same tag`);
+    seen.set(tagKey(tag), tag);
+  }
 }
 
 // A view's title, description and source in other languages; English is in the manifest itself.

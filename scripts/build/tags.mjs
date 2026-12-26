@@ -2,6 +2,7 @@
 // tags are worth a front-page row, which views are related to a tag without
 // carrying it, and which tags go together. Nothing here is set by hand; it all
 // follows from each view's `tags` in view.yml.
+import { tidy } from '../../src/shared/signals.mjs';
 import { tagKey, tagSlug } from '../../src/shared/tags.mjs';
 
 /**
@@ -21,7 +22,7 @@ export function tagIndex(entries) {
   for (const entry of entries) {
     for (const name of entry.tags ?? []) {
       const key = tagKey(name);
-      const tag = tags.get(key) ?? { key, name: name.trim(), slug: tagSlug(name), views: [] };
+      const tag = tags.get(key) ?? { key, name: tidy(name), slug: tagSlug(name), views: [] };
       const capitals = (/** @type {string} */ text) => text.replace(/\P{Lu}/gu, '').length;
       if (capitals(name.trim()) > capitals(tag.name)) tag.name = name.trim();
       if (!tag.views.includes(entry)) tag.views.push(entry);

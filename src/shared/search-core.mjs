@@ -2,6 +2,8 @@
 // (search.mjs) and the header search (header-search.mjs) both use it, so a
 // query finds the same views in the same order in both places.
 
+import { tagKey } from './tags.mjs';
+
 /** @param {string} text */
 export const normalize = text => text.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().trim();
 
@@ -10,7 +12,7 @@ const alphabetical = new Intl.Collator('en', { sensitivity: 'base' });
 
 /**
  * @typedef {{ label: string, description?: string, tags?: string[], path: string, preview?: string }} SearchItem
- * @typedef {SearchItem & { title: string, text: string, terms: string[] }} IndexedItem
+ * @typedef {SearchItem & { title: string, text: string, terms: string[], tagKeys: string[] }} IndexedItem
  */
 
 /** @param {SearchItem[]} items @returns {IndexedItem[]} */
@@ -18,6 +20,7 @@ export function prepareIndex(items) {
   return items.map(item => ({
     ...item, title: normalize(item.label), text: normalize(item.description ?? ''),
     terms: (item.tags ?? []).map(normalize),
+    tagKeys: (item.tags ?? []).map(tagKey),
   }));
 }
 
@@ -46,7 +49,8 @@ export function loadIndex(url) {
  */
 export function findMatches(index, query, tag = '') {
   const text = normalize(query).replace(/\s+/g, ' ');
-  const wanted = normalize(tag);
+  // Words are matched loosely; a tag filter means that one tag, by its identity.
+  const wanted = tagKey(tag);
   if (!text && !wanted) return [];
   const words = text ? text.split(' ') : [];
   const includes = (field, word) => field.includes(word) || (aliases.has(word) && field.includes(aliases.get(word)));
@@ -56,7 +60,7 @@ export function findMatches(index, query, tag = '') {
       : item.terms.some(term => includes(term, word)) ? 1 : 2), 0);
   };
   return index
-    .filter(item => (!wanted || item.terms.includes(wanted))
+    .filter(item => (!wanted || item.tagKeys.includes(wanted))
       && words.every(word => [item.title, ...item.terms, item.text].some(field => includes(field, word))))
     .map(item => ({ item, rank: rank(item) }))
     .sort((a, b) => a.rank - b.rank || alphabetical.compare(a.item.label, b.item.label))

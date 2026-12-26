@@ -18,6 +18,7 @@ A ref names a thing as `namespace:value`:
 
 - A namespace matches `^[a-z][a-z0-9-]{0,31}$`. Nothing registers namespaces. One exists because a view uses it, and two views interact because they use the same one. Reuse a namespace from [signals-graph.md](signals-graph.md) before adding one.
 - Values are normalized to NFC with Unicode White_Space runs collapsed and trimmed, then case-folded with Unicode full case folding. `topic:` values therefore follow the theadoc-core name identity: `topic:Straße` and `topic:STRASSE` are one ref, and `nameId()` in `src/shared/signals.mjs` gives the core topic ID. `wikidata:` values must be item IDs and are upper-cased instead.
+- A tag has this one identity everywhere. `tagKey()` in `src/shared/tags.mjs` is the same tidying and folding, so the tag `Straße` in one manifest and `STRASSE` in another are one tag: one page (`/tags/strasse/`), one row, one `?tag=` filter and the one ref `topic:strasse`. A manifest that lists both spellings fails the build.
 - A value is at most 160 characters. A ref may carry a display `label`, such as `Poland` for `wikidata:Q36`.
 - Prefer identifiers someone else maintains, such as Wikidata IDs, to names: names differ between datasets ("Czechia", "Czech Republic").
 

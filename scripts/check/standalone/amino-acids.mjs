@@ -116,7 +116,7 @@ await check('amino-acids: both settings apply at once and are kept', async page 
   await page.locator('#exercise .structure').waitFor();
   const letters = () => page.locator('#exercise .structure text').count();
   const skeletal = await letters();
-  await page.locator('#settings summary').click();
+  await page.locator('.theadoc-settings-open').click();
   await page.locator('input[value="fischer"]').check();
   assert.ok(await letters() > skeletal);
   await page.locator('input[value="two"]').check();

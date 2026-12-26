@@ -3,7 +3,7 @@ description: Learn the 20 amino acids by structure, name, codes, side chain, ess
 tags: [chemistry, biochemistry, nutrition]
 libraries: [theadoc/srs, ts-fsrs]
 setup: none
-settings: inline
+settings: sidebar
 previewReady: "#stage .structure"
 signals:
   emits:

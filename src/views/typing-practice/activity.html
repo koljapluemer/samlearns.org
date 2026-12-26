@@ -12,7 +12,12 @@
   <input id="typing-input" type="text" lang="vi" aria-label="Type the current Vietnamese line"
     placeholder="Start typing..." autocomplete="off" autocorrect="off" autocapitalize="off"
     spellcheck="false" disabled>
-  <fieldset id="hints" class="hints" data-theadoc-settings-inline>
-    <legend>Keystroke hints</legend>
-  </fieldset>
 </main>
+<div data-theadoc-settings-sidebar>
+  <fieldset id="hints">
+    <legend>Keystroke hints</legend>
+    <label><input type="radio" name="hints" value="off" checked> <span>Off</span></label>
+    <label><input type="radio" name="hints" value="telex"> <span>TELEX</span></label>
+    <label><input type="radio" name="hints" value="vni"> <span>VNI</span></label>
+  </fieldset>
+</div>

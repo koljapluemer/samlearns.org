@@ -1,11 +1,36 @@
 import { t } from '../lib/i18n/index.mjs';
 
-// The settings of a view with `settings: sidebar`. On the site, src/shared/host.mjs
-// takes the marked panel out of the view and into the site's menu, before the
-// view is uncovered. Everywhere else the panel stays in this drawer of the
-// view's own, whose button hides itself once the panel is gone (frame.css).
+// The settings of a view with `settings: sidebar`: one marked panel, which the
+// view reaches through `settingsPanel()` and nowhere else. On the site,
+// src/shared/host.mjs takes the panel out of the view and into the site's
+// menu, before the view is uncovered. Everywhere else the panel stays in this
+// drawer of the view's own, whose button hides itself once the panel is gone
+// (frame.css). The panel is found here, when the view's script starts, so it
+// stays in reach wherever it ends up.
 
-const panel = document.querySelector('[data-theadoc-settings-sidebar]');
+const panel = /** @type {HTMLElement | null} */ (document.querySelector('[data-theadoc-settings-sidebar]'));
+
+/**
+ * The view's settings panel and what is in it. A view looks its settings up
+ * here, never in `document`: on the site the panel is in the site's menu, in
+ * another document, where `document.querySelector` no longer finds it.
+ * Listeners set on these elements keep working there.
+ */
+export function settingsPanel() {
+  if (!panel) throw new Error('This view has no settings panel: declare settings: sidebar and mark one element with data-theadoc-settings-sidebar');
+  return {
+    panel,
+    /** The first element in the panel that matches; throws when there is none. @param {string} selector */
+    find(selector) {
+      const found = panel.querySelector(selector);
+      if (!found) throw new Error(`The settings panel has no ${selector}`);
+      return /** @type {HTMLElement} */ (found);
+    },
+    /** @param {string} selector @returns {HTMLElement[]} */
+    findAll: selector => [.../** @type {NodeListOf<HTMLElement>} */ (panel.querySelectorAll(selector))],
+  };
+}
+
 if (panel) {
   const drawer = document.createElement('dialog');
   drawer.className = 'theadoc-settings';

@@ -10,7 +10,7 @@ await check('history map keeps keyboard focus through exploration and practice',
   await page.locator('#pins .pin').first().waitFor();
   const focused = () => page.evaluate(() => document.activeElement.id || document.activeElement.tagName);
   await page.locator('#toolbar [data-theadoc-open-setup]').focus();
-  for (const expected of ['daily', 'SUMMARY', 'zoom-in', 'zoom-out', 'next', 'SUMMARY', 'time']) {
+  for (const expected of ['daily', 'zoom-in', 'zoom-out', 'next', 'SUMMARY', 'time']) {
     await page.keyboard.press('Tab');
     assert.equal(await focused(), expected);
   }
@@ -63,11 +63,12 @@ await check('history map highlights a capital whose country was practised, only 
   const history = page.frameLocator('#activity iframe');
   await history.locator('[data-theadoc-setup] label:has(input[value=hanse])').click();
   await history.getByRole('button', { name: 'Explore story' }).click();
-  await history.locator('#layers summary').click();
   await history.locator('#stop-core').filter({ hasText: 'Henry the Lion rebuilds Lübeck' }).waitFor();
   const warsaw = history.locator('#overlay text').filter({ hasText: /^Warsaw$/ });
   assert.equal(await warsaw.count(), 0);
-  const capitals = history.getByRole('checkbox', { name: 'Modern capitals' });
+  // The settings are in the site's menu.
+  await page.locator('#menu-open').click();
+  const capitals = page.locator('#view-settings').getByRole('checkbox', { name: 'Modern capitals' });
   await capitals.check();
   await warsaw.waitFor({ state: 'attached' });
   assert.equal(await warsaw.evaluate(label => label.style.fontWeight), '700');

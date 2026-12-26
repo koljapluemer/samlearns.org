@@ -1,4 +1,4 @@
-import { history, historyReady, learn, locale, localize, state, t, topics } from 'theadoc';
+import { history, historyReady, learn, locale, localize, settingsPanel, state, t, topics } from 'theadoc';
 import { retrievability } from 'theadoc/srs';
 import { AMINO_ACIDS, BY_ID, FACTS, SETS } from './data.mjs';
 import { fadeIn, morph, scrollBehavior, smoothDetails } from './motion.mjs';
@@ -28,7 +28,7 @@ let scheme = state.get('scheme') === 'two' ? 'two' : 'three';
 /** @type {'skeletal' | 'fischer'} */
 let drawing = state.get('drawing') === 'fischer' ? 'fischer' : 'skeletal';
 
-for (const input of /** @type {NodeListOf<HTMLInputElement>} */ (document.querySelectorAll('#settings input'))) {
+for (const input of /** @type {HTMLInputElement[]} */ (settingsPanel().findAll('input'))) {
   input.checked = input.value === (input.name === 'scheme' ? scheme : drawing);
   input.onchange = () => {
     state.set(input.name, input.value);
@@ -473,6 +473,5 @@ function drawOverview() {
 }
 overview.ontoggle = drawOverview;
 smoothDetails(overview, drawOverview);
-smoothDetails(/** @type {HTMLDetailsElement} */ ($('#settings')));
 
 void historyReady().then(() => present(next(progress(), undefined)));

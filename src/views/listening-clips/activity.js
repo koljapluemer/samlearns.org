@@ -1,5 +1,5 @@
 import {
-  datasetSession, history, learn, loadProblem, localize, normalizeRef, query, state, t, topics,
+  datasetSession, history, learn, loadProblem, localize, normalizeRef, query, settingsPanel, state, t, topics,
 } from 'theadoc';
 import { createVideoPlayer, createYouTubePlayer } from './player.mjs';
 import { GRADES, pick, reviewsFrom } from './scheduler.mjs';
@@ -32,9 +32,8 @@ const caption = node('caption');
 const rate = node('rate');
 const statusNode = node('status');
 // The settings may move into the site's menu, out of this document: hold on to them.
-const panel = /** @type {HTMLElement} */ (document.querySelector('[data-theadoc-settings-sidebar]'));
-const youtubeInput = /** @type {HTMLInputElement} */ (panel.querySelector('[name="youtube"]'));
-const restoreButton = /** @type {HTMLButtonElement} */ (panel.querySelector('[data-restore]'));
+const youtubeInput = /** @type {HTMLInputElement} */ (settingsPanel().find('[name="youtube"]'));
+const restoreButton = /** @type {HTMLButtonElement} */ (settingsPanel().find('[data-restore]'));
 
 localize();
 

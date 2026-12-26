@@ -11,7 +11,8 @@ const hasPseudo = existsSync(new URL('../../../dist/en-xa/index.html', import.me
 
 /**
  * Text on the page that did not come through a message: text nodes and the
- * attributes a reader meets, outside the view's frame. The brand's name,
+ * attributes a reader meets, outside the view's frame and the settings panel
+ * the view puts into the menu, which are the view's own. The brand's name,
  * numbers and the language names of the switcher may stand as they are.
  */
 const unmarked = page => page.evaluate(() => {
@@ -26,11 +27,12 @@ const unmarked = page => page.evaluate(() => {
   const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
   for (let node = walker.nextNode(); node; node = walker.nextNode()) {
     const parent = node.parentElement;
-    if (parent.closest('script, style, template, [data-locale]')) continue;
+    if (parent.closest('script, style, template, [data-locale], #view-settings')) continue;
     // With scripts on, a noscript element holds its markup as text.
     report(parent.tagName === 'NOSCRIPT' ? node.data.replace(/<[^>]*>/g, '') : node.data, parent.tagName.toLowerCase());
   }
   for (const element of document.body.querySelectorAll('*')) {
+    if (element.closest('#view-settings')) continue;
     for (const name of ['aria-label', 'title', 'placeholder', 'alt']) {
       if (element.hasAttribute(name)) report(element.getAttribute(name), `${element.tagName.toLowerCase()}[${name}]`);
     }

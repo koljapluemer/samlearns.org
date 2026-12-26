@@ -4,7 +4,7 @@ tags: [languages, Vietnamese, typing, vocabulary]
 previewReady: "#typing-input:enabled"
 source: Adapted from sam-learns-things and its linguanodon Vietnamese typing exercise.
 setup: none
-settings: inline
+settings: sidebar
 signals:
   emits:
     - ns: vie-word

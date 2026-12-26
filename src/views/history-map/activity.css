@@ -27,14 +27,6 @@ button:enabled:hover, summary:hover { background-color: #f0e8da; }
 @media (prefers-reduced-motion: reduce) { #overlay .marching { animation: none; } }
 #toolbar { position: absolute; top: .5rem; left: var(--theadoc-menu-clearance); right: .5rem; display: flex; flex-wrap: wrap; gap: .4rem; align-items: start; pointer-events: none; z-index: 4; }
 #toolbar > * { pointer-events: auto; }
-#layers { background: var(--panel); border-radius: .7rem; padding: .35rem .65rem; box-shadow: 0 2px 8px #3a2a1025; }
-#layers summary { cursor: pointer; }
-#layer-list { display: grid; gap: .2rem; padding-top: .35rem; }
-#layers[open] { max-width: min(22rem, calc(100vw - 1rem)); max-height: 55dvh; overflow: auto; }
-#about { margin-top: .5rem; padding-top: .45rem; border-top: 1px solid var(--border); display: grid; gap: .35rem; font-size: .8rem; color: var(--muted); }
-#about p { margin: 0; }
-#picker { display: grid; gap: .25rem; }
-#picker label { font-size: .85rem; color: var(--text); }
 /* The stop's core fact, pinned next to its shape on the map. Each callout is
    its own element: a leaving one fades where it is while the next comes in. */
 #callouts { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }

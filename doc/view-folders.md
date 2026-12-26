@@ -119,11 +119,21 @@ A view with a source credit gets a thin credit line under its frame, so the fram
 
 ## Setup, settings, and instructions
 
-Declare both fields in every view manifest. Use `setup: screen` when learners choose the material or complete a prerequisite before entry. Use `settings: sidebar` for preferences learners change now and then, and `settings: inline` for those that belong in the activity. Declare `none` for each surface the view does not need.
+Declare both fields in every view manifest. Use `setup: screen` when learners choose the material or complete a prerequisite before entry, and `settings: sidebar` when the view has preferences. Declare `none` for each surface the view does not need.
 
-Mark inline settings with `data-theadoc-settings-inline`.
+Settings have one place: the sidebar. Every preference a learner can change (layers, hints, notation, sound) goes there, never into the activity's own layout as a details box or toolbar control. Mark one element, a direct child of the body, with `data-theadoc-settings-sidebar`, and give it a `<fieldset>` and `<legend>` per group, with ordinary labelled inputs. On the site, the host moves this element into the site's menu once the view has loaded; elsewhere the runtime puts it in a drawer of the view's own. Both style it, so the view does not: no CSS of the view applies to it on the site.
 
-Mark sidebar settings with `data-theadoc-settings-sidebar` on one element, a direct child of the body, with a `<fieldset>` and `<legend>` per group. On the site, the host moves this element into the site's menu once the view has loaded; elsewhere the runtime puts it in a drawer of the view's own. Both style it, so the view does not. Listeners keep working after the move, but the element is no longer in the view's `document`: look up everything in it once, when the script starts, and use no ids the site's page has. The buttons that open setup and dataset credits may go there too.
+Reach the panel only through the runtime:
+
+```js
+import { settingsPanel } from 'theadoc';
+
+const { find, findAll } = settingsPanel();
+const hints = find('input[name="hints"]');
+for (const input of findAll('input')) input.onchange = apply;
+```
+
+`settingsPanel()` holds the panel from the moment the script starts, so `find` and `findAll` work wherever the panel is, and listeners keep working after the move. `document.querySelector` and `getElementById` do not find it on the site, so never use them for anything in the panel, and use no ids the site's page has. The buttons that open setup and dataset credits may go in the panel too.
 
 Mark the setup dialog with `data-theadoc-setup` and the buttons that open it with `data-theadoc-open-setup`. They reference the dialog ID through `aria-controls`. Provide a submit action in setup. Use `datasetSetup` for a staged dataset picker.
 

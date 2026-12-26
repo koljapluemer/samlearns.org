@@ -14,7 +14,7 @@
 .stats { display: flex; margin: 0; text-align: center; }
 .stats div { padding: 0.65rem clamp(0.65rem, 3vw, 1.5rem); }
 .stats div + div { border-inline-start: 1px solid #8884; }
-.stats dt, .gloss, .hints { font-size: 0.8rem; }
+.stats dt, .gloss { font-size: 0.8rem; }
 .stats dd { margin: 0; font-size: 1.65rem; font-weight: 700; font-variant-numeric: tabular-nums; }
 #wpm { color: #2563eb; }
 #accuracy { color: #a23a81; }

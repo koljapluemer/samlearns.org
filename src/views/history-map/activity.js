@@ -4,7 +4,7 @@
 // timeline (timeline.mjs), the practice round (exercises.mjs) and today's
 // challenge (daily.mjs).
 
-import { datasetPicker, datasetSession, datasetSetup, history, learn, loadProblem, query, slot, state } from 'theadoc';
+import { datasetPicker, datasetSession, datasetSetup, history, learn, loadProblem, query, settingsPanel, slot, state } from 'theadoc';
 import { dailyRequested } from 'theadoc/daily';
 import { createDaily } from './daily.mjs';
 import { reducedMotion } from './elements.mjs';
@@ -28,17 +28,17 @@ const appElement = node('app');
 const mapElement = node('map');
 const ui = {
   explore: node('explore'), practice: node('practice'), toggle: /** @type {HTMLButtonElement} */ (node('practice-toggle')),
-  layerList: node('layer-list'), stopYear: node('stop-year'), stopCount: node('stop-count'), stopCore: node('stop-core'),
+  layerList: settingsPanel().find('#layer-list'), stopYear: node('stop-year'), stopCount: node('stop-count'), stopCore: node('stop-core'),
   stopText: node('stop-text'), stopMore: node('stop-more'), debate: node('stop-debate'), debateQuestion: node('debate-question'), debatePositions: node('debate-positions'), deeper: /** @type {HTMLDetailsElement} */ (node('stop-deeper')),
   sourceList: node('source-list'), toolbar: node('toolbar'),
-  draftNote: node('draft-note'), panel: node('panel'), prev: /** @type {HTMLButtonElement} */ (node('prev')), next: /** @type {HTMLButtonElement} */ (node('next')),
+  draftNote: settingsPanel().find('#draft-note'), panel: node('panel'), prev: /** @type {HTMLButtonElement} */ (node('prev')), next: /** @type {HTMLButtonElement} */ (node('next')),
   back: /** @type {HTMLButtonElement} */ (node('back-to-stop')), timeline: node('timeline'),
   time: /** @type {HTMLInputElement} */ (node('time')),
   daily: /** @type {HTMLButtonElement} */ (node('daily')),
 };
 
 const lessons = slot('lesson');
-node('picker').append(datasetPicker(lessons, { selectable: false }));
+settingsPanel().find('#picker').append(datasetPicker(lessons, { selectable: false }));
 
 /** @type {Story | undefined} */
 let story;

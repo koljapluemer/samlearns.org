@@ -5,7 +5,7 @@ import { parseFragment } from 'parse5';
 
 const interactionModes = {
   setup: ['none', 'screen'],
-  settings: ['none', 'inline', 'sidebar'],
+  settings: ['none', 'sidebar'],
 };
 
 export function validateInteractions(view) {
@@ -46,10 +46,9 @@ export function validateInteractionMarkup(view, markup) {
   } else if (dialogs.length || triggers.length) {
     throw new Error('setup: markup must match the declared none mode');
   }
-  for (const mode of ['inline', 'sidebar']) {
-    if ((view.settings === mode) !== Boolean(withMarker(`settings-${mode}`).length)) {
-      throw new Error(`settings: markup must match the declared ${view.settings} mode`);
-    }
+  const panels = withMarker('settings-sidebar');
+  if ((view.settings === 'sidebar') !== Boolean(panels.length)) {
+    throw new Error(`settings: markup must match the declared ${view.settings} mode`);
   }
-  if (withMarker('settings-sidebar').length > 1) throw new Error('settings: expected one sidebar panel');
+  if (panels.length > 1) throw new Error('settings: expected one sidebar panel');
 }

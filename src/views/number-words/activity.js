@@ -1,4 +1,4 @@
-import { datasetPicker, datasetSession, datasetSetup, history, learn, loadProblem, localize, slot, state, t, topics } from 'theadoc';
+import { datasetPicker, datasetSession, datasetSetup, history, learn, loadProblem, localize, settingsPanel, slot, state, t, topics } from 'theadoc';
 import { TASKS, deckOf, evidence, isRight, isSettled, isWaiting, next, numberKnown, replay } from './model.mjs';
 import { tilesFor } from './tiles.mjs';
 
@@ -17,16 +17,15 @@ const prompt = $('#prompt');
 const exercise = $('#exercise');
 const feedback = $('#feedback');
 const nextButton = /** @type {HTMLButtonElement} */ ($('#next'));
-// The settings may move into the site's menu, out of this document: hold on to them.
-const panel = $('[data-theadoc-settings-sidebar]');
-const scriptSettings = $('#script-settings');
-const digitsLabel = $('#digits-label');
-const audioStatus = $('#audio-status');
-const inputs = /** @type {NodeListOf<HTMLInputElement>} */ (panel.querySelectorAll('input'));
+const { find, findAll } = settingsPanel();
+const scriptSettings = find('#script-settings');
+const digitsLabel = find('#digits-label');
+const audioStatus = find('#audio-status');
+const inputs = /** @type {HTMLInputElement[]} */ (findAll('input'));
 
 localize();
 const recordings = slot('audio');
-$('#recording-credits').append(datasetPicker('words', { selectable: false }), datasetPicker(recordings, { selectable: false }));
+find('#recording-credits').append(datasetPicker('words', { selectable: false }), datasetPicker(recordings, { selectable: false }));
 const player = new Audio();
 
 /** Right answers quicker than this (ms) count as easy. */

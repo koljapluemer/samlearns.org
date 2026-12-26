@@ -10,9 +10,8 @@ test('every activity explicitly chooses its interaction modes', () => {
   assert.doesNotThrow(() => validateInteractions(direct));
 });
 
-test('inline settings require marked markup', () => {
-  assert.throws(() => validateInteractionMarkup({ ...direct, settings: 'inline' }, '<label>Hints</label>'), /markup/);
-  assert.doesNotThrow(() => validateInteractionMarkup({ ...direct, settings: 'inline' }, '<label data-theadoc-settings-inline>Hints</label>'));
+test('settings are in the sidebar or there are none', () => {
+  assert.throws(() => validateInteractions({ ...direct, settings: 'inline' }), /explicit settings/);
 });
 
 test('sidebar settings are one marked panel', () => {
@@ -20,7 +19,7 @@ test('sidebar settings are one marked panel', () => {
   const panel = '<div data-theadoc-settings-sidebar></div>';
   assert.doesNotThrow(() => validateInteractionMarkup(sidebar, panel));
   assert.throws(() => validateInteractionMarkup(sidebar, panel + panel), /one sidebar panel/);
-  assert.throws(() => validateInteractionMarkup(sidebar, '<div data-theadoc-settings-inline></div>'), /markup/);
+  assert.throws(() => validateInteractionMarkup(sidebar, '<fieldset>Hints</fieldset>'), /markup/);
   assert.throws(() => validateInteractionMarkup(direct, panel), /markup/);
 });
 

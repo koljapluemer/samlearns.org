@@ -23,7 +23,9 @@ await check('typing practice: edits, composition, and timing work offline', asyn
   await input.selectText();
   await page.keyboard.insertText(first[0]);
   assert.equal(await page.locator('#current .correct').count(), 1);
+  await page.locator('.theadoc-settings-open').click();
   await page.locator('#hints').getByText('TELEX', { exact: true }).click();
+  await page.locator('.theadoc-settings-close').click();
   assert.equal(await input.inputValue(), first[0]);
   assert.equal(await page.locator('.word code').count(), 6);
 

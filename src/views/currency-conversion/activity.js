@@ -1,4 +1,4 @@
-import { history, historyReady, learn, locale, localize, state, t, topics } from 'theadoc';
+import { history, historyReady, learn, locale, localize, settingsPanel, state, t, topics } from 'theadoc';
 import { CLOSE, ROUGH, SPOT_ON, amountFor, answers, errorOf, lean, levelOf, liveRates, magnitudeSlip, nextDirection, parseAmount, place, quote, rateKnown, ruleOfThumb, scoreOf } from './model.mjs';
 import { snapshot } from './rates.mjs';
 
@@ -20,14 +20,13 @@ const checkButton = /** @type {HTMLButtonElement} */ ($('#check'));
 const feedback = $('#feedback');
 const nextButton = /** @type {HTMLButtonElement} */ ($('#next'));
 const cloud = $('#cloud');
-// The settings may move into the site's menu, out of this document: hold on to them.
-const panel = $('[data-theadoc-settings-sidebar]');
-const inputs = /** @type {NodeListOf<HTMLInputElement>} */ (panel.querySelectorAll('input'));
-const input = (/** @type {string} */ name) => /** @type {HTMLInputElement} */ (panel.querySelector(`input[name="${name}"]`));
-const ways = /** @type {NodeListOf<HTMLElement>} */ (panel.querySelectorAll('[data-way]'));
-const customRow = /** @type {HTMLElement} */ (panel.querySelector('[data-custom]'));
-const customLabel = /** @type {HTMLElement} */ (panel.querySelector('[data-custom-label]'));
-const rateStatus = /** @type {HTMLElement} */ (panel.querySelector('[data-rate-status]'));
+const { panel, find, findAll } = settingsPanel();
+const inputs = /** @type {HTMLInputElement[]} */ (findAll('input'));
+const input = (/** @type {string} */ name) => /** @type {HTMLInputElement} */ (find(`input[name="${name}"]`));
+const ways = findAll('[data-way]');
+const customRow = find('[data-custom]');
+const customLabel = find('[data-custom-label]');
+const rateStatus = find('[data-rate-status]');
 const dialog = /** @type {HTMLDialogElement} */ ($('[data-theadoc-setup]'));
 const form = /** @type {HTMLFormElement} */ (dialog.querySelector('form'));
 const selects = { home: /** @type {HTMLSelectElement} */ (form.elements.namedItem('home')), foreign: /** @type {HTMLSelectElement} */ (form.elements.namedItem('foreign')) };
@@ -382,7 +381,7 @@ change.onclick = () => {
   resume.hidden = change.hidden = true;
   selects.foreign.focus();
 };
-panel.querySelector('[data-theadoc-open-setup]')?.addEventListener('click', () => {
+find('[data-theadoc-open-setup]').addEventListener('click', () => {
   if (pair) showPair(pair);
   form.hidden = false;
   resume.hidden = change.hidden = true;

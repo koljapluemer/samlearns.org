@@ -5,7 +5,7 @@ import { check, copyOf, origin, pack, readEvents, revisit } from './bench.mjs';
 await check('tprboard: setup starts a textured board and remembers the language', async page => {
   await page.goto(`${origin}tprboard/view.html`);
   await page.locator('#setup[open]').waitFor();
-  assert.equal(await page.locator('#setup [data-vizint-choices] input[type=radio]').count(), 6);
+  assert.equal(await page.locator('#setup [data-theadoc-choices] input[type=radio]').count(), 6);
   await page.locator('#setup label:has(input[value="tprboard-fra"])').click();
   await page.locator('#start').click();
   await page.locator('#game[data-ready]').waitFor();
@@ -104,7 +104,7 @@ await check('tprboard: a real drag completes a round and updates the streak', as
 await check('tprboard: a copied view recovers from local pack files', async page => {
   const copied = await copyOf('tprboard');
   await page.goto(`${copied}#language=tprboard-fra`);
-  const file = page.locator('[data-vizint-setup] input[type=file]');
+  const file = page.locator('[data-theadoc-setup] input[type=file]');
   for (let i = 0; i < 2; i++) {
     await file.waitFor();
     const label = (await file.locator('..').textContent()).trim();

@@ -73,6 +73,6 @@ await check('a view runs in a sandbox that blocks its storage', async page => {
   await page.goto(`${origin}robots.txt`);
   await page.setContent(`<iframe sandbox="allow-scripts" src="${origin}world-map/view.html" width="800" height="600"></iframe>`);
   const frame = page.frameLocator('iframe');
-  await frame.locator('[data-vizint-setup] form button').click();
+  await frame.locator('[data-theadoc-setup] form button').click();
   await answerWorldMap(frame);
 });

@@ -69,7 +69,7 @@ await check('site: tag discovery and cross-view signals survive navigation', asy
   });
 
   await page.goto(`${origin}tatoeba-reading/`);
-  await page.frameLocator('#activity iframe').locator('[data-vizint-setup]').waitFor();
+  await page.frameLocator('#activity iframe').locator('[data-theadoc-setup]').waitFor();
   const stored = await readEvents(page);
   assert.ok(prompts.every(prompt => stored.some(event => event.source === 'theadoc/typing-practice'
     && event.score !== undefined && event.about.some(({ ref }) => ref === `vie-word:${prompt.normalize('NFC').toLowerCase()}`))));

@@ -35,7 +35,8 @@ function uuid() {
 
 // State: small per-view preferences, one JSON object per view in localStorage.
 // Where storage is blocked, as in a sandboxed embed, they last for the visit.
-// The key's `["guest"]` dates from when there were accounts; it keeps saved preferences.
+// The key keeps its old spelling (`vizint`, and `["guest"]` from when there were
+// accounts) on purpose: renaming it would drop every learner's saved preferences.
 const stateKey = `vizint-view-state/["guest"]/${context.slug}`;
 
 /** @returns {Record<string, any>} */

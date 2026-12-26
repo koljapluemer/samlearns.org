@@ -5,11 +5,11 @@ import { check, origin, storeEvent } from './bench.mjs';
 await check('history map keeps keyboard focus through exploration and practice', async page => {
   await page.setViewportSize({ width: 320, height: 700 });
   await page.goto(`${origin}history-map/view.html`);
-  await page.locator('[data-vizint-setup] label:has(input[value=hanse])').click();
+  await page.locator('[data-theadoc-setup] label:has(input[value=hanse])').click();
   await page.getByRole('button', { name: 'Explore story' }).click();
   await page.locator('#pins .pin').first().waitFor();
   const focused = () => page.evaluate(() => document.activeElement.id || document.activeElement.tagName);
-  await page.locator('#toolbar [data-vizint-open-setup]').focus();
+  await page.locator('#toolbar [data-theadoc-open-setup]').focus();
   for (const expected of ['daily', 'SUMMARY', 'zoom-in', 'zoom-out', 'next', 'SUMMARY', 'time']) {
     await page.keyboard.press('Tab');
     assert.equal(await focused(), expected);
@@ -56,12 +56,12 @@ await check('history map keeps keyboard focus through exploration and practice',
 await check('history map highlights a capital whose country was practised, only with modern reference enabled', async page => {
   await page.goto(`${origin}world-map/`);
   const world = page.frameLocator('#activity iframe');
-  await world.locator('[data-vizint-setup] form button').click();
+  await world.locator('[data-theadoc-setup] form button').click();
   await world.locator('#answers button').first().waitFor();
   await storeEvent(page, { source: 'theadoc/world-map', about: [{ ref: 'wikidata:Q36', label: 'Poland' }], score: 1 });
   await page.goto(`${origin}history-map/`);
   const history = page.frameLocator('#activity iframe');
-  await history.locator('[data-vizint-setup] label:has(input[value=hanse])').click();
+  await history.locator('[data-theadoc-setup] label:has(input[value=hanse])').click();
   await history.getByRole('button', { name: 'Explore story' }).click();
   await history.locator('#layers summary').click();
   await history.locator('#stop-core').filter({ hasText: 'Henry the Lion rebuilds Lübeck' }).waitFor();

@@ -251,7 +251,7 @@ def api_check():
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--port", type=int, default=8766)
-    parser.add_argument("--site", default=os.environ.get("VIZINT_SITE", "http://127.0.0.1:8000"),
+    parser.add_argument("--site", default=os.environ.get("THEADOC_SITE", "http://127.0.0.1:8000"),
                         help="where the built site is served, for view links")
     parser.add_argument("--debug", action="store_true")
     args = parser.parse_args()

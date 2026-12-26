@@ -1,6 +1,6 @@
 // The site's languages: every page exists in each, a visitor gets theirs, and
 // no text of the site's own bypasses the messages. The last is checked on the
-// pseudo language (a build with VIZINT_PSEUDO=1, as check-standalone makes),
+// pseudo language (a build with THEADOC_PSEUDO=1, as check-standalone makes),
 // in which everything that came through a message is bracketed.
 import assert from 'node:assert/strict';
 import { existsSync } from 'node:fs';
@@ -42,7 +42,7 @@ const unmarked = page => page.evaluate(() => {
 
 if (!hasPseudo) {
   await check('i18n: the pseudo language is built', async () => {
-    assert.fail('dist/en-xa/ is missing: build with VIZINT_PSEUDO=1, or run check:standalone without --no-build');
+    assert.fail('dist/en-xa/ is missing: build with THEADOC_PSEUDO=1, or run check:standalone without --no-build');
   });
 } else {
   await check('i18n: the front page, a tag page and search show no text of their own', async page => {
@@ -161,12 +161,12 @@ await check('i18n: a visitor gets their language, and the switcher\'s choice sti
 await check('i18n: Sentence reading offers translations in the site language first', async page => {
   await page.goto(`${origin}de/tatoeba-reading/`);
   const frame = page.frameLocator('#activity iframe');
-  await frame.locator('[data-vizint-setup]').waitFor();
-  await frame.locator('[data-vizint-choices] input[value="tatoeba-ita"]').check();
+  await frame.locator('[data-theadoc-setup]').waitFor();
+  await frame.locator('[data-theadoc-choices] input[value="tatoeba-ita"]').check();
   await frame.locator('#setup-gloss input:checked').waitFor();
   assert.equal(await frame.locator('#setup-gloss input:checked').getAttribute('value'), 'tatoeba-gloss-deu');
   await page.goto(`${origin}tatoeba-reading/`);
-  await frame.locator('[data-vizint-choices] input[value="tatoeba-ita"]').check();
+  await frame.locator('[data-theadoc-choices] input[value="tatoeba-ita"]').check();
   await frame.locator('#setup-gloss input:checked').waitFor();
   assert.equal(await frame.locator('#setup-gloss input:checked').getAttribute('value'), 'tatoeba-gloss-eng');
 });

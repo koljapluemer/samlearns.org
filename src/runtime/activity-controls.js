@@ -22,13 +22,13 @@ import { t } from '../lib/i18n/index.mjs';
  */
 export async function datasetSetup(name, start, { again, update, also = () => [] } = {}) {
   const target = slot(name);
-  const dialog = /** @type {HTMLDialogElement} */ (document.querySelector('[data-vizint-setup]'));
-  const cards = /** @type {HTMLFieldSetElement} */ (dialog.querySelector('[data-vizint-choices]'));
+  const dialog = /** @type {HTMLDialogElement} */ (document.querySelector('[data-theadoc-setup]'));
+  const cards = /** @type {HTMLFieldSetElement} */ (dialog.querySelector('[data-theadoc-choices]'));
   const picker = illustratedChoice(cards, target.options.map(datasetChoice), { required: true });
-  const resume = /** @type {HTMLButtonElement} */ (dialog.querySelector('[data-vizint-resume]'));
-  const change = /** @type {HTMLButtonElement} */ (dialog.querySelector('[data-vizint-change]'));
+  const resume = /** @type {HTMLButtonElement} */ (dialog.querySelector('[data-theadoc-resume]'));
+  const change = /** @type {HTMLButtonElement} */ (dialog.querySelector('[data-theadoc-change]'));
   const form = /** @type {HTMLFormElement} */ (dialog.querySelector('form'));
-  const cancel = /** @type {HTMLButtonElement} */ (dialog.querySelector('[data-vizint-close]'));
+  const cancel = /** @type {HTMLButtonElement} */ (dialog.querySelector('[data-theadoc-close]'));
   const status = document.createElement('div');
   status.setAttribute('role', 'status');
   dialog.append(status);
@@ -38,7 +38,7 @@ export async function datasetSetup(name, start, { again, update, also = () => []
   cards.addEventListener('change', () => update?.(picker.value, 'choice'));
   const validForm = () => Boolean(picker.value) && form.checkValidity()
     && also().every(entry => entry.slot.options.some(option => option.id === entry.id));
-  const controlSelector = 'form button, form .theadoc-choice input, [data-vizint-resume], [data-vizint-change]';
+  const controlSelector = 'form button, form .theadoc-choice input, [data-theadoc-resume], [data-theadoc-change]';
   async function apply(mode = '') {
     if (pending || !validForm()) return;
     const id = picker.value;
@@ -101,7 +101,7 @@ export async function datasetSetup(name, start, { again, update, also = () => []
     picker.focus();
   };
   resume.onclick = () => apply();
-  document.querySelector('[data-vizint-open-setup]')?.addEventListener('click', () => {
+  document.querySelector('[data-theadoc-open-setup]')?.addEventListener('click', () => {
     picker.value = target.current;
     update?.(picker.value, 'saved');
     form.hidden = false;

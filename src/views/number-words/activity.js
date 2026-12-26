@@ -18,7 +18,7 @@ const exercise = $('#exercise');
 const feedback = $('#feedback');
 const nextButton = /** @type {HTMLButtonElement} */ ($('#next'));
 // The settings may move into the site's menu, out of this document: hold on to them.
-const panel = $('[data-vizint-settings-sidebar]');
+const panel = $('[data-theadoc-settings-sidebar]');
 const scriptSettings = $('#script-settings');
 const digitsLabel = $('#digits-label');
 const audioStatus = $('#audio-status');

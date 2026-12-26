@@ -21,20 +21,20 @@ const feedback = $('#feedback');
 const nextButton = /** @type {HTMLButtonElement} */ ($('#next'));
 const cloud = $('#cloud');
 // The settings may move into the site's menu, out of this document: hold on to them.
-const panel = $('[data-vizint-settings-sidebar]');
+const panel = $('[data-theadoc-settings-sidebar]');
 const inputs = /** @type {NodeListOf<HTMLInputElement>} */ (panel.querySelectorAll('input'));
 const input = (/** @type {string} */ name) => /** @type {HTMLInputElement} */ (panel.querySelector(`input[name="${name}"]`));
 const ways = /** @type {NodeListOf<HTMLElement>} */ (panel.querySelectorAll('[data-way]'));
 const customRow = /** @type {HTMLElement} */ (panel.querySelector('[data-custom]'));
 const customLabel = /** @type {HTMLElement} */ (panel.querySelector('[data-custom-label]'));
 const rateStatus = /** @type {HTMLElement} */ (panel.querySelector('[data-rate-status]'));
-const dialog = /** @type {HTMLDialogElement} */ ($('[data-vizint-setup]'));
+const dialog = /** @type {HTMLDialogElement} */ ($('[data-theadoc-setup]'));
 const form = /** @type {HTMLFormElement} */ (dialog.querySelector('form'));
 const selects = { home: /** @type {HTMLSelectElement} */ (form.elements.namedItem('home')), foreign: /** @type {HTMLSelectElement} */ (form.elements.namedItem('foreign')) };
 const setupStatus = /** @type {HTMLElement} */ (form.querySelector('[role="status"]'));
-const resume = /** @type {HTMLButtonElement} */ (dialog.querySelector('[data-vizint-resume]'));
-const change = /** @type {HTMLButtonElement} */ (dialog.querySelector('[data-vizint-change]'));
-const cancel = /** @type {HTMLButtonElement} */ (dialog.querySelector('[data-vizint-close]'));
+const resume = /** @type {HTMLButtonElement} */ (dialog.querySelector('[data-theadoc-resume]'));
+const change = /** @type {HTMLButtonElement} */ (dialog.querySelector('[data-theadoc-change]'));
+const cancel = /** @type {HTMLButtonElement} */ (dialog.querySelector('[data-theadoc-close]'));
 
 localize();
 
@@ -382,7 +382,7 @@ change.onclick = () => {
   resume.hidden = change.hidden = true;
   selects.foreign.focus();
 };
-panel.querySelector('[data-vizint-open-setup]')?.addEventListener('click', () => {
+panel.querySelector('[data-theadoc-open-setup]')?.addEventListener('click', () => {
   if (pair) showPair(pair);
   form.hidden = false;
   resume.hidden = change.hidden = true;

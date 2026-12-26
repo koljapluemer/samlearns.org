@@ -50,9 +50,9 @@ For each option of each slot, the build gives the view:
 
 - the hash,
 - the dataset's title and credits,
-- its sources: the site-relative URL, plus an absolute one when `VIZINT_PUBLIC_ORIGIN` is set.
+- its sources: the site-relative URL, plus an absolute one when `THEADOC_PUBLIC_ORIGIN` is set.
 
-Small packs are also inlined into `view.html`, smallest first, up to `VIZINT_INLINE_BUDGET` bytes per view (default 1 MiB). An inlined pack is decoded only when it is selected, but it is downloaded with the page. A slot with `inline: false` keeps its packs out, for data such as recordings that would weigh the page down for everyone.
+Small packs are also inlined into `view.html`, smallest first, up to `THEADOC_INLINE_BUDGET` bytes per view (default 1 MiB). An inlined pack is decoded only when it is selected, but it is downloaded with the page. A slot with `inline: false` keeps its packs out, for data such as recordings that would weigh the page down for everyone.
 
 The runtime looks for a pack in this order:
 
@@ -62,7 +62,7 @@ The runtime looks for a pack in this order:
 
 `slot.loadFile(file)` opens a pack file the learner provides. It accepts only a file whose hash matches one of the slot's options. `loadProblem` offers a file input for this whenever a pack is not reachable, so a copied view can be pointed at its data. A "use this offline" flow still needs a way to download the pack.
 
-Set `VIZINT_PUBLIC_ORIGIN` for production builds. Without it, a copied `view.html` can only use inline packs and files the learner provides.
+Set `THEADOC_PUBLIC_ORIGIN` for production builds. Without it, a copied `view.html` can only use inline packs and files the learner provides.
 
 ## Serving
 

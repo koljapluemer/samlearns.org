@@ -13,7 +13,7 @@ export function validateInteractionMarkup(view, markup) {
   validateInteractions(view);
   markup = markup.replace(/<!--[\s\S]*?-->/g, '');
   const tags = markup.match(/<[a-z][\w-]*(?:[^>"']|"[^"]*"|'[^']*')*>/gi) ?? [];
-  const withMarker = name => tags.filter(tag => new RegExp(`\\sdata-vizint-${name}(?=[\\s=>])`).test(tag));
+  const withMarker = name => tags.filter(tag => new RegExp(`\\sdata-theadoc-${name}(?=[\\s=>])`).test(tag));
   const dialogs = withMarker('setup');
   const triggers = withMarker('open-setup');
   if (view.setup === 'screen') {

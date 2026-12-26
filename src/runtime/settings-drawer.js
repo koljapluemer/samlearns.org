@@ -5,7 +5,7 @@ import { t } from '../lib/i18n/index.mjs';
 // view is uncovered. Everywhere else the panel stays in this drawer of the
 // view's own, whose button hides itself once the panel is gone (frame.css).
 
-const panel = document.querySelector('[data-vizint-settings-sidebar]');
+const panel = document.querySelector('[data-theadoc-settings-sidebar]');
 if (panel) {
   const drawer = document.createElement('dialog');
   drawer.className = 'theadoc-settings';
@@ -30,7 +30,7 @@ if (panel) {
   drawer.addEventListener('click', event => { if (event.target === drawer) drawer.close(); });
   // First out of the way, then the setup dialog opens.
   drawer.addEventListener('click', event => {
-    if (/** @type {Element} */ (event.target).closest('[data-vizint-open-setup]')) drawer.close();
+    if (/** @type {Element} */ (event.target).closest('[data-theadoc-open-setup]')) drawer.close();
   }, { capture: true });
 
   const content = document.createElement('div');

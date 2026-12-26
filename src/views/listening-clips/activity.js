@@ -32,7 +32,7 @@ const caption = node('caption');
 const rate = node('rate');
 const statusNode = node('status');
 // The settings may move into the site's menu, out of this document: hold on to them.
-const panel = /** @type {HTMLElement} */ (document.querySelector('[data-vizint-settings-sidebar]'));
+const panel = /** @type {HTMLElement} */ (document.querySelector('[data-theadoc-settings-sidebar]'));
 const youtubeInput = /** @type {HTMLInputElement} */ (panel.querySelector('[name="youtube"]'));
 const restoreButton = /** @type {HTMLButtonElement} */ (panel.querySelector('[data-restore]'));
 

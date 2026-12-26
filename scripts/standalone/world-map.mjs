@@ -10,7 +10,7 @@ import { answerWorldMap, check, copyOf, origin, pack, scratch, viewFile } from '
 await check('world map retains a user zoom across fullscreen', async page => {
   await page.goto(`${origin}world-map/`);
   const frame = page.frameLocator('#activity iframe');
-  await frame.locator('[data-vizint-setup] form button').click();
+  await frame.locator('[data-theadoc-setup] form button').click();
   const map = frame.locator('#map svg');
   const scale = () => map.evaluate(element => element.__zoom.k);
   await frame.locator('#map svg path').first().waitFor({ state: 'attached' });
@@ -38,7 +38,7 @@ await check('world map retains a user zoom across fullscreen', async page => {
 await check('world-map: illustrated setup fits mobile and supports arrow-key selection', async page => {
   await page.setViewportSize({ width: 320, height: 640 });
   await page.goto(`${origin}world-map/view.html`);
-  const setup = page.locator('[data-vizint-setup][open]');
+  const setup = page.locator('[data-theadoc-setup][open]');
   const world = setup.locator('input[value=world-countries]');
   await world.focus();
   await page.keyboard.press('ArrowRight');
@@ -75,7 +75,7 @@ await check('world-map: a wrong click names and marks the clicked country', asyn
 await check('world-map: a copied view.html works offline on its inline dataset', async (page, { requests }) => {
   await page.goto(`${await copyOf('world-map')}#map=africa-countries`);
   await page.locator('#answers button').first().waitFor();
-  assert.equal(await page.locator('[data-vizint-setup] input:checked').inputValue(), 'africa-countries');
+  assert.equal(await page.locator('[data-theadoc-setup] input:checked').inputValue(), 'africa-countries');
   await answerWorldMap(page);
   const network = requests.filter(url => !/^(file|data|blob):/.test(url));
   assert.deepEqual(network, [], 'no network requests');
@@ -83,8 +83,8 @@ await check('world-map: a copied view.html works offline on its inline dataset',
 
 await check('world-map: a copied view.html asks for data it cannot reach, and opens its pack file', async page => {
   await page.goto(await copyOf('world-map'));
-  await page.locator('[data-vizint-setup] form button').click();
-  await page.locator('[data-vizint-setup] .theadoc-problem').waitFor();
+  await page.locator('[data-theadoc-setup] form button').click();
+  await page.locator('[data-theadoc-setup] .theadoc-problem').waitFor();
   await page.locator('.theadoc-problem input[type="file"]').setInputFiles(pack('world-countries'));
   await page.locator('#answers button').first().waitFor();
 }, { expectedErrors: /file:\/\/.*\.vzpk|net::ERR_FAILED/ });

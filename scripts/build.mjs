@@ -44,7 +44,7 @@ for (const locale of buildLocales) {
 
 // Every pack is published once under its hash. Small ones also travel inside
 // the views that use them, up to a per-view budget.
-const inlineBudget = Number(process.env.VIZINT_INLINE_BUDGET ?? 1024 * 1024);
+const inlineBudget = Number(process.env.THEADOC_INLINE_BUDGET ?? 1024 * 1024);
 const packFiles = new Map();
 async function publishPack(id) {
   if (!packFiles.has(id)) {

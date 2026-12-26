@@ -9,7 +9,7 @@ import { tagKey, tagTitle } from '../src/shared/tags.mjs';
 const root = new URL('../', import.meta.url);
 
 /** The languages to build pages for; the pseudo language only for the tests. */
-export const buildLocales = process.env.VIZINT_PSEUDO === '1' ? [...locales, pseudoLocale] : locales;
+export const buildLocales = process.env.THEADOC_PSEUDO === '1' ? [...locales, pseudoLocale] : locales;
 
 /** One message file: a flat mapping of key to MessageFormat 2 source. @param {URL} file */
 export function readMessages(file) {

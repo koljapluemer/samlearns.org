@@ -4,12 +4,12 @@ import { check, origin, revisit } from './bench.mjs';
 
 await check('sentence reading shows instructions in setup, stages the pair, and offers Resume', async page => {
   await page.goto(`${origin}tatoeba-reading/view.html`);
-  const setup = page.locator('[data-vizint-setup]');
-  const target = id => setup.locator(`[data-vizint-choices] label:has(input[value="${id}"])`);
+  const setup = page.locator('[data-theadoc-setup]');
+  const target = id => setup.locator(`[data-theadoc-choices] label:has(input[value="${id}"])`);
   const gloss = setup.locator('#setup-gloss input:checked');
   await setup.waitFor();
   assert.match(await setup.textContent() ?? '', /Easy when you knew every word/);
-  assert.deepEqual(await setup.locator('[data-vizint-choices] .theadoc-choice-card').allTextContents(),
+  assert.deepEqual(await setup.locator('[data-theadoc-choices] .theadoc-choice-card').allTextContents(),
     ['Italian', 'Vietnamese', 'Egyptian Arabic']);
   for (const [id, translation] of [['tatoeba-ita', 'eng'], ['tatoeba-vie', 'eng'], ['tatoeba-arz', 'eng']]) {
     await target(id).click();
@@ -18,7 +18,7 @@ await check('sentence reading shows instructions in setup, stages the pair, and 
   await setup.locator('form button').click();
   await page.locator('#sentence:not(:empty)').waitFor();
   const sentence = await page.locator('#sentence').textContent();
-  await page.locator('[data-vizint-open-setup]').click();
+  await page.locator('[data-theadoc-open-setup]').click();
   await target('tatoeba-vie').click();
   await setup.getByRole('button', { name: 'Cancel' }).click();
   assert.equal(await page.locator('#sentence').textContent(), sentence);
@@ -60,7 +60,7 @@ await check('reading desk supports keyboard and narrow touch layouts', async pag
 });
 
 await check('language settings share an unfilled Vietnamese sketch', async page => {
-  const drawing = id => page.locator(`[data-vizint-setup][open] label:has(input[value="${id}"]) svg`);
+  const drawing = id => page.locator(`[data-theadoc-setup][open] label:has(input[value="${id}"]) svg`);
   const strokes = id => drawing(id).locator('path').evaluateAll(paths => paths.map(path => {
     const style = getComputedStyle(path);
     return { path: path.getAttribute('d'), color: style.stroke, fill: style.fill, width: style.strokeWidth };

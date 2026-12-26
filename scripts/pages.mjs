@@ -13,7 +13,7 @@ const lucide = import.meta.resolve('lucide-static/package.json');
 const brand = (file) => readFileSync(new URL(`brand/out/${file}`, root), 'utf8').trim();
 // The site's public address. Production builds set it; link cards, canonical
 // URLs and the sitemap need absolute URLs, so local builds leave them out.
-export const publicOrigin = process.env.VIZINT_PUBLIC_ORIGIN;
+export const publicOrigin = process.env.THEADOC_PUBLIC_ORIGIN;
 
 /**
  * What a page needs to know about where and in which language it is.

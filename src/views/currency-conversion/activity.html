@@ -18,8 +18,8 @@
   </section>
 </main>
 
-<div data-vizint-settings-sidebar>
-  <button type="button" data-vizint-open-setup aria-controls="theadoc-setup" data-i18n="setup.open"></button>
+<div data-theadoc-settings-sidebar>
+  <button type="button" data-theadoc-open-setup aria-controls="theadoc-setup" data-i18n="setup.open"></button>
   <fieldset>
     <legend data-i18n="settings.direction"></legend>
     <label><input type="radio" name="direction" value="both"> <span data-i18n="direction.both"></span></label>
@@ -41,12 +41,12 @@
   </fieldset>
 </div>
 
-<dialog id="theadoc-setup" data-vizint-setup aria-labelledby="theadoc-setup-title">
+<dialog id="theadoc-setup" data-theadoc-setup aria-labelledby="theadoc-setup-title">
   <h2 id="theadoc-setup-title" data-i18n="setup.title"></h2>
   <p data-i18n="setup.help"></p>
   <div class="theadoc-setup-actions">
-    <button type="button" data-vizint-resume hidden></button>
-    <button type="button" data-vizint-change data-i18n="setup.change" hidden></button>
+    <button type="button" data-theadoc-resume hidden></button>
+    <button type="button" data-theadoc-change data-i18n="setup.change" hidden></button>
   </div>
   <form>
     <label><span data-i18n="setup.home"></span> <select name="home"></select></label>
@@ -56,5 +56,5 @@
       <button type="submit" data-i18n="setup.start"></button>
     </div>
   </form>
-  <button type="button" data-vizint-close data-i18n="setup.cancel" hidden></button>
+  <button type="button" data-theadoc-close data-i18n="setup.cancel" hidden></button>
 </dialog>

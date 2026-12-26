@@ -5,7 +5,7 @@
       <p id="progress" aria-live="polite"></p>
     </div>
     <div class="settings">
-      <button type="button" data-vizint-open-setup aria-controls="theadoc-setup">Change languages</button>
+      <button type="button" data-theadoc-open-setup aria-controls="theadoc-setup">Change languages</button>
     </div>
   </header>
 
@@ -37,20 +37,20 @@
   </details>
 </section>
 
-<dialog id="theadoc-setup" data-vizint-setup aria-labelledby="theadoc-setup-title">
+<dialog id="theadoc-setup" data-theadoc-setup aria-labelledby="theadoc-setup-title">
   <h2 id="theadoc-setup-title">Choose your reading language</h2>
   <p>Read the sentence and translate it in your head. Show the translation and rate how much you understood: Easy when you knew every word.</p>
   <div class="theadoc-setup-actions">
-    <button type="button" data-vizint-resume hidden>Resume</button>
-    <button type="button" data-vizint-change hidden>Change</button>
+    <button type="button" data-theadoc-resume hidden>Resume</button>
+    <button type="button" data-theadoc-change hidden>Change</button>
   </div>
   <form>
-    <fieldset data-vizint-choices><legend>Language you’re learning</legend></fieldset>
+    <fieldset data-theadoc-choices><legend>Language you’re learning</legend></fieldset>
     <fieldset id="setup-gloss"><legend>Show translations in</legend></fieldset>
     <p id="pair-status" role="status"></p>
     <div class="theadoc-setup-actions">
       <button type="submit">Start</button>
     </div>
   </form>
-  <button type="button" data-vizint-close hidden>Cancel</button>
+  <button type="button" data-theadoc-close hidden>Cancel</button>
 </dialog>

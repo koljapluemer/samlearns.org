@@ -12,22 +12,22 @@ test('every activity explicitly chooses its interaction modes', () => {
 
 test('inline settings require marked markup', () => {
   assert.throws(() => validateInteractionMarkup({ ...direct, settings: 'inline' }, '<label>Hints</label>'), /markup/);
-  assert.doesNotThrow(() => validateInteractionMarkup({ ...direct, settings: 'inline' }, '<label data-vizint-settings-inline>Hints</label>'));
+  assert.doesNotThrow(() => validateInteractionMarkup({ ...direct, settings: 'inline' }, '<label data-theadoc-settings-inline>Hints</label>'));
 });
 
 test('sidebar settings are one marked panel', () => {
   const sidebar = { ...direct, settings: 'sidebar' };
-  const panel = '<div data-vizint-settings-sidebar></div>';
+  const panel = '<div data-theadoc-settings-sidebar></div>';
   assert.doesNotThrow(() => validateInteractionMarkup(sidebar, panel));
   assert.throws(() => validateInteractionMarkup(sidebar, panel + panel), /one sidebar panel/);
-  assert.throws(() => validateInteractionMarkup(sidebar, '<div data-vizint-settings-inline></div>'), /markup/);
+  assert.throws(() => validateInteractionMarkup(sidebar, '<div data-theadoc-settings-inline></div>'), /markup/);
   assert.throws(() => validateInteractionMarkup(direct, panel), /markup/);
 });
 
 test('a setup screen needs a submit action', () => {
   const setup = { ...direct, setup: 'screen' };
-  const trigger = '<button data-vizint-open-setup aria-controls="setup">Setup</button>';
-  assert.throws(() => validateInteractionMarkup(setup, trigger + '<dialog data-vizint-setup id="setup"></dialog>'), /submit/);
+  const trigger = '<button data-theadoc-open-setup aria-controls="setup">Setup</button>';
+  assert.throws(() => validateInteractionMarkup(setup, trigger + '<dialog data-theadoc-setup id="setup"></dialog>'), /submit/);
   assert.doesNotThrow(() => validateInteractionMarkup(setup, trigger +
-    '<dialog data-vizint-setup id="setup"><button type="submit">Start</button></dialog>'));
+    '<dialog data-theadoc-setup id="setup"><button type="submit">Start</button></dialog>'));
 });

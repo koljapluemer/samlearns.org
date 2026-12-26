@@ -8,8 +8,8 @@
   </section>
 </main>
 
-<div data-vizint-settings-sidebar>
-  <button type="button" data-vizint-open-setup aria-controls="theadoc-setup" data-i18n="setup.open"></button>
+<div data-theadoc-settings-sidebar>
+  <button type="button" data-theadoc-open-setup aria-controls="theadoc-setup" data-i18n="setup.open"></button>
   <fieldset>
     <legend data-i18n="settings.practise"></legend>
     <label><input type="checkbox" name="tasks" value="read"> <span data-i18n="skill.read"></span></label>
@@ -25,18 +25,18 @@
   <div id="recording-credits"></div>
 </div>
 
-<dialog id="theadoc-setup" data-vizint-setup aria-labelledby="theadoc-setup-title">
+<dialog id="theadoc-setup" data-theadoc-setup aria-labelledby="theadoc-setup-title">
   <h2 id="theadoc-setup-title" data-i18n="setup.title"></h2>
   <p data-i18n="setup.help"></p>
   <div class="theadoc-setup-actions">
-    <button type="button" data-vizint-resume hidden></button>
-    <button type="button" data-vizint-change data-i18n="setup.change" hidden></button>
+    <button type="button" data-theadoc-resume hidden></button>
+    <button type="button" data-theadoc-change data-i18n="setup.change" hidden></button>
   </div>
   <form>
-    <fieldset data-vizint-choices><legend data-i18n="setup.language"></legend></fieldset>
+    <fieldset data-theadoc-choices><legend data-i18n="setup.language"></legend></fieldset>
     <div class="theadoc-setup-actions">
       <button type="submit" data-i18n="setup.start"></button>
     </div>
   </form>
-  <button type="button" data-vizint-close data-i18n="setup.cancel" hidden></button>
+  <button type="button" data-theadoc-close data-i18n="setup.cancel" hidden></button>
 </dialog>

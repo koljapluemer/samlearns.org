@@ -25,13 +25,13 @@ menu.addEventListener('click', event => {
 // A view with `settings: sidebar` marks a panel, which moves from its document
 // into the menu. Its listeners come along, so the view still handles it.
 function takeSettings() {
-  const panel = frame.contentDocument?.querySelector('[data-vizint-settings-sidebar]');
+  const panel = frame.contentDocument?.querySelector('[data-theadoc-settings-sidebar]');
   if (panel) document.querySelector('#view-settings').replaceChildren(panel);
 }
 // A button there that opens the view's setup dialog first closes the menu, so
 // that the focus ends up in the dialog.
 menu.addEventListener('click', event => {
-  if (event.target.closest('[data-vizint-open-setup]')) menu.close();
+  if (event.target.closest('[data-theadoc-open-setup]')) menu.close();
 }, { capture: true });
 
 // With a mouse, the menu button fades after a while without movement.
@@ -131,6 +131,7 @@ frame.addEventListener('load', () => {
 mount.append(frame);
 
 // The front page's recent row. Reloads within a few minutes count as one open.
+// The key's `["guest"]` matches the view state key in src/runtime/view.js; it stays as it is.
 const openedKey = `theadoc-opened-at/["guest"]/${slug}`;
 const openedAt = Date.now();
 let lastOpened = 0;

@@ -4,7 +4,7 @@
 export const sourceLocale = 'en';
 export const locales = ['en', 'de'];
 
-/** Built only for the tests (VIZINT_PSEUDO=1): English with every message bracketed. */
+/** Built only for the tests (THEADOC_PSEUDO=1): English with every message bracketed. */
 export const pseudoLocale = 'en-XA';
 
 /** Each language's name in that language, for the switcher. @type {Record<string, string>} */

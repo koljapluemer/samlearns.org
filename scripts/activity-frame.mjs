@@ -36,5 +36,5 @@ export function activityFrame({
 <meta name="robots" content="noindex">
 <meta http-equiv="Content-Security-Policy" content="${escapeHTML(policy)}">
 <title>${escapeHTML(title)}</title><style>${common}\n${styles}</style></head>
-<body${sizing === 'viewport' ? '' : ' data-vizint-content'}>${markup}${data}<script>${code.replace(/<\/script/gi, '<\\/script')}</script></body></html>`;
+<body${sizing === 'viewport' ? '' : ' data-theadoc-content'}>${markup}${data}<script>${code.replace(/<\/script/gi, '<\\/script')}</script></body></html>`;
 }

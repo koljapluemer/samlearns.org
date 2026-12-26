@@ -4,7 +4,7 @@
 
 The app at www.samlearns.org: interactive visualizations and learning exercises across a wide, wide range of fields. Everything a learner does stays in their browser. It is a static website and an installable PWA.
 
-Until 2026-12-13 this was theadoc/theadoc. The theadoc name now belongs to the exercise workshop for German teachers (koljapluemer/theadoc). Names inside the code stay `theadoc` on purpose: the runtime module, CSS classes, IndexedDB names and event sources such as `theadoc/world-map` identify code and stored learning history. Everything a visitor sees says samlearns.org.
+Until 2026-12-13 this was theadoc/theadoc. The theadoc name now belongs to the exercise workshop for German teachers (koljapluemer/theadoc). Names inside the code stay `theadoc` on purpose: the runtime module, CSS classes, IndexedDB names and event sources such as `theadoc/world-map` identify code and stored learning history. Two older spellings also stay where stored or published data depends on them: the `vizint-view-state/["guest"]/…` preference key and the `.vzpk` pack format. Use neither name for anything new. Everything a visitor sees says samlearns.org.
 
 ## Structure
 

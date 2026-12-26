@@ -6,5 +6,5 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 
 npm ci
-VIZINT_PUBLIC_ORIGIN=https://www.samlearns.org npm run build
+THEADOC_PUBLIC_ORIGIN=https://www.samlearns.org npm run build
 npx -y netlify-cli@27 deploy --no-build --dir dist --site "${NETLIFY_SITE:-samlearns}" "$@"

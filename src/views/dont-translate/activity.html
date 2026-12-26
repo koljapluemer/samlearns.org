@@ -1,5 +1,5 @@
 <main>
-  <button type="button" data-vizint-open-setup aria-controls="theadoc-setup">Change language</button>
+  <button type="button" data-theadoc-open-setup aria-controls="theadoc-setup">Change language</button>
   <h1 id="prompt" tabindex="-1"></h1>
   <p id="status" role="status"></p>
   <button type="button" id="again" hidden>Check again</button>
@@ -20,18 +20,18 @@
   </section>
 </main>
 
-<dialog id="theadoc-setup" data-vizint-setup aria-labelledby="theadoc-setup-title">
+<dialog id="theadoc-setup" data-theadoc-setup aria-labelledby="theadoc-setup-title">
   <h2 id="theadoc-setup-title">Choose a language</h2>
   <p>Link each word to its picture, without translating. A new card shows both for a few seconds; then recall the hidden side.</p>
   <div class="theadoc-setup-actions">
-    <button type="button" data-vizint-resume hidden>Resume</button>
-    <button type="button" data-vizint-change hidden>Change</button>
+    <button type="button" data-theadoc-resume hidden>Resume</button>
+    <button type="button" data-theadoc-change hidden>Change</button>
   </div>
   <form>
-    <fieldset data-vizint-choices><legend>Language you’re learning</legend></fieldset>
+    <fieldset data-theadoc-choices><legend>Language you’re learning</legend></fieldset>
     <div class="theadoc-setup-actions">
       <button type="submit">Start</button>
     </div>
   </form>
-  <button type="button" data-vizint-close hidden>Cancel</button>
+  <button type="button" data-theadoc-close hidden>Cancel</button>
 </dialog>

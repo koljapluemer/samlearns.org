@@ -12,7 +12,7 @@ main button {
 }
 main button:hover:not(:disabled) { background: #e1e8ff; }
 main > button, #practice > button { justify-self: center; }
-main > [data-vizint-open-setup] { justify-self: end; font-size: .875rem; padding: .35rem .6rem; }
+main > [data-theadoc-open-setup] { justify-self: end; font-size: .875rem; padding: .35rem .6rem; }
 /* Room for the tallest controls, so the centred card stays put between phases. */
 #practice { display: grid; align-content: start; gap: 1rem; min-height: 19.5rem; }
 #card {

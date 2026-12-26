@@ -3,11 +3,11 @@ import { readFile } from 'node:fs/promises';
 import { test } from 'node:test';
 import { parse } from 'yaml';
 import {
-  align, closedDashes, collapsed, frechetKm, HOLE_POINTS, labelPoint, liveShape, pointInRing, pointInRings, prepare,
-  regionScore, resample, ringAt, ringIoU, RING_POINTS, routeScore, shapeAt, shapeFrames, shapeLabelPoint, simplify,
+  align, closedDashes, collapsed, frechetKm, HOLE_POINTS, labelPoint, liveShape, prepare,
+  resample, ringAt, ringIoU, RING_POINTS, routeScore, shapeAt, shapeFrames, shapeLabelPoint, simplify,
   smooth, SPLIT_YEARS, toleranceScore, visibleAt,
 } from '../src/views/history-map/geometry.mjs';
-import { distanceKm } from 'theadoc/globe';
+import { distanceKm, pointInRing, pointInRings, regionScore } from 'theadoc/globe';
 import { nearestTo, placeCallout, towards } from '../src/views/history-map/callout.mjs';
 import { CORE_MAX, normalizeLesson } from '../src/views/history-map/lesson.mjs';
 import { buildRound, placeMode, replay, ROUND, storyFact, whatOptions, whenFact } from '../src/views/history-map/practice.mjs';
@@ -55,7 +55,6 @@ test('every published story normalizes with cited, pinned sources and full exerc
 
 test('lesson authoring mistakes are rejected', () => {
   const broken = [
-    [l => { l.entities['golden-horde'].practice = { locate: {} }; }, /old entity practice/],
     [l => { l.entities['golden-horde'].tier = 'contested'; }, /contested golden-horde/],
     [l => { delete l.stops[0].id; }, /kebab-case id/],
     [l => { l.stops[1].id = l.stops[0].id; }, /stop ids must be unique/],

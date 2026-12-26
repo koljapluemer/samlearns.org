@@ -1,6 +1,6 @@
 import { datasetSession, datasetSetup, history, historyReady, learn, loadProblem, slot, state } from 'theadoc';
 import { BoardScene } from './boardScene.ts';
-import { replay as replayRounds, seedFromStored } from './learner.ts';
+import { replay as replayRounds } from './learner.ts';
 import { createRelationshipIndex, planRound } from './tasks.ts';
 
 const game = document.querySelector('#game');
@@ -80,8 +80,7 @@ async function startRound(active) {
   resetAudio();
   const version = replayVersion;
   round = undefined;
-  // Progress from before rounds were events seeds the replay; it is never written again.
-  const learner = replayRounds(history(), active.code, seedFromStored(state.get(`learning/${active.code}`), active.code));
+  const learner = replayRounds(history(), active.code);
   const planned = planRound({ learner, relationshipIndex: active.index });
   await scene.initialize(planned.placedObjects);
   if (active.signal.aborted || destroyed) return;

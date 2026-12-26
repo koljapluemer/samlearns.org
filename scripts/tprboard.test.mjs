@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { readdirSync, readFileSync } from 'node:fs';
 import { test } from 'node:test';
-import { replay, seedFromStored, sentenceKey, taskObjects } from '../src/views/tprboard/learner.ts';
+import { replay, sentenceKey, taskObjects } from '../src/views/tprboard/learner.ts';
 import { createRelationshipIndex, planRound } from '../src/views/tprboard/tasks.ts';
 
 const json = (/** @type {string} */ path) => JSON.parse(readFileSync(new URL(`../src/datasets/${path}`, import.meta.url), 'utf8'));
@@ -113,28 +113,4 @@ test('no board allows a second task with the active sentence', () => {
     });
   }
   assert.ok(ambiguous > 0);
-});
-
-test('progress stored before rounds were events seeds the replay', () => {
-  const stored = {
-    objects: [{ objectName: 'ambulance' }, { objectName: 'factory' }, { objectName: 'apple' }],
-    sentences: [
-      { taskKey: task, textIndex: 0, correctCount: 3, incorrectCount: 1, lastReviewedAt: start, seenCount: 4 },
-      { taskKey: task, textIndex: 1, correctCount: 0, incorrectCount: 2, lastReviewedAt: start, seenCount: 2 },
-    ],
-    progress: { languageCode: 'fra', lastBoardDifficulty: 2.6, lastOutcome: 'correct' },
-  };
-  const seed = seedFromStored(stored, 'fra');
-  assert.deepEqual([...seed.seenObjects].sort(), ['ambulance', 'apple', 'factory']);
-  assert.deepEqual(seed.lastRound, { languageCode: 'fra', difficulty: 2.6, outcome: 'correct' });
-  const right = seed.sentences.get(sentenceKey(task, 0))?.card;
-  const wrong = seed.sentences.get(sentenceKey(task, 1))?.card;
-  assert.ok(right && wrong && right.reps === 1 && right.stability > wrong.stability);
-
-  // Events build on the seed without changing it, even when one predates it.
-  const learner = replay([round(start - HOUR, 1), round(start + HOUR, -2, { difficulty: 0.6 })], 'fra', seed);
-  assert.equal(learner.sentences.get(sentenceKey(task, 0))?.card.reps, 3);
-  assert.equal(seed.sentences.get(sentenceKey(task, 0))?.card.reps, 1);
-  assert.deepEqual(learner.lastRound, { languageCode: 'fra', difficulty: 0.6, outcome: 'wrong' });
-  assert.equal(seedFromStored(undefined, 'fra').sentences.size, 0);
 });

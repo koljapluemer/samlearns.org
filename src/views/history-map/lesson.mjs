@@ -185,7 +185,6 @@ export function normalizeLesson(raw) {
       normalized.directed = entity.directed === true;
     }
 
-    if (entity.practice !== undefined) fail(`${where} uses the old entity practice; exercises now live on stops under ask`);
     entities[key] = normalized;
   }
   const icons = {};

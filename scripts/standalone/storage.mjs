@@ -69,23 +69,6 @@ await check('progress that could not be saved is kept and saved on Retry', async
   assert.equal((await readEvents(page)).length, 1);
 });
 
-await check('a copy takes over what an older copy had stored', async page => {
-  const copied = await copyOf('flags-practice');
-  // Any other copied file shares the storage.
-  await page.goto(await copyOf('rounding'));
-  const event = { kind: 'learningEvent', id: randomUUID(), at: Date.now(), about: [{ ref: 'wikidata:Q228' }], score: 1,
-    source: 'theadoc/flags-practice', data: { country: 'AD' } };
-  await page.evaluate(record => {
-    localStorage.setItem('vizint/flags-practice/events', JSON.stringify([record]));
-    localStorage.setItem('vizint/flags-practice/example', '"kept"');
-  }, event);
-  await page.goto(copied);
-  await page.waitForFunction(() => !localStorage.getItem('vizint/flags-practice/events'));
-  const state = await page.evaluate(() => JSON.parse(localStorage.getItem('vizint-view-state/["guest"]/flags-practice')));
-  assert.equal(state.example, 'kept');
-  assert.deepEqual(await readEvents(page), [event]);
-}, { expectedErrors: /file:\/\/.*\.vzpk|net::ERR_FAILED/ });
-
 await check('a view runs in a sandbox that blocks its storage', async page => {
   await page.goto(`${origin}robots.txt`);
   await page.setContent(`<iframe sandbox="allow-scripts" src="${origin}world-map/view.html" width="800" height="600"></iframe>`);

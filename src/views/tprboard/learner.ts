@@ -59,21 +59,14 @@ function reviewRound(learner: Learner, taskKey: string, textIndex: number, at: n
   const cards = new Map<string, Card>()
   const known = learner.sentences.get(key)
   if (known) cards.set(key, known.card)
-  // Seeded cards can be newer than an event; FSRS needs time to move forward.
-  const date = new Date(Math.max(at, known?.card.last_review?.getTime() ?? -Infinity))
-  review(cards, key, date, outcome === 'correct' ? 1 : -2)
+  review(cards, key, new Date(at), outcome === 'correct' ? 1 : -2)
   learner.sentences.set(key, { card: cards.get(key) as Card, taskKey, textIndex })
   for (const name of taskObjects(taskKey)) learner.seenObjects.add(name)
 }
 
-/**
- * Replays this language's rounds onto `seed`. Events without round data,
- * such as those recorded before rounds carried any, are skipped.
- */
-export function replay(events: readonly Event[], language: string, seed: Learner = emptyLearner()): Learner {
-  const learner: Learner = {
-    sentences: new Map(seed.sentences), seenObjects: new Set(seed.seenObjects), lastRound: seed.lastRound,
-  }
+/** Replays this language's rounds. Events without round data are skipped. */
+export function replay(events: readonly Event[], language: string): Learner {
+  const learner = emptyLearner()
   for (const { at, score, data } of events) {
     const round = roundData(data, language)
     if (!round || score === undefined) continue
@@ -86,33 +79,3 @@ export function replay(events: readonly Event[], language: string, seed: Learner
 
 /** The probability of recalling a sentence at `now` in milliseconds. */
 export const recall = (sentence: Sentence, now: number) => retrievability(sentence.card, new Date(now))
-
-// --- Progress kept before rounds were learning events -----------------------
-// Until 2026-12 the view kept an Ebisu model per sentence and object in the
-// preference `learning/<language>`. It is read once per replay and never
-// written again. Each sentence becomes a card reviewed once at its last review,
-// Good when it was more often right than wrong.
-
-type StoredRecord = { correctCount: number, incorrectCount: number, lastReviewedAt: number }
-type StoredLearning = {
-  objects?: (StoredRecord & { objectName: string })[]
-  sentences?: (StoredRecord & { taskKey: string, textIndex: number })[]
-  progress?: { languageCode: string, lastBoardDifficulty: number, lastOutcome: RoundOutcome }
-}
-
-export function seedFromStored(stored: unknown, language: string): Learner {
-  const learner = emptyLearner()
-  const saved = stored as StoredLearning | undefined
-  if (!saved || typeof saved !== 'object') return learner
-  const sentences = [...saved.sentences ?? []].sort((a, b) => a.lastReviewedAt - b.lastReviewedAt)
-  for (const { taskKey, textIndex, correctCount, incorrectCount, lastReviewedAt } of sentences) {
-    if (typeof taskKey !== 'string' || !Number.isInteger(textIndex) || !Number.isFinite(lastReviewedAt)) continue
-    reviewRound(learner, taskKey, textIndex, lastReviewedAt, correctCount >= incorrectCount ? 'correct' : 'wrong')
-  }
-  for (const { objectName } of saved.objects ?? []) if (typeof objectName === 'string') learner.seenObjects.add(objectName)
-  const progress = saved.progress
-  if (progress && typeof progress.lastBoardDifficulty === 'number') {
-    learner.lastRound = { languageCode: language, difficulty: progress.lastBoardDifficulty, outcome: progress.lastOutcome }
-  }
-  return learner
-}

@@ -3,7 +3,6 @@
 // Catmull-Rom), and everything downstream works on flattened polylines.
 
 import { distanceKm, pointInRing, pointInRings, ringsOverlap } from 'theadoc/globe';
-export { pointInRing, pointInRings, regionScore, ringsOverlap } from 'theadoc/globe';
 
 export const RING_POINTS = 128;
 export const SPLIT_YEARS = 5;

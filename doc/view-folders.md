@@ -53,7 +53,7 @@ description: Use the hundredths digit to choose the value rounded to one decimal
 tags: [mathematics, arithmetic, rounding]
 ```
 
-Use `order` to place a view among others in catalog order, as in the front page's tag rows, `media: true` for audio and video from blob URLs, `modelTextures: true` for views that decode embedded glTF textures from blob URLs, `embeds: [youtube]` for views that embed YouTube's player (from youtube-nocookie.com), and `connect: [frankfurter]` for views that ask a service for public data, as Currency conversion asks Frankfurter for exchange rates. The view's Content-Security-Policy allows exactly these.
+Use `order` to place a view among others in catalog order, as in the front page's tag rows, `media: true` for audio and video from blob URLs, `images: true` for pictures from blob URLs, as views show them from a dataset pack, `modelTextures: true` for views that decode embedded glTF textures from blob URLs, `embeds: [youtube]` for views that embed YouTube's player (from youtube-nocookie.com), and `connect: [frankfurter]` for views that ask a service for public data, as Currency conversion asks Frankfurter for exchange rates. The view's Content-Security-Policy allows exactly these.
 
 A service in `connect` (the names are in `scripts/activity-frame.mjs`) gets a request from the learner's browser, so it must need no key and learn nothing about the learner: ask it for the same public data for everyone. The view carries data to fall back on, since a copied file may be offline and the service may be gone. The browser checks answer such requests themselves (`scripts/standalone/bench.mjs`).
 

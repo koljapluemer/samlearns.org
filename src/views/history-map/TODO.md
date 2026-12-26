@@ -1,6 +1,6 @@
 # History maps: future work
 
-These are the things left out of the MVP described in [history-maps.md](history-maps.md), roughly in order of value.
+These are the things left out so far, roughly in order of value.
 
 ## Shapes and rendering
 

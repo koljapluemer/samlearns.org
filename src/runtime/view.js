@@ -57,28 +57,6 @@ function storeState(changes) {
   }
 }
 
-/**
- * Until 2026-12-16 a view opened without the site kept its data apart, under
- * `vizint/<slug>/<key>`. Moves the preferences over; gives the learning events.
- * @returns {{ events: LearningEvent[], done: () => void }}
- */
-function adoptStandalone() {
-  const prefix = `vizint/${context.slug}/`;
-  try {
-    const keys = Object.keys(localStorage).filter(key => key.startsWith(prefix));
-    const { events = [], ...preferences } = Object.fromEntries(
-      keys.map(key => [key.slice(prefix.length), JSON.parse(localStorage.getItem(key) ?? 'null')]));
-    if (Object.keys(preferences).length) {
-      localStorage.setItem(stateKey, JSON.stringify({ ...preferences, ...storedState() }));
-      for (const key of keys) if (key !== prefix + 'events') localStorage.removeItem(key);
-    }
-    return { events, done: () => localStorage.removeItem(prefix + 'events') };
-  } catch {
-    return { events: [], done: () => {} };
-  }
-}
-const adopted = adoptStandalone();
-
 /** @type {Map<string, any>} */
 const preferences = new Map(Object.entries(storedState()));
 
@@ -148,11 +126,8 @@ async function save() {
 
 const loaded = (async () => {
   try {
-    for (const event of adopted.events) await saveEvent(event);
-    adopted.done();
     for (const event of await readEvents()) if (event.source === source) events.set(event.id, event);
   } catch {
-    for (const event of adopted.events) events.set(event.id, event);
     post({ type: 'storage', problem: 'load' });
   }
 })();

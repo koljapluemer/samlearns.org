@@ -34,8 +34,8 @@ test('a click picks the circled country first, else the nearest small one', () =
 
 test('islands across the antimeridian fit together', () => {
   const islands = [island(179, 0, 0.25), island(-179, 0, 0.25)];
-  const camera = fitCamera(islands, 400, 400);
-  assert.ok(Math.abs(camera.center[0]) > 178);
+  const camera = fitCamera(islands, 400, 400, 184);
+  assert.ok(Math.abs(camera.lon) > 178);
   assert.ok(camera.k > 10);
 });
 

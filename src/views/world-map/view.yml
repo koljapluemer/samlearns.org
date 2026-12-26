@@ -4,7 +4,7 @@ tags: [geography, countries, maps]
 previewReady: "#answers button"
 description: Find and identify countries, or race through the daily challenge, the same eight countries for everyone.
 sizing: viewport
-libraries: [d3, theadoc/daily, theadoc/srs]
+libraries: [d3, theadoc/daily, theadoc/globe, theadoc/srs]
 datasets:
   map:
     kind: country-map

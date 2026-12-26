@@ -40,12 +40,13 @@ export function flightAt(from, to, t) {
  * @param {import('d3').GeoProjection} projection Kept in step with the camera.
  * @param {{
  *   view: GlobeView, maxZoom: number, onChange: () => void,
- *   filter?: (event: any) => boolean,
+ *   filter?: (event: any) => boolean, clickDistance?: number,
  * }} options `filter` says which gestures, besides other mouse buttons than
  *   the main one, the zoom behaviour leaves alone. `onChange` runs after every
- *   change of view or of `moving`.
+ *   change of view or of `moving`. A press that moves at most `clickDistance`
+ *   pixels still ends in a click, for views where the globe itself is clicked.
  */
-export function createGlobeCamera(element, projection, { view: start, maxZoom, onChange, filter = () => true }) {
+export function createGlobeCamera(element, projection, { view: start, maxZoom, onChange, filter = () => true, clickDistance = 0 }) {
   let view = { ...start };
   let width = 0;
   let height = 0;
@@ -63,6 +64,7 @@ export function createGlobeCamera(element, projection, { view: start, maxZoom, o
 
   const selection = select(element);
   const behavior = zoom()
+    .clickDistance(clickDistance)
     .scaleExtent([1, maxZoom])
     .filter(event => !event.button && filter(event))
     .on('start', event => { if (event.sourceEvent) { stop(); moving = true; } else if (!programmatic) moving = true; })

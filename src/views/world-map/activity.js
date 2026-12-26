@@ -1,6 +1,6 @@
-import { easeCubicInOut, geoDistance, geoInterpolate, geoOrthographic, geoPath, pointer, pointers,
-  select, timer, zoom, zoomIdentity } from 'd3';
+import { geoDistance, geoInterpolate, geoOrthographic, geoPath, pointer, select } from 'd3';
 import { datasetPicker, datasetSession, datasetSetup, history, learn, loadProblem, slot, topics } from 'theadoc';
+import { createGlobeCamera } from 'theadoc/globe';
 import { dailyRequested, formatSeconds, playedDaily, seeded, shareButton, shareText, today } from 'theadoc/daily';
 import { countryAnchor, countryParts, countryVisibility, fitCamera, MARKER_RADIUS, pickMarker } from './projection.ts';
 import { activityFor, dailyRound, nextExercise, replay } from './scheduler.mjs';
@@ -55,7 +55,6 @@ let geometry;
 let features = new Map();
 /** @type {Map<string, Country>} */
 let coarseFeatures = new Map();
-let gesturing = false;
 let frame = 0;
 /** @type {import('./scheduler.mjs').Countries} */
 let countries = {};
@@ -78,19 +77,15 @@ let feedback;
 let groupIndex = 0;
 let groupCount = 0;
 let advancing = false;
-/** @typedef {import('./projection.ts').Camera} Camera */
-/** @type {Camera} */
-let initial = { center: [0, 0], k: 1 };
-let camera = initial;
-let previous = zoomIdentity;
-let maxScale = 256;
+/** @typedef {import('theadoc/globe').GlobeView} GlobeView */
+const MAX_ZOOM = 256;
+/** The view a question starts from, and Reset returns to. @type {GlobeView} */
+let initial = { lon: 0, lat: 0, k: 1 };
 let drawnWidth = 0;
 let drawnHeight = 0;
 let regional = false;
 let startLongitude = 0;
 let startLatitude = 0;
-/** @type {ReturnType<typeof timer> | undefined} */
-let flight;
 /** @type {Map<string, ReturnType<typeof countryParts>>} */
 let parts = new Map();
 /** @type {Map<string, [number, number]>} */
@@ -111,7 +106,6 @@ let dailyStartedAt = 0;
 /** @param {string} code */
 const countryName = code => features.get(code)?.properties.name ?? code;
 
-const focalLength = () => Math.min(drawnWidth, drawnHeight) * 0.46;
 const path = geoPath(projection);
 
 /** The wrong country the learner just clicked on the map, if any. */
@@ -141,7 +135,7 @@ function drawMarkers() {
   drawRing(ring, status?.marker, color);
   const wrong = missed();
   drawRing(missRing, wrong ? countryVisibility(projection, parts.get(wrong) ?? []).marker : undefined, mistake);
-  hoverable = question && !question.options && !locked && !gesturing && !flight ? smallCountries() : [];
+  hoverable = question && !question.options && !locked && !camera.moving ? smallCountries() : [];
 }
 
 /** @param {typeof ring} circle @param {[number, number] | undefined} at @param {string} color */
@@ -174,12 +168,6 @@ function drawCue(anchor, color) {
     .attr('transform', `translate(${x + reach * u},${y + reach * v}) rotate(${bearing * 180 / Math.PI})`);
 }
 
-function syncProjection() {
-  const [lon, lat] = camera.center;
-  projection.rotate([-lon, -lat]).scale(focalLength() * camera.k)
-    .translate([drawnWidth / 2, drawnHeight / 2]).clipExtent([[0, 0], [drawnWidth, drawnHeight]]);
-}
-
 function requestRender() {
   if (frame) return;
   frame = requestAnimationFrame(() => {
@@ -190,59 +178,23 @@ function requestRender() {
 
 function renderCamera() {
   if (!drawnWidth || !drawnHeight) return;
-  const moving = Boolean(gesturing || flight);
-  const simplified = moving && camera.k <= 4 && coarseFeatures.size > 0;
+  const { view } = camera;
+  const simplified = camera.moving && view.k <= 4 && coarseFeatures.size > 0;
   ocean.attr('cx', drawnWidth / 2).attr('cy', drawnHeight / 2).attr('r', projection.scale());
   land.selectAll('path').attr('d', /** @param {any} feature */ feature =>
     path(simplified ? coarseFeatures.get(feature.properties.code) ?? feature : feature));
-  controls.in.disabled = camera.k >= maxScale - 0.01;
-  controls.out.disabled = camera.k <= 1.01;
-  controls.reset.disabled = Math.abs(camera.k - initial.k) < 0.01
-    && geoDistance(camera.center, initial.center) < 0.001;
+  controls.in.disabled = view.k >= MAX_ZOOM - 0.01;
+  controls.out.disabled = view.k <= 1.01;
+  controls.reset.disabled = Math.abs(view.k - initial.k) < 0.01
+    && geoDistance([view.lon, view.lat], [initial.lon, initial.lat]) < 0.001;
   drawMarkers();
 }
 
-function stopFlight() {
-  flight?.stop();
-  flight = undefined;
-  requestRender();
-}
-
-const zoomBehavior = zoom().clickDistance(6).scaleExtent([1, maxScale])
-  .on('start', event => {
-    if (!event.sourceEvent) return;
-    gesturing = true;
-    stopFlight();
-  })
-  .on('zoom', event => {
-    const next = event.transform;
-    let [lon, lat] = camera.center;
-    if (event.sourceEvent && next.k !== previous.k) {
-      const points = pointers(event.sourceEvent, svg.node());
-      if (points.length) {
-        const at = /** @type {[number, number]} */ ([0, 1].map(axis =>
-          points.reduce((sum, point) => sum + point[axis], 0) / points.length));
-        if (Math.hypot(at[0] - drawnWidth / 2, at[1] - drawnHeight / 2) < projection.scale()) {
-          const place = projection.invert?.(at);
-          if (place) [lon, lat] = geoInterpolate(camera.center, place)(1 - previous.k / next.k);
-        }
-      }
-    } else if (event.sourceEvent) {
-      const degrees = 180 / Math.PI / projection.scale();
-      lon -= (next.x - previous.x) * degrees;
-      lat += (next.y - previous.y) * degrees;
-    }
-    camera = { center: [lon, Math.max(-89.9, Math.min(89.9, lat))], k: next.k };
-    previous = next;
-    syncProjection();
-    requestRender();
-  })
-  .on('end', event => {
-    if (!event.sourceEvent) return;
-    gesturing = false;
-    requestRender();
-  });
-svg.call(/** @type {any} */ (zoomBehavior)).on('dblclick.zoom', null);
+// The shared globe camera turns and zooms the map; a drag of a few pixels
+// still counts as a click, since countries are picked by clicking.
+const camera = createGlobeCamera(/** @type {HTMLElement} */ (/** @type {unknown} */ (svg.node())), projection, {
+  view: initial, maxZoom: MAX_ZOOM, clickDistance: 6, onChange: requestRender,
+});
 
 /** @param {MouseEvent} event @returns {[number, number]} */
 const position = event => pointer(event, svg.node());
@@ -250,7 +202,7 @@ const position = event => pointer(event, svg.node());
 // Picked by position, not by an element of its own for each small country: a press starts
 // a zoom gesture, which redraws the map before the click arrives.
 svg.on('click', event => {
-  if (!question || question.options || gesturing) return;
+  if (!question || question.options || (camera.moving && !camera.flying)) return;
   const code = pickMarker(smallCountries(), position(event))
     ?? /** @type {any} */ (select(/** @type {Element} */ (event.target)).datum())?.properties?.code;
   if (code) choose(code);
@@ -259,34 +211,15 @@ svg.on('pointermove', event => {
   svg.style('cursor', () => pickMarker(hoverable, position(event)) ? 'pointer' : null);
 });
 
-/** @param {Camera} view */
-function setCamera(view) {
-  camera = view;
-  svg.call(/** @type {any} */ (zoomBehavior.transform), zoomIdentity.translate(previous.x, previous.y).scale(view.k));
-}
-
-/** @param {Camera} target @param {boolean} [reveal] */
+/** Flies to a view; a reveal far away takes longer, so the turn can be followed. @param {GlobeView} target @param {boolean} [reveal] */
 function flyTo(target, reveal = false) {
-  stopFlight();
-  const from = camera;
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    setCamera(target);
-    return;
-  }
-  const route = geoInterpolate(from.center, target.center);
-  const stages = reveal && geoDistance(from.center, target.center) > Math.PI / 3;
-  const duration = stages ? 850 : 300;
-  flight = timer(elapsed => {
-    const step = Math.min(1, elapsed / duration);
-    const turn = easeCubicInOut(stages ? Math.min(1, step / 0.6) : step);
-    const zoom = easeCubicInOut(stages ? Math.max(0, (step - 0.6) / 0.4) : step);
-    setCamera({ center: route(turn), k: from.k * (target.k / from.k) ** zoom });
-    if (step === 1) stopFlight();
-  });
+  const { view } = camera;
+  const far = reveal && geoDistance([view.lon, view.lat], [target.lon, target.lat]) > Math.PI / 3;
+  camera.flyTo(target, { duration: far ? 850 : 300 });
 }
 
-controls.in.onclick = () => flyTo({ ...camera, k: Math.min(maxScale, camera.k * 1.5) });
-controls.out.onclick = () => flyTo({ ...camera, k: Math.max(1, camera.k / 1.5) });
+controls.in.onclick = () => camera.zoomBy(1.5);
+controls.out.onclick = () => camera.zoomBy(1 / 1.5);
 controls.reset.onclick = () => flyTo(initial);
 
 function fills() {
@@ -304,16 +237,17 @@ function fills() {
 function initialCamera() {
   if (!question) return initial;
   const fit = (/** @type {ReturnType<typeof countryParts>} */ polygons, progress = 1, pan = 4) =>
-    fitCamera(polygons, drawnWidth, drawnHeight, progress, pan);
+    fitCamera(polygons, drawnWidth, drawnHeight, camera.baseScale(), progress, pan);
   if (question.countries) return fit(question.countries.flatMap(code => parts.get(code) ?? []));
   const progress = ((question.zoom ?? 100) - 100) / 75;
   if (progress > 0) return fit(parts.get(question.country) ?? [], progress * 0.6, question.panIndex);
   if (regional) return fit([...parts.values()].flat());
   if (question.options) {
     const anchor = anchors.get(question.country) ?? [0, 0];
-    return { center: geoInterpolate(anchor, [startLongitude, startLatitude])(0.2), k: 1 };
+    const [lon, lat] = geoInterpolate(anchor, [startLongitude, startLatitude])(0.2);
+    return { lon, lat, k: 1 };
   }
-  return { center: /** @type {[number, number]} */ ([startLongitude, startLatitude]), k: 1 };
+  return { lon: startLongitude, lat: startLatitude, k: 1 };
 }
 
 function draw() {
@@ -325,8 +259,10 @@ function draw() {
   svg.attr('width', width).attr('height', height);
   land.selectAll('path').data(geometry.features, /** @param {any} feature */ feature => feature.properties.code)
     .join('path').attr('stroke', '#787878').attr('stroke-width', 0.65);
+  projection.clipExtent([[0, 0], [width, height]]);
+  // Keeps the learner's view: only the size changed.
+  camera.resize(width, height);
   initial = initialCamera();
-  syncProjection();
   fills();
 }
 
@@ -335,9 +271,9 @@ function zoomToAnswer() {
   const polygons = parts.get(question.country) ?? [];
   const center = anchors.get(question.country);
   if (!center) return;
-  const fit = fitCamera(polygons, drawnWidth, drawnHeight, 0.7);
-  const target = geoDistance(fit.center, center) < Math.PI / 4 ? fit.center : center;
-  flyTo({ center: target, k: fit.k }, true);
+  const fit = fitCamera(polygons, drawnWidth, drawnHeight, camera.baseScale(), 0.7);
+  const [lon, lat] = geoDistance([fit.lon, fit.lat], center) < Math.PI / 4 ? [fit.lon, fit.lat] : center;
+  flyTo({ lon, lat, k: fit.k }, true);
 }
 
 /** @param {string} label @param {() => void} action */
@@ -468,12 +404,12 @@ function present() {
   } else {
     button('I have no idea', reveal);
   }
-  stopFlight();
+  camera.stop();
   if (!key || groupKey !== key) {
     // A daily starts every country from the same view for everyone.
     [startLongitude, startLatitude] = daily?.starts[daily.index] ?? [Math.random() * 360 - 180, Math.random() * 70 - 35];
     initial = initialCamera();
-    setCamera(initial);
+    camera.jumpTo(initial);
   }
   groupKey = key;
   fills();
@@ -512,7 +448,8 @@ const begin = () => datasetSession({
   },
   onStatus(status) {
     if (status.state === 'loading') {
-      stopFlight();
+      camera.stop();
+      requestRender();
       question = exercise = undefined;
       fills();
       answers.replaceChildren();
@@ -581,7 +518,8 @@ function finishDaily() {
 function showDailyResult(result) {
   daily = undefined;
   question = exercise = undefined;
-  stopFlight();
+  camera.stop();
+  requestRender();
   fills();
   dailyButton.hidden = true;
   prompt.textContent = `Today's challenge #${result.number}: ${result.score} of ${result.max} found at first try, in ${formatSeconds(result.seconds)}. ${result.cells}`;

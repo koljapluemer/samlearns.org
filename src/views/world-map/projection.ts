@@ -3,7 +3,7 @@ import type { GeoProjection } from 'd3'
 import type { Feature, Polygon } from 'geojson'
 
 type Point = [number, number]
-export type Camera = { center: Point, k: number }
+import type { GlobeView } from 'theadoc/globe'
 export type Marker = { code: string, point: Point, active: boolean }
 
 /** How far from its marker a small country can still be picked, in pixels. */
@@ -39,9 +39,13 @@ export function countryAnchor(parts: Polygon[]): Point {
   return largest ? geoCentroid(largest) : [0, 0]
 }
 
-export function fitCamera(parts: Polygon[], width: number, height: number, progress = 1, pan = 4): Camera {
+/**
+ * The view that fits the polygons, zoomed in by `progress` of the way; `pan` (0 to 8, 4 the middle)
+ * puts them off-centre. `baseScale` is the camera's: pixels per radian at zoom 1.
+ */
+export function fitCamera(parts: Polygon[], width: number, height: number, baseScale: number, progress = 1, pan = 4): GlobeView {
   const center = geoCentroid({ type: 'MultiPolygon', coordinates: parts.map(part => part.coordinates) })
-  if (!Number.isFinite(center[0])) return { center: [0, 0], k: 1 }
+  if (!Number.isFinite(center[0])) return { lon: 0, lat: 0, k: 1 }
   let radius = 0
   for (const part of parts) {
     for (const point of part.coordinates[0]) {
@@ -50,13 +54,14 @@ export function fitCamera(parts: Polygon[], width: number, height: number, progr
   }
   const fitted = Math.max(1, Math.min(256, 0.8 / Math.sin(Math.min(radius, Math.PI / 2))))
   const k = 1 + (fitted - 1) * Math.max(0, Math.min(1, progress))
-  if (pan === 4 || k === 1) return { center, k }
-  const scale = Math.min(width, height) * 0.46 * k
+  if (pan === 4 || k === 1) return { lon: center[0], lat: center[1], k }
+  const scale = baseScale * k
   const projection = geoOrthographic().scale(scale).translate([0, 0])
   const offset: Point = [-(pan % 3 - 1) * width / 3, -(Math.floor(pan / 3) - 1) * height / 3]
   const factor = Math.min(1, scale * 0.7 / Math.hypot(...offset))
   const local = projection.invert!([offset[0] * factor, offset[1] * factor])
-  return { center: local ? geoRotation([-center[0], -center[1]]).invert(local) : center, k }
+  const [lon, lat] = local ? geoRotation([-center[0], -center[1]]).invert(local) : center
+  return { lon, lat, k }
 }
 
 function signedArea(ring: Point[]) {

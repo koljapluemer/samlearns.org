@@ -1,7 +1,6 @@
-import { history, historyReady, learn, locale, localize, state, t, topics } from 'theadoc';
-import { explanations } from './explanations.mjs';
+import { datasetSession, history, learn, loadProblem, locale, localize, state, t, topics } from 'theadoc';
 import { Random } from './generators.mjs';
-import { graph } from './graph.mjs';
+import { deckGraph } from './graph.mjs';
 import { beginner, choose, isSolid, replay, survey, take } from './learner.mjs';
 import { blanks, math, plain, rich } from './text.mjs';
 
@@ -23,6 +22,12 @@ const RATINGS = [
 ];
 
 const random = new Random();
+/** The exercises, once the deck has loaded. @type {import('./graph.mjs').Graph} */
+let graph = deckGraph([], { blocks: {}, supports: {} });
+/** What an exercise is about, by exercise id and language. @type {Record<string, Record<string, string>>} */
+let explanations = {};
+/** A text of the deck in the view's language, else in English. @param {Record<string, string> | undefined} text */
+const inLanguage = text => text?.[locale] ?? text?.en;
 let learner = beginner();
 /** @type {Shown | undefined} */
 let shown;
@@ -90,7 +95,7 @@ function question(...content) {
 /** The calculations whose explanation was shown before them. @returns {string[]} */
 const explained = () => state.get('explained') ?? [];
 /** @param {string} id */
-const explanationOf = id => explanations[id]?.[locale === 'de' ? 'de' : 'en'];
+const explanationOf = id => inLanguage(explanations[id]);
 /** @param {string} source */
 const paragraphs = source => source.split('\n').map(text => element('p', '', ...rich(text)));
 
@@ -102,7 +107,7 @@ function explanation(id) {
 
 /** Explains a kind of calculation before its first question. @param {import('./generators.mjs').Generator} generator @param {number} expected */
 function showExplanation(generator, expected) {
-  const source = explanationOf(generator.id);
+  const source = explanationOf(generator.id) ?? '';
   shown = { node: generator.id, question: source.replaceAll('\n', ' '), answer: '', expected };
   const start = () => {
     state.set('explained', [...explained(), generator.id]);
@@ -115,9 +120,9 @@ function showExplanation(generator, expected) {
   keys = { ' ': start, Enter: start };
 }
 
-/** @param {import('./cards.mjs').Card} card @param {number} expected */
+/** @param {import('./graph.mjs').Card} card @param {number} expected */
 function showCard(card, expected) {
-  const source = locale === 'de' ? card.de : card.en;
+  const source = inLanguage(card.text) ?? '';
   shown = { node: card.id, question: source, answer: blanks(source).join(', '), expected };
   const text = element('p', 'card', ...rich(source, { blank: t('blank') }));
   const feedback = element('div', 'feedback');
@@ -235,7 +240,23 @@ $('#download').onclick = () => {
   setTimeout(() => URL.revokeObjectURL(url), 60_000);
 };
 
-void historyReady().then(() => {
-  learner = replay(graph, history());
-  next();
+// The deck: cards, explanations and the edges between exercises. The session waits for the history.
+datasetSession({
+  slots: { deck: 'required' },
+  async load({ deck }) {
+    const pack = /** @type {import('theadoc').Pack} */ (deck);
+    const [cards, edges, texts] = await Promise.all([pack.json('cards.json'), pack.json('graph.json'), pack.json('explanations.json')]);
+    return { graph: deckGraph(cards, edges), explanations: texts };
+  },
+  start(data) {
+    graph = data.graph;
+    explanations = data.explanations;
+    learner = replay(graph, history());
+    next();
+  },
+  onStatus(status) {
+    if (status.state === 'ready') return;
+    keys = {};
+    stage.replaceChildren(status.state === 'error' ? loadProblem(status, t('load.failed')) : element('p', 'loading', t('load.loading')));
+  },
 });

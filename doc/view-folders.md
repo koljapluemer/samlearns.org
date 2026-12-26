@@ -67,7 +67,7 @@ Give a view's title, description and source in other languages under `translatio
 
 ## Datasets
 
-Heavy static data lives in datasets, not in views. See `doc/datasets.md`. A view declares slots, each a choice between datasets of one kind:
+Content is data: what a learner studies (cards, word lists, lessons, explanations) lives in a dataset, never in a view's code or messages, however little there is of it. Heavy static data lives there too. See `doc/datasets.md`. IT security shows the split: its cards, explanations and their order are the `it-security-deck` dataset, its calculations are code, and its buttons and prompts are messages. A view declares slots, each a choice between datasets of one kind:
 
 ```yaml
 datasets:

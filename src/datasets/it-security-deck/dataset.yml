@@ -1,0 +1,9 @@
+title: IT security, chapter 1
+kind: cloze-deck
+source: Cloze cards, explanations and their order, written for samlearns.org. Lecture notes served as a guide to the topics and are not copied.
+license: CC BY-SA 4.0
+licenseUrl: https://creativecommons.org/licenses/by-sa/4.0/
+notice: >-
+  cards.json holds the cards (`[[…]]` is what the learner recalls, `$…$` a formula), each in English and German.
+  explanations.json holds what an exercise is about, by exercise id. graph.json says which exercises block or
+  support which. An id is what the learning history is stored under, so never rename one.

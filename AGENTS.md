@@ -10,6 +10,7 @@ Until 2026-12-13 this was theadoc/theadoc. The theadoc name now belongs to the e
 
 - Views record learning events (theadoc-core `learningEvent`, `learn`/`history`/`query`, see doc/signals.md) and own their scoring; flat tags support discovery; namespaced refs in events support cross-references
 - Before a view emits or reads signals, read doc/signals-graph.md and reuse an existing namespace where one fits
+- Content is data. What a learner studies (cards, word lists, lessons, explanations, example sentences, anything a subject expert would edit) lives in a dataset under `src/datasets/`, never in a view's code and never in its message files. View code holds behaviour; message files hold the interface's own words (buttons, prompts, feedback). A view that needs new content gets a dataset first, even for a handful of items, and loads it through a dataset session. The checks fail on text written out in several languages in view code. See doc/datasets.md
 - The site is in English and German. Every text of the site itself (pages, site scripts, view runtime, shared libraries) comes from a message file through `t()`, never from a literal; the checks enforce it. See doc/i18n.md
 
 ## Where things go

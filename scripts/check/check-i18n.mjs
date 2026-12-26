@@ -5,6 +5,8 @@
 // - Every key the code asks for exists, and every English key is asked for.
 // - The site's scripts, the view runtime and the shared libraries put no
 //   literal text on the page: what a learner reads there comes from `t()`.
+// - No view's code writes a text out in several languages: that is content,
+//   and content lives in a dataset.
 //   Text in the build's HTML templates is caught in a browser instead, by
 //   scripts/check/standalone/i18n.mjs.
 import { readdirSync, readFileSync, statSync } from 'node:fs';
@@ -194,6 +196,28 @@ for (const file of [...sources('src/shared/'), ...runtimeFiles]) {
     ts.forEachChild(node, visit);
   };
   visit(source);
+}
+
+// Content is data: what a learner studies lives in a dataset, not in a view's
+// code. A sign of content in code is one text written out in two languages.
+const locales = new Set(['en', 'de']);
+for (const slug of views) {
+  for (const file of sources(`src/views/${slug}/`)) {
+    const source = parse(file);
+    const visit = (/** @type {ts.Node} */ node) => {
+      if (ts.isObjectLiteralExpression(node)) {
+        const written = node.properties.filter(property => ts.isPropertyAssignment(property)
+          && (ts.isIdentifier(property.name) || ts.isStringLiteral(property.name)) && locales.has(property.name.text)
+          && literalText(property.initializer));
+        if (written.length > 1) {
+          const { line } = source.getLineAndCharacterOfPosition(node.getStart());
+          problems.push(`${shown(file)}:${line + 1}: a text written out in several languages; content belongs in a dataset under src/datasets/, the view's own wording in its messages`);
+        }
+      }
+      ts.forEachChild(node, visit);
+    };
+    visit(source);
+  }
 }
 
 for (const problem of problems) console.error(problem);

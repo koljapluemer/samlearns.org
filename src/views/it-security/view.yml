@@ -2,6 +2,11 @@ title: IT security
 description: Cryptography from the ground up, as one queue of short flashcards and mental arithmetic that keeps to what you are ready for.
 tags: [it security, cryptography, modular arithmetic, mental arithmetic]
 libraries: [katex, theadoc/srs]
+datasets:
+  deck:
+    kind: cloze-deck
+    label: Deck
+    options: [it-security-deck]
 previewReady: "#exercise button"
 setup: none
 settings: none

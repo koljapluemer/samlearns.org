@@ -1,4 +1,6 @@
 gcd: ggT
+load.loading: Lädt …
+load.failed: Die Aufgaben konnten nicht geladen werden.
 hours: "{$count} Stunden"
 bits: "{$count} Bit"
 

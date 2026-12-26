@@ -2,10 +2,16 @@
 
 One endless queue of short exercises: cloze cards, rated by the learner, and calculations with three answers, made up on the spot and small enough for the head. The first chapter goes from protection goals through classical ciphers and modular arithmetic to breaking the affine cipher.
 
-- `cards.mjs`: the cards, German and English side by side. Written for this view; lecture notes serve as a guide to the topics and are not copied.
-- `explanations.mjs`: what a calculation is about and how to do it, with an example. Shown once before its first question and on offer from then on; some cards have one too, offered once revealed.
+The content is the `it-security-deck` dataset (`src/datasets/it-security-deck/files/`), not this folder:
+
+- `cards.json`: the cards, English and German side by side. Written for this view; lecture notes serve as a guide to the topics and are not copied.
+- `explanations.json`: what a calculation is about and how to do it, with an example. Shown once before its first question and on offer from then on; some cards have one too, offered once revealed.
+- `graph.json`: which exercises block which (`blocks`: held back until the others are solid) and which support which (`supports`: only makes it easier to expect).
+
+The code:
+
 - `generators.mjs`: the calculations. Each makes a question, its answer, two wrong answers from typical slips, and the way to the answer.
-- `graph.mjs`: all exercises as one graph. `BLOCKED_BY` holds an exercise back until others are solid; `SUPPORTED_BY` only makes it easier to expect.
+- `graph.mjs`: builds one graph from the deck's cards and edges and the calculations.
 - `learner.mjs`: replays the learning events over the graph, estimates the chance that each exercise will work out, and picks one near `TARGET` that is new, unfinished or due.
 - `text.mjs`: the markup for blanks and formulas, which KaTeX sets.
 
@@ -27,4 +33,4 @@ To act on it, compare `expected` with the results per exercise, then change `dif
 
 ## Adding exercises
 
-Add the card or generator, with an explanation for a generator, then its edges. A card may only use terms and symbols that it explains or that a card blocking it introduces. Ids are what the history is stored under, so never rename one. `src/views/it-security/it-security.test.mjs` makes thousands of questions and checks them, and has simulated learners walk the graph.
+Add the card to `cards.json` or the generator to `generators.mjs`, with an explanation in `explanations.json` for a generator, then its edges in `graph.json`. A card may only use terms and symbols that it explains or that a card blocking it introduces. Ids are what the history is stored under, so never rename one. `src/views/it-security/it-security.test.mjs` makes thousands of questions and checks them, and has simulated learners walk the graph.

@@ -1,4 +1,6 @@
 gcd: gcd
+load.loading: Loading…
+load.failed: Could not load the exercises.
 hours: "{$count} hours"
 bits: "{$count} bits"
 

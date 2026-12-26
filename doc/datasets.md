@@ -1,6 +1,6 @@
 # Datasets
 
-Static data that is too large to inline in a view, or that several views share, is a dataset. A dataset is published once as a pack, identified by a hash of its content, and a view names the packs it can use by hash. The view does not depend on where a pack is hosted, so the same `view.html` can load its data from the site, from any mirror, or from a file the learner provides.
+What a learner studies is a dataset: cards, word lists, lessons, explanations, recordings, maps. So is any static data too large to inline in a view, or shared by several views. A view's code holds behaviour and its message files hold the interface's wording; neither holds content, however little there is. A dataset is published once as a pack, identified by a hash of its content, and a view names the packs it can use by hash. The view does not depend on where a pack is hosted, so the same `view.html` can load its data from the site, from any mirror, or from a file the learner provides.
 
 ## Folders
 

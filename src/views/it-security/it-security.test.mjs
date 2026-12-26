@@ -4,15 +4,18 @@ import test from 'node:test';
 import katex from 'katex';
 import { parse } from 'yaml';
 import { translator } from '../../lib/i18n/core.mjs';
-import { cards } from './cards.mjs';
-import { explanations } from './explanations.mjs';
 import { Random, gcd, generators, inverse, mod, power } from './generators.mjs';
-import { graph, graphOf } from './graph.mjs';
+import { deckGraph, graphOf } from './graph.mjs';
 import { beginner as newcomer, choose, replay, survey, take } from './learner.mjs';
 import { blanks, tex } from './text.mjs';
 
 const catalogs = Object.fromEntries(['en', 'de'].map(locale => [locale, parse(readFileSync(new URL(`./messages/${locale}.yml`, import.meta.url), 'utf8'))]));
 const t = translator('en', catalogs);
+// The content: cards, explanations and edges are the deck dataset's files.
+const deck = name => JSON.parse(readFileSync(new URL(`../../datasets/it-security-deck/files/${name}.json`, import.meta.url), 'utf8'));
+const cards = deck('cards');
+const explanations = deck('explanations');
+const graph = deckGraph(cards, deck('graph'));
 const MINUTE = 60_000, DAY = 1440 * MINUTE;
 const start = Date.UTC(2026, 0, 1);
 /** Repeatable random numbers. @param {number} seed */
@@ -26,7 +29,7 @@ const event = (node, score, at) => ({ at: start + at, score, data: { node } });
 const status = (events, id, at = MINUTE) => survey(graph, replay(graph, events), new Date(start + at)).get(id).status;
 
 test('every card has a blank in both languages, as many in each', () => {
-  for (const { id, de, en } of cards) {
+  for (const { id, text: { de, en } } of cards) {
     const counts = [de, en].map(text => blanks(text).length);
     assert.ok(counts[0] > 0 && counts[0] === counts[1], id);
   }
@@ -50,7 +53,7 @@ test('KaTeX takes every formula without complaint', () => {
     // Whatever is raised has to be inside a formula.
     assert.doesNotMatch(text.replace(/\$.+?\$/gu, ''), /[\^≡·]/u, where);
   };
-  for (const { id, de, en } of cards) for (const text of [de, en]) setAll(text, id);
+  for (const { id, text: { de, en } } of cards) for (const text of [de, en]) setAll(text, id);
   for (const [id, { de, en }] of Object.entries(explanations)) for (const text of [de, en]) setAll(text, id);
   const random = new Random(seeded(5));
   for (const locale of ['en', 'de']) for (const { id, make } of generators) for (let round = 0; round < 10; round++) {

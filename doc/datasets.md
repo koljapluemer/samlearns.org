@@ -72,7 +72,7 @@ Views read packs in ranges, and a copied view reads them from another origin. Th
 - allow and answer `Range` requests with `206` and `Content-Range`,
 - answer `OPTIONS` preflights.
 
-`scripts/serve.mjs` does this for `/datasets/`. Packs are immutable and can be cached forever. A server that ignores `Range` still works for entries within the first 4 MiB of a pack. For entries further in, the reader fails with `no-range` rather than download the whole pack.
+`scripts/dev/serve.mjs` does this for `/datasets/`. Packs are immutable and can be cached forever. A server that ignores `Range` still works for entries within the first 4 MiB of a pack. For entries further in, the reader fails with `no-range` rather than download the whole pack.
 
 ## Slots
 

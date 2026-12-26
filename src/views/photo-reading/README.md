@@ -14,4 +14,4 @@ Each grade reports the view's topics and every word of the sentence as `<lang>-w
 
 ## Data
 
-`photo-scenes` holds the photos; `photo-<lang>` holds `sentences.json`: `[{ photo, text, words }]`. Both are built by `scripts/photo-sentences` (see its README).
+`photo-scenes` holds the photos; `photo-<lang>` holds `sentences.json`: `[{ photo, text, words }]`. Both are built by `scripts/data/photo-sentences` (see its README).

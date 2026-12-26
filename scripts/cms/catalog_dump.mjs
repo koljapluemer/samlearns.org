@@ -5,7 +5,7 @@ import { pathToFileURL } from 'node:url';
 
 const src = process.env.CMS_SRC ?? new URL('../../src/', import.meta.url).pathname;
 try {
-  const { loadCatalog } = await import('../catalog.mjs');
+  const { loadCatalog } = await import('../build/catalog.mjs');
   const entries = await loadCatalog(new URL('views/', pathToFileURL(`${src}/`)));
   process.stdout.write(JSON.stringify({ ok: true, entries }));
 } catch (error) {

@@ -11,7 +11,7 @@ The 20 amino acids in one mixed, endless session with spaced repetition. A card 
 
 Things to know before changing it:
 
-- The order new cards open in, and what counts as settled, change every learner's schedule. `scripts/amino-acids.test.mjs` pins them. It also checks every drawing against a reference SMILES and the data against a separate table.
+- The order new cards open in, and what counts as settled, change every learner's schedule. `src/views/amino-acids/amino-acids.test.mjs` pins them. It also checks every drawing against a reference SMILES and the data against a separate table.
 - Structures are the neutral form, not the zwitterion. Side-chain classes follow Lehninger. Histidine is the tautomer with the hydrogen on the nitrogen next to the side chain.
 - A wrong answer scores -2, so it counts as a lapse. A right one scores 1, or 2 if it was fast and not the card's first. Rounds have no time bonus.
 - Essentiality has two or three groups, a setting. Events about it carry the `scheme`; an answer counts under the other scheme only where the right answer is the same.

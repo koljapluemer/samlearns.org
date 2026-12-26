@@ -4,7 +4,7 @@ source: Natural Earth 1:10m countries, German point of view
 sourceUrl: https://github.com/nvkelso/natural-earth-vector/blob/v5.1.2/geojson/ne_10m_admin_0_countries_deu.geojson
 license: Public domain
 licenseUrl: https://www.naturalearthdata.com/about/terms-of-use/
-notice: Disputed areas follow Natural Earth's file for the German point of view. Rebuild the file with scripts/country-shapes-data.mjs.
+notice: Disputed areas follow Natural Earth's file for the German point of view. Rebuild the file with scripts/data/country-shapes-data.mjs.
 refs:
   - ns: wikidata
     file: countries.json

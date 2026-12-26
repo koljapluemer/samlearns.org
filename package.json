@@ -9,13 +9,13 @@
     "./srs": "./src/lib/srs/index.mjs"
   },
   "scripts": {
-    "build": "node scripts/build.mjs && tailwindcss -i src/site.css -o dist/site.css --minify",
-    "previews": "node scripts/capture-previews.mjs",
-    "check:views": "node scripts/check-views.mjs && node scripts/check-i18n.mjs",
-    "check:standalone": "node scripts/check-standalone.mjs",
-    "start": "node scripts/serve.mjs",
-    "signals:graph": "node scripts/signals-graph.mjs",
-    "test": "node --test scripts/*.test.mjs"
+    "build": "node scripts/build/build.mjs && tailwindcss -i src/site.css -o dist/site.css --minify",
+    "previews": "node scripts/dev/capture-previews.mjs",
+    "check:views": "node scripts/check/check-views.mjs && node scripts/check/check-i18n.mjs",
+    "check:standalone": "node scripts/check/check-standalone.mjs",
+    "start": "node scripts/dev/serve.mjs",
+    "signals:graph": "node scripts/check/signals-graph.mjs",
+    "test": "node --test \"src/**/*.test.mjs\" \"scripts/**/*.test.mjs\""
   },
   "devDependencies": {
     "@tailwindcss/cli": "^4.3.5",

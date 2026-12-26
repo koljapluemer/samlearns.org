@@ -122,7 +122,7 @@ The product of flemma retrievabilities caps the predicted chance of understandin
 
 ## Pipeline for theadoc
 
-- **Location:** `scripts/tatoeba/` as a locked uv project, like `scripts/cms/`. It writes into `src/datasets/<id>/files/`.
+- **Location:** `scripts/data/tatoeba/` as a locked uv project, like `scripts/cms/`. It writes into `src/datasets/<id>/files/`.
 - **Adapters:** each runs as its own locked project in a separate step and writes Parquet.
   - camel-tools pins `transformers` 4.43.
   - CALIMA-EGY is GPL v2.
@@ -141,7 +141,7 @@ The product of flemma retrievabilities caps the predicted chance of understandin
 ## Decisions
 
 1. **Flemma keys.** Word keys are NFC-normalized. The datasets write them in display form, with spaces between Vietnamese syllables, which is also the value of their signal refs. `tatoeba alias` links keys across parses. Unkeyable forms are treated as free tokens.
-2. **Thresholds per flow.** Decided as the default rule in `scripts/tatoeba/core/tatoeba/report.py`, which a language row can override:
+2. **Thresholds per flow.** Decided as the default rule in `scripts/data/tatoeba/core/tatoeba/report.py`, which a language row can override:
    - `i+1` when the depth at K = 500 is at least 200 of 500
    - otherwise `small-corpus` with at least 500 usable sentences
    - otherwise no dataset
@@ -163,7 +163,7 @@ The product of flemma retrievabilities caps the predicted chance of understandin
 
 ## Implementation
 
-- **Pipeline:** `scripts/tatoeba/`.
+- **Pipeline:** `scripts/data/tatoeba/`.
   - `core/` is the locked uv project with the `tatoeba` command (see its `--help`).
   - `adapters/{stanza,underthesea,camel,align}` are separate locked projects, pinned to Python 3.12.
   - Generated intermediates live in `work/`, which is ignored by git.

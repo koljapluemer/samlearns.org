@@ -4,7 +4,7 @@ source: Cities with population estimates from Natural Earth populated places at 
 sourceUrl: https://www.naturalearthdata.com/
 license: Public domain
 licenseUrl: https://www.naturalearthdata.com/about/terms-of-use/
-notice: Rebuild the file with scripts/natural-earth-cities.mjs.
+notice: Rebuild the file with scripts/data/natural-earth-cities.mjs.
 meta:
   label: World cities
 refs:

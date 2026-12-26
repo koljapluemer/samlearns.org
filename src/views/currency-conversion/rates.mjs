@@ -1,4 +1,4 @@
-// Written by scripts/currency-conversion/rates.mjs. Do not edit.
+// Written by scripts/data/currency-conversion/rates.mjs. Do not edit.
 /** What one euro buys, by ISO 4217 code, on `date`. Source: Frankfurter, from central banks' reference rates. */
 export const snapshot = {
   date: "2026-12-24",

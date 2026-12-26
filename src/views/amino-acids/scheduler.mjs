@@ -1,7 +1,7 @@
 // What to practise next. A card is one thing to know: a facet of an amino acid
 // (`Leu/code1`), a fact (`fact/gaba`) or a set (`set/bcaa`). The learner's
 // state is replayed from the view's events on every step, so a change here
-// changes every learner's schedule. scripts/amino-acids.test.mjs pins it.
+// changes every learner's schedule. src/views/amino-acids/amino-acids.test.mjs pins it.
 import { State } from 'ts-fsrs';
 import { isDue, retrievability, review } from 'theadoc/srs';
 import { AMINO_ACIDS, BY_ID, FACTS, GROUPS, SETS, essentiality } from './data.mjs';

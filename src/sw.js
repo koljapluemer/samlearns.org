@@ -1,4 +1,4 @@
-// The site's service worker; scripts/pwa.mjs fills in the version and shell.
+// The site's service worker; scripts/build/pwa.mjs fills in the version and shell.
 // Network first, so a deploy shows at once; the cache answers when offline.
 // Range requests (dataset packs read in parts) and other origins pass through.
 const version = '__VERSION__';

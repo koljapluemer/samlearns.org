@@ -1,4 +1,4 @@
-# Word origins per region, written by scripts/brain-facts.mjs (glosses stage).
+# Word origins per region, written by scripts/data/brain-facts.mjs (glosses stage).
 glosses:
   - region: lateral-ventricle
     term: ventriculus

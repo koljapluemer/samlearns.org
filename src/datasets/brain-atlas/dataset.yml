@@ -4,4 +4,4 @@ source: Brain Project 3D brain model (Z-Anatomy/BodyParts3D, CIT168, Najdenovska
 sourceUrl: https://github.com/itayinbarr/brainproject
 license: CC BY-SA 4.0
 licenseUrl: https://creativecommons.org/licenses/by-sa/4.0/
-notice: Imaging-registered structures (thalamic and hypothalamic nuclei, amygdala groups, pallidum split, tracts) are approximate, about 7 mm. Educational, not for clinical use. Rebuild with scripts/brain-atlas/build.py; see doc/brain-atlas.md.
+notice: Imaging-registered structures (thalamic and hypothalamic nuclei, amygdala groups, pallidum split, tracts) are approximate, about 7 mm. Educational, not for clinical use. Rebuild with scripts/data/brain-atlas/build.py; see doc/brain-atlas.md.

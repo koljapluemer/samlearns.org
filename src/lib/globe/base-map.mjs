@@ -1,7 +1,7 @@
 // The land, lakes and rivers of a `physical-map` dataset, drawn on an
 // orthographic globe in a canvas. The dataset holds 110m.json and 50m.json
 // whole, and the 1:10m scale in 30° cells (10m/c<lon>_<lat>.json, the top row
-// starting at 60°N), as scripts/natural-earth-physical.mjs writes them.
+// starting at 60°N), as scripts/data/natural-earth-physical.mjs writes them.
 // Detail follows the zoom and stays coarser while the globe moves.
 
 import { geoArea, geoDistance, geoGraticule10, geoPath } from 'd3';

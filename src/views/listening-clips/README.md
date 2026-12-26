@@ -33,7 +33,7 @@ A rating reports the view's topics, scored -2, -1 or 1, with `{ kind: 'gist', la
 
 ## Data
 
-`scripts/listening-clips.mjs` imports `listening-clips-ita` from the prototype, with the sound of drawn clips levelled to -16 LUFS:
+`scripts/data/listening-clips.mjs` imports `listening-clips-ita` from the prototype, with the sound of drawn clips levelled to -16 LUFS:
 
 - `clips.json`: `[{ id, lemma, ratio, passages: [{ level, start, end, text, words }], … }]`, with `file`, `step` and `clarity` for drawn clips, and `video`, `title`, `channel` and `visual` or `clarity` for the others
 - `drawn/*.mp4`: the drawn clips

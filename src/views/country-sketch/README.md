@@ -16,4 +16,4 @@ Things to know before changing it:
 - The map's projection turns countries far from Central Europe. Their shape may also match the outline on a map centred on the country itself. Place and size are always judged on the map.
 - Finishing records one learning event per drawn country, once per sketch: after that the learner has seen the answer.
 
-The data comes from `scripts/country-shapes-data.mjs`. Another continent needs a dataset of the kind `country-shapes` with the same file layout, added to the `map` slot in `view.yml`.
+The data comes from `scripts/data/country-shapes-data.mjs`. Another continent needs a dataset of the kind `country-shapes` with the same file layout, added to the `map` slot in `view.yml`.

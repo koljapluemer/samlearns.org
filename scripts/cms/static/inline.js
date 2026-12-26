@@ -16,7 +16,7 @@ function showCheck(check) {
   if (!check) return;
   const badge = $('#catalog');
   badge.textContent = check.ok ? 'catalog ok' : 'catalog error';
-  badge.title = check.error || 'scripts/catalog.mjs loads';
+  badge.title = check.error || 'scripts/build/catalog.mjs loads';
   badge.classList.toggle('!bg-emerald-100', check.ok);
   badge.classList.toggle('!text-emerald-800', check.ok);
   badge.classList.toggle('!bg-red-100', !check.ok);

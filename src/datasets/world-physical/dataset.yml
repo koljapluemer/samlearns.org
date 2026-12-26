@@ -4,6 +4,6 @@ source: Land, lakes and rivers from Natural Earth at 1:110m, 1:50m and 1:10m; th
 sourceUrl: https://www.naturalearthdata.com/
 license: Public domain
 licenseUrl: https://www.naturalearthdata.com/about/terms-of-use/
-notice: Rebuild the files with scripts/natural-earth-physical.mjs.
+notice: Rebuild the files with scripts/data/natural-earth-physical.mjs.
 meta:
   cell: 30

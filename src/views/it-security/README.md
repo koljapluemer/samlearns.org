@@ -27,4 +27,4 @@ To act on it, compare `expected` with the results per exercise, then change `dif
 
 ## Adding exercises
 
-Add the card or generator, with an explanation for a generator, then its edges. A card may only use terms and symbols that it explains or that a card blocking it introduces. Ids are what the history is stored under, so never rename one. `scripts/it-security.test.mjs` makes thousands of questions and checks them, and has simulated learners walk the graph.
+Add the card or generator, with an explanation for a generator, then its edges. A card may only use terms and symbols that it explains or that a card blocking it introduces. Ids are what the history is stored under, so never rename one. `src/views/it-security/it-security.test.mjs` makes thousands of questions and checks them, and has simulated learners walk the graph.

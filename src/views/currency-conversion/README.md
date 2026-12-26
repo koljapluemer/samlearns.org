@@ -3,7 +3,7 @@
 Estimate an amount in another currency in your head: a price abroad in the currency you think in, or the other way round. Ported from sam-learns' Currency conversion practice, where the rate was typed in by hand.
 
 - `model.mjs`: everything without the page. Amounts to convert, reading what was typed, grading, the level of a direction, the lean of recent answers, the rule of thumb.
-- `rates.mjs`: what one euro buys in 155 currencies on one day, written by `node scripts/currency-conversion/rates.mjs`. Run it now and then; nothing depends on its date.
+- `rates.mjs`: what one euro buys in 155 currencies on one day, written by `node scripts/data/currency-conversion/rates.mjs`. Run it now and then; nothing depends on its date.
 - `activity.*`: the question on a pane of glass. Behind it, the last 60 answers with this pair from left to right: on the line when exact, above when too high, below when too low. It is decoration, hidden from screen readers; the scale in the feedback says the same about one answer.
 
 ## Exchange rates

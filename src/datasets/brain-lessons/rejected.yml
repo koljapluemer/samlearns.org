@@ -1,4 +1,4 @@
-# Sources removed from facts.yml, after feedback or a clean-up. scripts/brain-facts.mjs never
+# Sources removed from facts.yml, after feedback or a clean-up. scripts/data/brain-facts.mjs never
 # uses them again for the region given (or for any region when `region` is left out), so a
 # re-run does not bring the deleted facts back. Name the source by `doi`, or by `pmid` when it has no DOI.
 # A paper that already backs a fact on one region is left out for the others automatically.

@@ -1,6 +1,6 @@
 // The 20 proteinogenic amino acids and what the trainer asks about them.
 // Names and all other text are in messages/<locale>.yml. The structures are
-// checked against reference formulas by scripts/amino-acids.test.mjs.
+// checked against reference formulas by src/views/amino-acids/amino-acids.test.mjs.
 
 /**
  * @typedef {'nonpolar' | 'aromatic' | 'polar' | 'basic' | 'acidic'} SideChainClass

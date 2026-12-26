@@ -82,7 +82,7 @@ stops:
       place: { target: golden-horde }
 ```
 
-`npm run build` and `node --test scripts/history-map.test.mjs` reject a story that breaks the rules below.
+`npm run build` and `node --test src/views/history-map/history-map.test.mjs` reject a story that breaks the rules below.
 
 ## Icons
 
@@ -172,7 +172,7 @@ debate:
 
 ## Base map
 
-`world-physical` holds Natural Earth land, lakes and rivers at 1:110m and 1:50m, and at 1:10m split into 30° cells. The view loads 1:110m at once, 1:50m when zooming in, and only the 1:10m cells it needs when zoomed in close. While the globe moves, it draws a coarser level. To rebuild the files, download the layers named in `scripts/natural-earth-physical.mjs` and run it.
+`world-physical` holds Natural Earth land, lakes and rivers at 1:110m and 1:50m, and at 1:10m split into 30° cells. The view loads 1:110m at once, 1:50m when zooming in, and only the 1:10m cells it needs when zoomed in close. While the globe moves, it draws a coarser level. To rebuild the files, download the layers named in `scripts/data/natural-earth-physical.mjs` and run it.
 
 ## Code
 
@@ -184,4 +184,4 @@ debate:
 - `daily.mjs`: today's challenge across stories and its shared result.
 - `story.mjs` and `elements.mjs`: the story's types and lookups, stop icons and fades.
 
-The pure parts (`geometry.mjs`, `callout.mjs`, `pins.mjs`, `practice.mjs`, `staged-year.mjs`, `story.mjs`, `lesson.mjs`) are tested in `scripts/history-map.test.mjs`.
+The pure parts (`geometry.mjs`, `callout.mjs`, `pins.mjs`, `practice.mjs`, `staged-year.mjs`, `story.mjs`, `lesson.mjs`) are tested in `src/views/history-map/history-map.test.mjs`.

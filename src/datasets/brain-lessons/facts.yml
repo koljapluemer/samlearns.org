@@ -1,4 +1,4 @@
-# Sourced facts per region, written by scripts/brain-facts.mjs. Remove a wrong one
+# Sourced facts per region, written by scripts/data/brain-facts.mjs. Remove a wrong one
 # and list its source in rejected.yml, so a re-run does not bring it back.
 facts:
   - id: b3a97cf1-2e73-4eec-8c4d-987c90b8ea47

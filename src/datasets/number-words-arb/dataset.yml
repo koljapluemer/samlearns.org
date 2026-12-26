@@ -4,5 +4,5 @@ source: Number words from 0 to 100 compiled for samlearns.org, checked against U
 sourceUrl: https://cldr.unicode.org/
 license: CC0 1.0
 licenseUrl: https://creativecommons.org/publicdomain/zero/1.0/
-notice: Built by scripts/number-words/build.mjs.
+notice: Built by scripts/data/number-words/build.mjs.
 meta: { language: arb, name: Standard Arabic, lang: ar, dir: rtl, digits: "٠١٢٣٤٥٦٧٨٩" }

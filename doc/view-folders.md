@@ -25,10 +25,10 @@ Code that several views need, but that is not part of the runtime's contract wit
 libraries: [d3, theadoc/srs]
 ```
 
-- `scripts/activity-libraries.mjs` registers each library with the packages it `requires`. `package.json` exports it as `theadoc/<name>`, so Node tests import it by the same name.
+- `scripts/build/activity-libraries.mjs` registers each library with the packages it `requires`. `package.json` exports it as `theadoc/<name>`, so Node tests import it by the same name.
 - A library may import the runtime, files in its own folder and its required packages. It may not import view code or other folders.
 - Add a library only once two views need the same code. Keep the rest in the view.
-- A library that rebuilds learner state from history, like `theadoc/srs`, changes every learner's schedule when it changes. Pin its behaviour with tests on fixed histories, as `scripts/replay.test.mjs` does.
+- A library that rebuilds learner state from history, like `theadoc/srs`, changes every learner's schedule when it changes. Pin its behaviour with tests on fixed histories, as `src/lib/srs/replay.test.mjs` does.
 
 - `theadoc/globe`: `distanceKm`, `angle` and `EARTH_KM` for great circles; `createBaseMap` draws a `physical-map` dataset's land, lakes and rivers on an orthographic globe in a canvas: `use(pack)` loads the coarse layer (await it while loading, so the first paint shows land; without it the globe stays plain ocean), and finer layers follow the zoom. `createGlobeCamera(element, projection, { view, maxZoom, onChange, filter })` turns and zooms that globe: d3 zoom about the pointer or pinch centre, drag to pan short of the poles, `jumpTo`, `flyTo` along a great circle (instant under reduced motion; its `frame` callback moves other things along, such as a year), `zoomBy` for buttons, `panBy` for keys, `lonLatAt` for client positions, `onFront`, and `moving`/`flying` for drawing coarser while it moves. `filter` keeps gestures for the view, such as sketching.
 - `theadoc/i18n`: the view's language and messages (`t`, `locale`, `languages`, `localize`, `negotiate`), which views get from the `theadoc` runtime; libraries that show text import it by this name. See [Languages](i18n.md).
@@ -55,9 +55,9 @@ tags: [mathematics, arithmetic, rounding]
 
 Use `order` to place a view among others in catalog order, as in the front page's tag rows, `media: true` for audio and video from blob URLs, `images: true` for pictures from blob URLs, as views show them from a dataset pack, `modelTextures: true` for views that decode embedded glTF textures from blob URLs, `embeds: [youtube]` for views that embed YouTube's player (from youtube-nocookie.com), and `connect: [frankfurter]` for views that ask a service for public data, as Currency conversion asks Frankfurter for exchange rates. The view's Content-Security-Policy allows exactly these.
 
-A service in `connect` (the names are in `scripts/activity-frame.mjs`) gets a request from the learner's browser, so it must need no key and learn nothing about the learner: ask it for the same public data for everyone. The view carries data to fall back on, since a copied file may be offline and the service may be gone. The browser checks answer such requests themselves (`scripts/standalone/bench.mjs`).
+A service in `connect` (the names are in `scripts/build/activity-frame.mjs`) gets a request from the learner's browser, so it must need no key and learn nothing about the learner: ask it for the same public data for everyone. The view carries data to fall back on, since a copied file may be offline and the service may be gone. The browser checks answer such requests themselves (`scripts/check/standalone/bench.mjs`).
 
-The front page's rows come from the views. `src/home.yml` only orders the kinds of row: tag rows, and the New and Recently updated rows from git history (see `scripts/home-rows.mjs`). Every tag has a page at `tags/<slug>/` with its views, views that are probably related by their other tags, and the tags that go with it (see `scripts/tags.mjs`). A tag carried by at least three views gets a front-page row unless its views nearly repeat a larger tag's; the front page shows the six largest. Tags are therefore the only way to group views: tag a view with what it is about, so that it lands on the right pages, and not to place it on the front page.
+The front page's rows come from the views. `src/home.yml` only orders the kinds of row: tag rows, and the New and Recently updated rows from git history (see `scripts/build/home-rows.mjs`). Every tag has a page at `tags/<slug>/` with its views, views that are probably related by their other tags, and the tags that go with it (see `scripts/build/tags.mjs`). A tag carried by at least three views gets a front-page row unless its views nearly repeat a larger tag's; the front page shows the six largest. Tags are therefore the only way to group views: tag a view with what it is about, so that it lands on the right pages, and not to place it on the front page.
 
 ## Languages
 
@@ -99,8 +99,10 @@ datasetSession({
 
 ## Checks
 
+- `npm test` runs the unit tests. A view's tests are in its folder as `<slug>.test.mjs`; the build, the signal graph and the front page's Recently updated row leave test files out.
+
 - `npm run check:views` validates manifests and activity scripts.
-- `npm run check:standalone` builds the site. It then checks that every `view.html` runs without a host and that a copied view works offline on its inline data. It also checks that views replay only their own history and keep progress when storage is slow, full or blocked. The checks are in `scripts/standalone/`, one file per view or theme; `npm run check:standalone -- --no-build tprboard` runs one of them against the last build.
+- `npm run check:standalone` builds the site. It then checks that every `view.html` runs without a host and that a copied view works offline on its inline data. It also checks that views replay only their own history and keep progress when storage is slow, full or blocked. The checks are in `scripts/check/standalone/`, one file per view or theme; `npm run check:standalone -- --no-build tprboard` runs one of them against the last build.
 
 Planned and considered changes to dataset loading, scheduling and shared libraries are in [views-future.md](views-future.md).
 

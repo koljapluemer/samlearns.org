@@ -20,7 +20,7 @@ cannot list them.
 ## Next steps
 
 - Lemmatize the task sentences into flemmas with the same adapters as the
-  Tatoeba pipeline (`scripts/tatoeba/adapters`: underthesea for `vie`, stanza
+  Tatoeba pipeline (`scripts/data/tatoeba/adapters`: underthesea for `vie`, stanza
   for `ita`), in display form, and store them per task in the TPR datasets.
 - Emit `<lang>-word:` refs for a task's flemmas, scored like the task, for
   the languages that have a word namespace. Declare them in `view.yml` and

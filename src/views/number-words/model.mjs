@@ -1,7 +1,7 @@
 // The learner model for number words. What is scheduled is not numbers but the
 // parts they are built from: words, other forms of words, and the rules that
 // join them. So whoever knows 30, 4 and how to join them knows 34, seen or not.
-// Nothing here depends on the language; the data comes from scripts/number-words/.
+// Nothing here depends on the language; the data comes from scripts/data/number-words/.
 //
 // Events keep only the raw answer. What it says about which part is worked
 // out in `replay`, so that this can change and old histories still count.

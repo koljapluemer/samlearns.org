@@ -55,7 +55,7 @@ def write(path, text):
 
 
 def catalog():
-    """The resolved catalog from scripts/catalog.mjs, the same loader the build uses."""
+    """The resolved catalog from scripts/build/catalog.mjs, the same loader the build uses."""
     script = Path(__file__).with_name("catalog_dump.mjs")
     env = {**os.environ, "CMS_SRC": str(src())}
     try:
@@ -127,8 +127,8 @@ def datasets_page():
 
 
 def signal_graph():
-    """The baked signal graph and its problems, from scripts/signals-graph.mjs."""
-    script = REPO / "scripts" / "signals-graph.mjs"
+    """The baked signal graph and its problems, from scripts/check/signals-graph.mjs."""
+    script = REPO / "scripts" / "check" / "signals-graph.mjs"
     try:
         result = subprocess.run(["node", str(script), "--json"], cwd=REPO, capture_output=True, text=True, timeout=120)
         return json.loads(result.stdout)

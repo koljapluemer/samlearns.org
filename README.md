@@ -24,7 +24,7 @@
 
 [Watch Country Sketch](doc/media/country-sketch.mp4): drawing Europe from memory, then comparing it with the map (30 seconds, no sound)
 
-Interactive visualizations and learning exercises, at [www.samlearns.org](https://www.samlearns.org). A static site and installable web app; what you learn stays in your browser.
+Interactive visualizations and learning exercises, at [www.samlearns.org](https://www.samlearns.org). A static site and installable web app; what you learn stays in your browser. I track nothing but pseudonymous page views. Learning data stays on your device.
 
 ```sh
 mise run setup    # install and build

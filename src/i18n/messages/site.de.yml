@@ -4,6 +4,7 @@ site.cardAlt: "samlearns.org: interaktive Lernaktivitäten"
 site.home: Startseite von samlearns.org
 site.nav: Hauptnavigation
 site.language: Sprache
+site.privacy: Ich erfasse nur pseudonyme Seitenaufrufe. Lerndaten bleiben auf deinem Gerät.
 
 search.placeholder: Aktivitäten suchen
 search.label: Lernmaterial suchen
@@ -61,7 +62,6 @@ view.tagsLabel: Schlagwörter der Aktivität
 view.credits: Quellen
 view.fullscreen: Browser-Vollbild
 view.exitFullscreen: Vollbild beenden
-view.saved: Dein Fortschritt bleibt auf diesem Gerät.
 view.retry: Erneut versuchen
 view.fullscreenFailed: Der Vollbildmodus ließ sich nicht umschalten.
 view.saveFailed: Dein Fortschritt konnte nicht gespeichert werden.

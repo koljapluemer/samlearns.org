@@ -6,6 +6,7 @@ site.cardAlt: "samlearns.org: interactive learning activities"
 site.home: samlearns.org home
 site.nav: Main
 site.language: Language
+site.privacy: I track nothing but pseudonymous page views. Learning data stays on your device.
 
 search.placeholder: Search activities
 search.label: Search learning material
@@ -63,7 +64,6 @@ view.tagsLabel: Activity tags
 view.credits: Credits
 view.fullscreen: Browser fullscreen
 view.exitFullscreen: Exit fullscreen
-view.saved: Progress is kept on this device.
 view.retry: Retry
 view.fullscreenFailed: Could not change fullscreen mode.
 view.saveFailed: Could not save your progress.

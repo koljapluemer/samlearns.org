@@ -155,6 +155,9 @@ export function page(site, { title, body, script = '', meta = {}, width = 'max-w
     </nav>
   </header>
   <main class="mx-auto ${width} px-4 py-8 sm:px-8 sm:py-12">${body}</main>
+  <footer class="mx-auto ${width} px-4 pb-8 text-sm text-base-content/75 sm:px-8">
+    <p>${escapeHTML(t('site.privacy'))}</p>
+  </footer>
 ${search ? `  <script type="module" src="${prefix}header-search.mjs"></script>
 ` : ''}</body>
 </html>
@@ -223,7 +226,7 @@ export function viewPage(site, { slug, title, description, source, tags, preview
         </ul>
         <div class="flex flex-wrap gap-x-4 gap-y-1 text-sm" role="group" aria-label="${escapeHTML(t('site.language'))}">${
           languageLinks(site, 'link link-hover aria-[current]:font-semibold aria-[current]:no-underline').join('')}</div>
-        <p id="save-line" class="text-sm text-base-content/75">${escapeHTML(t('view.saved'))}</p>
+        <p id="save-line" class="text-sm text-base-content/75">${escapeHTML(t('site.privacy'))}</p>
       </div>
     </div>
   </dialog>
